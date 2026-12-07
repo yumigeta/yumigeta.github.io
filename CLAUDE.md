@@ -28,6 +28,11 @@ Nanoelectronics` in its title fields. Omit `og:site_name` and do not add a
 `Tight-Binding Model of Graphene`. Hyphens within scientific
 terms (such as Tight-Binding) are part of the term, not subtitle separators.
 
+User decision (2026-12-07): use `Notes` / `ノート` for menus, breadcrumbs
+and short section links; use `Materials Science Notes` / `材料科学ノート`
+for the index/home section heading and index page metadata. Keep `/learn/`,
+`#learn` and code identifiers. Do not replace the generic verb `learn` or article prose.
+
 - `index.html` — main landing page
 - `learn/` — interactive Learn explainer pages (one subdirectory per topic)
 - `publications/` — publications list
@@ -185,7 +190,7 @@ Do NOT invent a new layout; copy the structure from this reference.
         <a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a>
         <a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a>
         <a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a>
-        <a href="/#learn" aria-current="page"><span class="i18n-en">Learn</span><span class="i18n-ja">基礎から学ぶ</span></a>
+        <a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a>
         <a href="/#cv">CV</a>
       </nav>
       <a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a>
@@ -198,7 +203,7 @@ Do NOT invent a new layout; copy the structure from this reference.
       <div class="phead-top">
         <div class="crumb">
           <a href="/">Home</a><span class="sep">/</span>
-          <a href="/learn/"><span class="i18n-en">Learn</span><span class="i18n-ja">基礎から学ぶ</span></a><span class="sep">/</span>
+          <a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span>
           <span><span class="i18n-en">[Topic EN]</span><span class="i18n-ja">[Topic JA]</span></span>
         </div>
         <button class="lang-btn" aria-label="Switch language / 言語切替">

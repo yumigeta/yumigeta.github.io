@@ -235,7 +235,7 @@
       };
     }
 
-    var shelf = '<a class="ashelf-home" href="' + learnURL('') + '">' + icon("arrow-narrow-left", "ashelf-home-mark") + L('All of Learn', '基礎から学ぶ 一覧') + '</a>';
+    var shelf = '<a class="ashelf-home" href="' + learnURL('') + '">' + icon("arrow-narrow-left", "ashelf-home-mark") + L('Notes', 'ノート') + '</a>';
 
     // Routes remain a compact navigation category. They do not define reading order.
     var routesCat = CATMAP.routes;
@@ -311,7 +311,7 @@
       var separator = '<span class="sep" aria-hidden="true">/</span>';
       var parts = ['<span class="crumb-item"><a href="/">' + L('Home', 'ホーム') + '</a></span>',
         '<span class="crumb-item">' + separator + '<a href="' + learnURL('') + '">' +
-        L('Learn', '基礎から学ぶ') + '</a></span>'];
+        L('Notes', 'ノート') + '</a></span>'];
       pageHierarchy(page).forEach(function (item) {
         parts.push('<span class="crumb-item">' + separator + '<span>' +
           L(item.name_en, item.name_ja) + '</span></span>');

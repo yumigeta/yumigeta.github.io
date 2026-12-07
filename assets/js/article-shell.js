@@ -170,7 +170,7 @@
       };
     }
 
-    var shelf = '<a class="ashelf-home" href="' + learnURL('') + '">' + icon("arrow-narrow-left", "ashelf-home-mark") + L('All of Learn', '基礎から学ぶ 一覧') + '</a>';
+    var shelf = '<a class="ashelf-home" href="' + learnURL('') + '">' + icon("arrow-narrow-left", "ashelf-home-mark") + L('Notes', 'ノート') + '</a>';
 
     // routes — small, always visible, never collapses
     var routesCat = CATMAP['routes'];
