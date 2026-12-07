@@ -1,4 +1,4 @@
-/* Dirac-page figures. Q = a q, energies in t, and T = t tau / hbar.
+/* Dirac-page figures. Q = a_0 q, energies in t, and T = t tau / hbar.
  * F has the common Bloch factor exp(i K x) removed, as in Eq. (10).
  * Draw Re(F), its envelope +/-|F|, and the coarse-grained density |F|^2 separately.
  * The cone uses E/t = +/-3|Q|/2.
@@ -17,6 +17,7 @@
   };
   const ja = () => document.documentElement.getAttribute('data-lang') === 'ja';
   const msg = (j,e) => ja() ? j : e;
+  const panelType = globalThis.LearnPanelCanvas;
   const exact = Q => Math.abs(1 + 2 * Math.cos(S * (K + Q) / 2));
   function surface(id,h) {
     const cv = $(id), w = Math.round(cv.getBoundingClientRect().width) || 500;
@@ -28,10 +29,20 @@
     return {c,w,h};
   }
   function text(c,x,y,label,align='left',fill=color.ink,size=12) {
-    c.font = `${size}px "Zen Kaku Gothic New", sans-serif`; c.fillStyle=fill;
+    if(label.includes('a₀')){
+      const runs=[];
+      label.split('a₀').forEach((part,index)=>{
+        if(index)runs.push(...panelType.variable('a','0',false,'number'));
+        if(/^[kq][ₓᵧ]$/.test(part))runs.push(...panelType.variable(part[0],part.endsWith('ₓ')?'x':'y'));
+        else if(part)runs.push({text:part,role:/^[kq]$/.test(part)?'variable':'label'});
+      });
+      return panelType.draw(c,x,y,runs,{align,color:fill,sizeRole:size<=11?'tick':'label'});
+    }
+    c.font = /^(?:[+-]?(?:a?k[ₓᵧ]?|q[ₓᵧ]?|θ)|E\/t)$/.test(label) ? `italic ${size}px Georgia, serif` : `${size}px "Zen Kaku Gothic New", sans-serif`; c.fillStyle=fill;
     c.textAlign=align; c.textBaseline='alphabetic'; c.fillText(label,x,y);
   }
   function mathText(c,x,y,label,align='center',fill=color.axis,size=13){
+    if(label.includes('a₀'))return text(c,x,y,label,align,fill,size);
     c.font='italic '+size+'px Georgia, "Times New Roman", serif';c.fillStyle=fill;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(label,x,y);
   }
   function line(c,x1,y1,x2,y2,fill=color.axis,width=1,dash=[]) {
@@ -78,7 +89,7 @@
     }
     text(c,X(K),b+17,'K','center',color.ink,12);
     for(let y=Math.ceil(-ymax/dy)*dy;y<=ymax;y+=dy)text(c,l-6,Y(y)+4,y.toFixed(dy<.1?2:dy<1?1:0),'right',color.axis,10);
-    if(ylabel)text(c,l,t-12,'E/t','left',color.axis,11);text(c,r,b+33,'akₓ','right',color.axis,11);
+    if(ylabel)text(c,l,t-12,'E/t','left',color.axis,11);text(c,r,b+33,'a₀kₓ','right',color.axis,11);
     if(overview&&xmin<0){dot(c,X(0),Y(0),color.axis,2);text(c,X(0),b+17,'Γ','center',color.ink,12);}
     dot(c,X(K),Y(0),color.ink,2.5);
     return {X,Y};
@@ -88,12 +99,12 @@
     const {c,w,h}=surface('dc-zoom',mobile?625:475),z=+$('dc-zoom-control').value,m=3*10**z;
     $('dc-zoom-control-o').textContent='×'+m.toFixed(1);
     // Keep the full band and its scales fixed. Both detail scales are multiplied by m.
-    const mapW=mobile?w:190,ox=mobile?w*.49:92,oy=mobile?86:115,R=mobile?62:64;
+    const mapW=mobile?w:190,ox=mobile?w*.49:92,oy=mobile?110:115,R=mobile?62:64;
     text(c,mobile?w/2:90,19,msg('断面を切る向き','Direction of the cut'),'center',color.ink,12);
     c.beginPath();for(let j=0;j<=6;j++){const phi=j*PI/3,x=ox+R*Math.cos(phi),y=oy-R*Math.sin(phi);j?c.lineTo(x,y):c.moveTo(x,y);}c.strokeStyle=color.axis;c.lineWidth=1;c.stroke();
     arrow(c,ox-R-20,oy,ox+R+25,oy,color.gold,2);
     arrow(c,ox,oy+28,ox,oy-R-16);
-    text(c,ox+R+20,oy+23,'+kₓ','center',color.axis,11);text(c,ox+8,oy-R-12,'+kᵧ','left',color.axis,11);
+    text(c,ox+R+20,oy+23,'+kₓ','center',color.axis,11);text(c,ox+8,mobile?42:oy-R-12,'+kᵧ','left',color.axis,11);
     for(const [x,label] of [[ox,'Γ'],[ox+R,'K'],[ox-R,'K′']]){dot(c,x,oy,color.ink,3);text(c,x,oy+17,label,'center',color.ink,12);}
     text(c,ox,oy+76,'kᵧ = 0','center',color.gold,11);
     const top=mobile?197:42,ov={l:mobile?42:mapW+37,r:w-20,t:top,b:top+151};
@@ -154,7 +165,7 @@
     }
     polyline([project(-1,-1,floor),project(1,-1,floor),project(1,1,floor),project(-1,1,floor),project(-1,-1,floor)],color.grid);
     const axesList=[];
-    for(const [end,label] of [[project(1.3,0,floor),'aqₓ'],[project(0,1.3,floor),'aqᵧ']]){
+    for(const [end,label] of [[project(1.3,0,floor),'a₀qₓ'],[project(0,1.3,floor),'a₀qᵧ']]){
       arrow(c,origin.x,origin.y,end.x,end.y,color.axis);
       const dx=end.x-origin.x,dy=end.y-origin.y,len=Math.hypot(dx,dy);
       axesList.push({x:end.x+16*dx/len,y:end.y+16*dy/len+5,label});
@@ -195,7 +206,7 @@
     const contact=project(0,0,0);
     dot(c,contact.x,contact.y,color.ink,2.5);
     axesList.forEach(a=>mathText(c,Math.max(25,Math.min(w-25,a.x)),a.y,a.label));
-    dot(c,origin.x,origin.y,color.axis,2.5);mathText(c,origin.x-9,origin.y+17,'K','right');
+    dot(c,origin.x,origin.y,color.axis,2.5);text(c,origin.x-9,origin.y+17,'K','right');
   }
 
   let kind='cone',waveMode='packet',running=false,timeT=0,last=0,frame=0,inView=false;
@@ -231,9 +242,9 @@
     const {c,w}=surface('dc-velocity',868),small=w<440,packet=waveMode==='packet';
     const sets=centres.map((Q,i)=>({Q,i,col:packetColors[i],waves:waveComponents(Q),v:speed(Q),peak:speed(Q)*timeT}));
     text(c,44,18,msg('①・②の中心波数をドラッグ','Drag the two central wavevectors'),'left',color.ink,small?11:12);
-    text(c,w-18,39,kind==='cone'?'E/t = 1.5 aq':msg('比較用：','Reference: ')+'E/t = 9(aq)²','right',color.axis,11);
+    text(c,w-18,39,kind==='cone'?'E/t = 1.5 a₀q':msg('比較用：','Reference: ')+'E/t = 9(a₀q)²','right',color.axis,11);
     // Both dispersions use the same fixed energy and wavevector scales.
-    const a=axes(c,w,260,0,.4,0,1.5,'aq','E/t',{top:56,bottom:215});
+    const a=axes(c,w,260,0,.4,0,1.5,'a₀q','E/t',{top:56,bottom:215});
     velocityPlot=a;
     curve(c,a,disp,0,.4,color.ink);
     for(const set of sets){
@@ -247,7 +258,7 @@
       curve(c,a,x=>disp(Q)+v*(x-Q),Math.max(0,Q-.075),Math.min(.4,Q+.075),col,[5,3]);
       line(c,a.X(Q),a.b,a.X(Q),a.Y(disp(Q)),col,.8,[2,4]);
       packetMark(c,a.X(Q),a.Y(disp(Q)),i,3);
-      text(c,44,274+i*22,(i===0?'①':'②')+'  aq̄ = '+Q.toFixed(3)+'      vɡ = '+(v/1.5).toFixed(2)+' vꜰ','left',col,12);
+      text(c,44,274+i*22,(i===0?'①':'②')+'  a₀q̄ = '+Q.toFixed(3)+'      vɡ = '+(v/1.5).toFixed(2)+' vꜰ','left',col,12);
     }
     // Separate the hit targets if the wavevectors coincide, while leaders retain their true positions.
     const close=Math.hypot(a.X(centres[0])-a.X(centres[1]),a.Y(disp(centres[0]))-a.Y(disp(centres[1])))<46;
@@ -259,7 +270,7 @@
       handle.style.left=x+'px';handle.style.top=y+'px';
       handle.setAttribute('aria-label',msg('波束','Wave packet ')+(i+1)+msg('の中心波数',' central wavevector'));
       handle.setAttribute('aria-valuenow',Q.toFixed(3));
-      handle.setAttribute('aria-valuetext','aq̄ = '+Q.toFixed(3)+', '+msg('群速度','group velocity')+' '+(set.v/1.5).toFixed(2)+' vF');
+      handle.setAttribute('aria-valuetext','a₀q̄ = '+Q.toFixed(3)+', '+msg('群速度','group velocity')+' '+(set.v/1.5).toFixed(2)+' vF');
     });
     line(c,20,311,w-18,311,color.grid);
 
@@ -328,7 +339,7 @@
     }
     for(const x of [-120,0,120,240,360,480])text(c,X(x),densityY+19,String(x),'center',color.axis,10);
     text(c,X(0),densityY+39,msg('出発点','Start'),'center',color.axis,10);
-    text(c,R,863,msg('位置 x/a','Position x/a'),'right',color.axis,11);
+    text(c,R,863,msg('位置 x/a₀','Position x/a₀'),'right',color.axis,11);
     $('dc-time').value=String(timeT);$('dc-time-o').textContent=timeT.toFixed(1)+' ℏ/t';
     const cv=$('dc-velocity');
     cv.dataset.time=String(timeT);cv.dataset.waveMode=waveMode;cv.dataset.dispersion=kind;

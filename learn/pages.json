@@ -978,7 +978,7 @@
         "#ReciprocalLattice"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-09"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "graphene-tight-binding",
@@ -1041,7 +1041,7 @@
         "#Semimetal"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-12"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "graphene-dirac-cone",
@@ -1102,7 +1102,7 @@
         "#FermiVelocity"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-11"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "graphene-nanoribbon-bands",
@@ -1630,7 +1630,7 @@
         "#Phonons"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-09"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "raman-vibrational-quantum",
@@ -1677,7 +1677,7 @@
         "#Polarizability"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-15"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "raman-khd",
@@ -2446,7 +2446,7 @@
         "#Raman"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-15"
+      "lastmod": "2026-12-07"
     },
     {
       "slug": "graphene-raman-g",
@@ -2776,11 +2776,40 @@
         "#G01"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-17"
+      "lastmod": "2026-12-07"
+    },
+    {
+      "slug": "crystal-raman-momentum-higher-order",
+      "category": "matter-mechanisms-v2",
+      "layoutType": "concept",
+      "color": "optical",
+      "published": true,
+      "title_en": "Raman Scattering in Crystals",
+      "title_ja": "結晶のラマン散乱",
+      "nav_en": "Raman Scattering in Crystals",
+      "nav_ja": "結晶のラマン散乱",
+      "summary_en": "Derive the wavevector conditions for one-phonon, multiphonon, and defect- and edge-assisted Raman scattering from interference between waves scattered by the crystal's unit cells.",
+      "summary_ja": "単位胞からの散乱波の干渉から、一フォノン・多フォノン過程と、欠陥や端がある場合のラマン散乱の波数条件を導く。",
+      "level_en": "Standard",
+      "level_ja": "標準",
+      "readingTime_en": "12 min",
+      "readingTime_ja": "12分",
+      "theme": [
+        "raman",
+        "optics"
+      ],
+      "basicsUsed": [],
+      "referenceLinks": [],
+      "usedBy": [],
+      "tags": [
+        "#Concept",
+        "#Raman"
+      ],
+      "isVariantOf": "",
+      "lastmod": "2026-12-07"
     }
   ],
-  "index_lastmod": "2026-09-15"
-,
+  "index_lastmod": "2026-09-15",
   "category_architectures": [
     {
       "id": "matter-mechanisms-v2",
@@ -2800,7 +2829,8 @@
               "name_ja": "ラマン散乱",
               "pages": [
                 "classical-raman-scattering",
-                "quantum-vibrational-raman"
+                "quantum-vibrational-raman",
+                "crystal-raman-momentum-higher-order"
               ]
             }
           ]
@@ -2864,11 +2894,20 @@
       "next": {
         "page": "graphene-tight-binding-model"
       }
+    },
+    "crystal-raman-momentum-higher-order": {
+      "prerequisite": [
+        "classical-raman-scattering",
+        "quantum-vibrational-raman"
+      ],
+      "helpful": [],
+      "related": []
     }
   },
   "learning_order": [
     "classical-raman-scattering",
     "quantum-vibrational-raman",
+    "crystal-raman-momentum-higher-order",
     "graphene-sp2-geometry"
   ]
 }

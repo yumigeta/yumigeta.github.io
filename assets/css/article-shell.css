@@ -131,6 +131,19 @@
 }
 .rail-center .demo { padding-top: 40px; padding-bottom: 40px; }
 .rail-center .demo:first-of-type { padding-top: 26px; }
+
+/* Canonical curriculum lesson rhythm. Pages opt in with one body class so the
+   header-to-first-chapter gap cannot drift through page-local overrides. */
+body.learn-article-standard .phead {
+  padding-bottom: 18px;
+  border-bottom: 0;
+}
+body.learn-article-standard .demo + .demo { border-top: 0; }
+body.learn-article-standard .rail-center .demo,
+body.learn-article-standard .rail-center .demo:first-of-type {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
 /* ── ONE reading measure for the center column ────────────────────────────
    Every block in the reading column — lead, prose, equations, callouts,
    captions, interactive panels, and the section rule — ends on the SAME
@@ -485,4 +498,14 @@ details[open] > .mobile-toc-hd .ashelf-caret { transform: rotate(90deg); }
 .learn-main > .band { padding-top: 0; }
 @media (max-width: 1239px) {
   .learn-layout { display: block; padding: 0 var(--gutter); }
+}
+
+/* CONTACT follows the page language. */
+html[lang="ja"] header.site-nav a.end > .i18n-en,
+html[lang="en"] header.site-nav a.end > .i18n-ja {
+  display: none !important;
+}
+html[lang="ja"] header.site-nav a.end > .i18n-ja,
+html[lang="en"] header.site-nav a.end > .i18n-en {
+  display: inline !important;
 }

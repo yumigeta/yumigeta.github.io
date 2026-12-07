@@ -66,8 +66,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/raman.css?v=f03b8e251423">
-  <link rel="stylesheet" href="/assets/css/gnr-variants.css">
-  <link rel="stylesheet" href="/assets/css/raman-washi.css">
+  
+  
   <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
   <link rel="stylesheet" href="/assets/vendor/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -75,6 +75,7 @@
   <script defer src="/assets/js/eq-number.js"></script>
   <script src="/assets/js/analytics.js"></script>  <script defer src="/assets/js/site-nav.js"></script>
   <link rel="stylesheet" href="/assets/css/eq-hover.css">
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
 </head>
 <body data-learn-slug="raman">
   <script src="/assets/js/lang-toggle.js"></script>
@@ -123,7 +124,7 @@
         <p><span class="i18n-en">Leaving the tangled question of direction for later, we look first at magnitude alone, as a scalar. Writing the magnitude of the induced dipole as $\mu(t)$,</span><span class="i18n-ja">向きの込み入った話は後回しにして、まずは大きさだけのスカラーで見る。生じる誘起双極子の大きさを $\mu(t)$ とすると、</span></p>
         <p class="eq-block" id="eqdipole">$$\mu(t) = \alpha\,E_{\mathrm{i}0}\cos\omega_{\mathrm{i}} t$$</p>
         <p><span class="i18n-en">The constant $\alpha$ is the polarizability mentioned above; the more easily the electron cloud deforms, the larger $\alpha$ is.</span><span class="i18n-ja">比例定数 $\alpha$ が、先ほど出てきた分極率にあたる。電子雲が変形しやすいほど $\alpha$ は大きい。</span></p>
-        <div class="anim-card pv-bunchin mat-sunezu">
+        <div class="anim-card learn-panel">
         <canvas id="c-atom" class="atom-canvas"></canvas>
         <div class="atom-controls">
           <div class="btn-row" id="atom-mode">
@@ -250,7 +251,7 @@
       <h3 class="demo-sub"><span class="i18n-en">Check the selection rule with CO<sub>2</sub></span><span class="i18n-ja">CO<sub>2</sub>で選択則を確かめる</span></h3>
       <p class="demo-sub-p"><span class="i18n-en">Let us check this selection rule with representative vibrations of CO<sub>2</sub>, whose atoms lie in a straight line. The figure shows how the polarizability $\alpha(Q)$ changes for each vibration. Watch whether its slope at equilibrium is zero. If the slope is non-zero, sidebands appear; if it is zero, they do not.</span><span class="i18n-ja">この選択則を、原子が一直線に並ぶ CO<sub>2</sub> の代表的な振動で確かめる。図では各振動について、分極率 $\alpha(Q)$ がどう変わるかを示している。見るべき点は、平衡点での傾き $\partial\alpha/\partial Q$ がゼロかどうかである。ゼロでなければ側帯波が現れ、ゼロなら現れない。</span></p>
 
-      <div class="anim-card pv-bunchin mat-sunezu">
+      <div class="anim-card learn-panel">
       <!-- Top row: molecule + α(Q) plot -->
       <div class="top-row">
         <div class="mol-panel">
@@ -346,7 +347,7 @@
         <p><span class="i18n-en"><button type="button" class="eqref" data-eq="7">Eqs. (7)</button> and <button type="button" class="eqref" data-eq="11">(11)</button> give the Stokes and anti-Stokes sidebands the same dipole amplitude. The radiation formula <button type="button" class="eqref" data-eq="13">(13)</button> then adds the $\omega_{\mathrm{s}}^4$ dependence. A classical estimate therefore predicts that the higher-frequency anti-Stokes light should be slightly stronger.</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="7">式(7)</button>・<button type="button" class="eqref" data-eq="11">(11)</button>では、ストークス光と反ストークス光の双極子振幅は同じである。さらに<button type="button" class="eqref" data-eq="13">式(13)</button>では散乱強度に $\omega_{\mathrm{s}}^4$ が掛かる。したがって古典論では、周波数の高い反ストークス光のほうがわずかに強くなるはずである。</span></p>
         <p><span class="i18n-en">Experiments show the opposite: anti-Stokes light is weaker, and it becomes stronger as the temperature rises. This difference cannot be explained by classical theory. The absolute scattering intensity and resonance Raman also lie beyond this classical model.</span><span class="i18n-ja">ところが実際には逆で、反ストークス光のほうが弱く、温度を上げると強くなる。この違いは古典論では説明できない。絶対的な散乱強度や共鳴ラマンも、この古典モデルだけでは扱えない。</span></p>
 
-        <div class="callout recap cv-daikake">
+        <div class="callout recap learn-panel">
           <span class="co-label"><span class="i18n-en">Where this leads</span><span class="i18n-ja">この先へ</span></span>
           <p><span class="i18n-en">A companion page asks why Stokes and anti-Stokes light have different strengths, and why that difference changes with temperature, using quantum theory. Resonance Raman is also treated there.</span><span class="i18n-ja">別ページでは、ストークス光と反ストークス光の強さがなぜ異なり、その差がなぜ温度で変わるのかを、量子論から考える。共鳴ラマンもそこで扱う。</span></p>
         </div>

@@ -6,6 +6,7 @@
   else root.GrapheneRaman = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
+  // C.a stores the C–C bond length a_0 in nm; the lattice constant is sqrt(3) a_0.
   const C = Object.freeze({hcNm:1239.841984332, hcCm:1.239841984332e-4,
     hbar:6.582119569e-16, kb:8.617333262e-5, a:0.142, vf:1e6, alpha:0.00443});
   const finite = (x,name) => {if (!Number.isFinite(x)) throw new RangeError(name); return x;};

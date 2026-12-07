@@ -212,8 +212,12 @@
     const c0=[0,0,0];
     for(const p of eq){c0[0]+=p[0];c0[1]+=p[1];c0[2]+=p[2];}
     c0[0]/=n;c0[1]/=n;c0[2]/=n;
+    st.centroid=c0.slice();
     let Rb=0;
     for(const p of eq){const dx=p[0]-c0[0],dy=p[1]-c0[1],dz=p[2]-c0[2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d>Rb)Rb=d;}
+    // Optional internal extension for calculated-mode adapters. The original
+    // Raman figure passes neither field, so its existing scene is unchanged.
+    for(const p of opts.fitPoints||[]){const d=Math.hypot(p[0]-c0[0],p[1]-c0[1],p[2]-c0[2]);if(d>Rb)Rb=d;}
     Rb+=0.30*a+0.06;
 
     const up=new THREE.Vector3(0,1,0);
@@ -281,6 +285,52 @@
     }
     for(let i=ai;i<st.arrowPool.length;i++)st.arrowPool[i].visible=false;
 
+    // Static coordinate arrows use this renderer's completed arrow meshes,
+    // materials and lighting; calculated-mode figures supply six directions.
+    const coordinateDirections=opts.coordinateDirections||[];
+    if(!st.coordinatePool)st.coordinatePool=[];
+    coordinateDirections.forEach((entry,i)=>{
+      let grp=st.coordinatePool[i];
+      if(!grp){
+        const shaft=new THREE.Mesh(shaftGeom,colBond),cone=new THREE.Mesh(coneGeom,colBond);
+        grp=new THREE.Group();grp.add(shaft,cone);grp.userData={shaft,cone};
+        scene.add(grp);st.coordinatePool.push(grp);
+      }
+      grp.visible=true;
+      const dir=new THREE.Vector3(...entry.direction).normalize(),q=new THREE.Quaternion().setFromUnitVectors(up,dir);
+      const p=eq[entry.index],offset=0.30*a+0.005;
+      const start=entry.origin?new THREE.Vector3(...entry.origin).sub(new THREE.Vector3(...c0)):
+        new THREE.Vector3(p[0]-c0[0],p[1]-c0[1],p[2]-c0[2]).addScaledVector(dir,offset);
+      const len=entry.length,headLen=Math.min(len*.5,.22*a),shaftLen=Math.max(1e-6,len-headLen);
+      const shaft=grp.userData.shaft,cone=grp.userData.cone;
+      shaft.geometry=shaftGeom;cone.geometry=coneGeom;
+      shaft.position.copy(start).addScaledVector(dir,shaftLen/2);shaft.scale.set(1,shaftLen,1);shaft.quaternion.copy(q);
+      cone.position.copy(start).addScaledVector(dir,shaftLen+headLen/2);cone.quaternion.copy(q);cone.scale.set(1,headLen/(.22*a),1);
+      const color=(positions[entry.index].s===0?arrowBaseA:arrowBaseB).clone().lerp(black,.35);
+      shaft.material=mat(color);cone.material=mat(color);
+      grp.userData.start=start.clone();grp.userData.endpoint=start.clone().addScaledVector(dir,len);
+      grp.userData.axis=entry.axis;grp.userData.atomIndex=entry.index;
+    });
+    for(let i=coordinateDirections.length;i<st.coordinatePool.length;i++)st.coordinatePool[i].visible=false;
+
+    const unitCells=opts.unitCells||[];
+    if(!st.boundaryPool)st.boundaryPool=[];
+    if(unitCells.length&&!geoms.cellGeom)geoms.cellGeom=new THREE.CylinderGeometry(0.012*a,0.012*a,1,8);
+    let boundaryIndex=0;
+    for(const cell of unitCells)for(let edge=0;edge<4;edge++){
+      const p=cell.points[edge],q=cell.points[(edge+1)%4];
+      let mesh=st.boundaryPool[boundaryIndex];
+      if(!mesh){mesh=new THREE.Mesh(geoms.cellGeom,mat(new THREE.Color(pal.axis)));scene.add(mesh);st.boundaryPool.push(mesh);}
+      mesh.visible=true;
+      const v=new THREE.Vector3(q[0]-p[0],q[1]-p[1],q[2]-p[2]);
+      mesh.position.set((p[0]+q[0])/2-c0[0],(p[1]+q[1])/2-c0[1],(p[2]+q[2])/2-c0[2]);
+      mesh.scale.set(1,v.length(),1);
+      mesh.quaternion.setFromUnitVectors(up,v.normalize());
+      mesh.userData.cell=cell.cell.slice();mesh.userData.edge=edge;
+      boundaryIndex++;
+    }
+    for(let i=boundaryIndex;i<st.boundaryPool.length;i++)st.boundaryPool[i].visible=false;
+
     const fov=camera.fov*Math.PI/180;
     const d0=Rb/Math.sin(fov/2)*Math.max(1,height/width)*1.05;
     const d=d0/(opts.zoom||1);
@@ -288,6 +338,7 @@
     camera.position.set(d*Math.sin(polar)*Math.cos(az),d*Math.sin(polar)*Math.sin(az),d*Math.cos(polar));
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
+    return st;
   }
 
   function kindLattice3d(s,d,lang,helpers){
@@ -324,6 +375,18 @@
   // branch is highest away from Γ, so curves, markers and the 3D eigenvector
   // all go through mb() to track the physical branch.
 
+  function phononCardLayout(stageWidth,modeHeight,containerWidth=stageWidth){
+    const width=Math.max(180,Math.floor(stageWidth||600)),panelWidth=width-12;
+    const latticeHeight=Math.min(270,Math.max(180,Math.round(panelWidth*.44*.8)));
+    if(modeHeight===undefined){
+      // Native source controls: six 32px buttons, a 4px options gap,
+      // a 32px play button, 6px row gap, and the source field padding.
+      const rows=containerWidth<=600?2:1,padding=containerWidth<=460?6:8;
+      modeHeight=rows*32+(rows-1)*4+32+6+padding*2+2;
+    }
+    return {width,panelWidth,latticeHeight,modeHeight,plotHeight:latticeHeight+modeHeight+12};
+  }
+
   function phononCardMap(ctx,w,h,curves,opts,selected,helpers){
     const g=helpers.pen(ctx),pal=helpers.palette(),t=helpers.t;
     const compact=w<260,L=compact?54:66,R=compact?10:16,T=18,H=h-T-(compact?52:60);
@@ -333,12 +396,12 @@
     const xmax=curves[0].points.at(-1)[0];
     const X=x=>L+x/xmax*(w-L-R),Y=y=>T+H-y/1700*H;
     const map={L,R,T,H,w,X,Y,invX:x=>(x-L)/(w-L-R)*xmax};
-    const text=(x,y,str,size=13,align='left',color=pal.ink,bold=false)=>{
+    const text=(x,y,str,size=13,align='left',color=pal.ink,bold=false,family=fontFamily)=>{
       const fontSize=compact?Math.max(9,Math.round(size*.8)):size;
-      ctx.font=(bold?'700 ':'500 ')+fontSize+'px '+fontFamily;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(str,x,y);
+      ctx.font=(bold?'700 ':'500 ')+fontSize+'px '+family;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(str,x,y);
     };
     const button=typeof document!=='undefined'?document.querySelector('#phonon-map .gfig-btn'):null;
-    const controlSize=button?parseFloat(getComputedStyle(button).fontSize):13;
+    const controlSize=opts.controlSize===undefined?(button?parseFloat(getComputedStyle(button).fontSize):13):Number(opts.controlSize);
     ctx.save();ctx.translate(compact?21:25,T+H/2);ctx.rotate(-Math.PI/2);
     ctx.font='500 '+controlSize+'px '+fontFamily;ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
     ctx.fillText(t('振動数（cm⁻¹）','Frequency (cm⁻¹)'),0,0);ctx.restore();
@@ -347,16 +410,18 @@
     }
     for(const[x,label]of opts.xticks){
       ctx.globalAlpha=.55;g.line(X(x),T,X(x),T+H,pal.axis,1);ctx.globalAlpha=1;
-      text(X(x),T+H+(compact?14:18),label,12,'center');
+      text(X(x),T+H+(compact?14:18),label,12,'center',pal.ink,false,opts.pointFontFamily||fontFamily);
     }
     ctx.font='500 '+controlSize+'px '+fontFamily;ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
-    ctx.fillText(t('波数ベクトル Q','Wavevector Q'),(L+w-R)/2,h-(compact?12:14));
+    ctx.fillText(opts.xlabel||t('波数ベクトル Q','Wavevector Q'),(L+w-R)/2,h-(compact?12:14));
     ctx.save();ctx.beginPath();ctx.rect(L,T,w-L-R,H);ctx.clip();
     const stroke=(curve,color,width,alpha=1)=>{
       ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.beginPath();curve.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.globalAlpha=1;
     };
     curves.forEach((c,i)=>{if(i!==selected)stroke(c,pal.colors[i],1.4,.82);});
-    stroke(curves[selected],pal.colors[selected],3.1);
+    // A correspondence overview may keep every branch at its normal weight
+    // and add only a representative highlight. Existing selections are unchanged.
+    if(curves[selected])stroke(curves[selected],pal.colors[selected],3.1);
     const segments=curves.flatMap(c=>c.points.slice(1).map((p,i)=>[X(c.points[i][0]),Y(c.points[i][1]),X(p[0]),Y(p[1])]));
     const overlapsCurve=box=>segments.some(([x1,y1,x2,y2])=>{
       const left=box.x-3,right=box.x+box.w+3,top=box.y-3,bottom=box.y+box.h+3;
@@ -383,7 +448,7 @@
         points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.lineCap='butt';
       }
     }
-    g.line(X(opts.guides[0][0]),T,X(opts.guides[0][0]),T+H,pal.axis,1.3,true);
+    if(opts.guides?.length)g.line(X(opts.guides[0][0]),T,X(opts.guides[0][0]),T+H,pal.axis,1.3,true);
     ctx.restore();
     g.line(L,T,w-R,T);g.line(w-R,T,w-R,T+H);g.line(L,T,L,T+H);g.line(L,T+H,w-R,T+H);
     // Keep each label in its requested quadrant without covering a branch.
@@ -542,6 +607,26 @@
     return {panels:[panel1,panel2],result,outputs:{ld:ld+' nm'},values:{fA,fS,n}};
   }
 
+  // Reuse the completed Raman figures directly, without rebuilding their
+  // material, geometry, camera, or plot design in a second implementation.
+  Views.lattice3DRenderer={
+    render:render3D,makeFlake,getScene,
+    dispose(canvas){
+      const st=sceneCache.get(canvas);if(!st)return;
+      st.geomCache.forEach(geoms=>Object.values(geoms).forEach(geometry=>geometry.dispose()));
+      st.matCache.forEach(material=>material.dispose());
+      st.renderer.dispose();st.renderer.forceContextLoss();sceneCache.delete(canvas);
+    }
+  };
+  Views.phononCardMap=Object.freeze({
+    layout:phononCardLayout,
+    draw(ctx,w,h,curves,opts,selected,lang='en'){
+      return phononCardMap(ctx,w,h,curves,opts,selected,{
+        pen:Views.pen,palette:Views.palette,interpolate:Views.interpolate,
+        t:(ja,en)=>lang==='ja'?ja:en
+      });
+    }
+  });
   Views.registerKind('lattice3d',kindLattice3d);
   Views.registerKind('phonons',kindPhonons);
   Views.registerKind('defectdisks',kindDefectDisks);

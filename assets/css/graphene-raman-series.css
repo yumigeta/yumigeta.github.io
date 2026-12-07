@@ -2,9 +2,7 @@
 body[data-raman-page] .demo-stage { background: transparent; }
 body[data-raman-page] .derivation p { font-size: 1rem; line-height: 1.7; }
 .raman-figure select {
-  min-width: 0; max-width: 100%; flex: 1;
-  font: inherit; color: var(--ink); background: var(--color-plate);
-  border: 1px solid var(--color-neutral); border-radius: 3px; padding: 3px 6px;
+  min-width: 0; max-width: 100%; flex: 1; padding: 3px 6px;
 }
 .raman-figure .gfig-slider--full > label { white-space: normal; min-width: 6em; flex: 0 1 10em; }
 .raman-figure .gfig-status:empty { display: none; }

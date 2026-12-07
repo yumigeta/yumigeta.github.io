@@ -1,10 +1,11 @@
 /* Linked wavevector, real-space plane wave, and individual lattice-site phases.
-   Lengths are in units of the carbon bond a; wavevectors are in units of 1/a. */
+   Lengths are in units of the carbon bond a_0; wavevectors are in units of 1/a_0. */
 (function () {
   'use strict';
   var map = document.getElementById('fig-kmap'); if (!map) return;
   var wave = document.getElementById('fig-kwave'), rows = document.getElementById('fig-krows');
   var status = document.getElementById('kw-status');
+  var liveStatus = document.createElement('output');liveStatus.id='kw-live-status';liveStatus.className='gfig-a11y';liveStatus.setAttribute('aria-live','polite');map.parentNode.appendChild(liveStatus);
   var rowIndex = 0;
   var PI = Math.PI, S3 = Math.sqrt(3), TAU = 2 * PI;
   var a1 = [S3 / 2, 1.5], a2 = [-S3 / 2, 1.5];
@@ -27,7 +28,7 @@
   }
   function text(ctx,value,x,y,size,color,align) {
     ctx.fillStyle=color||ink;ctx.textAlign=align||'left';ctx.textBaseline='alphabetic';
-    ctx.font='500 '+(size||12)+'px '+(ja()?'"Shippori Mincho", serif':'Georgia, serif');ctx.fillText(value,x,y);
+    ctx.font=(/^[a-zα-ω][₀-₉]*$/.test(value)?'italic ':'')+'500 '+(size||12)+'px '+(/^[a-zα-ω][₀-₉]*$/.test(value)?'Georgia, serif':'"Zen Kaku Gothic New", sans-serif');ctx.fillText(value,x,y);
   }
   function line(ctx,p,q,color,width) {
     ctx.strokeStyle=color||muted;ctx.lineWidth=width||1;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
@@ -139,8 +140,10 @@
   function draw() {
     drawMap();drawWave();drawRows();
     var magnitude=Math.hypot(k[0],k[1]),lambda=magnitude>1e-8?TAU/magnitude:Infinity;
-    var wavelength=isFinite(lambda)?lambda.toFixed(2)+' a = '+(lambda*.142).toFixed(3)+' nm':'∞';
-    status.textContent=selectedName+' · k = ('+k[0].toFixed(3)+', '+k[1].toFixed(3)+')/a · λ = '+wavelength;
+    var wavelength=isFinite(lambda)?lambda.toFixed(2)+' a₀ = '+(lambda*.142).toFixed(3)+' nm':'∞';
+    status.textContent=selectedName+' · k = ('+k[0].toFixed(3)+', '+k[1].toFixed(3)+')/a₀ · λ = '+wavelength;
+    liveStatus.textContent=status.textContent;
+    status.innerHTML=status.innerHTML.replaceAll('a₀', '<span class="rp-notation"><i>a</i><sub class="rp-sub rp-number">0</sub></span>');
     Object.keys(presets).forEach(function(name){var button=document.getElementById('kw-'+name),active=Math.hypot(k[0]-presets[name][0],k[1]-presets[name][1])<1e-7;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
   }
   function choose(e) {
@@ -165,6 +168,14 @@
     });
   });
   map.addEventListener('pointerdown',function(e){dragging=true;map.setPointerCapture(e.pointerId);choose(e);});
+  map.tabIndex=0;map.setAttribute('role','group');map.setAttribute('aria-describedby','kw-live-status');map.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Home');
+  map.addEventListener('keydown',function(e){
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();
+    var step=e.shiftKey?0.02:0.1,p=k.slice();
+    if(e.key==='Home')p=[0,0];else p[/Left|Right/.test(e.key)?0:1]+=(/Right|Up/.test(e.key)?1:-1)*step;
+    var factor=1;for(var i=0;i<6;i++){var angle=PI/6+i*PI/3,projection=p[0]*Math.cos(angle)+p[1]*Math.sin(angle);if(projection>MR)factor=Math.min(factor,MR/projection);}
+    k=[p[0]*factor,p[1]*factor];selectedName='k';draw();
+  });
   map.addEventListener('pointermove',function(e){if(dragging)choose(e);});
   map.addEventListener('pointerup',function(){dragging=false;});map.addEventListener('pointercancel',function(){dragging=false;});
   window.addEventListener('resize',draw);

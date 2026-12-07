@@ -258,7 +258,7 @@
     const numerator = (coefficient === 1 ? '' : '<mn>' + coefficient + '</mn>') +
       radical(rootAbove) + '<mi>π</mi>';
     const denominator = (magnitude % 3 === 0 ? '' : '<mn>3</mn>') +
-      radical(rootBelow) + '<mi>a</mi>';
+      radical(rootBelow) + '<msub><mi>a</mi><mn>0</mn></msub>';
     return sign + '<mfrac><mrow>' + numerator + '</mrow><mrow>' + denominator + '</mrow></mfrac>';
   }
 
@@ -277,7 +277,7 @@
     let radicand = (u2 - u1) ** 2 + 3 * (v2 - v1) ** 2;
     if (!radicand) return '<math class="g01-bz-distance-math"><mn>0</mn></math>';
 
-    // The common denominator is 3√3 a. Cancel √3 before extracting square factors.
+    // The common denominator is 3√3 a_0. Cancel √3 before extracting square factors.
     const rootBelow = radicand % 3 === 0 ? 1 : 3;
     if (rootBelow === 1) radicand /= 3;
     let factor = Math.floor(Math.sqrt(radicand));
@@ -425,3 +425,4 @@
     show();
   }).observe(canvas);
 })();
+

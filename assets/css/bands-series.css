@@ -172,13 +172,6 @@
 /* The whole figure (drawing + controls) is ONE near-white plate, lifted off the
    page's warm paper by a brighter ground + a single soft hairline (no heavy box,
    no control-panel frame). The earth-tone drawing pops against the bright plate. */
-.gfig {
-  margin: 1.9rem 0; max-width: var(--read-measure);
-  background: var(--color-plate);            /* warm cream plate — figure-only token, a touch deeper than the page */
-  border: 1px solid rgba(120,98,58,0.11);    /* one soft hairline, not a frame */
-  border-radius: 4px;                        /* barely-rounded rectangle — square-based UI, no pill/round language */
-  padding: 14px 18px 12px;
-}
 .gfig-stage { position: relative; width: 100%; background: transparent; }
 .gfig-stage canvas { width: 100%; display: block; touch-action: none; }
 .gfig.is-grab .gfig-stage canvas { cursor: grab; }
@@ -203,37 +196,21 @@
 .gfig-slider--full { flex-basis: 100%; }
 .gfig-slider--full > label { min-width: 7.5em; text-align: left; white-space: nowrap; }
 .gfig-slider input[type="range"] {
-  -webkit-appearance: none; appearance: none;
-  flex: 1 1 auto; min-width: 80px; height: 18px; margin: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none;
+  flex: 1 1 auto; min-width: 80px; height: 18px; margin: 0; cursor: pointer;
 }
-.gfig-slider input[type="range"]::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--color-neutral) 40%, transparent); }
-.gfig-slider input[type="range"]::-moz-range-track { height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--color-neutral) 40%, transparent); }
 .gfig-slider input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 8px; height: 18px; border-radius: 2px;
-  background: color-mix(in srgb, var(--color-terracotta) 80%, var(--color-text));                       /* deep terracotta, flat — a vertical bar handle */
-  border: none; box-shadow: none; margin-top: -8px;
+  -webkit-appearance: none;                       /* deep terracotta, flat — a vertical bar handle */
 }
-.gfig-slider input[type="range"]::-moz-range-thumb {
-  width: 8px; height: 18px; border-radius: 2px;
-  background: color-mix(in srgb, var(--color-terracotta) 80%, var(--color-text)); border: none; box-shadow: none;
-}
-.gfig-slider input[type="range"]:focus { outline: none; }
-.gfig-slider input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px rgba(156,90,51,0.3); }
 .gfig-slider output {
   font-family: var(--gothic); font-size: 0.8rem; color: color-mix(in srgb, var(--color-terracotta) 70%, var(--color-text));
   font-variant-numeric: tabular-nums; min-width: 76px; text-align: right;
 }
 
 .gfig-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.gfig-btn {
-  font-family: var(--gothic); font-size: 0.78rem; font-weight: 600;
-  color: var(--soft); background: transparent;
-  border: 1px solid rgba(120,98,58,0.28); border-radius: 3px;   /* barely-rounded rectangle, not a pill */
+.gfig-btn {   /* barely-rounded rectangle, not a pill */
   padding: 6px 14px; cursor: pointer; transition: color .15s, border-color .15s, background .15s;
 }
-.gfig-btn:hover { color: var(--ink); border-color: rgba(120,98,58,0.5); }
-.gfig-btn.active { color: color-mix(in srgb, var(--color-terracotta) 72%, var(--color-text)); border-color: var(--color-terracotta); background: color-mix(in srgb, var(--color-terracotta) 14%, transparent); }
 .gfig-hint {
   font-family: var(--gothic); font-size: 0.74rem; color: var(--faint);
   letter-spacing: .02em;

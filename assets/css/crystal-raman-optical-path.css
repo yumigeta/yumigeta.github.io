@@ -1,0 +1,16 @@
+.learn-panel.r03-optical-path .r03-optical-path-scroll {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+.learn-panel.r03-optical-path .r03-optical-path-scroll > img {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  max-width: none;
+  height: auto;
+}
+.learn-panel.r03-optical-path .r03-optical-path-scroll:focus-visible {
+  outline: 2px solid var(--color-neutral);
+  outline-offset: -2px;
+}
