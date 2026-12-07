@@ -88,7 +88,7 @@ def generate(source, path, lang, page, registry, routes):
         description = page.get('seo_description_' + lang) or (
             original_description if lang == 'en' else page['summary_ja'])
     else:
-        title = '基礎から学ぶ' if lang == 'ja' else 'Learn the Basics'
+        title = '材料科学ノート' if lang == 'ja' else 'Materials Science Notes'
         description = ('ラマン散乱、グラフェンの結晶構造・逆格子・バンド構造を、数式と操作できる図で基礎から学ぶ。'
                        if lang == 'ja' else 'Learn Raman scattering, graphene crystal and reciprocal lattices, and electronic bands through step-by-step explanations and interactive figures.')
     if not title or not description:
@@ -142,7 +142,7 @@ def generate(source, path, lang, page, registry, routes):
             crumb = ['<span class="crumb-item"><a href="/">Home</a></span>']
             crumb.append('<span class="crumb-item"><span class="sep" aria-hidden="true">/</span>' +
                          '<a href="' + localized('/learn/', lang) + '">' +
-                         ('基礎から学ぶ' if lang == 'ja' else 'Learn') + '</a></span>')
+                         ('ノート' if lang == 'ja' else 'Notes') + '</a></span>')
             crumb.extend('<span class="crumb-item"><span class="sep" aria-hidden="true">/</span>' +
                          '<span>' + esc(item['name_' + lang]) + '</span></span>'
                          for item in page_hierarchy(registry, page))
