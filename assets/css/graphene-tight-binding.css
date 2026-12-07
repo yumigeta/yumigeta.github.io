@@ -7,3 +7,15 @@
 #tb-bond-phase-figure .gfig-slider > label { flex: 0 0 auto; white-space: nowrap; }
 #tb-bond-phase-output { min-width: 56px; }
 #tb-bond-phase { width: 0; }
+body[data-learn-slug="graphene-tight-binding"] .gfig-status,
+body[data-learn-slug="graphene-tight-binding"] .gfig-hint { font-family: var(--gothic); font-style: normal; }
+body[data-learn-slug="graphene-tight-binding"] .derivation .eqref { white-space: normal; max-width: 100%; text-align: inherit; }
+body[data-learn-slug="graphene-tight-binding"] .gfig-slider { min-width: 0; }
+body[data-learn-slug="graphene-tight-binding"] .gfig-slider > label { flex-shrink: 0; white-space: nowrap; }
+body[data-learn-slug="graphene-tight-binding"] .gfig-btn,
+body[data-learn-slug="graphene-tight-binding"] input[type="range"] { min-height: 44px; min-width: 44px; }
+body[data-learn-slug="graphene-tight-binding"] canvas:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
+@media (max-width: 360px) {
+  body[data-learn-slug="graphene-tight-binding"] .gfig-slider { flex-wrap: wrap; }
+  body[data-learn-slug="graphene-tight-binding"] .gfig-slider > label { flex-basis: 100%; text-align: left; }
+}

@@ -1,5 +1,9 @@
 /* Keep the Dirac figures within the series' reading column. */
 .dirac-figure { overflow: hidden; }
+body[data-learn-slug="graphene-dirac-cone"] .gfig-status,
+body[data-learn-slug="graphene-dirac-cone"] .gfig-hint { font-family: var(--gothic); font-style: normal; }
+body[data-learn-slug="graphene-dirac-cone"] .gfig-btn,
+body[data-learn-slug="graphene-dirac-cone"] input[type="range"] { min-height: 44px; min-width: 44px; }
 .dirac-figure .gfig-stage canvas { touch-action: pan-y; }
 .dirac-figure #dc-cone { touch-action: none; cursor: grab; }
 .dirac-figure #dc-cone:active { cursor: grabbing; }

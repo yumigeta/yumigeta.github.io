@@ -201,6 +201,15 @@ header.site-nav::after {
   line-height: 1.2;
 }
 .eq-row > .eq-num > .tag { position: static; display: block; }
+.eq-axis-probe {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+}
 
 /* ── Tabler icons used from CSS ─────────────────────────────────────────────
    Where an icon has to come from a ::before (no element to hang an <svg> on),
@@ -461,8 +470,8 @@ body.reveal-on .rv.in { opacity: 1; transform: none; }
 .demo-head p { color: var(--soft); font-size: 16px; line-height: 1.55; max-width: var(--measure); }
 
 .demo-stage {
-  background: var(--stage); border-radius: var(--r);
-  padding: 20px; color: #e7e5e4; max-width: var(--measure);
+  background: transparent; border-radius: 0;
+  padding: 0; color: var(--ink); max-width: var(--measure);
 }
 
 .top-row {
@@ -483,31 +492,19 @@ body.reveal-on .rv.in { opacity: 1; transform: none; }
 .control label .val { color: var(--accent); font-variant-numeric: tabular-nums; }
 
 input[type=range] {
-  -webkit-appearance: none; appearance: none;
-  height: 4px; border-radius: 4px; background: rgba(255,255,255,.15);
-  outline: none; cursor: pointer; width: 100%;
+  -webkit-appearance: none;
+  height: 4px; cursor: pointer; width: 100%;
 }
 input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--accent); cursor: pointer; border: none;
+  -webkit-appearance: none; cursor: pointer;
 }
-input[type=range]::-moz-range-thumb {
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--accent); cursor: pointer; border: none;
+input[type=range]::-moz-range-thumb { cursor: pointer;
 }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .demo-btn {
-  font-family: var(--sans); font-size: 13px; font-weight: 600;
-  padding: 8px 16px; border-radius: 980px; cursor: pointer;
-  background: transparent; color: rgba(255,255,255,.7);
-  border: 1px solid rgba(255,255,255,.18); transition: all .18s;
+  padding: 8px 16px; cursor: pointer; transition: all .18s;
 }
-.demo-btn:hover { border-color: var(--accent); color: #fff; }
-.demo-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.demo-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-.demo-btn.primary:hover { filter: brightness(1.12); }
 
 /* ── Compact GNR control bar ── */
 .gnr-controls {
@@ -803,36 +800,15 @@ input[type=range]::-moz-range-thumb {
    classes left in markup are harmless no-ops.)
    ════════════════════════════════════════════════════════════════ */
 .callout {
-  position: relative;
   max-width: var(--measure);
-  margin: 28px 0;
-  padding: 16px 22px;
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--paper-tint) 48%, var(--paper)),
-    color-mix(in srgb, var(--paper-tint) 72%, var(--paper)));
-  border: 0;
-  border-radius: 7px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(27,23,17,.05);
   font-size: 15.5px; line-height: 1.72; color: var(--ink);
 }
 .callout .co-label {
-  display: flex; align-items: center; gap: 10px;
+  display: block;
   font-family: var(--mincho);
-  font-size: 14.5px; font-weight: 700; letter-spacing: .15em; line-height: 1.15;
+  font-size: 14.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.3;
   color: var(--ink);
   margin-bottom: 9px;
-}
-.callout .co-label::before {          /* vermilion title-bar, height of the heading */
-  content: "";
-  flex: none; align-self: stretch;
-  width: 3px;
-  background: var(--seal);
-}
-.callout .co-label::after {           /* fine sumi rule trailing off to the right */
-  content: "";
-  flex: 1 1 auto; align-self: center;
-  height: 1px; margin-left: 6px;
-  background: linear-gradient(to right, var(--rule-2), transparent);
 }
 .callout p { margin: 0; color: var(--ink); font-size: inherit; line-height: inherit; }
 .callout p + p, .callout ol + p, .callout p + ol { margin-top: 10px; }

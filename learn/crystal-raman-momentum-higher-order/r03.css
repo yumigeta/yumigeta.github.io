@@ -1,0 +1,212 @@
+body[data-learn-slug="crystal-raman-momentum-higher-order"] { --r03-red:#e45d51; --r03-red-soft:rgba(228,93,81,.18); --r03-blue:#79b9dd; --r03-gold:#f0c36d; --r03-panel-line:rgba(255,255,255,.17); }
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose { overflow-wrap:anywhere; }
+.r03-equation { max-width:100%; margin:1.35rem 0; padding:1rem clamp(.45rem,2.4vw,1.2rem); border-left:3px solid var(--accent); background:rgba(191,47,37,.045); text-align:center; font-size:clamp(.78rem,.7rem + .38vw,1rem); }
+.r03-equation-stack { display:grid; gap:.65rem; }
+.r03-equation .katex-display { margin:.25em 0; }
+.r03-equation-result { color:#7f211d; font-weight:700; }
+.r03-derivation { display:grid; grid-template-columns:repeat(5,auto); align-items:center; justify-content:center; gap:clamp(.35rem,1.2vw,.8rem); margin:1.3rem 0; font-family:var(--gothic); }
+.r03-phase-factor { display:grid; gap:.2rem; min-width:0; padding:.75rem .65rem; border:1px solid rgba(78,64,47,.2); border-radius:10px; background:#faf7f1; text-align:center; }
+.r03-factor-label { color:#685f53; font-size:.72rem; font-weight:700; letter-spacing:.03em; }
+.r03-times { color:var(--accent); font:700 1.15rem/1 var(--gothic); }
+.r03-summary-wrap { margin-top:1.7rem; border:1px solid rgba(78,64,47,.2); border-radius:10px; overflow:hidden; }
+.r03-summary-table { width:100%; border-collapse:collapse; font:.82rem/1.55 var(--gothic); }
+.r03-summary-table th,.r03-summary-table td { padding:.78rem .9rem; border-bottom:0; text-align:left; vertical-align:middle; }
+.r03-summary-table th { background:#f2ece2; color:#6d2823; font-weight:700; }
+.r03-summary-table tr:last-child td { border-bottom:0; }
+/* Match the new-curriculum classical Raman page: the same reading rhythm,
+   numbered chapter rule, washi panel surface, and restrained earth palette. */
+body[data-learn-slug="crystal-raman-momentum-higher-order"] {
+  --r03-red:#b5452f;
+  --r03-red-soft:#f1e3dc;
+  --r03-blue:#3d6b68;
+  --r03-gold:#a67c52;
+  --r03-panel-line:#e3ddd0;
+  --w-panel:#f8f5ee;
+  --w-rule:#e3ddd0;
+  --w-ink:#4a4038;
+  --w-mute:#9a9288;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose {
+  overflow-wrap:anywhere;
+  color:var(--soft);
+  font-family:var(--gothic);
+  font-size:1rem;
+  line-height:1.7;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose p {
+  max-width:var(--read-measure);
+  margin:0 0 1.1rem;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose a {
+  color:var(--accent);
+  text-underline-offset:.16em;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-section-head {
+  margin-bottom:clamp(18px,2.4vw,28px);
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-section-rule {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:16px;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-section-rule > span:last-child {
+  flex:1;
+  height:1px;
+  background:rgba(30,25,19,.18);
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-section-head .demo-num {
+  color:#bf2f25;
+  font-family:'Shippori Mincho',serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.16em;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-section-head h2 {
+  margin:0;
+  color:var(--ink);
+  font-family:'Shippori Mincho',serif;
+  font-size:clamp(21px,2.8vw,29px);
+  font-weight:700;
+  line-height:1.5;
+  letter-spacing:normal;
+  text-wrap:pretty;
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-equation {
+  max-width:100%;
+  margin:0 0 1.1rem;
+  padding:4px 0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  border-left:0;
+  background:transparent;
+  color:var(--ink);
+}
+body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { color:var(--ink); }
+
+/* Page-owned rules below encode the scientific drawing geometry only. */
+.r03-panel-formula { text-align:center; }
+.r03-cell { position:relative; height:92px; }
+.r03-cell::after { content:""; position:absolute; left:50%; top:50%; width:6px; height:6px; border-radius:50%; background:var(--ink); transform:translate(-50%,-50%); }
+.r03-cell-name { position:absolute; left:6px; top:4px; font-size:var(--panel-tick-size); }
+.r03-phasor { position:absolute; left:50%; top:50%; width:var(--phasor-length); height:2px; background:var(--r03-blue); transform:rotate(var(--phase-angle,0rad)); transform-origin:left center; }
+.r03-phasor-tip { position:absolute; right:-1px; top:-4px; width:9px; height:9px; border-top:2px solid var(--r03-blue); border-right:2px solid var(--r03-blue); transform:rotate(45deg); }
+.r03-phase-symbol { position:absolute; right:0; top:-20px; color:var(--r03-blue); font-size:var(--panel-tick-size); }
+.r03-sum-plot { width:100%; height:120px; }
+.r03-sum-plot svg { display:block; width:100%; height:120px; }
+.r03-sum-arrow { stroke:var(--r03-gold); stroke-width:3; }
+.r03-sum-tip { fill:var(--r03-gold); }
+.r03-scale-diagram { --scale-axis:var(--color-neutral); --scale-red:var(--color-terracotta); --scale-zoom-range:71.8%; }
+.r03-scale-summary,.r03-scale-zoom-label { text-align:center; }
+.r03-scale-math { font-size:var(--panel-symbol-size); }
+/* Inherit the canonical surrounding role size; neutralize KaTeX's 1.21em multiplier. */
+.r03-scale-diagram .katex { font-size:1em; }
+.r03-scale-number { white-space:nowrap; }
+.r03-scale-axis { position:relative; border-bottom:2px solid var(--scale-axis); padding-bottom:12px; margin-bottom:32px; }
+.r03-scale-axis::before,.r03-scale-axis::after { content:""; position:absolute; bottom:-8px; width:1px; height:16px; background:var(--scale-axis); }
+.r03-scale-axis::before { left:0; } .r03-scale-axis::after { right:0; }
+.r03-scale-tick { position:absolute; top:calc(100% + 8px); white-space:nowrap; }
+.r03-scale-start { left:0; } .r03-scale-end { right:0; }
+.r03-light-sliver,.r03-light-range { position:absolute; left:0; bottom:-5px; height:8px; background:var(--scale-red); }
+.r03-light-sliver { width:max(2px,.14117647%); } .r03-light-range { width:var(--scale-zoom-range); }
+.r03-scale-value { display:block; color:var(--scale-red); font-size:var(--panel-label-size); overflow-wrap:anywhere; }
+.r03-scale-guide { display:block; width:100%; height:24px; overflow:visible; }
+.r03-scale-guide line { stroke:var(--scale-axis); stroke-width:1.25; stroke-dasharray:9 9; vector-effect:non-scaling-stroke; }
+.r03-bz { position:relative; height:190px; margin-inline:12px; }
+.r03-bz-axis { position:absolute; left:0; right:0; top:92px; height:2px; background:var(--color-neutral); }
+.r03-bz-axis::before,.r03-bz-axis::after { content:""; position:absolute; top:-8px; width:2px; height:18px; background:var(--ink); }
+.r03-bz-axis::before { left:0; } .r03-bz-axis::after { right:0; }
+.r03-bz-boundary,.r03-gamma,.r03-axis-name { position:absolute; font-size:var(--panel-tick-size); white-space:nowrap; }
+.r03-bz-boundary { top:16px; } .r03-bz-left { left:0; } .r03-bz-right { right:0; }
+.r03-gamma { left:50%; top:16px; transform:translateX(-50%); }
+.r03-gamma::before { content:""; position:absolute; left:50%; top:-16px; width:2px; height:13px; background:var(--r03-gold); }
+.r03-axis-name { right:0; top:-24px; font-size:var(--panel-symbol-size); }
+.r03-wave-scene { position:absolute; inset:0; }
+.r03-q-point { position:absolute; top:86px; width:12px; height:12px; border:2px solid var(--color-bg); border-radius:50%; background:var(--r03-red); transform:translate(-50%,-50%); }
+.r03-q-point b { position:absolute; bottom:20px; color:var(--r03-red); font-size:var(--panel-label-size); white-space:nowrap; }
+.r03-q-near { left:calc(50% + 4px); } .r03-q-plus { left:calc(50% + var(--q-half)); } .r03-q-minus { left:calc(50% - var(--q-half)); }
+.r03-q-plus b { right:0; }
+.r03-pair-arrow { position:absolute; top:121px; width:var(--q-half); height:2px; background:var(--r03-blue); }
+.r03-pair-left { right:50%; } .r03-pair-right { left:50%; }
+.r03-pair-arrow i { position:absolute; top:-4px; width:9px; height:9px; border-top:2px solid var(--r03-blue); border-right:2px solid var(--r03-blue); }
+.r03-pair-left i { left:0; transform:rotate(-135deg); } .r03-pair-right i { right:0; transform:rotate(45deg); }
+.r03-defect-origin { position:absolute; left:calc(50% + var(--q-quarter)); top:132px; transform:translateX(-50%); color:var(--r03-gold); font-size:var(--panel-label-size); white-space:nowrap; }
+.r03-defect-arrow { position:absolute; left:50%; top:164px; width:var(--q-half); height:3px; background:repeating-linear-gradient(90deg,var(--r03-gold) 0 7px,transparent 7px 11px); }
+.r03-defect-arrow i { position:absolute; left:0; top:-4px; width:10px; height:10px; border-left:3px solid var(--r03-gold); border-bottom:3px solid var(--r03-gold); transform:rotate(45deg); }
+.r03-wave-condition { text-align:center; }
+.r03-wave-formula { display:block; }
+/* Existing article-only reflow is retained; panels use shared containers. */
+@media (max-width:720px) {
+  .r03-equation { font-size:clamp(.66rem,2.8vw,.82rem); }
+  .r03-derivation { grid-template-columns:1fr; }
+  .r03-times { transform:rotate(90deg); justify-self:center; }
+  .r03-summary-table { font-size:.76rem; }
+  .r03-summary-table th,.r03-summary-table td { padding:.68rem .58rem; }
+}
+
+/* Geometry for the phase-sum panel only; retain the common panel components. */
+#panel-a .r03-phase-layout { display:grid; grid-template-columns:minmax(0,13fr) minmax(0,7fr); grid-template-areas:"real sum" "amplitudes sum"; gap:var(--panel-gap); align-items:stretch; }
+#panel-a .r03-real-space { grid-area:real; }
+#panel-a .r03-amplitudes { grid-area:amplitudes; }
+#panel-a .r03-sum-readout { grid-area:sum; grid-template-rows:auto minmax(150px,1fr) auto; align-content:stretch; }
+#panel-a .r03-real-labels, #panel-a .r03-cell-strip { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--panel-related-gap); }
+#panel-a .r03-real-labels > span { text-align:center; font-size:var(--panel-tick-size); }
+#panel-a .r03-cell { display:grid; grid-template-rows:auto auto; height:auto; padding:0; }
+#panel-a .r03-cell::after { content:none; }
+#panel-a .r03-cell-name { position:static; display:block; padding:4px 6px 0; }
+#panel-a .r03-cell-vector { display:block; width:100%; height:auto; aspect-ratio:1; }
+#panel-a .r03-crystal-plot { height:64px; }
+#panel-a .r03-crystal-plot svg, #panel-a .r03-sum-plot svg { display:block; width:100%; height:100%; }
+#panel-a .r03-sum-plot { width:100%; height:auto; min-height:0; }
+#panel-a .r03-complex-axis { stroke:var(--ink-2); stroke-width:1; stroke-dasharray:3 3; opacity:.6; }
+#panel-a .r03-axis-tip { fill:var(--ink-2); }
+#panel-a .r03-axis-name { fill:var(--ink); font-size:var(--panel-tick-size); }
+#panel-a .r03-vector-line { stroke:var(--color-teal); stroke-width:2; }
+#panel-a .r03-vector-tip { fill:var(--color-teal); }
+#panel-a .r03-vector-origin { fill:black; }
+#panel-a .r03-result-line { stroke:var(--color-terracotta); stroke-width:3; }
+#panel-a .r03-result-tip { fill:var(--color-terracotta); }
+#panel-a .r03-crystal-bond { stroke:var(--ink-2); stroke-width:2; }
+#panel-a .r03-crystal-cell { fill:none; stroke:var(--ink-2); stroke-width:1; stroke-dasharray:4 3; opacity:.65; }
+#panel-a .r03-crystal-atom-a { fill:var(--color-teal); }
+#panel-a .r03-crystal-atom-b { fill:var(--color-terracotta); }
+#panel-a .r03-result-legend { display:flex; align-items:center; gap:var(--panel-related-gap); }
+#panel-a .r03-result-swatch { width:24px; border-top:3px solid var(--color-terracotta); }
+@container (max-width:520px) {
+  #panel-a .r03-phase-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"real" "amplitudes" "sum"; }
+  #panel-a .r03-sum-readout { grid-template-rows:auto 170px auto; }
+}
+#panel-a .r03-amplitudes > .learn-panel-note { margin:0; }
+
+/* Reference graph proportions; static comparison confined to this target. */
+#panel-c .r03-mode-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--panel-related-gap); align-items:stretch; }
+#panel-c .r03-wave-card { display:grid; grid-template-rows:auto auto auto auto; gap:calc(var(--panel-related-gap)/2); padding:var(--panel-related-gap); align-content:start; background:#fff; }
+#panel-c .r03-wave-heading { margin:0; text-align:center; line-height:1.5; text-wrap:balance; }
+#panel-c .r03-wave-scene { position:relative; inset:auto; width:100%; max-width:480px; aspect-ratio:480/148; margin:0 auto; overflow:hidden; }
+/* Trim only blank source units y=0–24 and y=172–184; SVG geometry stays intact. */
+#panel-c .r03-wave-scene svg { display:block; width:100%; height:auto; transform:translateY(-13.04347826%); }
+/* Existing .rp-notation equation and .rp-variable/.rp-sub spans inherit the panel label role. */
+#panel-c .r03-wave-formula { text-align:center; white-space:nowrap; }
+#panel-c .r03-wave-caption { margin:0; text-align:center; line-height:1.5; }
+#panel-c .r03-common-note { margin:0; }
+/* Shared plot/tick sizing; retain the accepted notation family, posture and weight. */
+#panel-c .learn-panel-plot text { font-weight:400; }
+#panel-c .learn-panel-plot text.rp-notation { font-family:var(--panel-math-font); }
+#panel-c .learn-panel-plot text.rp-variable { font-style:italic; }
+#panel-c .r03-wave-axis { stroke:#0d1721; stroke-width:2.4; }
+#panel-c .r03-wave-tick { fill:#0d1721; }
+#panel-c .r03-wave-axis-name { fill:#0d1721; }
+#panel-c .r03-phonon-point { fill:#b43e25; }
+#panel-c .r03-phonon-label { fill:#b43e25; }
+#panel-c .r03-pair-vector { stroke:#1b555a; stroke-width:3; }
+#panel-c .r03-pair-tip, #panel-c .r03-compensation-tip { fill:none; stroke:#1b555a; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+#panel-c .r03-pair-label { fill:#1b555a; }
+#panel-c .r03-compensation-vector { stroke:#1b555a; stroke-width:3; stroke-dasharray:10 7; }
+#panel-c .r03-compensation-label { fill:#1b555a; }
+@container (min-width:520px) {
+  #panel-c .r03-wave-card { grid-template-columns:minmax(0,3fr) minmax(0,2fr); grid-template-rows:auto auto auto; column-gap:var(--panel-related-gap); align-items:center; }
+  #panel-c .r03-wave-heading { grid-column:1 / -1; }
+  #panel-c .r03-wave-scene { grid-column:1; grid-row:2 / 4; }
+  #panel-c .r03-wave-formula { grid-column:2; grid-row:2; }
+  #panel-c .r03-wave-caption { grid-column:2; grid-row:3; }
+}

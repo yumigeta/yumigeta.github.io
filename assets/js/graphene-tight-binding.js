@@ -8,7 +8,7 @@
     var ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
     var cx=width/2,cy=133,length=Math.min(82,width*.23),style=getComputedStyle(document.documentElement);
     var ink=style.getPropertyValue('--ink').trim()||'#1e1913',aColor='#b84435',bColor='#668553';
-    function label(s,x,y){ctx.font='500 15px Georgia,serif';ctx.textAlign='center';ctx.fillStyle=ink;ctx.fillText(s,x,y);}
+    function label(s,x,y){ctx.font=s==='−t'?'italic 500 15px Georgia,serif':'500 15px "Zen Kaku Gothic New",sans-serif';ctx.textAlign='center';ctx.fillStyle=ink;ctx.fillText(s,x,y);}
     var bonds=[[0,1],[Math.sqrt(3)/2,-.5],[-Math.sqrt(3)/2,-.5]];
     bonds.forEach(function(d,index){
       var x=cx+d[0]*length,y=cy-d[1]*length;
@@ -44,7 +44,7 @@
     var degrees=Number(slider.value),theta=degrees*Math.PI/180;
     var fraction=degrees/120;
     var position=degrees===0?'Γ':degrees===120?'K':fraction.toFixed(2)+' K';
-    // a is the C–C bond length. On Γ–K, k_x a = 2 theta / sqrt(3).
+    // a_0 is the C–C bond length. On Γ–K, k_x a_0 = 2 theta / sqrt(3).
     var ka=2*theta/Math.sqrt(3);
     var phases=[0,theta,-theta],sum=1+2*Math.cos(theta);
     if(Math.abs(sum)<1e-12)sum=0;
@@ -54,7 +54,7 @@
       ?'ΓからKへの経路上で k = '+position+'。B₁の位相0度、B₂の位相'+degrees+'度、B₃の位相'+(-degrees)+'度。位相因子の和は'+sum.toFixed(2)+'。下の山と谷は位相因子の実部を表す。'
       :'On the path from Gamma to K, k = '+position+'. Phases at B1, B2 and B3: 0, '+degrees+' and '+(-degrees)+' degrees. Sum: '+sum.toFixed(2)+'. Crests and troughs below show the real part of the phase factor.');
     function text(s,x,y,size,col,align){
-      ctx.font=(size||14)+'px Georgia,"Shippori Mincho",serif';
+      ctx.font=(/^[a-zα-ω][₀-₉]*$/.test(s)?'italic ':'')+(size||14)+'px '+(/^[a-zα-ω][₀-₉]*$/.test(s)?'Georgia,serif':'"Zen Kaku Gothic New",sans-serif');
       ctx.fillStyle=col||ink;ctx.textAlign=align||'center';ctx.fillText(s,x,y);
     }
     function line(x1,y1,x2,y2,col,lw){

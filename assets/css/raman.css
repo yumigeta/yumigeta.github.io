@@ -23,14 +23,12 @@
 /* ── Module 00 — Atom canvas ── */
 .atom-canvas {
   width: 100%; height: 300px; display: block;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 8px;
 }
 
 /* ── Module 01 — Molecule + α(Q) panels ── */
 .mol-panel canvas, .aq-panel canvas {
   width: 100%; height: 220px; display: block;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 8px;
 }
 
@@ -56,11 +54,10 @@
 /* ── Trace rows ── */
 .trace-row { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; margin-bottom: 10px; }
 .trace-label { font-size: 0.78rem; line-height: 1.4; color: var(--soft); }
-.trace-label b { color: var(--ink); }
+body:not([data-learn-slug="classical-raman-scattering"]) .trace-label b { color: var(--ink); }
 .trace-label .eq { display: block; font-size: 0.72rem; color: var(--faint); margin-top: 2px; }
 .trace-row canvas {
   width: 100%; height: 74px; display: block;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 8px;
 }
 
@@ -84,7 +81,6 @@
 .decomp-tag { font-size: 0.74rem; font-weight: 600; }
 .decomp-row canvas {
   width: 100%; height: 42px; display: block;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 6px;
 }
 
@@ -92,7 +88,6 @@
 .spectrum-wrap { margin-top: 16px; }
 .spectrum-wrap canvas {
   width: 100%; height: 150px; display: block;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 8px;
 }
 .spectrum-wrap .cap, .jab-cap {
@@ -125,8 +120,9 @@
 }
 .eq-block {
   text-align: center; font-size: 1rem; font-weight: 600;
-  color: var(--ink); padding: 10px 0; letter-spacing: 0.02em;
+  padding: 10px 0; letter-spacing: 0.02em;
 }
+body:not([data-learn-slug="classical-raman-scattering"]) .eq-block { color: var(--ink); }
 
 .tensor-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -275,7 +271,7 @@ body[data-learn-slug="raman"] .derivation .eq-block.raman-result-eq {
 .atom-slider { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; }
 .atom-slider label { font-size: 0.82rem; color: var(--soft); white-space: nowrap; }
 .atom-slider input[type="range"] {
-  flex: 1 1 auto; min-width: 110px; accent-color: #38bdf8; cursor: pointer;
+  flex: 1 1 auto; min-width: 110px; cursor: pointer;
 }
 .atom-slider output {
   font-size: 0.8rem; color: var(--accent); font-variant-numeric: tabular-nums;
@@ -304,38 +300,21 @@ body[data-learn-slug="raman"] .derivation .eq-block.raman-result-eq {
 /* ── Taylor reminder: sin x animation ── */
 .taylor-canvas {
   width: 100%; height: 240px; display: block; margin: 6px 0 4px;
-  background: #1b1711;
   border: 1px solid var(--rule); border-radius: 8px;
 }
 
-/* Paper page + framed dark "screens" for the interactive animations */
-.demo-stage { color: var(--ink); }
+/* Paper page with interactive drawings inside the shared Learn panel. */
+body:not([data-learn-slug="classical-raman-scattering"]) .demo-stage { color: var(--ink); }
 .atom-canvas, .taylor-canvas,
 .mol-panel canvas, .aq-panel canvas,
 .trace-row canvas, .decomp-row canvas, .spectrum-wrap canvas,
 .ray-svg { box-shadow: var(--shadow-card); }
 
-/* ── Interactive animation card: the canvas AND its controls share one frame ── */
-.anim-card {
-  background: #1b1711; border: 1px solid var(--rule); border-radius: 14px;
-  box-shadow: var(--shadow-card); padding: 18px; margin: 16px 0;
-  color: #e7e5e4;
-}
+/* The card layout is local; learn-panel.css owns its outer surface. */
 /* canvases become inset screens inside the card (the card is the frame) */
-.anim-card canvas {
-  background: #14110b; border: 1px solid rgba(255,255,255,0.08); box-shadow: none;
+.anim-card canvas { box-shadow: none;
 }
-/* text reverts to light on the dark card */
-.anim-card .atom-slider label,
-.anim-card .trace-label { color: #d6d3d1; }
-.anim-card .atom-slider output { color: #7dd3fc; }
-.anim-card .trace-label b { color: #fafaf9; }
-.anim-card .trace-label .eq,
-.anim-card .atom-legend,
-.anim-card .legend,
-.anim-card .decomp-label,
-.anim-card .mode-explain,
-.anim-card .spectrum-wrap .cap { color: #a8a29e; }
+/* Diagram labels retain their page-specific palette. */
 
 /* Align the page header with the demo content (same left edge) */
 
@@ -347,7 +326,7 @@ body[data-learn-slug="raman"] .derivation .eq-block.raman-result-eq {
 .trace-cell { flex: 1 1 0; min-width: 0; }
 .trace-cell .trace-label { margin-bottom: 6px; }
 .trace-cell canvas { width: 100%; height: 96px; display: block; }
-.trace-op { flex: 0 0 auto; font-size: 1.4rem; font-weight: 600; color: #d6d3d1; margin-top: 16px; }
+.trace-op { flex: 0 0 auto; font-size: 1.4rem; font-weight: 600; margin-top: 16px; }
 @media (max-width: 640px) {
   .trace-mult { flex-direction: column; align-items: stretch; }
   .trace-op { margin: 0; text-align: center; }
@@ -391,3 +370,34 @@ p.cap { max-width: var(--read-measure); }
 /* figure / spectrum captions — single secondary size & leading */
 .cap,
 .spectrum-wrap .cap, .jab-cap { font-size: 0.875rem; line-height: 1.6; }
+
+/* Raman diagram semantics; shared panel appearance is in learn-panel.css. */
+.anim-card canvas,
+.anim-card.learn-panel canvas,
+.anim-card .atom-canvas,
+.anim-card .mol-panel canvas, .anim-card .aq-panel canvas,
+.anim-card .trace-cell canvas, .anim-card .decomp-row canvas,
+.anim-card .spectrum-wrap canvas{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+}
+.anim-card .trace-label .eq,
+.anim-card .atom-legend,
+.anim-card .legend,
+.anim-card .decomp-label,
+.anim-card .mode-explain,
+.anim-card .spectrum-wrap .cap{ color:var(--ink-2); }
+.anim-card .trace-op{ font-family:var(--panel-math-font); font-weight:400; }
+body:not([data-learn-slug="classical-raman-scattering"]) .anim-card .trace-op{ color:#a89e92; }
+.anim-card .atom-legend{ display:none; }
+.anim-card.atom-labels-out .atom-legend{ display:flex; }
+.anim-card .atom-legend span:nth-child(1) i{ background:var(--color-teal)  !important; }
+.anim-card .atom-legend span:nth-child(2) i{ background:var(--color-accent-suo)   !important; }
+.anim-card .atom-legend span:nth-child(3) i{ background:var(--color-terracotta) !important; }
+.anim-card .decomp-row:nth-child(1) .decomp-tag{ color:var(--color-neutral) !important; }
+.anim-card .decomp-row:nth-child(2) .decomp-tag{ color:var(--color-accent-suo)  !important; }
+.anim-card .decomp-row:nth-child(3) .decomp-tag{ color:var(--color-teal) !important; }
+.anim-card .decomp-tag{ font-family:var(--panel-math-font); font-style:normal; font-weight:500; }
+.anim-card .mode-explain .mol-activity.raman{ background:#e3ebe8; color:var(--color-teal); }
+.anim-card .mode-explain .mol-activity.ir   { background:#f1e3dc; color:var(--color-accent-suo); }

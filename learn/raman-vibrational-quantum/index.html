@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/raman-vibrational-quantum.css">
-  <link rel="stylesheet" href="/assets/css/gnr-variants.css">
+  
   <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
   <link rel="stylesheet" href="/assets/vendor/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -28,6 +28,7 @@
   <script defer src="/assets/js/eq-number.js"></script>
   <script src="/assets/js/analytics.js"></script>
   <script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
 </head>
 <body data-learn-slug="raman-vibrational-quantum">
   <script src="/assets/js/lang-toggle.js"></script>
@@ -67,7 +68,7 @@
 <p><span class="i18n-en">Here the non-negative integer $v_k=0,1,2,\ldots$ is the <b>vibrational quantum number</b>.</span><span class="i18n-ja">ここで非負の整数 $v_k=0,1,2,\ldots$ を<b>振動量子数</b>と呼ぶ。</span></p>
 <div class="eq-block" id="eq-spacing">$$E_{v_k+1}-E_{v_k}=\hbar\omega_k,\qquad E_0=\frac12\hbar\omega_k \tag{5}$$</div>
 <p><span class="i18n-en">The spacing between adjacent levels $\hbar\omega_k$ corresponds precisely to the energy of a single vibrational quantum. The lowest level is the vibrational ground state $v_k=0$, whose energy $E_0 = \frac{1}{2}\hbar\omega_k$ is known as the <b>zero-point energy</b>. Even at absolute zero, molecular vibration does not freeze entirely; the system perpetually retains this zero-point motion.</span><span class="i18n-ja">隣り合う準位の間隔 $\hbar\omega_k$ こそが、振動量子1個のエネルギーに相当する。最も低い準位は $v_k=0$ の振動基底状態であり、そのエネルギー $E_0 = \frac{1}{2}\hbar\omega_k$ は<b>零点エネルギー</b>と呼ばれる。絶対零度であっても分子の振動は完全に静止することはなく、この零点振動を常に保ち続けているのである。</span></p>
-<figure class="rv-figure" id="fig-wells">
+<figure class="rv-figure learn-panel" id="fig-wells">
       <div class="rv-figure-title"><span class="i18n-en">Continuous energies and discrete levels</span><span class="i18n-ja">連続的なエネルギーと離散的な準位</span></div>
       <div class="rv-plot" id="rv-wells"></div>
     </figure>
@@ -109,7 +110,7 @@
 <p><span class="i18n-en">Setting aside the $\omega_s^4$ radiation factor and the common constant $|\alpha^{\prime}|^2Q_{k,\mathrm{zpf}}^2$, the <b>vibrational intensity factor</b> per molecule in initial state $v_k$ simplifies to an elegant result:</span><span class="i18n-ja">放射に伴う周波数の4乗因子 $\omega_s^4$ や共通の定数因子 $|\alpha^{\prime}|^2Q_{k,\mathrm{zpf}}^2$ を差し引くと、初期準位 $v_k$ にある分子1個あたりの<b>遷移の起こりやすさ</b>は極めてシンプルな形に行き着く。</span></p>
 <div class="eq-block raman-result-eq" id="eq-v-plus-one">$$I_S(v_k)\propto v_k+1,\qquad I_{AS}(v_k)\propto v_k \tag{14}$$</div>
 <p><span class="i18n-en">Remarkably, even when starting from the identical initial state $v_k$, the Stokes factor $v_k+1$ and anti-Stokes factor $v_k$ differ by strictly <b>one quantum</b>. Whereas classical theory predicted equal amplitudes $Q_{k0}/2$ for both sidebands, quantum mechanics introduces an intrinsic asymmetry into the transition probabilities, directly reflecting the commutator $[\hat b_k, \hat b_k^\dagger] = 1$.</span><span class="i18n-ja">注目すべきは、同じ初期状態 $v_k$ から出発しても、ストークス側は $v_k+1$、反ストークス側は $v_k$ となり、両者には必ず<b>1の差</b>があることである。この違いは、式(7)で一段上げる成分の係数が $\sqrt{v_k+1}$、一段下げる成分の係数が $\sqrt{v_k}$ となっていることから生じる。古典論では両側帯波の振幅がともに $Q_{k0}/2$ で完全に対称であったのに対し、量子力学では遷移確率そのものに本質的な非対称性が組み込まれている。</span></p>
-<figure class="rv-figure" id="fig-ladder">
+<figure class="rv-figure learn-panel" id="fig-ladder">
       <div class="rv-figure-title"><span class="i18n-en">Creating or removing one vibrational quantum</span><span class="i18n-ja">振動量子を一つ作る・一つ消す</span></div>
       <div class="rv-plot" id="rv-ladder"></div>
     </figure>
@@ -169,7 +170,7 @@
 <div class="eq-block" id="eq-occupation-ratio">$$\boxed{\frac{\bar v_k}{\bar v_k+1}=e^{-\hbar\omega_k/k_BT}}\tag{20}$$</div>
 <p class="i18n-ja">となる。右辺は、先ほど導入したエネルギー差 $\hbar\omega_k$ に対するボルツマン因子である。</p>
 <p><span class="i18n-en">In the low-temperature regime where $k_B T \ll \hbar\omega_k$, meaning $\bar v_k \to 0$, the anti-Stokes factor vanishes while the Stokes factor approaches 1. The striking spectral asymmetry highlighted at the outset simply reflects <b>the extreme statistical scarcity of molecules possessing an available quantum to be removed.</b></span><span class="i18n-ja">温度を下げると $\bar v_k$ は0に近づく。そのため、反ストークス側の $\bar v_k$ は0に近づく一方、ストークス側の $\bar v_k+1$ は1に近づく。<br><br>これは前節で見た基底状態の結果とつながっている。低温では多くの分子が $v_k=0$ に集まるため、反ストークス散乱に必要な振動量子を最初からもつ分子が少なくなる。一方、ストークス散乱は $v_k=0$ からでも起こるため、低温でも残る。</span></p>
-<figure class="rv-figure" id="fig-thermal">
+<figure class="rv-figure learn-panel" id="fig-thermal">
       <div class="rv-figure-title"><span class="i18n-en">Cooling removes the quanta available for anti-Stokes scattering</span><span class="i18n-ja">温度を下げると、消せる振動量子が減る</span></div>
       <div class="rv-plot" id="rv-thermal"></div>
       <div class="rv-controls"><div class="rv-slider rv-thermal-slider">

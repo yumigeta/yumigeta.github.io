@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raman Scattering in Crystals</title>
+  <meta name="description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
+  <link rel="canonical" href="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Raman Scattering in Crystals">
+  <meta property="og:description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
+  <meta property="og:url" content="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Raman Scattering in Crystals",
+  "description": "A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.",
+  "url": "https://yumigeta.com/learn/crystal-raman-momentum-higher-order/",
+  "author": {"@type":"Person","name":"Kentaro Yumigeta","url":"https://yumigeta.github.io","affiliation":{"@type":"Organization","name":"University of Arizona"}},
+  "educationalLevel": "Undergraduate",
+  "learningResourceType": "Interactive explainer",
+  "inLanguage": ["en", "ja"],
+  "isAccessibleForFree": true,
+  "interactivityType": "mixed"
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/raman.css?v=20260916-r2">
+  <link rel="stylesheet" href="/assets/css/article-shell.css?v=raman-layout-20260923-r2">
+
+  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
+  <link rel="stylesheet" href="/assets/css/eq-hover.css">
+  <link rel="stylesheet" href="/learn/crystal-raman-momentum-higher-order/r03.css?v=20260923-body-link-style">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="/assets/js/eq-number.js"></script>
+  <script src="/assets/js/analytics.js"></script><script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
+  <link rel="stylesheet" href="/assets/css/crystal-raman-optical-path.css">
+  <style>
+    body[data-learn-slug="crystal-raman-momentum-higher-order"] .phead-top .crumb {
+      min-width: 0;
+      max-width: 100%;
+    }
+    body[data-learn-slug="crystal-raman-momentum-higher-order"] .phead-top .crumb-current {
+      min-width: 0;
+      white-space: normal;
+    }
+  </style>
+</head>
+<body class="new-curriculum-bridge learn-article-standard" data-learn-slug="crystal-raman-momentum-higher-order">
+  <script src="/assets/js/lang-toggle.js"></script>
+  <header class="site-nav"><div class="nav"><a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a><nav class="links"><a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a><a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a><a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a><a href="/#learn" aria-current="page"><span class="i18n-en">Learn</span><span class="i18n-ja">基礎から学ぶ</span></a><a href="/#cv">CV</a></nav><a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a></div></header>
+  <div class="phead"><div class="container"><div class="phead-top"><div class="crumb"><a href="/">Home</a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Learn</span><span class="i18n-ja">基礎から学ぶ</span></a><span class="sep">/</span><span><span class="i18n-en">Raman Scattering in Crystals</span><span class="i18n-ja">結晶のラマン散乱</span></span></div><button class="lang-btn" aria-label="Switch language / 言語切替"><span class="l-en">EN</span><span class="l-sep">/</span><span class="l-ja">日本語</span></button></div><div class="ptop"><h1><span class="i18n-en">Raman Scattering in Crystals</span><span class="i18n-ja">結晶のラマン散乱</span></h1></div><div class="i18n-en">
+        <p class="pintro">Even when the conditions under which the Raman amplitude can become large are met, not every lattice vibration, or phonon, in a crystal can participate in scattering. A phonon propagating through a crystal has a wavevector $\boldsymbol{q}$ as well as a frequency. This $\boldsymbol{q}$ describes how the vibrational phase shifts through space from one unit cell to another. Because the scattered light generated by the unit cells interferes at the observation point, the wavevector $\boldsymbol{q}$ must satisfy certain conditions.</p>
+        <p class="pintro">Why, then, are the phonons involved in first-order Raman scattering in a perfect crystal with visible light restricted to wavevectors near $\boldsymbol{q}\simeq 0$, whereas two-phonon processes or the presence of defects and edges allow phonons with wavevectors farther away to participate?</p>
+      </div><div class="i18n-ja"><p class="pintro">ラマン振幅が大きくなり得る条件を満たしていても、結晶中のあらゆる格子振動、すなわちフォノンが散乱に関与できるわけではない。結晶中を伝わるフォノンは、振動数だけでなく波数ベクトル $\boldsymbol{q}$ を持つ。この $\boldsymbol{q}$ は、単位胞ごとの振動位相の空間的なずれ方を表す量である。結晶では、各単位胞から生じる散乱光が観測点で干渉するため、波数 $\boldsymbol{q}$ に対して一定の条件が課される。</p>
+<p class="pintro">では、可視光を用いる完全結晶の一次ラマン散乱では、なぜ散乱に関与するフォノンの波数が $\boldsymbol{q}\simeq 0$ 付近に限られ、二フォノン過程や欠陥・端がある場合には、そこから離れた波数のフォノンも関与できるのだろうか。</p></div></div></div>
+
+  <section class="demo" id="section-01">
+    <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">01</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">Superpose the scattered waves arriving from unit cells</span><span class="i18n-ja">単位胞から届く散乱波を重ねる</span></h2></div>
+    <div class="demo-stage"><div class="curriculum-prose">
+      <div class="i18n-en">
+        <p>First, consider a sufficiently large perfect crystal whose atomic periodicity is preserved.</p>
+        <p>A crystal consists of a regularly repeated basic structure called a unit cell. If we choose one vibrational pattern describing how the atoms move within a unit cell, the same pattern is repeated in every unit cell. The timing of the vibration, or phase, may nevertheless differ between unit cells. The phonon wavevector $\boldsymbol{q}$ describes how this phase shifts through space from one unit cell to another. It is a different quantity from the Raman shift, which measures an energy difference.</p>
+        <p>With amplitude $Q_0$ and angular frequency $\omega$, the vibrational mode coordinate $Q(\boldsymbol{R},t)$ of the unit cell at position $\boldsymbol{R}$ can be written as follows.</p>
+        <div class="r03-equation" id="eq1-en">$$
+Q(\boldsymbol{R},t)
+=
+Q_0\cos(\boldsymbol{q}\cdot\boldsymbol{R}-\omega t)
+\tag{1}
+$$</div>
+        <p>Here, $\boldsymbol{q}\cdot\boldsymbol{R}$ represents the phase shift, or difference in vibrational timing, of the unit cell at position $\boldsymbol{R}$ relative to the unit cell at the origin.</p>
+        <p>Next, consider how the scattered light from the individual unit cells is superposed at a distant observation point when light is incident on the crystal.</p>
+        <p>Light is an electric-field wave. For components with the same frequency and polarization, aligned phases produce constructive interference, while other phase differences can produce destructive interference. We must therefore add the scattered light from the unit cells as electric fields, including their amplitudes and phases, rather than adding their intensities directly.</p>
+        <p>Let $\omega_{\mathrm{i}}$, $\boldsymbol{k}_{\mathrm{i}}$, and $E_{\mathrm{i}0}$ be the angular frequency, wavevector, and amplitude of the incident light propagating in the medium. The incident electric field $E_{\mathrm{i}}(\boldsymbol{R},t)$ is then expressed as follows.</p>
+        <div class="r03-equation" id="eq2-en">$$
+E_{\mathrm{i}}(\boldsymbol{R},t)
+=
+E_{\mathrm{i}0}\cos(\boldsymbol{k}_{\mathrm{i}}\cdot\boldsymbol{R}-\omega_{\mathrm{i}}t)
+\tag{2}
+$$</div>
+        <p>If we fix the polarizations of the incident light and the detected scattered light and focus on a particular component, the electric field and induced dipole can be treated as scalars. Retain the change in polarizability to first order, proportional to the displacement coordinate $Q$ of the selected vibrational mode, and define the proportionality coefficient of the effective polarizability component $\alpha_{\mathrm{eff}}$ as $\alpha'\equiv(\partial\alpha_{\mathrm{eff}}/\partial Q)_0$. The Raman component $\mu_R(\boldsymbol{R},t)$ of the dipole moment induced by the atomic vibration can then be written as follows.</p>
+        <div class="r03-equation" id="eq3-en">$$
+\mu_R(\boldsymbol{R},t)
+=
+\alpha'Q(\boldsymbol{R},t)E_{\mathrm{i}}(\boldsymbol{R},t)
+\tag{3}
+$$</div>
+        <p>Substituting <button type="button" class="eqref" data-eq="1-en">Equation (1)</button> and <button type="button" class="eqref" data-eq="2-en">Equation (2)</button> and using the trigonometric product-to-sum identity gives the following expression.</p>
+        <div class="r03-equation" id="eq4-en">$$
+\begin{aligned}
+\mu_R(\boldsymbol{R},t)=\frac{\alpha'Q_0E_{\mathrm{i}0}}{2}\Bigl\{&amp;\cos[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-(\omega_{\mathrm{i}}-\omega)t]\\
+&amp;+\cos[(\boldsymbol{k}_{\mathrm{i}}+\boldsymbol{q})\cdot\boldsymbol{R}-(\omega_{\mathrm{i}}+\omega)t]\Bigr\}
+\end{aligned}
+\tag{4}
+$$</div>
+        <p>The first term has angular frequency</p>
+        <div class="r03-equation" id="eq5-en">$$
+\omega_{\mathrm{s}}
+=
+\omega_{\mathrm{i}}-\omega
+\tag{5}
+$$</div>
+        <p>and corresponds to the Stokes-scattering component.</p>
+        <p>To make the interference calculation, or addition of complex amplitudes, easier to follow, rewrite the cosine of this Stokes component as a complex exponential using Euler's formula.</p>
+        <div class="r03-equation">$$
+\cos[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]
+=
+\operatorname{Re}\left\{e^{i[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]}\right\}
+$$</div>
+        <p>Here, $\operatorname{Re}$ denotes the real part. Separating the spatial and temporal dependence of the exponential gives the following expression.</p>
+        <div class="r03-equation">$$
+e^{i[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]}
+=
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}e^{-i\omega_{\mathrm{s}}t}
+$$</div>
+        <p>Assume that a uniform incident plane wave and the selected vibrational mode give the scattered light from every unit cell the same amplitude coefficient. Omitting the amplitude coefficient and time factor $e^{-i\omega_{\mathrm{s}}t}$ common to all unit cells, the spatial phase factor at the moment Stokes scattering is generated in the unit cell at position $\boldsymbol{R}$ is as follows.</p>
+        <div class="r03-equation">$$
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>The scattered light from different unit cells travels different distances to the distant detection point $P$. These differences in distance, or optical path differences, cause the propagation phase change to differ between unit cells.</p>
+        <p>Let $L_0$ be the distance from the origin to the detection point $P$, and $L(\boldsymbol{R})$ the distance from the unit cell at position $\boldsymbol{R}$ to the detection point. Consider a detector sufficiently far away that the scattered light can be treated as plane waves propagating in nearly the same direction.</p>
+        <p>Let $\hat{\boldsymbol{n}}_{\mathrm{s}}$ be the unit vector in that scattering direction. The dot product $\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}$ is the component of the displacement from the origin to position $\boldsymbol{R}$ in the direction toward the detector. For a unit cell farther toward the detector, the distance to the detector is shorter, so $L(\boldsymbol{R})$ can be approximated as follows.</p>
+        <div class="r03-equation">$$
+L(\boldsymbol{R})
+\simeq
+ L_0-\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}
+$$</div>
+        <figure class="learn-panel r03-optical-path" id="panel-optical-path-en" aria-labelledby="panel-optical-path-en-title">
+          <figcaption class="cc-panel-head">
+            <span class="cc-panel-title" id="panel-optical-path-en-title"><span class="i18n-ja">散乱光の光路差</span><span class="i18n-en">Optical path difference of scattered light</span></span>
+          </figcaption>
+          <div class="cc-panel-body">
+            <div class="r03-optical-path-scroll" tabindex="0" role="region" aria-labelledby="panel-optical-path-en-title">
+              <img class="i18n-ja" src="/assets/img/learn/crystal-raman-optical-path/ja.svg" width="775" height="378" alt="原点と位置Rの単位胞から同じ検出点Pへ向かう二つの光路。赤い寸法線は散乱方向への位置Rの射影を示す。">
+              <img class="i18n-en" src="/assets/img/learn/crystal-raman-optical-path/en.svg" width="775" height="378" alt="Two optical paths from the origin and the unit cell at R to the same detection point P. The red dimension line shows the projection of R along the scattering direction.">
+            </div>
+          </div>
+        </figure>
+        <p>Next, convert this distance difference into a phase shift. If $k_{\mathrm{s}}$ is the magnitude of the scattered-light wavevector, propagation over a distance $L$ gives the phase factor $e^{ik_{\mathrm{s}}L}$. The propagation-phase factor from the unit cell at position $\boldsymbol{R}$ is therefore</p>
+        <div class="r03-equation">$$
+e^{ik_{\mathrm{s}}L(\boldsymbol{R})}
+\simeq
+ e^{ik_{\mathrm{s}}L_0}e^{-ik_{\mathrm{s}}\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}}
+$$</div>
+        <p>Defining the scattered-light wavevector as $\boldsymbol{k}_{\mathrm{s}}=k_{\mathrm{s}}\hat{\boldsymbol{n}}_{\mathrm{s}}$ and omitting the factor $e^{ik_{\mathrm{s}}L_0}$ common to all unit cells gives $e^{-i\boldsymbol{k}_{\mathrm{s}}\cdot\boldsymbol{R}}$ as the phase factor arising from the optical path difference.</p>
+        <p>Multiplying the phase factor $e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}$ at generation by the propagation-phase factor gives the phase factor of the scattered light arriving at the detector from the unit cell at position $\boldsymbol{R}$.</p>
+        <div class="r03-equation">$$
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}e^{-i\boldsymbol{k}_{\mathrm{s}}\cdot\boldsymbol{R}}
+=
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>Define the difference between the incident and scattered wavevectors as $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}$. The phase factor can then be written as $e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}$.</p>
+        <p>The total scattering amplitude $A(\boldsymbol{q})$ from the crystal is proportional to the sum of this phase factor over all lattice points $\boldsymbol{R}$, called the lattice sum.</p>
+        <div class="r03-equation raman-result-eq" id="eq6-en">$$
+A(\boldsymbol{q})
+\propto
+\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+\tag{6}
+$$</div>
+        <p>$\sum_{\boldsymbol{R}}$ denotes the sum over all unit cells. With other conditions held equal, the observed scattered-light intensity is proportional to the squared modulus of this lattice sum.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>まず、十分大きく、原子配置の周期性が保たれた完全結晶をモデルとして考える。</p>
+        <p>結晶は「単位胞」と呼ばれる基本構造が規則正しく並んだものである。単位胞の中で原子がどのように動くかという振動パターンをひとつ選ぶと、同じパターンがすべての単位胞で繰り返される。ただし、振動のタイミング（位相）は単位胞ごとにずれてよい。この単位胞ごとの空間的な振動のずれ方を表すのが、フォノンの波数ベクトル $\boldsymbol{q}$ である（エネルギー差の目盛りであるラマンシフトとは別の量である）。</p>
+        <p>位置 $\boldsymbol{R}$ にある単位胞の振動モード座標 $Q(\boldsymbol{R},t)$ は、振幅を $Q_0$、角振動数を $\omega$ とすると、次のように書ける。</p>
+        <div class="r03-equation" id="eq1">$$
+Q(\boldsymbol{R},t)
+=
+Q_0\cos(\boldsymbol{q}\cdot\boldsymbol{R}-\omega t)
+\tag{1}
+$$</div>
+        <p>ここで $\boldsymbol{q}\cdot\boldsymbol{R}$ は、原点の単位胞に対して位置 $\boldsymbol{R}$ の単位胞がどれだけ位相（振動のタイミング）をずらしているかを表す。</p>
+        <p>次に、この結晶に光を入射させたとき、各単位胞から出る散乱光が遠くの観測点でどのように重なり合うかを考える。</p>
+        <p>光は電場の波であるため、同じ周波数・偏光成分では、位相がそろえば強め合い、位相差によっては弱め合う。したがって、各単位胞からの散乱光は強度を直接足すのではなく、振幅と位相を含めた電場として足し合わせる必要がある。</p>
+        <p>媒質中を進む入射光の角振動数を $\omega_{\mathrm{i}}$、波数ベクトルを $\boldsymbol{k}_{\mathrm{i}}$、振幅を $E_{\mathrm{i}0}$ とすると、入射電場 $E_{\mathrm{i}}(\boldsymbol{R},t)$ は次のように表される。</p>
+        <div class="r03-equation" id="eq2">$$
+E_{\mathrm{i}}(\boldsymbol{R},t)
+=
+E_{\mathrm{i}0}\cos(\boldsymbol{k}_{\mathrm{i}}\cdot\boldsymbol{R}-\omega_{\mathrm{i}}t)
+\tag{2}
+$$</div>
+        <p>ここで、入射光と検出する散乱光の偏光を固定して特定成分のみに着目すれば、電場や誘起双極子はスカラー量として扱える。物質の分極率の変化を、選んだ振動モードの変位座標 $Q$ の1次（比例関係）までとり、その有効分極率成分 $\alpha_{\mathrm{eff}}$ の比例係数を $\alpha'\equiv(\partial\alpha_{\mathrm{eff}}/\partial Q)_0$ と定義する。すると、原子振動によって誘起される双極子モーメントのラマン成分 $\mu_R(\boldsymbol{R},t)$ は次のように書ける。</p>
+        <div class="r03-equation" id="eq3">$$
+\mu_R(\boldsymbol{R},t)
+=
+\alpha'Q(\boldsymbol{R},t)E_{\mathrm{i}}(\boldsymbol{R},t)
+\tag{3}
+$$</div>
+        <p><button type="button" class="eqref" data-eq="1">式(1)</button>と<button type="button" class="eqref" data-eq="2">式(2)</button>を代入し、三角関数の積和公式を使うと、次の式が得られる。</p>
+        <div class="r03-equation" id="eq4">$$
+\begin{aligned}
+\mu_R(\boldsymbol{R},t)=\frac{\alpha'Q_0E_{\mathrm{i}0}}{2}\Bigl\{&amp;\cos[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-(\omega_{\mathrm{i}}-\omega)t]\\
+&amp;+\cos[(\boldsymbol{k}_{\mathrm{i}}+\boldsymbol{q})\cdot\boldsymbol{R}-(\omega_{\mathrm{i}}+\omega)t]\Bigr\}
+\end{aligned}
+\tag{4}
+$$</div>
+        <p>第一項は、角振動数</p>
+        <div class="r03-equation" id="eq5">$$
+\omega_{\mathrm{s}}
+=
+\omega_{\mathrm{i}}-\omega
+\tag{5}
+$$</div>
+        <p>をもつストークス散乱成分に対応している。</p>
+        <p>波の干渉計算（複素振幅の足し合わせ）を見通しよくするため、このストークス成分の余弦関数をオイラーの公式で複素指数表現に書き換える。</p>
+        <div class="r03-equation">$$
+\cos[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]
+=
+\operatorname{Re}\left\{e^{i[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]}\right\}
+$$</div>
+        <p>ここで $\operatorname{Re}$ は実部を表す。指数関数の位置依存と時間依存を分離すると、次のように書ける。</p>
+        <div class="r03-equation">$$
+e^{i[(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}-\omega_{\mathrm{s}}t]}
+=
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}e^{-i\omega_{\mathrm{s}}t}
+$$</div>
+        <p>ここで、一様な入射平面波と選んだ振動モードに対して、すべての単位胞からの散乱光に同じ振幅係数が掛かると仮定する。全単位胞に共通する振幅係数や時間因子 $e^{-i\omega_{\mathrm{s}}t}$ を除くと、位置 $\boldsymbol{R}$ の単位胞でストークス散乱が発生した時点の空間位相因子は、次のようになる。</p>
+        <div class="r03-equation">$$
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>各単位胞から出た散乱光は、遠方の検出点 $P$ まで進む距離が異なる。この距離の違い（光路差）によって、光が伝わる間に生じる位相の変化も単位胞ごとに異なる。</p>
+        <p>原点から検出点 $P$ までの距離を $L_0$、位置 $\boldsymbol{R}$ にある単位胞から検出点までの距離を $L(\boldsymbol{R})$ とする。検出点が十分遠く、散乱光をほぼ同じ方向に進む平面波として扱える場合を考える。</p>
+        <p>その散乱方向の単位ベクトルを $\hat{\boldsymbol{n}}_{\mathrm{s}}$ とすると、内積 $\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}$ は、原点から位置 $\boldsymbol{R}$ までのずれのうち、検出点へ向かう方向の成分を表す。検出点の方向へずれた単位胞ほど、検出点までの距離は短くなるため、$L(\boldsymbol{R})$ は次のように近似できる。</p>
+        <div class="r03-equation">$$
+L(\boldsymbol{R})
+\simeq
+ L_0-\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}
+$$</div>
+        <figure class="learn-panel r03-optical-path" id="panel-optical-path" aria-labelledby="panel-optical-path-title">
+          <figcaption class="cc-panel-head">
+            <span class="cc-panel-title" id="panel-optical-path-title"><span class="i18n-ja">散乱光の光路差</span><span class="i18n-en">Optical path difference of scattered light</span></span>
+          </figcaption>
+          <div class="cc-panel-body">
+            <div class="r03-optical-path-scroll" tabindex="0" role="region" aria-labelledby="panel-optical-path-title">
+              <img class="i18n-ja" src="/assets/img/learn/crystal-raman-optical-path/ja.svg" width="775" height="378" alt="原点と位置Rの単位胞から同じ検出点Pへ向かう二つの光路。赤い寸法線は散乱方向への位置Rの射影を示す。">
+              <img class="i18n-en" src="/assets/img/learn/crystal-raman-optical-path/en.svg" width="775" height="378" alt="Two optical paths from the origin and the unit cell at R to the same detection point P. The red dimension line shows the projection of R along the scattering direction.">
+            </div>
+          </div>
+        </figure>
+        <p>次に、この距離の違いを位相のずれへ換算する。散乱光の波数の大きさを $k_{\mathrm{s}}$ とすると、光が距離 $L$ だけ進むことによる位相因子は $e^{ik_{\mathrm{s}}L}$ で表される。したがって、位置 $\boldsymbol{R}$ の単位胞からの伝搬による位相因子は、</p>
+        <div class="r03-equation">$$
+e^{ik_{\mathrm{s}}L(\boldsymbol{R})}
+\simeq
+ e^{ik_{\mathrm{s}}L_0}e^{-ik_{\mathrm{s}}\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}}
+$$</div>
+        <p>となる。ここで散乱光の波数ベクトルを $\boldsymbol{k}_{\mathrm{s}}=k_{\mathrm{s}}\hat{\boldsymbol{n}}_{\mathrm{s}}$ と定義し、全単位胞に共通する因子 $e^{ik_{\mathrm{s}}L_0}$ を除くと、光路差に由来する位相因子は $e^{-i\boldsymbol{k}_{\mathrm{s}}\cdot\boldsymbol{R}}$ となる。</p>
+        <p>発生時の位相因子 $e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}$ と伝搬による位相因子を掛け合わせることで、位置 $\boldsymbol{R}$ の単位胞から検出点へ届く散乱光の位相因子が求まる。</p>
+        <div class="r03-equation">$$
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{q})\cdot\boldsymbol{R}}e^{-i\boldsymbol{k}_{\mathrm{s}}\cdot\boldsymbol{R}}
+=
+e^{i(\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>ここで、入射光と散乱光の波数ベクトルの差を $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}$ と定義すると、この位相因子は $e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}$ と整理できる。</p>
+        <p>結晶全体からの総散乱振幅 $A(\boldsymbol{q})$ は、すべての格子点 $\boldsymbol{R}$ についてこの位相因子を足し合わせたもの（格子和）に比例する。</p>
+        <div class="r03-equation raman-result-eq" id="eq6">$$
+A(\boldsymbol{q})
+\propto
+\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+\tag{6}
+$$</div>
+        <p>$\sum_{\boldsymbol{R}}$ は、すべての単位胞について足すことを表す。ほかの条件が同じなら、観測される散乱強度はこの格子和の絶対値二乗に比例する。</p>
+      </div>
+      <figure class="curriculum-panel r03-panel r03-phase-panel learn-panel" id="panel-a" data-panel-kind="phase-sum">
+        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Add the scattering amplitudes from different unit cells</span><span class="i18n-ja">単位胞から届く散乱振幅を足し合わせる</span></span></div>
+        <div class="cc-panel-body learn-panel-stack">
+          <div class="r03-panel-controls learn-panel-buttons learn-panel-button-row" role="group" aria-label="位相関係"><button type="button" class="r03-choice is-active" data-phase-mode="aligned" aria-pressed="true"><span class="i18n-en">Phases aligned</span><span class="i18n-ja">位相がそろう</span></button><button type="button" class="r03-choice" data-phase-mode="mismatch" aria-pressed="false"><span class="i18n-en">Phases shifted</span><span class="i18n-ja">位相がずれる</span></button></div>
+          <p class="r03-panel-formula"><span class="i18n-en">$\mathit{\Phi}(\boldsymbol{R})=(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}$</span><span class="i18n-ja">$\mathit{\Phi}(\boldsymbol{R})=(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}$</span></p>
+          <div class="r03-phase-layout">
+            <div class="r03-real-space learn-panel-field learn-panel-stack">
+              <h4><span class="i18n-en">Real-space crystal</span><span class="i18n-ja">実空間の結晶</span> <span class="learn-panel-note"><span class="i18n-en">(repeated unit cells · schematic)</span><span class="i18n-ja">（同じ単位胞の繰り返し・模式）</span></span></h4>
+              <div class="r03-real-labels"><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">0</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">1</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">2</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">3</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">4</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">5</sub></span></div>
+              <div class="r03-crystal-plot"></div>
+            </div>
+            <div class="r03-amplitudes learn-panel-field learn-panel-stack">
+              <h4><span class="i18n-en">Scattering amplitude from each unit cell</span><span class="i18n-ja">各単位胞からの散乱振幅</span></h4>
+              <p class="learn-panel-note"><span class="i18n-en">Direction: phase · length: amplitude</span><span class="i18n-ja">向き：位相 · 長さ：振幅</span></p>
+              <div class="r03-cell-strip learn-panel-six-grid" role="group" aria-label="各単位胞からの複素散乱振幅"><div class="r03-cell learn-panel-card" data-cell-index="0"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">0</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="1"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">1</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="2"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">2</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="3"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">3</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="4"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">4</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="5"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">5</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div></div>
+            </div>
+            <div class="r03-sum-readout learn-panel-field learn-panel-stack">
+              <h4 class="r03-sum-label"><span class="i18n-en">Vector sum (complex plane)</span><span class="i18n-ja">ベクトル和（複素平面）</span></h4>
+              <div class="r03-sum-plot"></div>
+              <p class="learn-panel-note r03-result-legend"><span class="r03-result-swatch" aria-hidden="true"></span><span class="i18n-en">Resultant amplitude</span><span class="i18n-ja">合成振幅</span></p>
+            </div>
+          </div>
+          <strong class="r03-phase-status" aria-live="polite"><span class="i18n-en">In phase: scattering amplitudes add</span><span class="i18n-ja">同位相：散乱振幅が加わる</span></strong>
+        </div>
+      </figure>
+      <div class="i18n-en">
+        <p>Viewed as a vector sum in the complex plane, the scattering amplitude becomes larger as the arrows representing the individual terms become more closely aligned in direction, or phase. Under what conditions does the scattered light from the entire crystal interfere constructively?</p>
+        <p>Introduce a reciprocal-lattice vector $\boldsymbol{G}$ that satisfies the following relation for every lattice vector $\boldsymbol{R}$.</p>
+        <div class="r03-equation">$$
+e^{i\boldsymbol{G}\cdot\boldsymbol{R}}
+=
+1
+$$</div>
+        <p>This relation means that the phase difference $\boldsymbol{G}\cdot\boldsymbol{R}$ caused by a lattice translation is an integer multiple of $2\pi$. Thus, when $\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}=\boldsymbol{G}$, every term, or phase factor, in the lattice sum in <button type="button" class="eqref" data-eq="6-en">Equation (6)</button> equals $1$ for every $\boldsymbol{R}$, and the scattered waves interfere fully constructively. Rearranging gives the following wavevector condition.</p>
+        <div class="r03-equation raman-result-eq" id="eq7-en">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}
+=
+\boldsymbol{q}+\boldsymbol{G}
+\tag{7}
+$$</div>
+        <p>This is the wavevector condition, or selection rule, for one-phonon Stokes scattering in a perfect crystal. The difference between the incident and scattered light wavevectors equals the phonon wavevector up to a reciprocal-lattice vector $\boldsymbol{G}$. This is the crystal-momentum conservation law.</p>
+        <p>To determine the range of phonon wavevectors that can satisfy this condition, estimate the magnitude of the wavevector difference $\Delta\boldsymbol{k}_{\mathrm{light}}$ for visible light.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>複素平面上のベクトル和として考えると、各項の矢印の向き（位相）がそろうほど、足し合わせた散乱振幅は大きくなる。では、どのような条件のとき結晶全体からの散乱光が強め合うのだろうか。</p>
+        <p>ここで、任意の格子ベクトル $\boldsymbol{R}$ に対して次の関係を満たす逆格子ベクトル $\boldsymbol{G}$ を導入する。</p>
+        <div class="r03-equation">$$
+e^{i\boldsymbol{G}\cdot\boldsymbol{R}}
+=
+1
+$$</div>
+        <p>この関係は、格子並進による位相差 $\boldsymbol{G}\cdot\boldsymbol{R}$ が $2\pi$ の整数倍になることを意味する。したがって、$\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}=\boldsymbol{G}$ が成り立てば、<button type="button" class="eqref" data-eq="6">式(6)</button>の格子和の各項（位相因子）はすべての $\boldsymbol{R}$ に対して $1$ にそろい、散乱波が完全に強め合う。整理すると、波数の条件は次のようになる。</p>
+        <div class="r03-equation raman-result-eq" id="eq7">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}
+=
+\boldsymbol{q}+\boldsymbol{G}
+\tag{7}
+$$</div>
+        <p>これが、完全結晶における一フォノンストークス散乱の波数条件（選択則）である。入射光と散乱光の波数差は、逆格子ベクトル $\boldsymbol{G}$ だけの違いを除いて、フォノンの波数ベクトルと一致する。これが結晶運動量保存則である。</p>
+        <p>この波数条件を満たせるフォノンの波数範囲を知るため、可視光を用いたときの波数差 $\Delta\boldsymbol{k}_{\mathrm{light}}$ の大きさを具体的に見積もる。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo" id="section-02">
+    <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">02</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">Why does one-phonon Raman scattering select wavevectors near <span class="rp-point">Γ</span>?</span><span class="i18n-ja">一個のフォノンでは、なぜ<span class="rp-point">Γ</span>近傍が選ばれるのか</span></h2></div>
+    <div class="demo-stage"><div class="curriculum-prose">
+      <div class="i18n-en">
+        <p>Because the frequency change due to scattering is small compared with the incident-light frequency, use the approximation $\omega_{\mathrm{s}}\simeq\omega_{\mathrm{i}}$. Approximating the refractive indices for incident and scattered light by the same value $n$, and writing the speed of light in vacuum as $c$, both wavevector magnitudes are approximately</p>
+        <div class="r03-equation">$$
+|\boldsymbol{k}_{\mathrm{i}}|\simeq|\boldsymbol{k}_{\mathrm{s}}|\simeq\frac{n\omega_{\mathrm{i}}}{c}
+$$</div>
+        <p>By the triangle inequality, the magnitude of the wavevector difference $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}$ satisfies $|\Delta\boldsymbol{k}_{\mathrm{light}}|\le|\boldsymbol{k}_{\mathrm{i}}|+|\boldsymbol{k}_{\mathrm{s}}|$, giving the estimate</p>
+        <div class="r03-equation">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{2n\omega_{\mathrm{i}}}{c}
+$$</div>
+        <p>Writing the vacuum wavelength of the incident light as $\lambda_0=2\pi c/\omega_{\mathrm{i}}$ gives $\omega_{\mathrm{i}}/c=2\pi/\lambda_0$, so the upper bound on the wavevector difference supplied by visible light can be estimated as follows.</p>
+        <div class="r03-equation raman-result-eq" id="eq8-en">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{4\pi n}{\lambda_0}
+\tag{8}
+$$</div>
+        <p>In contrast, if the crystal lattice constant is $a$, the first Brillouin zone has a size of order $2\pi/a$. Dividing both sides of <button type="button" class="eqref" data-eq="8-en">Equation (8)</button> by $2\pi/a$, and using the fact that the wavelength in the medium, $\lambda_0/n$, is much longer than the lattice constant $a$ ($a\ll\lambda_0/n$), gives</p>
+        <div class="r03-equation">$$
+\frac{|\Delta\boldsymbol{k}_{\mathrm{light}}|}{2\pi/a}\lesssim\frac{4\pi n}{\lambda_0}\cdot\frac{a}{2\pi}=\frac{2na}{\lambda_0}\ll1
+$$</div>
+        <p>for the ratio of the two scales.</p>
+        <p>For example, for a green laser of wavelength $\lambda_0=532\,\mathrm{nm}$, with $n=1$ as a reference value, <button type="button" class="eqref" data-eq="8-en">Equation (8)</button> gives the upper bound</p>
+        <div class="r03-equation">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{4\pi}{532\,\mathrm{nm}}\simeq0.024\,\mathrm{nm}^{-1}
+$$</div>
+        <p>In contrast, graphene has bond length $a_0\simeq0.142\,\mathrm{nm}$ and lattice constant $a=\sqrt3a_0\simeq0.246\,\mathrm{nm}$. The resulting size of its first Brillouin zone, measured by the distance from $\Gamma$ to $\mathrm{K}$, is</p>
+        <div class="r03-equation">$$
+\frac{4\pi}{3a}=\frac{4\pi}{3\sqrt3a_0}\simeq17\,\mathrm{nm}^{-1}
+$$</div>
+        <p>In this example, the light-wavevector difference is at most about one seven-hundredth of the Brillouin-zone size and can be treated as effectively zero.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>散乱による周波数変化は入射光の周波数に比べて小さいため、$\omega_{\mathrm{s}}\simeq\omega_{\mathrm{i}}$ と近似する。入射光と散乱光に対する屈折率を共通の値 $n$ で近似し、真空中の光速を $c$ とすると、両者の波数の大きさはどちらもおよそ</p>
+        <div class="r03-equation">$$
+|\boldsymbol{k}_{\mathrm{i}}|\simeq|\boldsymbol{k}_{\mathrm{s}}|\simeq\frac{n\omega_{\mathrm{i}}}{c}
+$$</div>
+        <p>となる。三角不等式より、波数差 $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{k}_{\mathrm{i}}-\boldsymbol{k}_{\mathrm{s}}$ の大きさは $|\Delta\boldsymbol{k}_{\mathrm{light}}|\le|\boldsymbol{k}_{\mathrm{i}}|+|\boldsymbol{k}_{\mathrm{s}}|$ を満たすため、</p>
+        <div class="r03-equation">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{2n\omega_{\mathrm{i}}}{c}
+$$</div>
+        <p>と評価できる。ここで、入射光の真空中での波長を $\lambda_0=2\pi c/\omega_{\mathrm{i}}$ とおくと、$\omega_{\mathrm{i}}/c=2\pi/\lambda_0$ と書けるため、可視光が与える波数差の上限は次のように見積もれる。</p>
+        <div class="r03-equation raman-result-eq" id="eq8">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{4\pi n}{\lambda_0}
+\tag{8}
+$$</div>
+        <p>一方、結晶の格子定数を $a$ とすると、第一ブリルアンゾーンの大きさは $2\pi/a$ 程度である。<button type="button" class="eqref" data-eq="8">式(8)</button>の両辺を $2\pi/a$ で割ると、媒質中の光の波長 $\lambda_0/n$ が格子定数 $a$ よりはるかに長い（$a\ll\lambda_0/n$）ことから、両者の比は</p>
+        <div class="r03-equation">$$
+\frac{|\Delta\boldsymbol{k}_{\mathrm{light}}|}{2\pi/a}\lesssim\frac{4\pi n}{\lambda_0}\cdot\frac{a}{2\pi}=\frac{2na}{\lambda_0}\ll1
+$$</div>
+        <p>となる。</p>
+        <p>たとえば、波長 $\lambda_0=532\,\mathrm{nm}$ の緑色レーザー（$n=1$ とした参考値）では、<button type="button" class="eqref" data-eq="8">式(8)</button>より波数差の上限は</p>
+        <div class="r03-equation">$$
+|\Delta\boldsymbol{k}_{\mathrm{light}}|\lesssim\frac{4\pi}{532\,\mathrm{nm}}\simeq0.024\,\mathrm{nm}^{-1}
+$$</div>
+        <p>となる。一方、グラフェンの結合長は $a_0\simeq0.142\,\mathrm{nm}$、格子定数は $a=\sqrt3a_0\simeq0.246\,\mathrm{nm}$ であり、これから決まる第一ブリルアンゾーンの大きさ（$\Gamma$ 点から $\mathrm{K}$ 点までの距離）は</p>
+        <div class="r03-equation">$$
+\frac{4\pi}{3a}=\frac{4\pi}{3\sqrt3a_0}\simeq17\,\mathrm{nm}^{-1}
+$$</div>
+        <p>に達する。この例では、光の波数差はブリルアンゾーンの約700分の1以下にすぎず、実質的にゼロとみなせる。</p>
+      </div>
+      <figure class="curriculum-panel r03-panel r03-scale-panel learn-panel" id="panel-b" data-panel-kind="scale">
+        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Compare the light-wavevector difference with the <span class="rp-point">Γ–K</span> distance</span><span class="i18n-ja">光の波数差と<span class="rp-point">Γ–K</span>の距離を比べる</span></span></div>
+        <div class="cc-panel-body learn-panel-stack">
+          <div class="r03-scale-diagram learn-panel-field learn-panel-stack" role="img" aria-label="波長532 nmの真空中の光について、波数差の上限の目安0.024 nm^-1と、グラフェンのΓ–K間隔約17 nm^-1を比較する図。Γ付近の拡大表示を併記する。">
+            <div class="r03-scale-summary">
+              <div class="r03-scale-math">$\Gamma\text{–}\mathrm{K} \approx$ <span class="r03-scale-number rp-number">17&#8239;nm<sup class="rp-sup">−1</sup></span></div>
+              <div class="r03-scale-ratio"><span class="i18n-en">The <span class="rp-point">Γ–K</span> distance is about <span class="r03-scale-number rp-number">700</span> times larger</span><span class="i18n-ja"><span class="rp-point">Γ–K</span>間隔は、その約<span class="r03-scale-number rp-number">700</span>倍</span></div>
+            </div>
+            <div class="r03-scale-axis r03-scale-full">
+              <span class="r03-scale-tick r03-scale-start r03-scale-math">$\Gamma$</span>
+              <span class="r03-scale-tick r03-scale-end r03-scale-math">$\mathrm{K}$</span>
+              <span class="r03-light-sliver" aria-hidden="true"></span>
+              <span class="r03-scale-value r03-scale-math"><span class="i18n-en">Upper estimate for the light-wavevector difference: $\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span><span class="i18n-ja">光の波数差の上限の目安：$\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span></span>
+            </div>
+            <svg class="r03-scale-guide" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="0" x2="1200" y2="44" /></svg>
+            <div class="r03-scale-zoom-label"><span class="i18n-en">Zoom near $\Gamma$</span><span class="i18n-ja">$\Gamma$ 付近を拡大</span></div>
+            <div class="r03-scale-axis r03-scale-zoom">
+              <span class="r03-scale-tick r03-scale-start r03-scale-math">$\Gamma$</span>
+              <span class="r03-scale-tick r03-scale-end"><span class="i18n-en">Near $\Gamma$</span><span class="i18n-ja">$\Gamma$ 付近</span></span>
+              <span class="r03-light-range" aria-hidden="true"></span>
+              <span class="r03-scale-value r03-scale-math"><span class="i18n-en">Upper estimate for the light-wavevector difference: $\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span><span class="i18n-ja">光の波数差の上限の目安：$\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span></span>
+            </div>
+          </div>
+          <div class="learn-panel-note">$n=1$, $\lambda_0=532\,\mathrm{nm}$</div>
+        </div>
+      </figure>
+      <div class="i18n-ja">
+        <p>ここで一フォノン過程の波数条件 $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$（<button type="button" class="eqref" data-eq="7">式(7)</button>）へ戻り、$\boldsymbol{q}=\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{G}$ と書き直す。逆格子ベクトル $\boldsymbol{G}$ による周期性を考慮し、$\boldsymbol{G}$ だけ異なる波数を同じ組とみなして第一ブリルアンゾーン内の代表で表すと、次の結論が得られる。</p>
+        <div class="r03-equation raman-result-eq" id="eq9">$$
+\boldsymbol{q}\simeq\Delta\boldsymbol{k}_{\mathrm{light}}\simeq0
+\tag{9}
+$$</div>
+        <p>これが、ゾーン中心 $\Gamma$ の近傍が選ばれる理由である。実空間で見ると、可視光の波長は原子間隔に比べてはるかに長いため、結晶内の場所による光の位相変化は非常に緩やかである。散乱光が強め合うには、入射光と散乱光の波数差による空間的な位相のずれを、原子振動の位相のずれがちょうど打ち消す必要がある。そのため、隣り合う単位胞の振動位相の差が小さい、波長の長いフォノン（$\boldsymbol{q}\simeq0$ 付近）だけが関与できる。</p>
+        <p>一個のフォノンを作る場合は、その波数を光の小さな波数差に合わせる必要があった。では、二個のフォノンを同時に作る場合も、一個ずつ $\Gamma$ 近傍でなければならないのだろうか。</p>
+      </div>
+      <div class="i18n-en">
+        <p>Return to the one-phonon wavevector condition $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$ in <button type="button" class="eqref" data-eq="7-en">Equation (7)</button>, and rewrite it as $\boldsymbol{q}=\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{G}$. Accounting for the periodicity associated with the reciprocal-lattice vector $\boldsymbol{G}$, identify wavevectors differing by $\boldsymbol{G}$ and use their representative in the first Brillouin zone. This gives the following result.</p>
+        <div class="r03-equation raman-result-eq" id="eq9-en">$$
+\boldsymbol{q}\simeq\Delta\boldsymbol{k}_{\mathrm{light}}\simeq0
+\tag{9}
+$$</div>
+        <p>This is why wavevectors near the zone center $\Gamma$ are selected. In real space, the wavelength of visible light is much longer than the atomic spacing, so the light's phase varies very slowly with position inside the crystal. For the scattered light to interfere constructively, the spatial phase shift associated with the difference between the incident and scattered wavevectors must be canceled by the phase shift of the atomic vibration. Only long-wavelength phonons near $\boldsymbol{q}\simeq0$, whose vibrational phases differ little between neighboring unit cells, can therefore participate.</p>
+        <p>When one phonon is created, its wavevector must match the small light-wavevector difference. If two phonons are created simultaneously, must each one also be near $\Gamma$?</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo" id="section-03">
+    <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">03</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">With two phonons, the sum of their wavevectors can satisfy the condition</span><span class="i18n-ja">二個のフォノンなら、波数の和で条件を満たせる</span></h2></div>
+    <div class="demo-stage"><div class="curriculum-prose">
+      <div class="i18n-en">
+        <p>In contrast to a one-phonon process, scattering involving two or more phonons is called a multiphonon process. Consider its most basic example: a Stokes-side two-phonon process in which two phonons are created.</p>
+        <p>In the Stokes component derived earlier, each phonon contributed the phase factor $e^{-i\boldsymbol{q}\cdot\boldsymbol{R}}e^{i\omega t}$. For a two-phonon process, retain the term in the polarizability change that is proportional to the product of two vibrational coordinates. When two phonons with wavevectors $\boldsymbol{q}_1,\boldsymbol{q}_2$ and angular frequencies $\omega_1,\omega_2$ participate simultaneously, the scattering amplitude therefore contains the phase factor given by their product.</p>
+        <div class="r03-equation" id="eq10-en">$$
+\begin{aligned}
+&amp;e^{-i\boldsymbol{q}_1\cdot\boldsymbol{R}}e^{i\omega_1 t}\,e^{-i\boldsymbol{q}_2\cdot\boldsymbol{R}}e^{i\omega_2 t}\\
+&amp;=e^{-i(\boldsymbol{q}_1+\boldsymbol{q}_2)\cdot\boldsymbol{R}}e^{i(\omega_1+\omega_2)t}
+\end{aligned}
+\tag{10}
+$$</div>
+        <p>Multiplying by the incident field's time factor $e^{-i\omega_{\mathrm{i}}t}$ gives the time dependence $e^{-i(\omega_{\mathrm{i}}-\omega_1-\omega_2)t}$, so the scattered-light angular frequency is</p>
+        <div class="r03-equation" id="eq11-en">$$
+\omega_{\mathrm{s}}=\omega_{\mathrm{i}}-\omega_1-\omega_2
+\tag{11}
+$$</div>
+        <p>Combining the spatial phase of the incident light and the propagation phase to the detector, and summing over all unit cells, gives the total scattering amplitude $A_2$ as</p>
+        <div class="r03-equation" id="eq12-en">$$
+A_2\propto\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}_1-\boldsymbol{q}_2)\cdot\boldsymbol{R}}
+\tag{12}
+$$</div>
+        <p>The wavevector condition for constructive interference of the scattered light from all unit cells can therefore be written using the reciprocal-lattice vector $\boldsymbol{G}$ as follows.</p>
+        <div class="r03-equation raman-result-eq" id="eq13-en">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}_1+\boldsymbol{q}_2+\boldsymbol{G}
+\tag{13}
+$$</div>
+        <p>As established in the preceding section, the visible-light wavevector difference $\Delta\boldsymbol{k}_{\mathrm{light}}$ is negligibly small compared with the size of the first Brillouin zone. Identifying wavevectors that differ only by a reciprocal-lattice vector gives</p>
+        <div class="r03-equation" id="eq14-en">$$
+\boldsymbol{q}_1+\boldsymbol{q}_2\simeq0,\qquad\text{that is}\qquad\boldsymbol{q}_2\simeq-\boldsymbol{q}_1
+\tag{14}
+$$</div>
+        <p>This means that, up to a reciprocal-lattice vector, two phonons with nearly opposite wavevectors of equal magnitude have vibrational phase differences between unit cells that cancel in pairs. Thus, even when $\boldsymbol{q}_1$ and $\boldsymbol{q}_2$ are each far from $\Gamma$, the phonons can participate in scattering because their wavevectors cancel in combination.</p>
+        <p>The energy difference observed as the Raman shift is then the sum of the two vibrational energies.</p>
+        <div class="r03-equation" id="eq15-en">$$
+\Delta E=\hbar(\omega_{\mathrm{i}}-\omega_{\mathrm{s}})=\hbar(\omega_1+\omega_2)
+\tag{15}
+$$</div>
+        <p>The same reasoning extends to the simultaneous creation of three or more phonons. The wavevector condition becomes</p>
+        <div class="r03-equation">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\sum_j\boldsymbol{q}_j+\boldsymbol{G}
+$$</div>
+        <p>so the representative of the sum of the phonon wavevectors in the first Brillouin zone is nearly zero. Individual phonons can therefore participate in scattering even if they have large wavevectors.</p>
+        <p>So far, we have considered a sufficiently large perfect crystal with preserved periodicity. How do wave cancellation and the wavevector condition change when a defect or edge interrupts that periodicity?</p>
+      </div>
+      <div class="i18n-ja">
+        <p>一フォノン過程に対し、二個以上のフォノンが関与する散乱を多フォノン過程と呼ぶ。その最も基本的な例として、二個のフォノンを生成するストークス側の「二フォノン過程」を考える。</p>
+        <p>先ほど導いたストークス成分では、一つのフォノンにつき位相因子 $e^{-i\boldsymbol{q}\cdot\boldsymbol{R}}e^{i\omega t}$ が掛かっていた。二フォノン過程では、分極率の変化のうち、二つの振動座標の積に比例する項を取り入れる。そのため、波数が $\boldsymbol{q}_1,\boldsymbol{q}_2$、角振動数が $\omega_1,\omega_2$ である二つのフォノンが同時に関与する場合、散乱振幅には両者の積による位相因子が現れる。</p>
+        <div class="r03-equation" id="eq10">$$
+\begin{aligned}
+&amp;e^{-i\boldsymbol{q}_1\cdot\boldsymbol{R}}e^{i\omega_1 t}\,e^{-i\boldsymbol{q}_2\cdot\boldsymbol{R}}e^{i\omega_2 t}\\
+&amp;=e^{-i(\boldsymbol{q}_1+\boldsymbol{q}_2)\cdot\boldsymbol{R}}e^{i(\omega_1+\omega_2)t}
+\end{aligned}
+\tag{10}
+$$</div>
+        <p>これに入射電場の時間因子 $e^{-i\omega_{\mathrm{i}}t}$ を掛けると、時間依存部分は $e^{-i(\omega_{\mathrm{i}}-\omega_1-\omega_2)t}$ となるため、散乱光の角振動数は</p>
+        <div class="r03-equation" id="eq11">$$
+\omega_{\mathrm{s}}=\omega_{\mathrm{i}}-\omega_1-\omega_2
+\tag{11}
+$$</div>
+        <p>と決まる。入射光の空間位相と検出点までの伝搬位相も合わせ、全単位胞について足すと、総散乱振幅 $A_2$ は</p>
+        <div class="r03-equation" id="eq12">$$
+A_2\propto\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}_1-\boldsymbol{q}_2)\cdot\boldsymbol{R}}
+\tag{12}
+$$</div>
+        <p>となる。したがって、すべての単位胞からの散乱光が強め合う波数条件は、逆格子ベクトル $\boldsymbol{G}$ を用いて次のように書ける。</p>
+        <div class="r03-equation raman-result-eq" id="eq13">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}_1+\boldsymbol{q}_2+\boldsymbol{G}
+\tag{13}
+$$</div>
+        <p>前の節で確認した通り、可視光の波数差 $\Delta\boldsymbol{k}_{\mathrm{light}}$ は第一ブリルアンゾーンの大きさに比べて無視できるほど小さい。逆格子ベクトルだけ異なる波数を同一視すると、</p>
+        <div class="r03-equation" id="eq14">$$
+\boldsymbol{q}_1+\boldsymbol{q}_2\simeq0,\qquad\text{すなわち}\qquad\boldsymbol{q}_2\simeq-\boldsymbol{q}_1
+\tag{14}
+$$</div>
+        <p>という関係が得られる。これは、逆格子ベクトルの違いを除いて、二つのフォノンが互いにほぼ逆向きで同じ大きさの波数を持っていれば、単位胞ごとの振動の位相差がペアで互いに打ち消し合うことを意味している。その結果、$\boldsymbol{q}_1$ と $\boldsymbol{q}_2$ のそれぞれが $\Gamma$ 点から遠く離れた波数を持っていても、全体として波数を相殺することで散乱に関与できるようになる。</p>
+        <p>このとき、ラマンシフトとして観測されるエネルギー差は、二つの振動エネルギーの和として現れる。</p>
+        <div class="r03-equation" id="eq15">$$
+\Delta E=\hbar(\omega_{\mathrm{i}}-\omega_{\mathrm{s}})=\hbar(\omega_1+\omega_2)
+\tag{15}
+$$</div>
+        <p>この考え方は、三つ以上のフォノンが同時に生成される場合へも同様に拡張できる。波数条件は</p>
+        <div class="r03-equation">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\sum_j\boldsymbol{q}_j+\boldsymbol{G}
+$$</div>
+        <p>となり、フォノンの波数の和を第一ブリルアンゾーン内の代表で表すと、その代表はほぼゼロになる。そのため、個々のフォノンが大きな波数を持っていても散乱に関与できる。</p>
+        <p>ここまでは、周期性が保たれた十分大きい完全結晶を考えてきた。では、結晶に欠陥や端があり、周期性が途中で途切れている場合には、波の打ち消し合いと波数条件はどう変わるのだろうか。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo" id="section-04">
+    <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">04</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">How do defects and edges change wave cancellation?</span><span class="i18n-ja">欠陥や端は、波の打ち消し合いをどう変えるか</span></h2></div>
+    <div class="demo-stage"><div class="curriculum-prose">
+      <div class="i18n-en">
+        <p>So far, we have considered a perfect crystal in which all unit cells contribute equally to scattering. Because their contributions are uniform, the scattered waves from different unit cells cancel and are suppressed for $\boldsymbol{q}$ that do not satisfy the wavevector condition ($\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$).</p>
+        <p>If the crystal has a defect or an edge or surface, however, the regularity of the atomic arrangement is disrupted nearby and translational symmetry is lost. To describe this effect with a phenomenological model, introduce a coefficient $C(\boldsymbol{R})$ that includes both the magnitude and phase of the local scattering amplitude in the unit cell at position $\boldsymbol{R}$. Write it as the constant perfect-crystal value $C_0$ plus the position-dependent deviation $\delta C(\boldsymbol{R})$:</p>
+        <div class="r03-equation">$$
+C(\boldsymbol{R})=C_0+\delta C(\boldsymbol{R})
+$$</div>
+        <p>$\delta C(\boldsymbol{R})$ is complex. In a model of a localized defect, its magnitude $|\delta C(\boldsymbol{R})|$ is large near the defect and becomes smaller farther away. Using this coefficient separates the one-phonon scattering amplitude $A(\boldsymbol{q})$ into the perfect-crystal contribution and the contribution from the inhomogeneity:</p>
+        <div class="r03-equation">$$
+\begin{aligned}
+A(\boldsymbol{q})&amp;\propto\sum_{\boldsymbol{R}}C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}\\
+&amp;=C_0\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}\\
+&amp;\quad+\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+\end{aligned}
+$$</div>
+        <p>The first term on the right is the same lattice sum as in the perfect crystal and is suppressed by cancellation for $\boldsymbol{q}$ that do not satisfy the wavevector condition. In the second term, however, the position-dependent coefficient $\delta C(\boldsymbol{R})$ disrupts the uniform cancellation, so a nonzero scattering amplitude can remain.</p>
+        <p>This mechanism becomes clearer in wavevector space, or Fourier space. For a crystal of $N$ unit cells with periodic boundary conditions, a discrete Fourier expansion expresses the spatial inhomogeneity $\delta C(\boldsymbol{R})$ as a superposition of spatial patterns with different wavevectors $\boldsymbol{q}_{\mathrm{d}}$.</p>
+        <div class="r03-equation" id="eq16-en">$$
+\delta C(\boldsymbol{R})=\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})e^{-i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
+\tag{16}
+$$</div>
+        <p>Here, $\boldsymbol{q}_{\mathrm{d}}$ is a discrete wavevector in the first Brillouin zone, and the Fourier coefficient $\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})$ represents how much of the component with wavevector $\boldsymbol{q}_{\mathrm{d}}$ is present. It is defined by the following expression.</p>
+        <div class="r03-equation" id="eq17-en">$$
+\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})=\frac1N\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
+\tag{17}
+$$</div>
+        <p>The more sharply localized the disturbance in space, the broader the range of wavevector components $\boldsymbol{q}_{\mathrm{d}}$ it contains. As an extreme example, consider a point defect that changes the scattering coefficient by $\Delta C$ in only the unit cell at position $\boldsymbol{R}_0$, with $\delta C(\boldsymbol{R})=0$ in every other unit cell. The sum in <button type="button" class="eqref" data-eq="17-en">Equation (17)</button> then contains only the term at $\boldsymbol{R}=\boldsymbol{R}_0$, giving</p>
+        <div class="r03-equation">$$
+\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})=\frac{\Delta C}{N}e^{i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}_0},\qquad|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|=\frac{|\Delta C|}{N}
+$$</div>
+        <p>When only one unit cell is disturbed in this way, $|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$ has the same magnitude for every $\boldsymbol{q}_{\mathrm{d}}$, so wavevector components span the entire Brillouin zone. For a defect or edge with a finite spatial extent, in contrast, $|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$ has a distribution that depends on $\boldsymbol{q}_{\mathrm{d}}$ and reflects the size and shape of the defect or edge.</p>
+        <p>Now consider the contribution to the scattering amplitude caused by the inhomogeneity $\delta C(\boldsymbol{R})$,</p>
+        <div class="r03-equation">$$
+A_{\mathrm{defect}}(\boldsymbol{q})\propto\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>and decompose it into wavevector components. Substituting the Fourier expansion in <button type="button" class="eqref" data-eq="16-en">Equation (16)</button> and grouping the sum over unit cells $\boldsymbol{R}$ for each Fourier component $\boldsymbol{q}_{\mathrm{d}}$ gives the following expression.</p>
+        <div class="r03-equation" id="eq18-en">$$
+A_{\mathrm{defect}}(\boldsymbol{q})\propto\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})\left(\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}-\boldsymbol{q}_{\mathrm{d}})\cdot\boldsymbol{R}}\right)
+\tag{18}
+$$</div>
+        <p>The sum over $\boldsymbol{R}$ in parentheses has the same form as the perfect-crystal lattice sum in <button type="button" class="eqref" data-eq="6-en">Equation (6)</button>. For the different Fourier components $\boldsymbol{q}_{\mathrm{d}}$, the wavevector condition for constructive interference of the scattered light from all unit cells is therefore given by the following expression.</p>
+        <div class="r03-equation raman-result-eq" id="eq19-en">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{q}_{\mathrm{d}}+\boldsymbol{G}
+\tag{19}
+$$</div>
+        <p>In a sufficiently large crystal, the lattice sum in parentheses becomes large near the condition in <button type="button" class="eqref" data-eq="19-en">Equation (19)</button> and is suppressed by cancellation away from it. The visible-light wavevector difference $\Delta\boldsymbol{k}_{\mathrm{light}}$ is extremely small compared with the size of the first Brillouin zone. Identifying wavevectors differing only by a reciprocal-lattice vector then gives the following relation.</p>
+        <div class="r03-equation" id="eq20-en">$$
+\boldsymbol{q}+\boldsymbol{q}_{\mathrm{d}}\simeq0,\qquad\text{that is}\qquad\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}
+\tag{20}
+$$</div>
+        <p>Thus, if the spatial inhomogeneity due to a defect or edge contains a component opposite to the phonon wavevector $\boldsymbol{q}$ ($\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}$), that component cancels the phonon's spatial phase. A single phonon with wavevector $\boldsymbol{q}$ away from $\Gamma$ can then participate in scattering. The actual scattering intensity also depends on how strongly the defect contains the component $\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}$, as measured by the magnitude $|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$.</p>
+        <p>The defect- or edge-induced inhomogeneity $\delta C(\boldsymbol{R})$ is a static structural disturbance that does not vary with time, so it adds no new frequency shift to the scattered light. The scattered-light angular frequency is therefore $\omega_{\mathrm{s}}=\omega_{\mathrm{i}}-\omega$, as in a one-phonon process in a perfect crystal, and the energy difference corresponding to the Raman shift also remains</p>
+        <div class="r03-equation">$$
+\Delta E=\hbar(\omega_{\mathrm{i}}-\omega_{\mathrm{s}})=\hbar\omega
+$$</div>
+        <p>as before.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>ここまで、すべての単位胞が等価に散乱へ寄与する完全結晶を考えてきた。すべての単位胞の寄与が一様であるため、波数条件（$\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$）を満たさない $\boldsymbol{q}$ については、各単位胞からの散乱波が相殺されて抑えられた。</p>
+        <p>しかし、結晶に「欠陥」や「端（表面）」があると、その周辺では原子配列の規則性が崩れ、並進対称性が失われる。この効果を現象論的な模型として表すため、位置 $\boldsymbol{R}$ の単位胞における局所的な散乱振幅の大きさと位相を含む係数 $C(\boldsymbol{R})$ を導入する。完全結晶での一定値 $C_0$ に、場所ごとのずれ $\delta C(\boldsymbol{R})$ を加えて次のように書く。</p>
+        <div class="r03-equation">$$
+C(\boldsymbol{R})=C_0+\delta C(\boldsymbol{R})
+$$</div>
+        <p>$\delta C(\boldsymbol{R})$ は複素数であり、局在した欠陥を表す模型では、その大きさ $|\delta C(\boldsymbol{R})|$ が欠陥の近くで大きく、離れるほど小さくなる。この係数を用いると、一フォノン散乱の振幅 $A(\boldsymbol{q})$ は、完全結晶の寄与と不均一性によるずれの寄与に分けられる。</p>
+        <div class="r03-equation">$$
+\begin{aligned}
+A(\boldsymbol{q})&amp;\propto\sum_{\boldsymbol{R}}C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}\\
+&amp;=C_0\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}\\
+&amp;\quad+\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+\end{aligned}
+$$</div>
+        <p>右辺の第一項は完全結晶と同じ格子和であり、波数条件を満たさない $\boldsymbol{q}$ に対しては相殺されて抑えられる。しかし第二項では、場所ごとに異なる係数 $\delta C(\boldsymbol{R})$ が掛かっているため、一様な相殺が崩れて非ゼロの散乱振幅が残り得る。</p>
+        <p>この仕組みは、波数空間（フーリエ空間）で捉え直すとより明快になる。$N$ 個の単位胞からなる結晶（周期境界条件のもと）において、空間的な不均一性 $\delta C(\boldsymbol{R})$ を離散フーリエ展開すると、さまざまな波数 $\boldsymbol{q}_{\mathrm{d}}$ を持つ空間パターンの重ね合わせとして表せる。</p>
+        <div class="r03-equation" id="eq16">$$
+\delta C(\boldsymbol{R})=\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})e^{-i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
+\tag{16}
+$$</div>
+        <p>ここで $\boldsymbol{q}_{\mathrm{d}}$ は第一ブリルアンゾーン内の離散波数であり、フーリエ係数 $\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})$ は波数 $\boldsymbol{q}_{\mathrm{d}}$ の成分がどれだけ含まれるかを表す。その定義は次式で与えられる。</p>
+        <div class="r03-equation" id="eq17">$$
+\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})=\frac1N\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
+\tag{17}
+$$</div>
+        <p>空間的に鋭く局在した乱れほど、広い範囲の波数成分 $\boldsymbol{q}_{\mathrm{d}}$ を含む。極端な例として、位置 $\boldsymbol{R}_0$ の一単位胞だけで散乱係数が $\Delta C$ だけ変化し、それ以外の単位胞では $\delta C(\boldsymbol{R})=0$ となる点欠陥を考える。このとき<button type="button" class="eqref" data-eq="17">式(17)</button>の和は $\boldsymbol{R}=\boldsymbol{R}_0$ の一項だけになるため、</p>
+        <div class="r03-equation">$$
+\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})=\frac{\Delta C}{N}e^{i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}_0},\qquad|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|=\frac{|\Delta C|}{N}
+$$</div>
+        <p>が得られる。このように一単位胞だけが乱れた場合には、すべての $\boldsymbol{q}_{\mathrm{d}}$ に対して $|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$ が一定の大きさとなり、ブリルアンゾーン全域にわたる波数成分が含まれる。一方、実空間で一定の広がりを持つ欠陥や端では、その大きさや形を反映して $|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$ が $\boldsymbol{q}_{\mathrm{d}}$ に依存した分布を持つ。</p>
+        <p>それでは、不均一性 $\delta C(\boldsymbol{R})$ によって生じる散乱振幅の寄与</p>
+        <div class="r03-equation">$$
+A_{\mathrm{defect}}(\boldsymbol{q})\propto\sum_{\boldsymbol{R}}\delta C(\boldsymbol{R})e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}}
+$$</div>
+        <p>を波数成分ごとに分解して考える。ここに<button type="button" class="eqref" data-eq="16">式(16)</button>のフーリエ展開を代入し、各フーリエ成分 $\boldsymbol{q}_{\mathrm{d}}$ ごとに単位胞 $\boldsymbol{R}$ の和をまとめると、次のように書ける。</p>
+        <div class="r03-equation" id="eq18">$$
+A_{\mathrm{defect}}(\boldsymbol{q})\propto\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})\left(\sum_{\boldsymbol{R}}e^{i(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}-\boldsymbol{q}_{\mathrm{d}})\cdot\boldsymbol{R}}\right)
+\tag{18}
+$$</div>
+        <p>カッコ内の $\boldsymbol{R}$ についての和は、完全結晶の格子和（<button type="button" class="eqref" data-eq="6">式(6)</button>）と同じ形をしている。そのため、さまざまなフーリエ成分 $\boldsymbol{q}_{\mathrm{d}}$ のうち、各単位胞からの散乱光が強め合う波数条件は次の式で与えられる。</p>
+        <div class="r03-equation raman-result-eq" id="eq19">$$
+\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{q}_{\mathrm{d}}+\boldsymbol{G}
+\tag{19}
+$$</div>
+        <p>十分大きい結晶では、カッコ内の格子和は<button type="button" class="eqref" data-eq="19">式(19)</button>の条件付近で大きくなり、そこから離れると相殺されて抑えられる。可視光の波数差 $\Delta\boldsymbol{k}_{\mathrm{light}}$ が第一ブリルアンゾーンの大きさに比べて極めて小さいことを考慮し、逆格子ベクトルだけ異なる波数を同一視すると、次の関係が得られる。</p>
+        <div class="r03-equation" id="eq20">$$
+\boldsymbol{q}+\boldsymbol{q}_{\mathrm{d}}\simeq0,\qquad\text{すなわち}\qquad\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}
+\tag{20}
+$$</div>
+        <p>つまり、欠陥や端による空間的な不均一性のなかに、フォノンの波数 $\boldsymbol{q}$ と逆向きの成分（$\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}$）が含まれていれば、不均一性の成分がフォノン由来の空間位相を打ち消し、一つのフォノンだけでも $\Gamma$ 点から離れた波数 $\boldsymbol{q}$ が散乱に関与できるようになる。ただし、実際の散乱強度はその欠陥が $\boldsymbol{q}_{\mathrm{d}}\simeq-\boldsymbol{q}$ の成分をどれだけ強く持つか（$|\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})|$ の大きさ）にも依存する。</p>
+        <p>なお、欠陥や端による不均一性 $\delta C(\boldsymbol{R})$ は時間変化しない静的な構造の乱れであるため、散乱光に新たな周波数シフトを加えない。したがって、散乱光の角振動数は完全結晶の一フォノン過程と同じ $\omega_{\mathrm{s}}=\omega_{\mathrm{i}}-\omega$ であり、ラマンシフトに対応するエネルギー差も</p>
+        <div class="r03-equation">$$
+\Delta E=\hbar(\omega_{\mathrm{i}}-\omega_{\mathrm{s}})=\hbar\omega
+$$</div>
+        <p>のまま保たれる。</p>
+      </div>
+      <figure class="curriculum-panel r03-panel r03-wavevector-panel learn-panel" id="panel-c" data-panel-kind="wavevector-modes">
+        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Compare wavevector balance in three processes</span><span class="i18n-ja">三つの過程で、波数のつり合いを比べる</span></span></div>
+        <div class="cc-panel-body learn-panel-stack">
+          <p class="learn-panel-note r03-common-note"><span class="i18n-en">Schematic neglecting the light-wavevector change (zone edge = 1)</span><span class="i18n-ja">光の波数変化を無視した模式図（ゾーン端＝1）</span></p>
+          <div class="r03-mode-controls r03-process-grid learn-panel-triptych" role="group" aria-label="波数過程">
+            <div class="r03-wave-card learn-panel-card" data-process="one"><h4 class="r03-wave-heading"><span class="i18n-en">One phonon — perfect crystal</span><span class="i18n-ja">一フォノン（完全結晶）</span></h4><div class="r03-wave-scene" data-wave-scene="one"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">Phonons near <span class="rp-point">Γ</span></span><span class="i18n-ja"><span class="rp-point">Γ</span>点近くのフォノン</span></p></div>
+            <div class="r03-wave-card learn-panel-card" data-process="two"><h4 class="r03-wave-heading"><span class="i18n-en">Two phonons — perfect crystal</span><span class="i18n-ja">二フォノン（完全結晶）</span></h4><div class="r03-wave-scene" data-wave-scene="two"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span><sub class="rp-sub rp-roman">1</sub> + <span class="rp-variable">q</span><sub class="rp-sub rp-roman">2</sub> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">Opposite wavevector pairs</span><span class="i18n-ja">反対向きの波数の対</span></p></div>
+            <div class="r03-wave-card learn-panel-card" data-process="defect"><h4 class="r03-wave-heading"><span class="i18n-en">Defect-assisted one phonon</span><span class="i18n-ja">欠陥補助一フォノン</span></h4><div class="r03-wave-scene" data-wave-scene="defect"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span> + <span class="rp-variable">q</span><sub class="rp-sub rp-roman">d</sub> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">The defect supplies the wavevector</span><span class="i18n-ja">欠陥が波数を補う</span></p></div>
+          </div>
+<script>
+(() => {
+  const targets = [["#panel-a .r03-panel-controls[role=\"group\"]","位相関係","Phase relation"],["#panel-c .r03-mode-controls[role=\"group\"]","波数過程","Wavevector process"]].map(([selector, ja, en]) => ({ element: document.querySelector(selector), ja, en }));
+  const updateNames = () => {
+    const ja = document.documentElement.getAttribute('data-lang') === 'ja';
+    targets.forEach(target => target.element.setAttribute('aria-label', ja ? target.ja : target.en));
+  };
+  updateNames();
+  new MutationObserver(updateNames).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
+})();
+</script>
+        </div>
+      </figure>
+      <div class="i18n-en">
+        <p>In a perfect crystal, interference between the waves scattered from the unit cells determines the wavevector condition. In a multiphonon process, the sum of the phonon wavevectors enters that condition. When defects or edges are present, spatial inhomogeneity of the scattering-amplitude coefficient disrupts the cancellation. These mechanisms relax the wavevector restriction that confines one-phonon scattering in a perfect crystal to the vicinity of $\Gamma$, allowing phonons with various wavevectors throughout the Brillouin zone to participate in Raman scattering.</p>
+      </div>
+      <p class="i18n-ja">完全結晶では、各単位胞からの散乱波の干渉によって波数条件が定まる。多フォノン過程ではフォノンの波数の和がその条件に入り、欠陥や端がある場合には、散乱振幅係数の空間的な不均一性によって相殺が崩れる。このようにして、完全結晶の一フォノン過程では $\Gamma$ 点近傍に限られていた波数の制限が緩和され、ブリルアンゾーン内のさまざまな波数を持つフォノンがラマン散乱に関与できるようになる。</p>
+    </div></div>
+  </section>
+  <footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
+  <script src="/assets/js/article-shell.js?v=raman-exit-20260923-r1"></script>
+  <script src="/assets/js/curriculum-core.js"></script>
+  <script src="/learn/crystal-raman-momentum-higher-order/r03.js?v=20260924-r1"></script>
+  <script src="/assets/js/eq-hover.js"></script>
+</body>
+</html>

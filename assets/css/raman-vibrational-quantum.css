@@ -42,7 +42,6 @@ body[data-learn-slug="raman-vibrational-quantum"] .me-prose .eq-block.raman-resu
     padding: 0.6rem 0.65rem;
   }
 }
-.rv-figure { margin: 34px 0; padding: 22px 22px 18px; border: 1px solid var(--rule); border-radius: 4px; background: #faf9f5; }
 .rv-figure-title { font-family: var(--mincho); color: var(--ink); font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; }
 .rv-plot { width: 100%; min-width: 0; }
 .rv-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -53,15 +52,9 @@ body[data-learn-slug="raman-vibrational-quantum"] .me-prose .eq-block.raman-resu
 .rv-figure figcaption { color: var(--ink-2); font-size: .8rem; line-height: 1.8; padding-top: 15px; margin-top: 10px; border-top: 1px solid var(--rule); }
 .rv-controls { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 14px; }
 .rv-slider { display: grid; grid-template-columns: minmax(160px, auto) minmax(70px, 1fr) 88px; gap: 12px; align-items: center; margin: 10px 0; font-family: var(--gothic); font-size: .82rem; color: var(--ink-2); }
-.rv-slider input[type="range"] { appearance: none; width: 100%; min-width: 0; height: 24px; margin: 0; background: transparent; accent-color: #725385; cursor: pointer; }
-.rv-slider input[type="range"]::-webkit-slider-runnable-track { height: 3px; background: #d2cbbf; border-radius: 4px; }
-.rv-slider input[type="range"]::-webkit-slider-thumb { appearance: none; width: 15px; height: 15px; margin-top: -6px; background: #725385; border: 0; border-radius: 50%; }
-.rv-slider input[type="range"]::-moz-range-track { height: 3px; background: #d2cbbf; border-radius: 4px; }
-.rv-slider input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; background: #725385; border: 0; border-radius: 50%; }
-.rv-slider input[type="range"]:focus-visible { outline: 2px solid #725385; outline-offset: 4px; border-radius: 4px; }
+.rv-slider input[type="range"] { width: 100%; min-width: 0; height: 24px; margin: 0; cursor: pointer; }
 .rv-slider output { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
 @media (max-width: 600px) {
-  .rv-figure { padding: 16px 12px; margin: 28px 0; }
   .rv-figure-title { font-size: .98rem; }
   .rv-slider { grid-template-columns: 1fr 85px; gap: 6px 12px; }
   .rv-slider label { grid-column: 1 / -1; }

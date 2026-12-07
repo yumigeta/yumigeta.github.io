@@ -571,3 +571,13 @@ body.learn-article-standard .learning-exit {
 @media (max-width: 1239px) {
   .learn-layout { display: block; padding: 0 var(--gutter); }
 }
+
+/* CONTACT follows the page language. */
+html[lang="ja"] header.site-nav a.end > .i18n-en,
+html[lang="en"] header.site-nav a.end > .i18n-ja {
+  display: none !important;
+}
+html[lang="ja"] header.site-nav a.end > .i18n-ja,
+html[lang="en"] header.site-nav a.end > .i18n-en {
+  display: inline !important;
+}

@@ -41,15 +41,15 @@
         stage.classList.toggle('gfig-stage--row',useRow);
         const canvases=Array.from(stage.querySelectorAll(':scope > canvas'));
         while(canvases.length>model.panels.length)canvases.pop().remove();
-        const latticeHeight=Math.min(270,Math.max(180,Math.round(panelWidth*.44*.8)));
         const modeHeight=cardLayout?figure.querySelector('.phonon-mode-row').getBoundingClientRect().height:0;
+        const cardGeometry=cardLayout?window.GrapheneRamanViews.phononCardMap.layout(width,modeHeight):null;
         model.panels.forEach((panel,i)=>{
           let canvas=canvases[i];
           if(!canvas){canvas=document.createElement('canvas');stage.appendChild(canvas);}
           canvas.setAttribute('role','img');canvas.setAttribute('aria-label',panel.title||figure.querySelector('figcaption')?.textContent||'Graphene Raman');
           const cw=(useRow&&panel.widthFraction)?(cardLayout?(i===0?Math.floor(panel.widthFraction*panelWidth):panelWidth-Math.floor(model.panels[0].widthFraction*panelWidth)):Math.round(panel.widthFraction*width)):width;
           canvas.style.width=(useRow&&panel.widthFraction)?cw+'px':'';
-          const ph=cardLayout?(panel.gl?latticeHeight:latticeHeight+modeHeight+12):(typeof panel.height==='function'?panel.height(cw):panel.height);
+          const ph=cardLayout?(panel.gl?cardGeometry.latticeHeight:cardGeometry.plotHeight):(typeof panel.height==='function'?panel.height(cw):panel.height);
           canvas.style.height=ph+'px';
           if(panel.gl){
             if(figure.dataset.grWheel==='zoom')bindCanvasZoom(canvas);

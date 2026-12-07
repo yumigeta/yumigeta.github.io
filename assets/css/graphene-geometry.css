@@ -7,7 +7,7 @@
 .bz-reference summary { cursor: pointer; color: var(--ink-2); font: 500 .9rem var(--gothic); }
 .bz-reference[open] summary { margin-bottom: 18px; }
 .bz-reference label { display: block; margin: 14px 0 8px; font: 500 .8rem var(--gothic); }
-.bz-reference select { max-width: 100%; padding: 8px 10px; background: var(--paper); color: var(--ink); border: 1px solid rgba(120,98,58,.3); border-radius: 3px; font: .85rem var(--gothic); }
+.bz-reference select { max-width: 100%; padding: 8px 10px; }
 .bz-reference .bz-measurement { display: block; margin: 8px 0 18px; font: 500 .9rem var(--gothic); color: var(--ink); }
 .bz-reference p { font-size: .9rem; }
 .bz-table-wrap { overflow-x: auto; margin: 16px 0; }
@@ -22,6 +22,13 @@
 .kw-panels { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 14px; margin-top: 12px; }
 .kw-status { display: block; margin-top: 8px; color: var(--ink); font: 500 .85rem/1.7 var(--gothic); font-variant-numeric: tabular-nums; }
 #fig-kmap { cursor: crosshair; }
+.gfig-a11y { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body[data-learn-slug="graphene-geometry"] .gfig-status,
+body[data-learn-slug="graphene-geometry"] .gfig-hint { font-family: var(--gothic); font-style: normal; }
+body[data-learn-slug="graphene-geometry"] .gfig-btn,
+body[data-learn-slug="graphene-geometry"] input[type="range"],
+body[data-learn-slug="graphene-geometry"] select { min-height: 44px; min-width: 44px; }
+body[data-learn-slug="graphene-geometry"] canvas:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; }
 #fig-krows { margin-top: 12px; }
 .kw-row-choice { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(120,98,58,.1); }
 .kw-details { border-top: 1px solid rgba(120,98,58,.1); padding-top: 10px; }
