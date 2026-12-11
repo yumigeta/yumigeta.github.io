@@ -226,10 +226,26 @@ def sitemap_document(registry, sources):
     ET.indent(sitemap)
     return sitemap
 
+def public_source_ignore(registry):
+    excluded = set()
+    for page in registry['pages']:
+        if page.get('public_excluded'):
+            if page.get('published'):
+                raise ValueError('Publicly excluded page marked published: ' + page['slug'])
+            excluded.add(ROOT / 'learn' / page['slug'])
+    standard_ignore = shutil.ignore_patterns('.*', '_*', '*.md')
+
+    def ignore(directory, names):
+        return standard_ignore(directory, names) | {
+            name for name in names if Path(directory) / name in excluded}
+    return ignore
+
+
 def build():
     if (ROOT / 'sitemap.xml').exists():
         raise ValueError('sitemap.xml is generated output only; edit page metadata instead')
     registry = json.loads((ROOT / 'learn/pages.json').read_text(encoding='utf-8'))
+    copy_ignore = public_source_ignore(registry)
     pages = [p for p in registry['pages'] if p.get('published') and not p.get('planned')]
     sources = {'/learn/': (ROOT / 'learn/index.html', None)}
     for page in pages:
@@ -265,7 +281,7 @@ def build():
     OUTPUT.mkdir()
     (OUTPUT / '.generated-site').write_text('tools/build_site.py\n', encoding='utf-8')
     for directory in ('assets', 'learn', 'publications', 'styleguide'):
-        shutil.copytree(ROOT / directory, OUTPUT / directory, ignore=shutil.ignore_patterns('.*', '_*', '*.md'))
+        shutil.copytree(ROOT / directory, OUTPUT / directory, ignore=copy_ignore)
     for file in ROOT.iterdir():
         if file.is_file() and (file.suffix in ('.html', '.ico') or file.name in ('CNAME', 'robots.txt')):
             shutil.copy2(file, OUTPUT / file.name)
