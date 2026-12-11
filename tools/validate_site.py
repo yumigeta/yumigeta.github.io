@@ -45,6 +45,17 @@ def validate():
             check(values == titles, 'Site page title metadata differs: ' + route)
 
     registry = json.loads((ROOT / 'learn/pages.json').read_text(encoding='utf-8'))
+    excluded_paths = set()
+    route_source = (OUTPUT / 'assets/js/learn-routes.js').read_text(encoding='utf-8')
+    for page in registry['pages']:
+        if page.get('public_excluded'):
+            check(not page.get('published'), 'Excluded page is marked published: ' + page['slug'])
+            path = '/learn/' + page['slug'] + '/'
+            excluded_paths.add(path)
+            check(json.dumps(path) not in route_source, 'Excluded page is in public route allowlist: ' + path)
+            for lang in ('en', 'ja'):
+                route = localized(path, lang)
+                check(not (OUTPUT / route.strip('/')).exists(), 'Excluded article remains in artifact: ' + route)
     articles = [p for p in registry['pages'] if p.get('published') and not p.get('planned')]
     new_categories = {category['id'] for category in registry.get('category_architectures', [])}
     v2_paths = {'/learn/' + p['slug'] + '/' for p in articles if p['category'] in new_categories}
@@ -138,7 +149,7 @@ def validate():
     drafts = 0
     for file in (ROOT / 'learn').rglob('index.html'):
         path = '/' + file.parent.relative_to(ROOT).as_posix() + '/'
-        if path not in paths and 'noindex' in file.read_text(encoding='utf-8'):
+        if path not in paths and path not in excluded_paths and 'noindex' in file.read_text(encoding='utf-8'):
             check('noindex' in (OUTPUT / file.relative_to(ROOT)).read_text(encoding='utf-8'), 'Draft lost noindex')
             check(not (OUTPUT / 'ja' / file.relative_to(ROOT)).exists(), 'Draft localized for publication')
             drafts += 1
