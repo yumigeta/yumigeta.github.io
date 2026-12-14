@@ -1,0 +1,136 @@
+/* Plot geometry and scientific marks. Panel surfaces, controls and text use the Learn template. */
+.cw-chart { position: relative; min-width: 0; }
+.cw-chart > svg { display: block; width: 100%; }
+.cw-chart .cw-tick { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; }
+.cw-chart .cw-y-tick { transform: translate(-100%, -50%); }
+.cw-chart .cw-y-axis { transform: translate(-50%, -50%) rotate(-90deg); }
+.cw-x-label { text-align: center; }
+.cw-line, .cw-reference, .cw-pointer { fill: none; vector-effect: non-scaling-stroke; }
+.cw-line { stroke: var(--color-accent-suo); stroke-width: 2; }
+.cw-reference { stroke: var(--color-neutral); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.cw-pointer { stroke: var(--color-text); stroke-width: 1.3; }
+.cw-point { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.6; }
+.cw-occupied { fill: var(--color-text); }
+.cw-selected { fill: var(--color-terracotta); stroke: var(--color-text); }
+.cw-legend { display: flex; align-items: center; flex-wrap: wrap; gap: var(--panel-related-gap); }
+.cw-key { display: inline-block; width: 1.6em; vertical-align: middle; border-top: 2px solid var(--color-accent-suo); }
+.cw-ref-key { border-top: 2px dashed var(--color-neutral); }
+.cw-line-2d { stroke: var(--color-teal); stroke-dasharray: 7 4; }
+.cw-line-3d { stroke: var(--color-text); stroke-dasharray: 2 3; }
+.cw-key-2d { border-top: 2px dashed var(--color-teal); }
+.cw-key-3d { border-top: 2px dotted var(--color-text); }
+.cw-divergence { color: var(--color-accent-suo); }
+.cw-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Diagram geometry. The enclosing fields, type, controls and breakpoint use learn-panel.css. */
+#cdw02-lindhard {
+  --cw-plot-left: 39px;
+  --cw-plot-right: 13px;
+  --cw-close-gap: calc(var(--panel-related-gap) / 2);
+}
+#cdw02-lindhard .cc-panel-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--panel-related-gap);
+  padding-block-end: var(--panel-related-gap);
+}
+#cdw02-lindhard > .learn-panel-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+#cdw02-lindhard :is(.cw-pair, .cw-total) { row-gap: var(--cw-close-gap); }
+#cdw02-lindhard .cw-pair { padding-inline-end: var(--panel-related-gap); }
+#cdw02-lindhard .cw-temperature-control {
+  display: flex;
+  align-items: center;
+  gap: var(--panel-related-gap);
+}
+@container (max-width: 280px) {
+  #cdw02-lindhard .cw-temperature-control {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
+#cdw02-lindhard .cw-total {
+  border-inline-start: 1px solid var(--panel-field-border);
+  padding-inline-start: var(--panel-related-gap);
+  container: cw-response / inline-size;
+}
+#cdw02-lindhard .cw-temperature-options {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(3em, 1fr));
+  gap: 0;
+  isolation: isolate;
+}
+#cdw02-lindhard .cw-temperature-options button {
+  position: relative;
+  border-radius: 0;
+  font-weight: 500;
+}
+#cdw02-lindhard .cw-temperature-options button + button { margin-inline-start: -1px; }
+#cdw02-lindhard .cw-temperature-options button:first-child { border-radius: 7px 0 0 7px; }
+#cdw02-lindhard .cw-temperature-options button:last-child { border-radius: 0 7px 7px 0; }
+#cdw02-lindhard .cw-temperature-options button:hover { z-index: 1; }
+#cdw02-lindhard .cw-temperature-options button[aria-pressed="true"] {
+  z-index: 2;
+  color: color-mix(in srgb, var(--color-terracotta) 65%, var(--color-text));
+  background: color-mix(in srgb, var(--color-terracotta) 10%, var(--color-bg));
+  border-color: var(--color-terracotta);
+  font-weight: 700;
+}
+#cdw02-lindhard .cw-temperature-options button:focus-visible { z-index: 3; }
+#cdw02-lindhard .cw-q-control {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--panel-related-gap);
+  row-gap: var(--cw-close-gap);
+}
+#cdw02-lindhard .cw-q-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cw-close-gap);
+}
+@container cw-response (max-width: 280px) {
+  #cdw02-lindhard .cw-q-control { grid-template-columns: minmax(0, 1fr); }
+}
+.cw-pair-plots { position: relative; }
+.cw-plot-name {
+  padding-inline: var(--cw-plot-left) var(--cw-plot-right);
+  padding-block-end: var(--cw-close-gap);
+}
+/* Use the SVGs' top insets (drawPair: 12px, drawResponse: 22px) as title space. */
+#cw-band-name { margin-block-end: -12px; }
+#cw-response-name {
+  margin-block-end: -22px;
+  width: max-content;
+  padding-inline: 0;
+  margin-inline-start: var(--cw-plot-left);
+  /* Keep the right edge of the text one em clear of the centered infinity marker.
+     cqi measures the response column; 100% in translate measures the title itself. */
+  translate: min(0px, calc(50cqi - (var(--cw-plot-left) + var(--cw-plot-right)) / 2 - 100% - 1em)) 0;
+}
+.cw-bridge { position: relative; padding-block-start: calc(2 * var(--panel-related-gap)); }
+.cw-bridge::before, .cw-bridge::after { content: ''; position: absolute; inset-block: 0; left: var(--cw-guide-a); border-inline-start: 1px dashed var(--panel-button-border); }
+.cw-bridge::after { left: var(--cw-guide-b); }
+.cw-bridge > span { position: relative; z-index: 1; background-color: var(--color-bg); }
+.cw-state-guide { fill: none; stroke: var(--color-neutral); stroke-width: 1; stroke-dasharray: 3 3; }
+.cw-energy-trace { stroke: var(--color-neutral); }
+.cw-occupation-trace { stroke: var(--color-teal); }
+.cw-response-trace, .cw-q-arrow, .cw-q-guide { stroke: var(--color-terracotta); fill: none; }
+.cw-q-guide { stroke-dasharray: 3 3; }
+.cw-state-point {
+  fill: color-mix(in srgb, var(--color-text) var(--cw-occupation), var(--color-bg));
+  stroke: var(--color-text);
+  stroke-width: 1;
+}
+#cdw02-lindhard .cw-reference { stroke: var(--panel-button-border); stroke-width: 1; }
+#cdw02-lindhard .cw-selected { stroke: var(--color-bg); }
+.cw-chart :is(.cw-arrow-label,.cw-divergence) { color: var(--color-terracotta); }
+.cw-q-track { margin-inline: var(--panel-related-gap); }
+.cw-q-scale { padding-bottom: 22px; }
+.cw-q-marks span:nth-child(1) { left: 0; }
+.cw-q-marks span:nth-child(2) { left: 50%; }
+.cw-q-marks span:nth-child(3) { left: 100%; }

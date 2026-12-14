@@ -2813,9 +2813,53 @@
       ],
       "isVariantOf": "",
       "lastmod": "2026-12-07"
+    },
+    {
+      "slug": "charge-density-waves",
+      "category": "materials-phenomena-devices-v2",
+      "layoutType": "theme",
+      "color": "material",
+      "published": true,
+      "title_ja": "電荷密度波と並進対称性",
+      "nav_ja": "電荷密度波と並進対称性",
+      "level_ja": "入門",
+      "summary_ja": "電子数密度の変調を振幅・位相・波数で読み、基準格子との共通周期からCDWの並進対称性と整合性を考える。",
+      "theme": [
+        "charge-density-wave"
+      ],
+      "tags": [
+        "#電荷密度波"
+      ],
+      "lastmod": "2026-12-15",
+      "title_en": "Charge Density Waves and Translational Symmetry",
+      "nav_en": "Charge Density Waves and Translational Symmetry",
+      "summary_en": "Read a density modulation through its amplitude, phase, and wavevector, and use its common period with the lattice to understand translational symmetry and commensurability.",
+      "level_en": "Introductory"
+    },
+    {
+      "slug": "cdw-wavevector",
+      "category": "materials-phenomena-devices-v2",
+      "layoutType": "theme",
+      "color": "material",
+      "published": true,
+      "title_ja": "電子系の密度応答とリンドハード関数",
+      "nav_ja": "電子系の密度応答とリンドハード関数",
+      "level_ja": "発展",
+      "summary_ja": "弱い周期電位に対する密度応答を一次元で導き、電子が動ける次元によってリンドハード関数がどう変わるかを比べる。",
+      "theme": [
+        "charge-density-wave"
+      ],
+      "tags": [
+        "#電荷密度波"
+      ],
+      "lastmod": "2026-12-15",
+      "title_en": "Electron Density Response and the Lindhard Function",
+      "nav_en": "Electron Density Response and the Lindhard Function",
+      "summary_en": "Derive the response to a weak periodic potential in one dimension, then compare how the static Lindhard function changes in two and three dimensions.",
+      "level_en": "Advanced"
     }
   ],
-  "index_lastmod": "2026-09-15",
+  "index_lastmod": "2026-12-15",
   "category_architectures": [
     {
       "id": "matter-mechanisms-v2",
@@ -2864,6 +2908,15 @@
               ]
             }
           ]
+        },
+        {
+          "id": "charge-density-waves",
+          "name_en": "Charge Density Waves",
+          "name_ja": "電荷密度波",
+          "pages": [
+            "charge-density-waves",
+            "cdw-wavevector"
+          ]
         }
       ]
     }
@@ -2908,12 +2961,29 @@
       ],
       "helpful": [],
       "related": []
+    },
+    "charge-density-waves": {
+      "prerequisite": [],
+      "helpful": [],
+      "related": [],
+      "next": {
+        "page": "cdw-wavevector"
+      }
+    },
+    "cdw-wavevector": {
+      "prerequisite": [],
+      "helpful": [
+        "charge-density-waves"
+      ],
+      "related": []
     }
   },
   "learning_order": [
     "classical-raman-scattering",
     "quantum-vibrational-raman",
     "crystal-raman-momentum-higher-order",
-    "graphene-sp2-geometry"
+    "graphene-sp2-geometry",
+    "charge-density-waves",
+    "cdw-wavevector"
   ]
 }

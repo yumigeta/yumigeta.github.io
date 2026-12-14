@@ -1,0 +1,117 @@
+.cdw-symmetry .learn-panel-plot {
+  display: block;
+  width: 100%;
+}
+
+.cdw-symmetry {
+  --cdw-band-blue: hsl(210 65% 40%);
+  --cdw-band-pale: white;
+  --cdw-band-strength: 100%;
+}
+.cdw-density-band { pointer-events: none; }
+.cdw-density-band stop { stop-color: var(--cdw-band-blue); }
+.cdw-band-ink { fill-opacity: var(--cdw-band-strength); }
+.cdw-band-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2em 1em;
+}
+.cdw-band-item { display: inline-flex; align-items: center; gap: .35em; }
+.cdw-band-low { --cdw-band-level: 0; }
+.cdw-band-high { --cdw-band-level: 1; }
+.cdw-band-item::before {
+  content: "";
+  width: 1.4em;
+  height: .65em;
+  border: 1px solid var(--color-neutral);
+  background: color-mix(in srgb, var(--cdw-band-blue) calc(var(--cdw-band-level, .5) * var(--cdw-band-strength)), var(--cdw-band-pale));
+}
+
+.cdw-symmetry .cdw-density-excess { fill: var(--color-accent-suo); fill-opacity: .22; }
+.cdw-symmetry .cdw-density-deficit { fill: var(--color-teal); fill-opacity: .22; }
+.cdw-symmetry :is(.cdw-atom-outline, .cdw-atom-ghost-outline, .cdw-bond-outline) {
+  fill: none;
+  stroke: white;
+  pointer-events: none;
+}
+.cdw-symmetry .cdw-atom-outline { stroke-width: 4.6; }
+.cdw-symmetry .cdw-atom-ghost-outline {
+  stroke-width: 3.8;
+  stroke-dasharray: 3 2;
+}
+.cdw-symmetry .cdw-density-bond { stroke: var(--color-neutral); }
+.cdw-symmetry .cdw-atom-ghost {
+  fill: none;
+  stroke: var(--color-neutral);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 2;
+}
+.cdw-symmetry .cdw-high { color: var(--color-accent-suo); }
+.cdw-symmetry .cdw-low { color: var(--color-teal); }
+.cdw-symmetry .cdw-density-point,
+.cdw-symmetry .cdw-density-extrema text { fill: currentColor; }
+.cdw-symmetry .cdw-density-delta {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.cdw-symmetry .cdw-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cdw-symmetry .cdw-wave, .cdw-symmetry .cdw-reference {
+  fill: none;
+  stroke-width: 2.4;
+  stroke: var(--color-accent-suo);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cdw-symmetry .cdw-reference, .cdw-symmetry .cdw-mean-key {
+  stroke: var(--color-teal);
+  stroke-width: 1.8;
+  stroke-dasharray: 6 5;
+}
+.cdw-symmetry .cdw-atom {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+  stroke-width: 1.6;
+}
+.cdw-symmetry .cdw-chain-before { color: var(--color-teal); }
+.cdw-symmetry .cdw-chain-after { color: var(--color-accent-suo); }
+.cdw-symmetry :is(.cdw-chain-before,.cdw-chain-after) .cdw-atom { fill: currentColor; stroke: currentColor; }
+.cdw-symmetry .cdw-guide,
+.cdw-symmetry .cdw-period-guide,
+.cdw-symmetry .cdw-center-guide {
+  fill: none;
+  stroke: var(--color-neutral);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+}
+.cdw-symmetry .cdw-center-guide { stroke: currentColor; opacity: .55; }
+.cdw-symmetry .cdw-measure {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cdw-symmetry .cdw-period-window { fill: var(--color-teal); opacity: .09; }
+.cdw-symmetry .learn-panel-plot text {
+  paint-order: stroke fill;
+  stroke: var(--color-bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.cdw-symmetry .cdw-zero { stroke: var(--color-neutral); stroke-dasharray: 2 3; }
+.cdw-symmetry .cdw-mark { fill: var(--color-accent-suo); stroke: var(--color-bg); stroke-width: 1.3; }
+.cdw-symmetry .cdw-mark-ref { fill: var(--color-bg); stroke: var(--color-teal); stroke-width: 1.8; }
+.cdw-symmetry .cdw-bracket { stroke: var(--color-neutral); fill: none; }
+.cdw-symmetry :is(.cdw-span-ref, .cdw-span-changed) .cdw-bracket { stroke-width: 1.6; }
+.cdw-symmetry .cdw-span-ref .cdw-bracket { stroke: var(--color-teal); stroke-dasharray: 4 2; }
+.cdw-symmetry .cdw-span-changed .cdw-bracket { stroke: var(--color-accent-suo); }

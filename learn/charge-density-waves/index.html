@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Charge Density Waves and Translational Symmetry</title>
+  <meta name="description" content="In a crystal, the electron distribution also reflects the periodic arrangement of the atoms. When certain crystals are cooled, a periodic pattern of electron-rich and electron-poor regions appears among sites that previously had the same environment. This periodic variation, which develops spontaneously on top of the original electron distribution, is called a charge density wave (CDW).">
+  <link rel="canonical" href="https://yumigeta.com/learn/charge-density-waves/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Charge Density Waves and Translational Symmetry">
+  <meta property="og:description" content="In a crystal, the electron distribution also reflects the periodic arrangement of the atoms. When certain crystals are cooled, a periodic pattern of electron-rich and electron-poor regions appears among sites that previously had the same environment. This periodic variation, which develops spontaneously on top of the original electron distribution, is called a charge density wave (CDW).">
+  <meta property="og:url" content="https://yumigeta.com/learn/charge-density-waves/">
+  <meta property="og:site_name" content="Kentaro Yumigeta">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Charge Density Waves and Translational Symmetry">
+  <meta name="twitter:description" content="In a crystal, the electron distribution also reflects the periodic arrangement of the atoms. When certain crystals are cooled, a periodic pattern of electron-rich and electron-poor regions appears among sites that previously had the same environment. This periodic variation, which develops spontaneously on top of the original electron distribution, is called a charge density wave (CDW).">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Charge Density Waves and Translational Symmetry",
+  "description": "In a crystal, the electron distribution also reflects the periodic arrangement of the atoms. When certain crystals are cooled, a periodic pattern of electron-rich and electron-poor regions appears among sites that previously had the same environment. This periodic variation, which develops spontaneously on top of the original electron distribution, is called a charge density wave (CDW).",
+  "url": "https://yumigeta.com/learn/charge-density-waves/",
+  "author": {
+    "@type": "Person",
+    "name": "Kentaro Yumigeta",
+    "url": "https://yumigeta.com"
+  },
+  "educationalLevel": "Undergraduate",
+  "learningResourceType": "Learning resource",
+  "teaches": [
+    "Charge density waves",
+    "Translational symmetry",
+    "Commensurability and incommensurability"
+  ],
+  "inLanguage": "en",
+  "isAccessibleForFree": true
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/cdw/css/style.css">
+  <link rel="stylesheet" href="/assets/cdw/css/raman.css">
+  <link rel="stylesheet" href="/assets/css/cdw-drafts.css">
+  <link rel="stylesheet" href="/assets/css/article-shell.css">
+  <link rel="stylesheet" href="/assets/cdw/css/curriculum-route-bridge.css">
+  <link rel="stylesheet" href="/assets/cdw/css/learn-panel.css">
+  <link rel="stylesheet" href="/assets/css/cdw-symmetry-panels.css">
+  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/eq-hover.css">
+</head>
+<body class="new-curriculum-bridge learn-article-standard" data-learn-slug="charge-density-waves">
+  <script src="/assets/js/lang-toggle.js"></script>
+  <header class="site-nav">
+    <div class="nav">
+      <a class="brand" href="/" aria-label="Home / ホーム"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a>
+      <nav class="links">
+        <a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a>
+        <a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a>
+        <a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a>
+        <a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a>
+        <a href="/#cv"><span class="i18n-en">CV</span><span class="i18n-ja">経歴</span></a>
+      </nav>
+      <a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a>
+    </div>
+  </header>
+
+  <div class="phead">
+    <div class="container">
+      <div class="phead-top">
+        <div class="crumb">
+          <a href="/"><span class="i18n-en">Home</span><span class="i18n-ja">ホーム</span></a><span class="sep">/</span>
+          <a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span>
+          <span class="i18n-en">Charge Density Waves and Translational Symmetry</span><span class="i18n-ja">電荷密度波と並進対称性</span>
+        </div>
+      </div>
+      <div class="ptop"><h1><span class="i18n-en">Charge Density Waves and Translational Symmetry</span><span class="i18n-ja">電荷密度波と並進対称性</span></h1></div>
+      <p class="pintro"><span class="i18n-en">In a crystal, the electron distribution also reflects the periodic arrangement of the atoms. When certain crystals are cooled, a periodic pattern of electron-rich and electron-poor regions appears among sites that previously had the same environment. This periodic variation, which develops spontaneously on top of the original electron distribution, is called a charge density wave (CDW).</span><span class="i18n-ja">結晶の中では、電子の分布にも原子配列の周期が現れる。ある種の結晶を冷やすと、それまで同じ環境にあった場所どうしでも、電子が増えるところと減るところが周期的に現れる。このように、もとの電子分布に自発的に加わる周期的な濃淡を、電荷密度波（CDW）と呼ぶ。</span></p>
+      <p class="pintro"><span class="i18n-en">Consider, for example, a chain in which the CDW pattern repeats every two original atomic spacings. How far must we translate the chain for both the atomic arrangement and the CDW pattern to coincide with their original configurations? If the CDW wavelength changes, is there still a distance at which both coincide?</span><span class="i18n-ja">たとえば、もとの原子間隔の二倍ごとにCDWの濃淡が繰り返す鎖を考える。原子の並びとCDWの濃淡がともに元の配置に重なるには、どれだけ平行移動すればよいだろうか。CDWの波長が変わっても、両方が重なる距離はあるのだろうか。</span></p>
+    </div>
+  </div>
+
+  <section class="demo" id="density-modulation">
+    <div class="demo-head">
+      <div class="demo-head-rule"><span class="demo-num">§01</span><span class="demo-rule" aria-hidden="true"></span></div>
+      <h2><span class="i18n-en">Distinguishing the Lattice Period from the CDW Period</span><span class="i18n-ja">格子の周期とCDWの周期を分けて考える</span></h2>
+    </div>
+    <div class="demo-stage"><div class="derivation">
+      <p><span class="i18n-en">To see how the two periods fit together, we first focus on repetition in one direction, using a chain of identical atoms as our model. We take the chain to be infinitely long to exclude end effects. Let $a$ be the atomic spacing before modulation and $x$ the position along the chain. We call this equally spaced array of atoms the reference lattice.</span><span class="i18n-ja">二つの周期が重なり合う様子を見るため、まず一方向の繰り返しに注目し、同じ種類の原子が一列に並ぶ鎖を模型として使う。端の影響を除くため、鎖は無限に長いものとする。変調前の原子間隔を $a$、鎖に沿った位置を $x$ とし、この等間隔の原子列を基準格子と呼ぶ。</span></p>
+      <p><span class="i18n-en">Translating the entire reference lattice by $a$ brings it back onto its original atomic arrangement. This property of a state remaining unchanged under a translation by a certain distance is called translational symmetry.</span><span class="i18n-ja">基準格子は、全体を $a$ だけ平行移動すると元の原子配置に重なる。このように、ある距離だけ平行移動しても状態が変わらない性質を並進対称性という。</span></p>
+      <p><span class="i18n-en">Before modulation, we assume that the electron distribution follows the underlying atomic arrangement and also repeats after a shift by $a$. The number of electrons per unit length along the chain is the electron number density. Writing the density before modulation as $n_{\mathrm{lat}}(x)$, we find that, at any position $x$,</span><span class="i18n-ja">変調前の電子の分布も、原子配列という下地に沿って、$a$ だけずらすと同じ分布に戻るとする。この分布を、鎖に沿った単位長さあたりの電子数で表したものが電子数密度である。変調前の電子数密度を $n_{\mathrm{lat}}(x)$ と書くと、任意の位置 $x$ で</span></p>
+      <div class="eq-block">$$n_{\mathrm{lat}}(x+a)=n_{\mathrm{lat}}(x)$$</div>
+      <p><span class="i18n-en">this relation holds.</span><span class="i18n-ja">が成り立つ。</span></p>
+      <p><span class="i18n-en">When a CDW forms, let $\delta n(x)$ denote the change in electron number density relative to the density at the same position before modulation. Where $\delta n(x)$ is positive, there are more electrons than before; where it is negative, there are fewer. The density after modulation, $n(x)$, is the original distribution plus this change:</span><span class="i18n-ja">CDWが生じた鎖で、変調前の同じ位置と比べて電子数密度がどれだけ増減したかを $\delta n(x)$ と書く。$\delta n(x)$ が正の場所では変調前より電子が多く、負の場所では少ない。変調後の電子数密度 $n(x)$ は、もとの分布にこの増減を加えたものなので、</span></p>
+      <div class="eq-block" id="eq-u1">$$n(x)=n_{\mathrm{lat}}(x)+\delta n(x)$$</div>
+      <p><span class="i18n-en">Here, $n_{\mathrm{lat}}(x)$ is the distribution with the original lattice period, and $\delta n(x)$ is the <strong>density modulation due to the CDW</strong>.</span><span class="i18n-ja">となる。右辺のうち、$n_{\mathrm{lat}}(x)$ はもとの格子周期をもつ分布で、$\delta n(x)$ が<strong>CDWによる密度変調</strong>である。</span></p>
+      <p><span class="i18n-en">In the metallic chain before modulation, the conduction electrons extend throughout the chain. A band formed from one orbital per atom can hold up to twice as many electrons as there are atoms, counting the two spin states. At half filling, half of these states are occupied, giving an average of one conduction electron per lattice spacing $a$. If $N_0$ is the number of conduction electrons in a length $L$, the mean electron number density is $N_0/L=1/a$.</span><span class="i18n-ja">変調前の金属鎖では、伝導電子は鎖全体に広がっている。原子1個につき一つの軌道からなるバンドには、スピンの二通りを数えると原子数の2倍まで電子が入る。半充填ではその半分が埋まるので、格子間隔 $a$ あたりに平均して伝導電子1個分がある。長さ $L$ に含まれる伝導電子数を $N_0$ とすると、平均電子数密度は $N_0/L=1/a$ である。</span></p>
+      <p><span class="i18n-en">Even when the electrons extend throughout the chain, their number density can have fine variations that follow the atomic arrangement. These variations repeat every $a$. Here, we smooth out the variations in the density before modulation, $n_{\mathrm{lat}}(x)$, and use its mean value $N_0/L$ as a uniform background. We can then treat the density after modulation as this uniform background $N_0/L$ plus the density modulation $\delta n(x)$.</span><span class="i18n-ja">鎖全体に広がっていても、電子数密度には原子の並びに沿った細かな凹凸がありうる。その形は $a$ ごとに繰り返す。ここでは、変調前の密度 $n_{\mathrm{lat}}(x)$ の凹凸をならし、平均値 $N_0/L$ を一様な背景として使う。すると変調後の電子数密度は、一様な背景 $N_0/L$ に密度変調 $\delta n(x)$ を加えたものとして扱える。</span></p>
+      <p><span class="i18n-en">As an example of the lattice distortion accompanying a CDW, consider a half-filled chain. In this example, the bonds between the initially equally spaced atoms become alternately short and long. This distortion, in which atoms form pairs joined by short bonds, is called <strong>dimerization</strong>.</span><span class="i18n-ja">CDWに伴う格子変形の一例を、半充填の鎖で考える。この例では、等間隔だった原子の間に短い結合と長い結合が交互に現れる。原子が短い結合で二つずつ組をつくるこの格子変形を、<strong>二量化</strong>と呼ぶ。</span></p>
+      <figure class="learn-panel cdw-symmetry" id="cdw01-density" data-cdw-panel="cdw01-density" aria-labelledby="cdw-density-title">
+        <figcaption class="cc-panel-head"><span class="cc-panel-title" id="cdw-density-title"><span class="i18n-en">CDW in a Half-Filled Chain</span><span class="i18n-ja">半充填鎖のCDW</span></span></figcaption>
+        <div class="learn-panel-stack">
+          <div class="learn-panel-buttons learn-panel-button-row" role="group" aria-label="Chain configuration / 鎖の状態">
+            <button type="button" data-choice="none" aria-pressed="false" aria-controls="cdw-density-plot cdw-density-result"><span class="i18n-en">Uniform chain</span><span class="i18n-ja">等間隔の鎖</span></button>
+            <button type="button" data-choice="on" aria-pressed="true" aria-controls="cdw-density-plot cdw-density-result"><span class="i18n-en">Dimerized chain</span><span class="i18n-ja">二量化した鎖</span></button>
+          </div>
+          <div class="learn-panel-field learn-panel-stack">
+            <svg class="learn-panel-plot learn-panel-unframed" id="cdw-density-plot" role="img" aria-label="Electron number density and atomic chain. The horizontal dashed line is the mean density N₀/L = 1/a. The height difference between the solid n(x) curve and the dashed line is the CDW density modulation δn(x). Dashed circles mark the atoms before displacement; arrows show their displacement. / 電子数密度と原子鎖。水平破線は平均電子数密度 N₀/L = 1/a。実線 n(x) と破線の高さの差がCDWによる密度変調 δn(x)。破線の円は変位前の原子位置、矢印は原子の変位を示す。" aria-describedby="cdw-density-key cdw-density-result"></svg>
+            <div class="learn-panel-legend-label cdw-band-key" id="cdw-density-key">
+              <span><span class="i18n-en">Electron density</span><span class="i18n-ja">電子の多さ</span></span>
+              <span class="cdw-band-item cdw-band-low"><span class="i18n-en">Low</span><span class="i18n-ja">少ない</span></span>
+              <span class="cdw-band-item"><span class="i18n-en">Mean</span><span class="i18n-ja">平均</span></span>
+              <span class="cdw-band-item cdw-band-high"><span class="i18n-en">High</span><span class="i18n-ja">多い</span></span>
+            </div>
+            <span class="cdw-sr" id="cdw-density-result" role="status"></span>
+          </div>
+        </div>
+      </figure>
+      <p><span class="i18n-en">In the dimerized chain considered here, the electron density increases at the centers of short bonds and decreases at the centers of long bonds. The CDW in this example repeats every $2a$. To describe this pattern, we approximate the density modulation by a single cosine wave. We call the distance over which the CDW pattern repeats once its wavelength, $\lambda_0 &gt; 0$. The cosine's argument advances by $2\pi$ in one period, so its advance per unit length is $2\pi/\lambda_0$. We call this quantity the wave number $Q$ and define it by</span><span class="i18n-ja">ここで考える二量化した鎖では、短い結合の中央で電子が増え、長い結合の中央で減る。この例のCDWは $2a$ ごとに繰り返す。こうした濃淡を表すため、密度変調を一つの余弦波で近似する。CDWの濃淡が一回繰り返す距離を波長 $\lambda_0 &gt; 0$ と呼ぶ。余弦の角度は一周期で $2\pi$ 進むので、単位長さあたりの角度の進みは $2\pi/\lambda_0$ になる。この量を波数 $Q$ と呼び、</span></p>
+      <div class="eq-block">$$Q=\frac{2\pi}{\lambda_0}$$</div>
+      <p><span class="i18n-en">this relation.</span><span class="i18n-ja">と定める。</span></p>
+      <p><span class="i18n-en">Let the amplitude $A &gt; 0$ be the largest magnitude of the density increase or decrease, and let the phase $\phi$ specify the position of the modulation relative to the origin. A density modulation described by a single cosine wave is then</span><span class="i18n-ja">密度変調の増減の最大の大きさを振幅 $A &gt; 0$、原点に対する変調の位置を決める量を位相 $\phi$ とすると、単一の余弦波による密度変調は</span></p>
+      <div class="eq-block" id="eq1">$$\delta n(x)=A\cos(Qx+\phi) \tag{1}$$</div>
+      <p><span class="i18n-en">In this description, the CDW is a stationary pattern of electron-rich and electron-poor regions within the crystal. Shifting a cosine wave by half a period reverses its sign while keeping its magnitude, so the electron excess and deficit balance over one period.</span><span class="i18n-ja">と書ける。ここでのCDWは、結晶内に静止した電子の濃淡である。余弦波は半周期ずらすと大きさが同じで符号が逆になるため、一周期の中で電子の増加分と減少分がつり合う。</span></p>
+      <p><span class="i18n-en">We describe the redistribution of electrons in a CDW as a fractional change relative to the mean before modulation. The electronic charge density per unit length is $\rho(x)=-en(x)$, and its mean before modulation is $\rho_0=-e(N_0/L)$, where $e &gt; 0$ is the elementary charge. Dividing either the electron number density or the charge density by its own mean before modulation gives the same relative pattern. Using the uniform-background approximation $n(x)=N_0/L+\delta n(x)$ and <button type="button" class="eqref" data-eq="1">Eq. (1)</button>, we obtain</span><span class="i18n-ja">CDWで電子がどれだけ偏るかを、変調前の平均値に対する増減の割合で表す。電子が担う単位長さあたりの電荷密度は $\rho(x)=-en(x)$、変調前の平均値は $\rho_0=-e(N_0/L)$ である（$e &gt; 0$ は電気素量）。電子数密度も電荷密度も、それぞれを変調前の平均値で割ると同じ濃淡の割合が得られる。一様な背景の近似 $n(x)=N_0/L+\delta n(x)$ と<button type="button" class="eqref" data-eq="1">式(1)</button>を用いると、</span></p>
+      <div class="eq-block" id="eq2">$$\begin{aligned} \frac{\rho(x)}{\rho_0} &amp;= \frac{n(x)}{N_0/L} \\ &amp;= 1+\frac{\delta n(x)}{N_0/L} \\ &amp;= 1+\frac{A}{N_0/L}\cos(Qx+\phi) \end{aligned} \tag{2}$$</div>
+      <p><span class="i18n-en">The departure of this ratio from $1$ is the fractional increase or decrease relative to the mean. The coefficient $A/(N_0/L)$ gives the fraction by which the electron number density exceeds the mean at a peak or falls below it at a trough.</span><span class="i18n-ja">となる。比の $1$ からのずれが、平均値に対する増減の割合である。係数 $A/(N_0/L)$ は、電子数密度が山で平均より何割増え、谷で何割減るかを表す。</span></p>
+      <p><span class="i18n-en">For density modulations with the same wave number $Q$ and phase $\phi$, a larger amplitude $A$ produces larger increases and decreases in electron number density. The peaks become higher and the troughs deeper, while their positions remain unchanged.</span><span class="i18n-ja">同じ波数 $Q$ と位相 $\phi$ の密度変調を比べると、振幅 $A$ が大きいほど電子数密度の増減が大きくなる。密度変調の山と谷の位置は変わらず、山は高く、谷は深くなる。</span></p>
+      <p><span class="i18n-en">Increasing the wave number $Q$ shortens the distance between peaks, $\lambda_0 = 2\pi/Q$. Electron-rich and electron-poor regions then alternate more frequently over the same length.</span><span class="i18n-ja">波数 $Q$ を大きくすると、山どうしの間隔 $\lambda_0 = 2\pi/Q$ は短くなる。同じ長さの中で、電子が増える場所と減る場所がより細かく繰り返す。</span></p>
+      <p><span class="i18n-en">If we hold the amplitude $A$ and wave number $Q$ fixed and increase the phase $\phi$ by $\delta\phi$, the entire density pattern translates. Following the same peak requires $Q\delta x + \delta\phi = 0$, so the peak moves by $\delta x = -\delta\phi/Q$. The peak spacing and the size of the density variations remain unchanged, while the pattern shifts relative to the atomic chain.</span><span class="i18n-ja">振幅 $A$ と波数 $Q$ を固定して位相 $\phi$ を $\delta\phi$ だけ増やすと、密度模様全体が平行移動する。同じ山の位置を追う条件は $Q\delta x + \delta\phi = 0$ なので、山は $\delta x = -\delta\phi/Q$ だけ移る。山どうしの間隔と濃淡の大きさは変わらず、原子列に対する模様の位置が変わる。</span></p>
+      <p><span class="i18n-en">As another example, consider a CDW with wavelength $\lambda_0=4a$. Its wave number is $Q=\pi/(2a)$. Choose the midpoint between two neighboring reference atoms as the origin. If a peak of the density modulation lies there, then $\phi=0$. Substitution into Eq. (1) gives $\delta n(0)=A$ at the origin and $\delta n(2a)=-A$ at $x=2a$, two lattice spacings away.</span><span class="i18n-ja">別の例として、CDWの波長が $\lambda_0=4a$ の場合を考える。波数は $Q=\pi/(2a)$ である。隣り合う基準原子の中点を原点にとり、そこに密度変調の山があるときは $\phi=0$ となる。式(1)に代入すると、原点では $\delta n(0)=A$ であり、格子間隔二つ分離れた $x=2a$ で $\delta n(2a)=-A$ になる。</span></p>
+      <figure class="learn-panel cdw-symmetry" id="cdw01-amplitude-phase" data-cdw-panel="cdw01-amplitude-phase" aria-labelledby="cdw-wave-title">
+        <figcaption class="cc-panel-head"><span class="cc-panel-title" id="cdw-wave-title"><span class="i18n-en">CDW Amplitude, Wave Number, and Phase</span><span class="i18n-ja">CDWの振幅・波数・位相</span></span></figcaption>
+        <div class="learn-panel-stack">
+          <div class="learn-panel-buttons learn-panel-button-row" role="group" aria-label="Quantity changed from the reference / 基準から変える量">
+            <button type="button" data-choice="amplitude" aria-pressed="false" aria-controls="cdw-wave-plot cdw-wave-result"><span class="i18n-en">Amplitude ×2</span><span class="i18n-ja">振幅 ×2</span></button>
+            <button type="button" data-choice="wavevector" aria-pressed="false" aria-controls="cdw-wave-plot cdw-wave-result"><span class="i18n-en">Wave number ×2</span><span class="i18n-ja">波数 ×2</span></button>
+            <button type="button" data-choice="phase" aria-pressed="true" aria-controls="cdw-wave-plot cdw-wave-result"><span class="i18n-en">Phase $+\pi/2$</span><span class="i18n-ja">位相 $+\pi/2$</span></button>
+          </div>
+          <div class="learn-panel-field learn-panel-stack">
+            <svg class="learn-panel-plot learn-panel-unframed" id="cdw-wave-plot" role="img" aria-label="The dashed curve and upper row show the reference modulation of wavelength 4a. The solid curve and lower row show the density wave and atoms for the selected amplitude, phase, or wave number. Atomic displacements are schematic examples for comparison; shorter bonds are thicker. Dashed circles mark reference atomic positions, and filled circles show displaced atoms. / 破線と上段は波長4aの基準の変調。実線と下段は選択した振幅・位相・波数での密度波と原子列。原子変位は比較用の模式例で、短い結合ほど太い。破線の円は原子の基準位置、塗りつぶした円は変位後の原子を示す。" aria-describedby="cdw-wave-key cdw-wave-result"></svg>
+            <div class="learn-panel-legend-label cdw-band-key" id="cdw-wave-key">
+              <span><span class="i18n-en">Electron density</span><span class="i18n-ja">電子の多さ</span></span>
+              <span class="cdw-band-item cdw-band-low"><span class="i18n-en">Low</span><span class="i18n-ja">少ない</span></span>
+              <span class="cdw-band-item"><span class="i18n-en">Mean</span><span class="i18n-ja">平均</span></span>
+              <span class="cdw-band-item cdw-band-high"><span class="i18n-en">High</span><span class="i18n-ja">多い</span></span>
+            </div>
+            <span class="cdw-sr" id="cdw-wave-result" role="status"></span>
+          </div>
+        </div>
+      </figure>
+    </div></div>
+  </section>
+
+  <section class="demo" id="translation-symmetry">
+    <div class="demo-head">
+      <div class="demo-head-rule"><span class="demo-num">§02</span><span class="demo-rule" aria-hidden="true"></span></div>
+      <h2><span class="i18n-en">Translational Symmetry of a Chain with a CDW</span><span class="i18n-ja">CDWがある鎖の並進対称性</span></h2>
+    </div>
+    <div class="demo-stage"><div class="derivation">
+      <p><span class="i18n-en">To find the translational symmetry that remains after a CDW forms in this chain, we seek a translation distance that simultaneously brings the original reference lattice and the CDW density modulation $\delta n(x)$ back onto themselves.</span><span class="i18n-ja">この鎖でCDWが生じた後に残る並進対称性を調べるには、変調前の基準格子と、CDWによる密度変調 $\delta n(x)$ が同時に元に重なる距離を探せばよい。</span></p>
+      <p><span class="i18n-en">Compare the position $x$ with the position $x+s$, a distance $s$ away. From <button type="button" class="eqref" data-eq="1">Eq. (1)</button>, the density modulation becomes</span><span class="i18n-ja">位置 $x$ と、そこから距離 $s$ だけ離れた位置 $x+s$ を比べる。<button type="button" class="eqref" data-eq="1">式(1)</button>より、密度変調は</span></p>
+      <div class="eq-block" id="eq-u2">$$\delta n(x+s) = A\cos(Qx+\phi+Qs)$$</div>
+      <p><span class="i18n-en">At $x+s$, the cosine's argument has advanced by $Qs$ relative to its value at $x$.</span><span class="i18n-ja">となる。位置 $x+s$ では、余弦の角度が位置 $x$ より $Qs$ だけ進む。</span></p>
+      <p><span class="i18n-en">Consider a density modulation with wavelength $\lambda_0 = 2a$. First, translate it by $s = a$, the original atomic spacing. This is one full period of the reference lattice before modulation, so the reference atomic positions coincide with their original positions. For the density modulation of wavelength $2a$, however, it is only half a period, and the cosine's argument advances by $Qa = \pi$. Increasing the argument by $\pi$ reverses the cosine's sign, giving</span><span class="i18n-ja">ここでは、密度変調の波長が $\lambda_0 = 2a$ の場合を考えよう。まず、もとの原子間隔と同じ $s = a$ だけ平行移動してみる。変調前の基準格子にとっては一周期分の移動なので、基準格子の原子位置は元に重なる。しかし、波長 $2a$ の密度変調にとっては半周期分の移動にしかならず、余弦の角度は $Qa = \pi$ だけ進む。角度が $\pi$ 増えると余弦の符号は反転するため、</span></p>
+      <div class="eq-block">$$\delta n(x+a) = -\delta n(x)$$</div>
+      <p><span class="i18n-en">Thus, a translation by $a$ interchanges electron-rich and electron-poor regions. In this dimerized chain, the positions of short and long bonds also interchange. Translational symmetry under a shift by $a$ is therefore lost.</span><span class="i18n-ja">となる。$a$ だけ平行移動すると、電子が増える場所と減る場所が入れ替わる。この二量化鎖では、短い結合と長い結合の位置も入れ替わる。したがって、間隔 $a$ の並進対称性は失われる。</span></p>
+      <p><span class="i18n-en">By contrast, doubling the translation distance to $s = 2a$ exactly matches two periods of the reference lattice to one period of the density modulation. The cosine's argument advances by $Q \cdot 2a = 2\pi$, so</span><span class="i18n-ja">これに対し、平行移動の距離を二倍の $s = 2a$ にすると、基準格子の二周期と密度変調の一周期がちょうどそろう。余弦の角度の進みは $Q \cdot 2a = 2\pi$ となるため、</span></p>
+      <div class="eq-block">$$\delta n(x+2a) = \delta n(x)$$</div>
+      <p><span class="i18n-en">Both the dimerized atomic chain and the electron density pattern then coincide with their original configurations.</span><span class="i18n-ja">が成り立ち、二量化した原子列と電子の濃淡がともに元の状態に重なる。</span></p>
+      <p><span class="i18n-en">The shortest translation that brings both back onto themselves is $2a$, and only integer multiples of this translation remain symmetries. The repeat period of the chain has therefore doubled from $a$ to $2a$.</span><span class="i18n-ja">両方が同時に元に重なる最短の平行移動距離は $2a$ であり、保たれる並進はその整数倍に限られる。こうして、この鎖の繰り返し周期は $a$ から $2a$ に倍化する。</span></p>
+    </div></div>
+  </section>
+
+  <section class="demo" id="commensurability">
+    <div class="demo-head">
+      <div class="demo-head-rule"><span class="demo-num">§03</span><span class="demo-rule" aria-hidden="true"></span></div>
+      <h2><span class="i18n-en">When the Lattice and the CDW Have a Common Period</span><span class="i18n-ja">格子とCDWに共通の周期がある条件</span></h2>
+    </div>
+    <div class="demo-stage"><div class="derivation">
+      <p><span class="i18n-en">The same method tells us whether the lattice and a CDW with a wavelength other than $2a$ have a common period. For the reference lattice to coincide with itself, the translation distance $s$ must be an integer multiple of $a$. For the density modulation to return to its original value at every position, the advance in its argument, $Qs$, must be an integer multiple of $2\pi$.</span><span class="i18n-ja">波長が $2a$ 以外のCDWでも、格子とCDWに共通の周期があるかを同じ方法で調べられる。基準格子が元に重なるには、平行移動の距離 $s$ が $a$ の整数倍でなければならない。また、密度変調がすべての位置で元に戻るには、角度の進み $Qs$ が $2\pi$ の整数倍でなければならない。</span></p>
+      <p><span class="i18n-en">For a positive translation distance, these two conditions can be written using positive integers $m$ and $\ell$ as</span><span class="i18n-ja">正の移動距離を考え、正の整数 $m$ と $\ell$ を使うと、この二つの条件は</span></p>
+      <div class="eq-block" id="eq-u3">$$s = ma, \qquad Qs = 2\pi\ell$$</div>
+      <p><span class="i18n-en">Substituting $Q=2\pi/\lambda_0$ and eliminating $s$ gives $ma=\ell\lambda_0$: $m$ lattice periods must span the same distance as $\ell$ periods of the density modulation. In terms of the ratio of lengths,</span><span class="i18n-ja">と書ける。$Q=2\pi/\lambda_0$ を代入して $s$ を消去すると $ma=\ell\lambda_0$ となり、格子の $m$ 周期と密度変調の $\ell$ 周期が同じ距離で一致すればよいことがわかる。この関係を長さの比で表すと、</span></p>
+      <div class="eq-block">$$\frac{\lambda_0}{a} = \frac{m}{\ell}$$</div>
+      <p><span class="i18n-en">this is the required relation.</span><span class="i18n-ja">である。</span></p>
+      <p><span class="i18n-en">When the wavelength divided by the lattice spacing is a ratio of two integers—a rational number—the reference lattice and the density modulation have a finite common period. This relationship is called commensurability, and a CDW that satisfies it is a <strong>commensurate CDW</strong> (C-CDW).</span><span class="i18n-ja">このように、波長と格子間隔の比が二つの整数の比、すなわち有理数で表されるとき、基準格子と密度変調には有限の共通周期がある。この関係を整合といい、それを満たすCDWを<strong>整合CDW</strong>（<span lang="en">commensurate CDW</span>、C-CDW）と呼ぶ。</span></p>
+      <p><span class="i18n-en">When $\lambda_0/a = m/\ell$ is expressed as a fraction in lowest terms, the shortest common period is</span><span class="i18n-ja">$\lambda_0/a = m/\ell$ を既約分数で表したとき、最短の共通周期は</span></p>
+      <div class="eq-block">$$s = ma = \ell\lambda_0$$</div>
+      <p><span class="i18n-en">For example, if $\lambda_0 = 5a/2$, then $m = 5$ and $\ell = 2$. Over five lattice spacings $a$, the density wave completes exactly two periods. The original relationship is first restored at a distance $5a$, making $5a$ the shortest common period.</span><span class="i18n-ja">となる。たとえば、$\lambda_0 = 5a/2$ なら $m = 5$、$\ell = 2$ である。格子間隔 $a$ の5つ分を進むあいだに密度変調の波がちょうど2回繰り返して $5a$ 先で初めて元の関係に戻るため、最短の共通周期は $5a$ になる。</span></p>
+      <p><span class="i18n-en">For $\lambda_0 = \sqrt{5}\,a$, by contrast, the wavelength divided by the lattice spacing is the irrational number $\sqrt{5}$. It cannot be expressed as a ratio of two integers, so the two periods never match, however far we follow the chain. There is no finite positive translation that restores both simultaneously. This relationship is called incommensurability, and a CDW that satisfies it is an <strong>incommensurate CDW</strong> (IC-CDW).</span><span class="i18n-ja">一方、$\lambda_0 = \sqrt{5}\,a$ の場合、波長と格子間隔の比は無理数 $\sqrt{5}$ になる。これは二つの整数の比で表せないため、どれほど遠くまで原子をたどっても二つの周期がそろうことはなく、同時に元へ戻す有限の正の並進距離は存在しない。この関係を非整合といい、それを満たすCDWを<strong>非整合CDW</strong>（<span lang="en">incommensurate CDW</span>、IC-CDW）と呼ぶ。</span></p>
+      <figure class="learn-panel cdw-symmetry" id="cdw01-commensurability" data-cdw-panel="cdw01-commensurability" aria-labelledby="cdw-period-title">
+        <figcaption class="cc-panel-head"><span class="cc-panel-title" id="cdw-period-title"><span class="i18n-en">Common Period of the Lattice and the CDW</span><span class="i18n-ja">格子とCDWの共通周期</span></span></figcaption>
+        <div class="learn-panel-stack">
+          <div class="learn-panel-buttons learn-panel-button-row" role="group" aria-labelledby="cdw-wavelength-label">
+            <span id="cdw-wavelength-label"><span class="i18n-en">Wavelength $\lambda_0$</span><span class="i18n-ja">波長 $\lambda_0$</span></span>
+            <button type="button" data-choice="double" aria-pressed="true" aria-controls="cdw-period-plot cdw-period-result">$2a$</button>
+            <button type="button" data-choice="rational" aria-pressed="false" aria-controls="cdw-period-plot cdw-period-result">$5a/2$</button>
+            <button type="button" data-choice="irrational" aria-pressed="false" aria-controls="cdw-period-plot cdw-period-result">$\sqrt{5}\,a$</button>
+          </div>
+          <div class="learn-panel-controls">
+            <div class="learn-panel-range">
+              <label for="cdw-shift"><span class="i18n-en">Translation to the left $s$</span><span class="i18n-ja">左への並進距離 $s$</span></label>
+              <div class="learn-panel-track">
+                <input type="range" id="cdw-shift" min="1" max="6" step="any" value="1" aria-valuetext="1 lattice spacing / 格子間隔の1倍" aria-controls="cdw-period-plot cdw-period-result">
+                <div class="learn-panel-range-ticks" aria-hidden="true"><span style="left:0%">1</span><span style="left:20%">2</span><span style="left:40%">3</span><span style="left:60%">4</span><span style="left:80%">5</span><span style="left:100%">6</span></div>
+              </div>
+              <output for="cdw-shift" id="cdw-shift-value"><i class="rp-variable">a</i></output>
+            </div>
+          </div>
+          <div class="learn-panel-field learn-panel-stack">
+            <svg class="learn-panel-plot learn-panel-unframed" id="cdw-period-plot" role="img" aria-label="The dashed curve and upper row show the density wave and atoms before translation. The solid curve and lower row show both translated to the left by s. The vertical band extends from the origin to s. Blue shading along the atomic rows represents the density change from the mean divided by the amplitude. Arrows show displacements from the centers of dashed reference circles to the filled atoms. / 破線と上段は並進前の密度波と原子列。実線と下段は両方を左へ距離sだけ並進させた配置。縦の帯は原点からsまで。原子列の青の濃淡は、平均からの増減を振幅で割った値を示す。各列の矢印は破線の円の中心から塗りつぶした原子の中心までの変位を示す。" aria-describedby="cdw-period-key cdw-period-result"></svg>
+            <div class="learn-panel-legend-label cdw-band-key" id="cdw-period-key">
+              <span><span class="i18n-en">Electron density</span><span class="i18n-ja">電子の多さ</span></span>
+              <span class="cdw-band-item cdw-band-low"><span class="i18n-en">Low</span><span class="i18n-ja">少ない</span></span>
+              <span class="cdw-band-item"><span class="i18n-en">Mean</span><span class="i18n-ja">平均</span></span>
+              <span class="cdw-band-item cdw-band-high"><span class="i18n-en">High</span><span class="i18n-ja">多い</span></span>
+            </div>
+            <span class="cdw-sr" id="cdw-period-result" role="status"></span>
+          </div>
+        </div>
+      </figure>
+      <p><span class="i18n-en">In this one-dimensional model, $m=1$ ($\lambda_0=a/\ell$) gives $Qa=2\pi\ell$, so a translation by $a$ restores the waveform at every position. A commensurate CDW with $m &gt; 1$, or an incommensurate CDW, breaks the translational symmetry associated with the original lattice spacing $a$.</span><span class="i18n-ja">この一次元模型では、$m=1$（$\lambda_0=a/\ell$）なら $Qa=2\pi\ell$ となり、$a$ だけ移動してもすべての位置で波形が重なる。$m &gt; 1$ の整合CDWや非整合CDWでは、元の格子間隔 $a$ の並進対称性が破れる。</span></p>
+      <p><span class="i18n-en">Real materials can also have a phase called a <strong>nearly commensurate CDW</strong> (NC-CDW). In the layered material 1T-TaS<sub>2</sub>, for example, regions called domains have arrangements close to commensurate with the lattice, while the phase changes between domains are concentrated mainly near their boundaries.</span><span class="i18n-ja">実材料には<strong>近整合CDW</strong>（<span lang="en">nearly commensurate CDW</span>、NC-CDW）と呼ばれる相もある。たとえば層状物質 1T-TaS<sub>2</sub> では、格子と整合した配列に近い領域（ドメイン）が並び、領域間の位相の変化は主に境界付近に集中する。</span></p>
+      <p><span class="i18n-en">When a CDW forms, electron-rich and electron-poor regions appear among previously equivalent positions. Only translations that restore both the atomic arrangement and the density pattern remain symmetries of the crystal.</span><span class="i18n-ja">CDWが生まれると、もともと等価だった場所のあいだに電子の濃いところと薄いところが現れ、原子の並びと濃淡がともに重なる並進だけが結晶の対称性として残る。</span></p>
+      <p><span class="i18n-en">So far, we have assumed a wavelength $\lambda_0$ and examined the symmetry that remains. What CDW wavelength does a real material select? As a first step toward understanding the mechanism, we next apply a weak periodic potential to the electron system and examine how the density pattern depends on the spacing of the potential variations and the number of dimensions in which the electrons can move.</span><span class="i18n-ja">もっとも、ここまでは波長 $\lambda_0$ をあらかじめ仮定して、残る対称性を調べたにすぎない。では、実際の物質ではどの波長のCDWが選ばれるのだろうか。その仕組みを探る第一歩として、次は電子系に弱い周期的な電位を加え、起伏の間隔や電子が動ける次元によって電子の濃淡がどう変わるかを調べる。</span></p>
+    </div></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="foot">
+      <span class="foot-l">&copy; 2026 Kentaro Yumigeta</span>
+      <img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true">
+    </div>
+  </footer>
+  <script src="/assets/js/article-shell.js"></script>
+  <script defer src="/assets/js/cdw-symmetry-panels.js"></script>
+  <script defer src="/assets/js/eq-number.js"></script>
+  <script defer src="/assets/js/eq-hover.js"></script>
+</body>
+</html>
