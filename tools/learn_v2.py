@@ -57,7 +57,8 @@ def render_next(page, registry, lang):
     next_page = pages.get(next_relation.get('page'))
     order = registry.get('learning_order', [])
     index = order.index(page['slug']) if page['slug'] in order else 0
-    previous = pages.get(order[index - 1]) if index > 0 else None
+    next_only = page['slug'] in ('charge-density-waves', 'cdw-wavevector')
+    previous = pages.get(order[index - 1]) if index > 0 and not next_only else None
     previous_link = '' if not previous else (
         '<a class="learning-exit-previous" href="' + localized('/learn/' + previous['slug'] + '/', lang) + '">← '
         + esc(previous.get('nav_' + lang) or previous['title_' + lang]) + '</a>')
@@ -70,7 +71,7 @@ def render_next(page, registry, lang):
         '<span class="learning-exit-label" id="learning-next-label">' + ('次に読む' if lang == 'ja' else 'Read next') + '</span>'
         '<span class="learning-exit-title">' + esc(next_page['title_' + lang]) + '</span>'
         '<span class="learning-exit-bridge">' + esc(next_relation.get('bridge_' + lang, '')) + '</span>'
-        '<span class="learning-exit-action">' + ('次へ →' if lang == 'ja' else 'Next →') + '</span></a>'
+        + ('' if next_only else '<span class="learning-exit-action">' + ('次へ →' if lang == 'ja' else 'Next →') + '</span>') + '</a>'
         + previous_link + '</nav>')
 
 def generate(source, path, lang, page, registry, routes):

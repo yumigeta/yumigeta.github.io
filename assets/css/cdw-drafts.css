@@ -1,0 +1,40 @@
+.cdw-panel-placeholder {
+  margin: 1.9rem 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--rule);
+  border-radius: 8px;
+  background: var(--color-plate);
+  color: var(--ink);
+  font: 400 var(--panel-label-size)/1.6 var(--gothic);
+  overflow-wrap: anywhere;
+}
+
+.cdw-panel-placeholder figcaption {
+  margin: 0;
+  color: inherit;
+  font-size: var(--panel-title-size);
+  font-weight: 700;
+}
+
+.cdw-panel-placeholder p {
+  margin: .35em 0 0;
+  color: var(--ink-2);
+  font: inherit;
+}
+
+body[data-learn-slug="cdw-wavevector"] .eq-block {
+  overflow-x: auto;
+}
+
+body:is(
+  [data-learn-slug="charge-density-waves"],
+  [data-learn-slug="cdw-wavevector"],
+  [data-learn-slug="electron-phonon-peierls-transition"],
+  [data-learn-slug="peierls-transition"],
+  [data-learn-slug="cdw-peierls-in-materials"],
+  [data-learn-slug="cdw-collective-modes"],
+  [data-learn-slug="cdw-raman-scattering"]
+) .pintro {
+  font-size: var(--fs);
+  line-height: var(--article-body-leading);
+}

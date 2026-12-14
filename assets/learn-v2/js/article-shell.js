@@ -483,7 +483,7 @@
     function appendNextCard() {
       if (center.querySelector('[data-generated-next], [data-learning-exit]')) return;
       if (page.layoutType === 'route') return;
-      var nextOnly = false;
+      var nextOnly = SLUG === 'charge-density-waves' || SLUG === 'cdw-wavevector';
       var next = relation.next;
       var q = next && next.page && MAP[next.page];
       var hasNext = !!(q && nextTargetVisible(q.slug));

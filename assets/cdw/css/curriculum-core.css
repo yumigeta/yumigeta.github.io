@@ -1,0 +1,609 @@
+body:not([data-learn-slug="reading-raman-spectra"]) {
+  --cc-blue: #315c87;
+  --cc-blue-soft: #e8f0f7;
+  --cc-green: #2f6d58;
+  --cc-green-soft: #e8f2ed;
+  --cc-violet: #6d538a;
+  --cc-violet-soft: #f0eaf6;
+  --cc-gold: #b17821;
+  --cc-gold-soft: #f7eedf;
+  --cc-line: rgba(72, 62, 49, .2);
+  --cc-panel: #f8f5ee;
+  --cc-panel-2: #fdfbf6;
+}
+
+.curriculum-page .demo-stage {
+  max-width: var(--measure);
+  background: transparent;
+}
+
+
+
+.curriculum-prose > * + * { margin-top: 1.1rem; }
+.curriculum-prose b { font-weight: 700; }
+.curriculum-prose a { color: var(--accent); text-underline-offset: .16em; }
+
+.cc-equation {
+  margin: 1.45rem 0;
+  padding: 2px 0;
+  overflow-x: auto;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+/* New curriculum figures use the shared light Learn panel surface. */
+
+/* Static explanations share the surface without being classified as controls. */
+
+.cc-flow {
+  display: grid;
+  grid-template-columns: repeat(var(--cc-columns, 3), minmax(0, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.cc-flow-step {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 112px;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: center;
+  font-family: var(--gothic);
+}
+
+.cc-flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .55rem);
+  width: .9rem;
+  height: .9rem;
+  border-top: 2px solid #d67a6e;
+  border-right: 2px solid #d67a6e;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.cc-flow-symbol { display: block; margin-bottom: .45rem; color: var(--accent); font: 700 1.25rem/1 var(--gothic); }
+.cc-flow-main { display: block; font-weight: 700; }
+.cc-flow-sub { display: block; margin-top: .35rem; color: var(--ink-2); font-size: .78rem; line-height: 1.45; }
+
+.cc-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cc-card { padding: 1rem; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); }
+.cc-card h3 { margin: 0 0 .7rem; color: var(--accent); font: 700 .86rem/1.4 var(--gothic); }
+.cc-card p, .cc-card li { color: var(--ink-2); font: .84rem/1.65 var(--gothic); }
+.cc-card p { margin: 0; }
+.cc-card ul { margin: 0; padding-left: 1.2rem; }
+.cc-card li + li { margin-top: .35rem; }
+
+.cc-axis {
+  position: relative;
+  min-height: 210px;
+  margin: .4rem .5rem 1rem 2rem;
+  border-left: 1px solid var(--rule-2);
+  border-bottom: 1px solid var(--rule-2);
+}
+.cc-axis::before, .cc-axis::after { position: absolute; color: var(--ink-2); font: .72rem var(--gothic); }
+.cc-axis[data-y]::before { content: attr(data-y); top: -.4rem; left: -1.8rem; writing-mode: vertical-rl; transform: rotate(180deg); }
+.cc-axis::after { content: attr(data-x); right: 0; bottom: -1.5rem; }
+.cc-curve { position: absolute; inset: 12% 6% 10% 8%; }
+.cc-curve svg { width: 100%; height: 100%; overflow: visible; }
+.cc-curve path { fill: none; stroke: var(--accent); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.cc-curve path.secondary { stroke: #537a92; stroke-dasharray: 6 5; }
+.cc-curve circle { fill: #a67c52; stroke: var(--cc-panel); stroke-width: 2; }
+
+.cc-spectrum { display: flex; align-items: end; justify-content: space-around; gap: .8rem; min-height: 205px; padding: 1.4rem .5rem 0; border-bottom: 1px solid var(--rule-2); }
+.cc-peak { position: relative; width: min(16%, 76px); height: var(--peak-h, 60%); min-height: 20px; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px; background: linear-gradient(to top, rgba(112,166,196,.3), #81b9d7); }
+.cc-peak.hot { background: linear-gradient(to top, rgba(210,103,90,.32), #e98375); }
+.cc-peak::after { content: attr(data-label); position: absolute; left: 50%; bottom: -1.55rem; transform: translateX(-50%); color: var(--ink); font: 700 .76rem var(--gothic); white-space: nowrap; }
+
+.cc-table { width: 100%; border-collapse: collapse;  }
+.cc-table th, .cc-table td { padding: .72rem .75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+
+
+
+.cc-mode-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.cc-mode { padding: 1rem .7rem; border-radius: 10px; background: var(--paper); text-align: center; font-family: var(--gothic); }
+.cc-mode-motion { position: relative; height: 64px; margin-bottom: .6rem; }
+.cc-atom { position: absolute; top: 22px; width: 20px; height: 20px; border-radius: 50%; background: #d98679; box-shadow: 0 0 0 4px rgba(217,134,121,.14); }
+.cc-atom.a { left: calc(50% - 34px); transform: translateX(var(--a-shift, 0)); }
+.cc-atom.b { right: calc(50% - 34px); background: #80b6d4; transform: translateX(var(--b-shift, 0)); }
+.cc-bond { position: absolute; top: 31px; left: calc(50% - 21px); width: 42px; height: 2px; background: var(--rule-2); }
+.cc-mode-label { color: var(--ink); font-size: .8rem; font-weight: 700; }
+.cc-mode-note { margin-top: .25rem; color: var(--ink-2); font-size: .7rem; }
+
+.cc-ledger { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .9rem; }
+.cc-ledger-box { min-height: 92px; display: grid; place-content: center; padding: .8rem; border: 1px solid var(--rule); border-radius: 11px; background: var(--paper); text-align: center; font: .82rem/1.5 var(--gothic); }
+.cc-ledger-sign { color: var(--accent); font: 700 1.3rem var(--gothic); }
+.cc-ledger-equation { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); }
+
+.cc-shift-axis {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  align-items: center;
+  min-height: 136px;
+}
+.cc-shift-axis::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 3%;
+  right: 3%;
+  border-top: 1px solid var(--rule-2);
+}
+.cc-shift-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  min-height: 90px;
+  padding: .8rem .45rem;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  background: var(--cc-panel);
+  text-align: center;
+  font-family: var(--gothic);
+}
+.cc-shift-name { color: var(--ink); font-size: .85rem; font-weight: 700; }
+.cc-shift-sign { color: var(--accent); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+.cc-shift-side { color: var(--ink-2); font-size: .72rem; }
+.cc-shift-negative .cc-shift-sign { color: #537a92; }
+.cc-shift-positive .cc-shift-sign { color: var(--accent); }
+
+.cc-observable-chart {
+  min-height: 250px;
+  padding: .3rem .25rem 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+.cc-observable-chart svg { display: block; width: 100%; height: 250px; overflow: visible; }
+.cc-observable-area { fill: rgba(239,154,143,.2); }
+.cc-observable-curve { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.cc-observable-height { stroke: #537a92; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.cc-observable-position { stroke: #a67c52; stroke-width: 1.5; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.cc-observable-fwhm, .cc-observable-fwhm-cap { stroke: #a67c52; stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.cc-observable-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cc-observable-key { display: flex; align-items: center; gap: .38rem; min-width: 0; color: var(--ink-2); font: .75rem/1.4 var(--gothic); }
+.cc-observable-swatch { flex: 0 0 .7rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--accent); }
+.cc-observable-key-position .cc-observable-swatch { border: 1px dashed #a67c52; background: transparent; }
+.cc-observable-key-height .cc-observable-swatch { background: #537a92; }
+.cc-observable-key-area .cc-observable-swatch { border-radius: 2px; background: rgba(239,154,143,.55); }
+.cc-observable-key-width .cc-observable-swatch { border-radius: 0; background: #a67c52; }
+
+.cc-fwhm-chart { position: relative; min-height: 245px; padding: .3rem .25rem 0; border-bottom: 1px solid var(--rule-2); }
+.cc-fwhm-chart svg { display: block; width: 100%; height: 230px; overflow: visible; }
+.cc-fwhm-curve { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.cc-fwhm-half-line, .cc-fwhm-cap { stroke: #a67c52; stroke-width: 1.7; vector-effect: non-scaling-stroke; }
+.cc-fwhm-half-label, .cc-fwhm-width-label { position: absolute; color: #a67c52; font: 700 .73rem/1.3 var(--gothic); }
+.cc-fwhm-half-label { top: 42%; left: 2%; }
+.cc-fwhm-width-label { top: 53%; left: 50%; transform: translateX(-50%); }
+
+.cc-checklist { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.cc-checklist li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .65rem; align-items: start; color: var(--ink-2); font: .82rem/1.55 var(--gothic); }
+.cc-checklist li::before { content: attr(data-step); display: grid; place-content: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .68rem; font-weight: 700; }
+
+.cc-note {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--cc-line);
+  border-radius: 10px;
+  background: #faf7f1;
+  font: .92rem/1.75 var(--gothic);
+}
+.cc-note strong { color: var(--accent); }
+
+[data-lang="ja"] .cc-axis[data-y-ja]::before { content: attr(data-y-ja); }
+[data-lang="ja"] .cc-axis[data-x-ja]::after { content: attr(data-x-ja); }
+[data-lang="en"] .cc-axis[data-y-en]::before { content: attr(data-y-en); }
+[data-lang="en"] .cc-axis[data-x-en]::after { content: attr(data-x-en); }
+
+@media (max-width: 720px) {
+  .curriculum-page .crumb .crumb-item { display: none; }
+  .cc-flow { grid-template-columns: 1fr; gap: .75rem; }
+  .cc-flow-step:not(:last-child)::after { top: calc(100% + .12rem); left: 50%; transform: translateX(-50%) rotate(135deg); }
+  .cc-compare, .cc-mode-row { grid-template-columns: 1fr; }
+  .cc-ledger, .cc-ledger-equation { grid-template-columns: 1fr; }
+  .cc-ledger-sign { transform: rotate(90deg); justify-self: center; }
+  .cc-ledger-equation .cc-ledger-sign { transform: none; }
+  .cc-observable-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cc-table { min-width: 520px; }
+  .cc-table-wrap { overflow-x: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curriculum-panel * { animation: none !important; transition: none !important; }
+}
+
+/* R02 follows the canonical Raman article grammar: a numbered hairline
+   heading, the same gothic running text and equation rhythm as R01, and the
+   light washi panel shell used by its animation cards.  The diagram interiors
+   remain specific to this page. */
+body[data-learn-slug="reading-raman-spectra"] .demo-head {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .demo-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .demo-head-rule .demo-num {
+  flex: none;
+  color: var(--accent);
+  font-family: var(--mincho);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .demo-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .demo-head h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--mincho);
+  font-size: clamp(21px, 2.8vw, 29px);
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+
+
+body[data-learn-slug="reading-raman-spectra"] .curriculum-prose > * {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .curriculum-prose > :last-child {
+  margin-bottom: 0;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-equation {
+  margin: 0 0 1.1rem;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+
+
+
+  overflow-x: auto;
+  text-align: center;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .curriculum-panel .katex {
+  color: var(--ink);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-flow-step,
+body[data-learn-slug="reading-raman-spectra"] .cc-card,
+body[data-learn-slug="reading-raman-spectra"] .cc-mode,
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-box,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-marker {
+  border-color: var(--rule);
+  background: #fdfcf8;
+  color: var(--ink);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-flow-symbol,
+body[data-learn-slug="reading-raman-spectra"] .cc-card h3 {
+  color: var(--color-accent-suo);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-flow-sub,
+body[data-learn-slug="reading-raman-spectra"] .cc-card p,
+body[data-learn-slug="reading-raman-spectra"] .cc-card li,
+body[data-learn-slug="reading-raman-spectra"] .cc-mode-note,
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key {
+  color: var(--ink);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-axis,
+body[data-learn-slug="reading-raman-spectra"] .cc-spectrum,
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-chart,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-chart {
+  border-color: var(--rule);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-axis::before,
+body[data-learn-slug="reading-raman-spectra"] .cc-axis::after {
+  color: var(--ink-2);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-axis::before {
+  border-color: var(--rule);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-name,
+body[data-learn-slug="reading-raman-spectra"] .cc-spectrum .cc-peak::after {
+  color: var(--ink);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-sign {
+  color: var(--color-accent-suo);
+}
+
+/* R02 uses the same article measure and chapter rhythm as R01.  The shared
+   shell's default demo stage adds an inset and a second section rule, while
+   R01's route bridge intentionally removes both. */
+body[data-learn-slug="reading-raman-spectra"] .demo-stage {
+  padding:0;
+}
+
+
+
+/* The reading page uses the light Raman-washi palette inside its route scope.
+   Keep the older curriculum palette above available to other curriculum pages. */
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-box,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-marker,
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-chart,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-chart {
+  background: var(--color-plate);
+  border-color: var(--rule);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-box,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-marker,
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-name,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-side {
+  color: var(--ink);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-sign,
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-sign,
+body[data-learn-slug="reading-raman-spectra"] .cc-flow-symbol,
+body[data-learn-slug="reading-raman-spectra"] .cc-card h3 {
+  color: var(--color-accent-suo);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-negative .cc-shift-sign {
+  color: var(--color-teal);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-positive .cc-shift-sign {
+  color: var(--color-accent-suo);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-zero .cc-shift-sign {
+  color: var(--color-neutral);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-axis::before {
+  border-color: var(--rule);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-area {
+  fill: rgba(181,69,47,.2);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-curve,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-curve {
+  stroke: var(--color-accent-suo);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-height,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-half-line,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-cap {
+  stroke: var(--color-terracotta);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-position {
+  stroke: var(--color-terracotta);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-position .cc-observable-swatch {
+  border-color: var(--color-terracotta);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-height .cc-observable-swatch,
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-width .cc-observable-swatch {
+  background: var(--color-terracotta);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-area .cc-observable-swatch {
+  background: rgba(181,69,47,.45);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-half-label,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-width-label {
+  color: var(--color-terracotta);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-chart,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-chart {
+  border-bottom-color: var(--rule);
+}
+
+/* R02 geometry is kept separate from its washi palette above.  The legacy
+   curriculum panel block is intentionally excluded from this route, so these
+   selectors restore its layout without reintroducing any old colors. */
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .9rem;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-equation {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-box {
+  box-sizing: border-box;
+  min-height: 92px;
+  display: grid;
+  place-content: center;
+  padding: .8rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 11px;
+  text-align: center;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-ledger-sign {
+  font: 700 1.3rem var(--gothic);
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-axis {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  align-items: center;
+  min-height: 136px;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-axis::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 3%;
+  right: 3%;
+  border-top-style: solid;
+  border-top-width: 1px;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-shift-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: .3rem;
+  min-height: 90px;
+  padding: .8rem .45rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 11px;
+  text-align: center;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-chart {
+  box-sizing: border-box;
+  min-height: 250px;
+  padding: .3rem .25rem 0;
+  overflow: visible;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-chart svg {
+  display: block;
+  width: 100%;
+  height: 250px;
+  overflow: visible;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-curve {
+  fill: none;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-height {
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-position {
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  min-width: 0;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-swatch {
+  flex: 0 0 .7rem;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-position .cc-observable-swatch {
+  border-style: dashed;
+  border-width: 1px;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-area .cc-observable-swatch {
+  border-radius: 2px;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-observable-key-width .cc-observable-swatch {
+  border-radius: 0;
+}
+
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-chart {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 245px;
+  padding: .3rem .25rem 0;
+  overflow: visible;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-chart svg {
+  display: block;
+  width: 100%;
+  height: 230px;
+  overflow: visible;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-curve {
+  fill: none;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-half-line,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-cap {
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-half-label,
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-width-label {
+  position: absolute;
+  font: 700 .73rem/1.3 var(--gothic);
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-half-label {
+  top: 42%;
+  left: 2%;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-fwhm-width-label {
+  top: 62%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 720px) {
+  body[data-learn-slug="reading-raman-spectra"] .cc-ledger,
+  body[data-learn-slug="reading-raman-spectra"] .cc-ledger-equation {
+    grid-template-columns: 1fr;
+  }
+  body[data-learn-slug="reading-raman-spectra"] .cc-ledger-sign {
+    transform: rotate(90deg);
+    justify-self: center;
+  }
+  body[data-learn-slug="reading-raman-spectra"] .cc-ledger-equation .cc-ledger-sign {
+    transform: none;
+  }
+  body[data-learn-slug="reading-raman-spectra"] .cc-observable-legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Numbered equations keep their fixed number lane while only the formula
+   body becomes a narrow-screen scroller. */
+body[data-learn-slug="reading-raman-spectra"] .cc-equation .eq-row {
+  gap: .8em;
+}
+body[data-learn-slug="reading-raman-spectra"] .cc-equation .eq-body {
+  min-width: 0;
+}
+
+@media (max-width: 420px) {
+
+}
