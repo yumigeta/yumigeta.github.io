@@ -57,7 +57,7 @@ def render_next(page, registry, lang):
     next_page = pages.get(next_relation.get('page'))
     order = registry.get('learning_order', [])
     index = order.index(page['slug']) if page['slug'] in order else 0
-    next_only = page['slug'] in ('charge-density-waves', 'cdw-wavevector')
+    next_only = page.get('published') is True
     previous = pages.get(order[index - 1]) if index > 0 and not next_only else None
     previous_link = '' if not previous else (
         '<a class="learning-exit-previous" href="' + localized('/learn/' + previous['slug'] + '/', lang) + '">← '
@@ -66,7 +66,8 @@ def render_next(page, registry, lang):
         return ('<nav class="learning-exit learning-exit--previous-only" data-generated-next>'
                 + previous_link + '</nav>') if previous_link else ''
     return (
-        '<nav class="learning-exit" data-generated-next aria-labelledby="learning-next-label">'
+        '<nav class="learning-exit' + (' learning-exit--next-only' if next_only else '')
+        + '" data-generated-next aria-labelledby="learning-next-label">'
         '<a class="learning-exit-main" href="' + localized('/learn/' + next_page['slug'] + '/', lang) + '">'
         '<span class="learning-exit-label" id="learning-next-label">' + ('次に読む' if lang == 'ja' else 'Read next') + '</span>'
         '<span class="learning-exit-title">' + esc(next_page['title_' + lang]) + '</span>'

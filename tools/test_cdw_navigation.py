@@ -1,4 +1,4 @@
-"""Keep the CDW reading sequence limited to its published successor."""
+"""Published reading sequences expose only their published successor."""
 import unittest
 
 from build_site import Document
@@ -38,13 +38,21 @@ class CdwNavigationTests(unittest.TestCase):
         registry = self.registry()
         self.assertEqual(render_next(registry['pages'][2], registry, 'ja'), '')
 
-    def test_other_articles_keep_existing_previous_navigation(self):
+    def test_other_published_articles_have_no_previous_only_footer(self):
         registry = self.registry()
         registry['pages'].append({'slug': 'another', 'published': True})
         registry['learning_order'].insert(1, 'another')
         output = render_next(registry['pages'][-1], registry, 'en')
-        self.assertIn('learning-exit-previous', output)
-        self.assertIn('/learn/earlier/', output)
+        self.assertEqual(output, '')
+
+    def test_other_published_articles_link_to_one_published_successor(self):
+        registry = self.registry()
+        registry['learning_relations']['earlier'] = {'next': {'page': 'charge-density-waves'}}
+        output = render_next(registry['pages'][0], registry, 'en')
+        links = [n.attrs['href'] for n in Document(output).root.walk() if n.tag == 'a']
+        self.assertEqual(links, ['/learn/charge-density-waves/'])
+        self.assertIn('learning-exit--next-only', output)
+        self.assertNotIn('learning-exit-previous', output)
 
 
 if __name__ == '__main__':
