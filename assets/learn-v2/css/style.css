@@ -732,6 +732,11 @@ input[type=range]::-moz-range-thumb { cursor: pointer;
   padding-left: clamp(12px, 2vw, 22px);
   border-left: 1px solid var(--line);
 }
+.ed-subcat[data-group="charge-density-waves"] > .ed-tools {
+  margin-left: clamp(10px, 2vw, 24px);
+  padding-left: clamp(12px, 2vw, 22px);
+  border-left: 1px solid var(--line);
+}
 .ed-subcat-hd {
   margin: 0; padding: 0 0 8px;
   font-family: var(--gothic); font-size: 13px; font-weight: 700;

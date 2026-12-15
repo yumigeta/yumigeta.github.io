@@ -259,6 +259,11 @@ body.learn-article-standard .rail-center .demo:first-of-type {
 .ashelf-grp-hd::-webkit-details-marker { display: none; }
 .ashelf-pillar > .ashelf-list,
 .ashelf-grp > .ashelf-list { padding: 2px 0 8px 17px; }
+.ashelf-grp[data-group="charge-density-waves"] > .ashelf-list {
+  margin-left: 9px;
+  padding-left: 7px;
+  border-left: 1px solid var(--rule);
+}
 .ashelf-pillar > .ashelf-ungrouped { padding-left: 15px; }
 .ashelf-empty {
   padding: 3px 0 8px 17px; font-family: var(--gothic); font-size: 11px;
