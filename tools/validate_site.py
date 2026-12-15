@@ -93,6 +93,24 @@ def validate():
             toggles = [n for n in nodes if 'lang-btn' in (n.attrs.get('class') or '').split()]
             check(len(toggles) == 1 and toggles[0].tag == 'a'
                   and toggles[0].attrs.get('href') == localized(path, 'ja' if lang == 'en' else 'en'), 'Switch is not an alternate link')
+            if path in v2_paths:
+                rails = [n for n in nodes if 'rail-right' in (n.attrs.get('class') or '').split()]
+                for rail in rails:
+                    blocks = [n for n in rail.walk() if 'nbblock' in (n.attrs.get('class') or '').split()]
+                    check(all('nb-toc-wrap' in (n.attrs.get('class') or '').split() for n in blocks),
+                          'Right rail must contain only the in-page contents: ' + route)
+                    check(all(n.attrs.get('href', '').startswith('#') for n in rail.walk() if n.tag == 'a'),
+                          'Right rail links outside the page: ' + route)
+                exits = [n for n in nodes if 'learning-exit' in (n.attrs.get('class') or '').split()]
+                footer_links = [n.attrs.get('href') for exit in exits for n in exit.walk() if n.tag == 'a']
+                article = next(p for p in articles if path == '/learn/' + p['slug'] + '/')
+                next_slug = registry.get('learning_relations', {}).get(article['slug'], {}).get('next', {}).get('page')
+                next_page = next((p for p in articles if p['slug'] == next_slug), None)
+                expected_next = [localized('/learn/' + next_page['slug'] + '/', lang)] if next_page else []
+                check(footer_links == expected_next and len(exits) <= 1,
+                      'Article footer must link only to its published successor: ' + route)
+                check(not any('learning-exit-previous' in (n.attrs.get('class') or '').split() for n in nodes),
+                      'Previous link remains in article footer: ' + route)
             for n in nodes:
                 if n.tag == 'a':
                     target = urlsplit(n.attrs.get('href', ''))

@@ -451,16 +451,15 @@
     var BUILD = { prereq: blkPrereq, helpful: blkHelpful, toc: function () { return TOC; }, basics: blkBasics,
                   ref: blkRef, usedBy: blkUsedBy, previous: blkPrevious, next: blkNext, related: blkRelated,
                   tags: blkTags, relatedRoutes: blkRelatedRoutes };
-    // The right rail is a compact reading map. Long transition copy belongs only
-    // at the end of the article, where the reader makes the next-step decision.
-    var order = ['toc', 'prereq', 'helpful', 'previous', 'next', 'related'];
+    // Published articles keep only the in-page contents in the right rail.
+    var order = page.published === true ? ['toc'] : ['toc', 'prereq', 'helpful', 'previous', 'next', 'related'];
     right.innerHTML = order.map(function (k) { return BUILD[k] ? BUILD[k]() : ''; }).join('');
     // Lift the page's "central question" (the .pintro carrying .cq-label — only the four
     // electronic-structure series pages have one) into the TOP of the right rail as a lead
     // callout ON DESKTOP. On narrow screens the right rail is hidden, so it stays in its
     // original lead position in the body (it must never just vanish). Moving the node keeps
     // its i18n-en/ja spans intact; an anchor comment marks the home spot for the narrow case.
-    var cqLabel = center.querySelector('.pintro .cq-label');
+    var cqLabel = page.published === true ? null : center.querySelector('.pintro .cq-label');
     var cqEl = cqLabel && cqLabel.closest ? cqLabel.closest('.pintro') : null;
     if (cqEl) {
       var cqWrap = ce('div', 'nbblock nb-cq'), cqAnchor = document.createComment('cq');
@@ -483,7 +482,7 @@
     function appendNextCard() {
       if (center.querySelector('[data-generated-next], [data-learning-exit]')) return;
       if (page.layoutType === 'route') return;
-      var nextOnly = SLUG === 'charge-density-waves' || SLUG === 'cdw-wavevector';
+      var nextOnly = page.published === true;
       var next = relation.next;
       var q = next && next.page && MAP[next.page];
       var hasNext = !!(q && nextTargetVisible(q.slug));
