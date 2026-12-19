@@ -8,6 +8,12 @@
   --panel-math-font: Georgia, 'Times New Roman', 'Shippori Mincho', serif;
   /* Source controls/axes: 13px; ticks: 11px. Scientific type roles are
      explicit here: sans-serif labels/numbers, serif italic quantities. */
+  --panel-quantity-style: italic;
+  --panel-upright-style: normal;
+  --panel-notation-weight: 400;
+  --panel-plot-weight: 500;
+  --panel-vector-weight: 700;
+  --panel-script-scale: .75;
   --panel-title-size: .875rem;
   --panel-label-size: .8125rem;
   --panel-symbol-size: 1rem;
@@ -90,7 +96,8 @@
   border: 0;
   box-shadow: none;
 }
-.learn-panel .learn-panel-plot text { font-family: var(--gothic); font-size: calc(var(--panel-label-size) * var(--panel-font-scale, 1)); font-weight: 500; font-style: normal; fill: var(--color-text); }
+.learn-panel .learn-panel-plot text { font-size: calc(var(--panel-label-size) * var(--panel-font-scale, 1)); fill: var(--color-text); }
+.learn-panel .learn-panel-plot :where(text) { font-family: var(--gothic); font-weight: var(--panel-plot-weight); font-style: var(--panel-upright-style); }
 .learn-panel .learn-panel-plot .learn-panel-tick { font-size: calc(var(--panel-tick-size) * var(--panel-font-scale, 1)); }
 /* A figure inside a white field uses that field's frame. These modifiers
    retain the same template type and native controls without adding a box. */
@@ -101,24 +108,61 @@
   background: transparent;
   box-shadow: none;
 }
+/* Shared scientific labels on both light and dark diagrams inherit their figure's paint. */
+.learn-panel .learn-panel-equation { color: var(--ink); font-size: var(--panel-symbol-size); }
+.learn-panel .learn-panel-axis-math {
+  position: absolute;
+  top: 50%;
+  left: -1.8rem;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  white-space: nowrap;
+  color: var(--ink-2);
+  font-size: var(--panel-label-size);
+}
+.learn-panel .learn-panel-axis-title,
+.learn-panel .learn-panel-figure-label {
+  font-size: calc(var(--panel-label-size) * var(--panel-font-scale, 1));
+}
+.learn-panel .learn-panel-figure-tick {
+  font-size: calc(var(--panel-tick-size) * var(--panel-font-scale, 1));
+}
+
+.learn-panel .learn-panel-axis-math > .katex { font-size: 1em; }
+.learn-panel .atom-legend,
+.learn-panel .learn-panel-legend-label { color: var(--ink-2); font: 400 var(--panel-label-size)/1.6 var(--gothic); }
+.learn-panel .learn-panel-neutral-text { fill: var(--color-text); }
+.learn-panel .learn-panel-muted-text { fill: var(--ink-2); }
+.learn-panel .learn-panel-figure-label > .katex { font-size: 1em; }
+
+.learn-panel .learn-panel-dark-label { color: #e7e5e4; }
+.learn-panel .learn-panel-dark-label-muted { color: #bcb6ab; }
+.learn-panel .learn-panel-dark-readout { color: #7dd3fc; }
 .learn-panel .learn-panel-axis { stroke: var(--color-neutral); fill: none; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .learn-panel .learn-panel-grid { stroke: color-mix(in srgb,var(--color-neutral) 19%,transparent); fill: none; stroke-width: .8; vector-effect: non-scaling-stroke; }
 /* Share the existing Raman scientificText component's quantity roles with
    every Learn panel. This changes no surface, spacing or ordinary labels. */
-.learn-panel .rp-notation { font-family: var(--panel-math-font); font-weight: 400; font-style: normal; }
-.learn-panel .rp-variable { font-family: var(--panel-math-font); font-style: italic; }
-.learn-panel .rp-roman { font-family: var(--panel-math-font); font-style: normal; }
+:where(output).learn-control-output .rp-notation,
+.learn-panel .rp-notation { font-family: var(--panel-math-font); font-weight: var(--panel-notation-weight); font-style: var(--panel-upright-style); }
+:where(output).learn-control-output .rp-variable,
+.learn-panel .rp-variable { font-family: var(--panel-math-font); font-style: var(--panel-quantity-style); }
+:where(output).learn-control-output .rp-roman,
+.learn-panel .rp-roman { font-family: var(--panel-math-font); font-style: var(--panel-upright-style); }
 /* Vectors/matrices remain italic quantities; representation names are upright math.
    Subscripts share the existing Raman template's scientificText proportions. */
-.learn-panel .rp-vector { font-weight: 700; }
+:where(output).learn-control-output .rp-vector,
+.learn-panel .rp-vector { font-weight: var(--panel-vector-weight); }
 /* High-symmetry point names are upright serif mathematical identifiers,
    including when they occur in article headings or otherwise sans labels. */
+:where(output).learn-control-output .rp-point,
 :is(.learn-article-standard, .learn-panel) .rp-point,
-.learn-panel .learn-panel-plot .rp-point { font-family: var(--panel-math-font); font-style: normal; }
-.learn-panel .rp-identifier { font-family: var(--panel-math-font); font-style: normal; }
-.learn-panel .rp-sub { font-size: .75em; vertical-align: sub; line-height: 0; }
-.learn-panel .rp-sup { font-size: .75em; vertical-align: super; line-height: 0; }
-.learn-panel .rp-unit { font-family: var(--gothic); font-style: normal; font-weight: 400; }
+.learn-panel .learn-panel-plot .rp-point { font-family: var(--panel-math-font); font-style: var(--panel-upright-style); font-weight: var(--panel-notation-weight); }
+.learn-panel .rp-identifier { font-family: var(--panel-math-font); font-style: var(--panel-upright-style); font-weight: var(--panel-notation-weight); }
+:where(output).learn-control-output .rp-sub,
+.learn-panel .rp-sub { font-size: calc(1em * var(--panel-script-scale)); vertical-align: sub; line-height: 0; }
+:where(output).learn-control-output .rp-sup,
+.learn-panel .rp-sup { font-size: calc(1em * var(--panel-script-scale)); vertical-align: super; line-height: 0; }
+:where(output).learn-control-output .rp-unit,
+.learn-panel .rp-unit { font-family: var(--gothic); font-style: var(--panel-upright-style); font-weight: var(--panel-notation-weight); }
 .learn-panel :is(button, select, summary) {
   min-height: 32px;
   font-family: var(--gothic);
@@ -154,7 +198,9 @@
   width: 11px; height: 24px; border: 1px solid var(--color-terracotta); border-radius: 3px;
   background: var(--color-terracotta); box-shadow: none;
 }
+.learn-control-label,
 .learn-panel label { color: var(--ink); font: 400 var(--panel-label-size)/1.6 var(--gothic); }
+.learn-control-output,
 .learn-panel output { color: var(--color-text); font: 500 var(--panel-label-size)/1 var(--gothic); font-variant-numeric: tabular-nums; }
 .learn-panel h4 { color: var(--ink); font: 700 var(--panel-label-size)/1.6 var(--gothic); }
 .learn-panel canvas { background: transparent; border: 0; box-shadow: none; }
@@ -213,8 +259,9 @@
 .learn-panel .learn-panel-stack > :is(p,h4,dl), .learn-panel .learn-panel-card > h4 { margin: 0; }
 .learn-panel .learn-panel-centered { text-align: center; }
 .learn-panel [hidden] { display: none !important; }
-.learn-panel .rp-number { font-family: var(--gothic); font-style: normal; font-weight: 400; }
-body.new-curriculum-bridge .learn-panel p:not(.cc-panel-kicker) { font: 400 var(--panel-label-size)/1.6 var(--gothic); }
+:where(output).learn-control-output .rp-number,
+.learn-panel .rp-number { font-family: var(--gothic); font-style: var(--panel-upright-style); font-weight: var(--panel-notation-weight); }
+body.new-curriculum-bridge .learn-panel p:not(.cc-panel-kicker, .learn-panel-equation, .gfig-cap) { font: 400 var(--panel-label-size)/1.6 var(--gothic); }
 .learn-panel-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .learn-panel-controls legend { padding: 0; margin-bottom: var(--panel-related-gap); font-weight: 700; }
 .learn-panel .learn-panel-button-row { display: flex; flex-wrap: wrap; gap: var(--panel-related-gap); margin: 0; }
@@ -245,4 +292,10 @@ body.new-curriculum-bridge .learn-panel p:not(.cc-panel-kicker) { font: 400 var(
   .learn-panel .learn-panel-controls { padding: 16px 12px; }
   .learn-panel .learn-panel-range { grid-template-columns: minmax(0,1fr); grid-template-areas: "label" "track" "value"; padding-bottom: 0; }
   .learn-panel .learn-panel-range > output { justify-self: end; margin-top: 20px; }
+}
+
+/* Out-of-plane displacement signs inside atomic disks scale with the drawing. */
+.learn-panel svg text.learn-panel-displacement-marker {
+  fill: #fff;
+  font: var(--panel-upright-style) 700 17px/1 var(--gothic);
 }

@@ -62,9 +62,11 @@ def validate():
     paths = ['/learn/'] + ['/learn/' + p['slug'] + '/' for p in articles]
     for path in paths:
         source = (ROOT / path.strip('/') / 'index.html').read_text(encoding='utf-8')
-        source_nodes = list(Document(source).root.walk())
-        source_scripts = [content(n) for n in source_nodes if n.tag == 'script' and n.attrs.get('type') != 'application/ld+json']
         for lang in ('en', 'ja'):
+            localized_source = Document(source).root
+            strip_language(localized_source, lang)
+            source_scripts = [content(n) for n in localized_source.walk()
+                              if n.tag == 'script' and n.attrs.get('type') != 'application/ld+json']
             route = localized(path, lang)
             file = OUTPUT / route.strip('/') / 'index.html'
             check(file.is_file(), 'Missing page: ' + route)
@@ -127,8 +129,6 @@ def validate():
             scripts = [content(n) for n in nodes if n.tag == 'script' and n.attrs.get('type') != 'application/ld+json'
                        and n.attrs.get('src') != '/assets/js/learn-routes.js']
             check(scripts == source_scripts, 'Inline figure code changed: ' + route)
-            localized_source = Document(source).root
-            strip_language(localized_source, lang)
             figure_tags = ('canvas', 'svg', 'input', 'select')
             if path in v2_paths or new_index:
                 before, after = list(article_figures(localized_source)), list(article_figures(root))

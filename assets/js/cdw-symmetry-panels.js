@@ -1,618 +1,575 @@
-(function () {
+(() => {
   'use strict';
 
-  const pageLanguage = () => document.documentElement.getAttribute('data-page-lang') ||
-    document.documentElement.getAttribute('data-lang') || 'en';
-  const text = (en, ja) => pageLanguage() === 'ja' ? ja : en;
-  const languageRefreshers = [];
+  const escape = value => String(value).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const coord = value => Number(value.toFixed(3));
+  const point = (x, y) => coord(x) + ' ' + coord(y);
 
-  // Lengths are in units of a and number densities in units of 1/a.
-  const pi = Math.PI;
-  const tau = 2 * pi;
-  const variable = symbol => '<tspan class="rp-variable">' + symbol + '</tspan>';
-  const wave = (x, amplitude, q, phase = 0) => amplitude * Math.cos(q * x + phase);
-  const baseline = x => wave(x, 0.5, pi);
-  const meanDensity = 1; // N_0/L = 1/a for a half-filled band with one orbital per site.
-  const ionAmplitude = 0.19; // Schematic peak displacement in units of a.
-  const ionDisplacement = (site, q, phase, amplitude) => -amplitude * Math.sin(q * site + phase);
-
-  function line(x1, y1, x2, y2, cls) {
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+  // x and y are the label's anchor and visual center, in the plot's viewBox.
+  function math(x, y, tex, { size = 16, anchor = 'middle', color = 'var(--cdw-ink)', width = 180 } = {}) {
+    const align = anchor === 'start' ? 'start' : anchor === 'end' ? 'end' : 'center';
+    const left = x - (align === 'start' ? 0 : align === 'end' ? width : width / 2);
+    const height = size * 1.85;
+    const markup = window.katex?.renderToString
+      ? window.katex.renderToString(tex, { output: 'html', throwOnError: false, strict: 'ignore' })
+      : escape(tex);
+    return '<foreignObject class="cdw-ref-math-box" x="' + coord(left) + '" y="' +
+      coord(y - height / 2) + '" width="' + width + '" height="' + coord(height) +
+      '" overflow="visible" aria-hidden="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cdw-ref-math" style="justify-content:' +
+      align + ';font-size:' + size + 'px;color:' + escape(color) + '">' + markup + '</div></foreignObject>';
   }
 
-  function label(x, y, content, anchor = 'start', cls = '') {
-    return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${content}</text>`;
+  function arrow(x1, y1, x2, y2, {
+    color = 'var(--cdw-ink)', width = 2.5, head = 10, half = 4.5, both = false, dash = ''
+  } = {}) {
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    if (length < 0.01) return '';
+    const ux = (x2 - x1) / length;
+    const uy = (y2 - y1) / length;
+    const depth = Math.min(head, length * (both ? 0.43 : 0.75));
+    const side = half * depth / head;
+    const value = escape(color);
+    const tip = (x, y, direction) => {
+      const bx = x - direction * ux * depth;
+      const by = y - direction * uy * depth;
+      return '<path class="cdw-ref-arrow-tip" fill="' + value + '" d="M ' + point(x, y) +
+        ' L ' + point(bx - uy * side, by + ux * side) + ' L ' + point(bx + uy * side, by - ux * side) + ' Z"/>';
+    };
+    const initial = both ? depth - Math.min(depth / 4, 0.8) : 0;
+    const final = depth - Math.min(depth / 4, 0.8);
+    return '<path class="cdw-ref-arrow-shaft" fill="none" stroke="' + value + '" stroke-width="' + width +
+      '" stroke-linecap="round" stroke-dasharray="' + escape(dash) + '" d="M ' +
+      point(x1 + ux * initial, y1 + uy * initial) + ' L ' + point(x2 - ux * final, y2 - uy * final) + '"/>' +
+      tip(x2, y2, 1) + (both ? tip(x1, y1, -1) : '');
   }
 
-  function dot(x, y, radius, cls) {
-    return `<circle cx="${x}" cy="${y}" r="${radius}" class="${cls}"/>`;
+  window.CdwReference = Object.freeze({ math, arrow });
+})();
+
+(() => {
+  'use strict';
+
+  const safe = value => String(value).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const n = value => Number(value.toFixed(3));
+  const cssClass = css => css ? 'class="' + safe(css) + '" ' : '';
+  const svgLine = (x1, y1, x2, y2, css) => '<line ' + cssClass(css) +
+    'x1="' + n(x1) + '" y1="' + n(y1) + '" x2="' + n(x2) + '" y2="' + n(y2) + '"/>';
+  const svgDot = (x, y, r, css) => '<circle ' + cssClass(css) + 'cx="' + n(x) + '" cy="' +
+    n(y) + '" r="' + n(r) + '"/>';
+  const svgText = (x, y, text, css = 'cdw1-tick', anchor = 'middle') => '<text ' + cssClass(css) +
+    'x="' + n(x) + '" y="' + n(y) + '" text-anchor="' + safe(anchor) + '">' + safe(text) + '</text>';
+  const svgPath = (points, css) => '<path ' + cssClass(css) + 'd="' +
+    points.map(([x, y], i) => (i ? 'L' : 'M') + n(x) + ' ' + n(y)).join(' ') + '"/>';
+  window.Cdw1 = Object.freeze({ svgLine, svgDot, svgText, svgPath });
+})();
+
+(() => {
+  'use strict';
+
+  const panel = document.getElementById('cdw01-density');
+  if (!panel?.classList.contains('cdw1-panel-01')) return;
+  const { math, arrow } = window.CdwReference;
+  const { svgLine: line, svgText: label, svgDot: circle, svgPath: path } = window.Cdw1;
+  const localized = (ja, en) => document.documentElement.lang === 'ja' ? ja : en;
+  const brown = 'var(--cdw1-brown)';
+  const muted = 'var(--cdw1-muted)';
+  const left = 63;
+  const right = 694;
+  const ticks = [-1, 0, 1, 2, 3];
+  const sites = [-.5, .5, 1.5, 2.5];
+  const x = u => left + (right - left) * (u + 1) / 4;
+  const density = u => 1 + 0.5 * Math.cos(Math.PI * u);
+  const shiftedSite = u => u - 0.19 * Math.sin(Math.PI * u);
+  const minMax = (start, end) => Array.from({ length: 65 }, (_, i) => start + (end - start) * i / 64);
+  const labelNumber = value => String(value).replace('-', '−');
+  const y = (v, mean) => mean - 88 * (v - 1);
+  const curvePoints = (start, end, mean) => minMax(start, end).map(u => [x(u), y(density(u), mean)]);
+
+  function axes(mean, chain, tickLabel) {
+    const top = mean - 57;
+    const bottom = mean + 57;
+    const axisTitle = math(10, mean, 'a n(x)', { size: 17, width: 90, color: muted });
+    const yAxis = [.5, 1, 1.5].map(v =>
+      line(left, y(v, mean), right, y(v, mean), 'cdw1-grid') +
+      label(left - 12, y(v, mean) + 5, labelNumber(v), 'cdw1-tick', 'end')).join('');
+    const xAxis = ticks.map(u => line(x(u), top, x(u), bottom, 'cdw1-grid') +
+      label(x(u), tickLabel + 4, labelNumber(u))).join('');
+    return yAxis + xAxis + line(left, top, left, bottom, 'cdw1-axis') +
+      '<g transform="rotate(-90 10 ' + mean + ')">' + axisTitle + '</g>' +
+      label(x(2.56) - 7, tickLabel + 4, localized('位置', 'Position'), 'cdw1-density-label', 'end') +
+      math(x(2.56), tickLabel, 'x/a', { size: 17, width: 70, color: muted, anchor: 'start' }) +
+      line(left, chain, right, chain, 'cdw1-density-chain');
   }
 
-  function atomDot(x, y, radius, cls) {
-    return dot(x, y, radius, cls + '-outline') + dot(x, y, radius, cls);
+  function measure(from, to, level, words, tex, strong) {
+    const middle = (x(from) + x(to)) / 2;
+    const wordsWidth = words.length * localized(16, 8);
+    const mathWidth = tex.length * 10;
+    const gap = wordsWidth + mathWidth + 18;
+    const mathStart = middle + (wordsWidth - mathWidth) / 2 + 3;
+    const cls = 'cdw1-density-measure';
+    const edge = i => line(x(i), level - 5, x(i), level + 5, cls);
+    return edge(from) + edge(to) +
+      line(x(from), level, middle - gap / 2, level, cls) +
+      line(middle + gap / 2, level, x(to), level, cls) +
+      label(mathStart - 5, level + 5, words,
+        'cdw1-density-label cdw1-density-brown' + (strong ? ' cdw1-density-measure-key' : ''), 'end') +
+      math(mathStart, level + 1, tex, { size: 18, color: brown, anchor: 'start', width: 40 });
   }
 
-  function bond(x1, x2, y, width) {
-    const ends = ' x1="' + x1 + '" x2="' + x2 + '" y1="' + y + '" y2="' + y + '"';
-    return '<line class="cdw-bond-outline"' + ends + ' stroke-width="' + (width + 2.4) + '"/>' +
-      '<line class="cdw-density-bond"' + ends + ' stroke-width="' + width + '"/>';
+  const uniform = panel.querySelector('#cdw-density-uniform');
+  const uniformMean = 65;
+  const uniformChain = 129;
+  uniform.innerHTML = axes(uniformMean, uniformChain, 157) +
+    line(left, uniformMean, right, uniformMean, 'cdw1-density-baseline') +
+    label(x(1), 53, localized('平均と一致', 'Equal to the mean'), 'cdw1-density-label cdw1-density-teal') +
+    measure(.5, 1.5, 103, localized('原子間隔', 'Site spacing'), 'a', false) +
+    sites.map(site => circle(x(site), uniformChain, 10, 'cdw1-density-atom')).join('');
+
+  const dimerized = panel.querySelector('#cdw-density-plot');
+  const dimerizedMean = 89;
+  const dimerizedChain = 177;
+  const filledInterval = (from, to, css) => path([
+    [x(from), dimerizedMean], ...curvePoints(from, to, dimerizedMean),
+    [x(to), dimerizedMean], [x(from), dimerizedMean]
+  ], css);
+  const fills = [[-1, -.5], [.5, 1.5], [2.5, 3]]
+    .map(([a, b]) => filledInterval(a, b, 'cdw1-density-deficit')).join('') +
+    [[-.5, .5], [1.5, 2.5]].map(([a, b]) => filledInterval(a, b, 'cdw1-density-excess')).join('');
+  const extremes = [0, 1, 2].map(center => {
+    const low = center === 1;
+    const cy = y(density(center), dimerizedMean);
+    const guideStyle = 'cdw1-density-guide' + (low ? ' cdw1-density-guide-low' : '');
+    const pointStyle = 'cdw1-density-point' + (low ? ' cdw1-density-point-low' : '');
+    return line(x(center), cy, x(center), dimerizedChain, guideStyle) +
+      circle(x(center), cy, 7.5, pointStyle) +
+      (center === 2 ? '' : math(x(center), cy + (low ? -26 : 27), low ? '\\delta n<0' : '\\delta n>0', {
+        size: 18,
+        color: low ? 'var(--cdw1-density-blue)' : 'var(--cdw1-red)',
+        width: 100
+      }));
+  }).join('');
+  const bonds = [0, 2].map(center =>
+    line(x(shiftedSite(center - .5)), dimerizedChain, x(shiftedSite(center + .5)), dimerizedChain,
+      'cdw1-density-bond')).join('');
+  const marks = sites.map(site => {
+    const displaced = shiftedSite(site);
+    return circle(x(site), dimerizedChain, 10.8, 'cdw1-density-ghost') +
+      arrow(x(site), dimerizedChain - 24, x(displaced), dimerizedChain - 24,
+        { color: brown, width: 2, head: 10, half: 4.5 }) +
+      circle(x(displaced), dimerizedChain, 11, 'cdw1-density-atom');
+  }).join('');
+  const bondLabels = [0, 1, 2].map(center => {
+    const long = center === 1;
+    const name = long ? localized('長い結合', 'Long bond') : localized('短い結合', 'Short bond');
+    return label(x(center), 210, name, 'cdw1-density-label ' + (long ? 'cdw1-density-blue' : 'cdw1-density-red'));
+  }).join('');
+  dimerized.innerHTML = fills + axes(dimerizedMean, dimerizedChain, 233) +
+    line(left, dimerizedMean, right, dimerizedMean, 'cdw1-density-baseline cdw1-density-baseline-dashed') +
+    path(curvePoints(-1, 3, dimerizedMean), 'cdw1-density-curve') + extremes +
+    measure(0, 2, 16, localized('山から山まで', 'Peak to peak'), '2a', true) + bonds + marks + bondLabels;
+})();
+
+(() => {
+  'use strict';
+
+  const figure = document.getElementById('cdw01-amplitude-phase');
+  if (!figure) return;
+  const { svgLine: line, svgText: label, svgDot: dot, svgPath: path } = window.Cdw1;
+  const { math, arrow } = window.CdwReference;
+  const red = 'var(--cdw1-red)';
+  const brown = 'var(--cdw1-brown)';
+  const x = s => 35 + (s + 2) * (522 / 7);
+  const y = d => 67 - 48.5 * d;
+  const waves = [
+    s => Math.cos(Math.PI * s / 2),
+    s => .5 * Math.cos(Math.PI * s),
+    s => .5 * Math.cos(Math.PI * (s + 1) / 2),
+  ];
+  const base = s => .5 * Math.cos(Math.PI * s / 2);
+  const grid = Array.from({ length: 8 }, (_, i) =>
+    line(x(i - 2), 13, x(i - 2), 122, i === 2 ? 'cdw1-axis' : 'cdw1-grid')).join('') +
+    [-1, 0, 1].map(tick =>
+      line(x(-2), y(tick), x(5), y(tick), tick === 0 ? 'cdw1-zero' : 'cdw1-grid') +
+      label(x(-2) - 11, y(tick) + 5.5, tick === -1 ? '−1' : tick, 'cdw1-tick', 'end')).join('') +
+    line(x(-2), 13, x(-2), 122, 'cdw1-axis');
+
+  function renderWave(fn, css) {
+    return path(Array.from({ length: 211 }, (_, i) => {
+      const s = -2 + i / 30;
+      return [x(s), y(fn(s))];
+    }), css);
   }
 
-  function positionAxis(svg, first, last, height, left = 34) {
-    const width = Math.round(svg.getBoundingClientRect().width);
-    const right = width - 12;
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.setAttribute('height', height);
-    const X = x => left + (right - left) * (x - first) / (last - first);
-    const firstSite = Math.ceil(first);
-    const sites = Array.from({length: Math.floor(last) - firstSite + 1}, (_, index) => firstSite + index);
-    return {left, right, first, last, X, sites, chainClipId: svg.id + '-chains'};
+  function markers(row) {
+    if (row === 0) {
+      return dot(x(0), y(.5), 5.1, 'cdw1-p02-base-peak') +
+        dot(x(0), y(1), 6.3, 'cdw1-p02-peak') +
+        arrow(x(4), y(0), x(4), y(1), { color: red, width: 1.55, head: 7, half: 3.25, both: true }) +
+        math(x(4) + 10, y(.26), '2A', { anchor: 'start', size: 19, color: red, width: 51 });
+    }
+    if (row === 1) {
+      const top = 14;
+      const center = x(1);
+      return line(x(0), top, center - 16, top, 'cdw1-p02-red-line') +
+        line(center + 16, top, x(2), top, 'cdw1-p02-red-line') +
+        [0, 2].map(s => line(x(s), top - 5, x(s), top + 5, 'cdw1-p02-red-line') +
+          line(x(s), top + 6, x(s), y(.5) - 4, 'cdw1-p02-guide') +
+          dot(x(s), y(.5), 6.3, 'cdw1-p02-peak')).join('') +
+        math(center, top, '2a', { size: 19, color: red, width: 42 });
+    }
+    const top = 13.5;
+    return line(x(-1), top, x(-1), y(.5) - 4, 'cdw1-p02-guide') +
+      line(x(0), top, x(0), y(.5) - 4, 'cdw1-p02-ref-guide') +
+      arrow(x(0), top, x(-1), top, { color: brown, width: 1.9, head: 10, half: 4.8 }) +
+      math(x(-.5), top - 8, '-a', { size: 17.5, color: brown, width: 42 }) +
+      dot(x(0), y(.5), 5.1, 'cdw1-p02-base-peak') +
+      dot(x(-1), y(.5), 6.3, 'cdw1-p02-peak');
   }
 
-  // The origin is a bond center. Undistorted atoms are at (j + 1/2)a in every panel.
-  function latticeSites(axis, shift = 0, padding = 0) {
+  for (const svg of figure.querySelectorAll('[data-cdw1-wave]')) {
+    const row = Number(svg.dataset.cdw1Wave);
+    svg.innerHTML = grid + renderWave(base, 'cdw1-p02-reference') +
+      renderWave(waves[row], 'cdw1-p02-changed') + markers(row);
+  }
+})();
+
+(() => {
+  'use strict';
+
+  const panel = document.querySelector('.cdw1-panel-03');
+  if (!panel) return;
+
+  const { math, arrow } = window.CdwReference;
+  const { svgLine: line, svgText: label, svgDot: dot, svgPath: path } = window.Cdw1;
+  const svg = panel.querySelector('#cdw-translation-plot');
+  const status = panel.querySelector('#cdw-translation-result');
+  const buttons = [...panel.querySelectorAll('[data-cdw1-shift]')];
+  const japanese = document.documentElement.lang === 'ja';
+  const copy = (ja, en) => japanese ? ja : en;
+  const teal = 'var(--cdw1-teal)';
+  const red = 'var(--cdw1-red)';
+  const brown = 'var(--cdw1-brown)';
+  const muted = 'var(--cdw1-muted)';
+  const before = 'cdw1-p03-before';
+  const after = 'cdw1-p03-after';
+  const clip = 'cdw1-translation-chain-clip';
+  const result = [
+    copy('移動していないので、並進前後の波と鎖が一致する。', 'At zero shift, the original and shifted configurations coincide.'),
+    copy('a だけ左へ並進すると、山と谷、結合の長短が入れ替わる。', 'Shifting left by a swaps crests and troughs and switches the positions of short and long bonds.'),
+    copy('2a だけ左へ並進すると波も鎖も元に重なる。これが最小の正の周期である。', 'A leftward shift of 2a brings both the wave and the chain back onto themselves. This is the smallest positive period.')
+  ];
+  let shift = 1;
+  let narrow = null;
+
+  function chain(x, y, start, end, offset, tone, caption, captionX) {
     const positions = [];
-    for (let j = Math.ceil(axis.first + shift - padding - 0.5); j + 0.5 <= axis.last + shift + padding; j++) {
-      positions.push(j + 0.5);
+    for (let j = -3; j <= 6; j += 1) {
+      const site = j + .5;
+      // The sites on either side of a crest move inward, giving a short bond there.
+      positions.push(site - .18 * Math.sin(Math.PI * site) - offset);
     }
-    return positions;
+    const bonds = positions.slice(0, -1).map((left, index) => {
+      const right = positions[index + 1];
+      return right - left < 1 ? line(x(left), y, x(right), y, 'cdw1-p03-bond ' + tone) : '';
+    }).join('');
+    const ions = positions.map(site => dot(x(site), y, narrow ? 9.25 : 11.4, 'cdw1-p03-atom ' + tone)).join('');
+    return label(captionX, y + 5.5, caption, 'cdw1-p03-label ' + tone, 'start') +
+      line(start, y, end, y, 'cdw1-p03-chain-base') +
+      '<g clip-path="url(#' + clip + ')">' + bonds + ions + '</g>';
   }
 
-  // Illustrative longitudinal distortion, in units of a. With δn ∝ cos(Qx+φ),
-  // the ions approach each other on a bond centred at a density maximum.
-  function distortedChain(axis, y, q, phase, displacement, name, style,
-    {shift = 0, labelAbove = false, showArrows = true} = {}) {
-    // Evaluate the distortion at the material site, then translate the entire
-    // chain. This also moves the undistorted sites for noninteger shifts.
-    const sites = latticeSites(axis, shift, 2);
-    const pitch = axis.X(1) - axis.X(0);
-    const radius = Math.min(7.5, Math.max(4, pitch * 0.16));
-    const atoms = sites.map(site => site + ionDisplacement(site, q, phase, displacement) - shift);
-    let bonds = '';
-    let ghosts = '';
-    let ions = '';
-    let arrows = '';
-    let shortestLength = 1;
-    let shortBondLeft;
-    for (let j = 0; j + 1 < sites.length; j++) {
-      const left = atoms[j];
-      const right = atoms[j + 1];
-      const length = right - left;
-      const width = Math.max(1.2, 3 + 4.8 * (1 - length));
-      if (showArrows && axis.X(left) - radius >= axis.left &&
-          axis.X(right) + radius <= axis.right && length < shortestLength - 1e-8) {
-        shortestLength = length;
-        shortBondLeft = j;
-      }
-      bonds += bond(axis.X(left), axis.X(right), y, width);
+  function render() {
+    const compact = narrow;
+    const width = compact ? 504 : 720;
+    const height = 380;
+    const left = compact ? 82 : 114;
+    const right = width - 24;
+    const top = 57;
+    const bottom = 211;
+    const upperRow = 270;
+    const lowerRow = 324;
+    const axisY = 363;
+    const x = u => left + (right - left) * (u + 1) / 4;
+    const y = u => (bottom + top) / 2 - (bottom - top) * u;
+    const ticks = [-1, 0, 1, 2, 3];
+    const focus = compact ? 15 : 21;
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+
+    let chart = '<defs><clipPath id="' + clip + '"><rect x="' + left + '" width="' +
+      (right - left) + '" y="' + (upperRow - 15) + '" height="' + (lowerRow - upperRow + 30) +
+      '"/></clipPath></defs><rect class="cdw1-p03-focus" x="' + (x(0) - focus) + '" y="28" width="' +
+      2 * focus + '" height="' + (lowerRow - 16) + '" rx="9"/>';
+    for (const tick of ticks) {
+      chart += line(x(tick), top - 12, x(tick), lowerRow + 15, 'cdw1-p03-guide');
+      chart += label(x(tick), axisY, tick < 0 ? '−1' : String(tick), 'cdw1-tick');
     }
-    for (const [j, site] of sites.entries()) {
-      const ref = axis.X(site - shift);
-      const x = axis.X(atoms[j]);
-      ghosts += atomDot(ref, y, radius, 'cdw-atom-ghost');
-      ions += atomDot(x, y, radius, 'cdw-atom');
-      if (j === shortBondLeft || j - 1 === shortBondLeft) {
-        const arrowY = y - radius - 5;
-        arrows += drawArrow(ref, arrowY, x, arrowY, 'cdw-measure');
-      }
+    for (const tick of [-.5, 0, .5]) {
+      chart += line(left, y(tick), right, y(tick), tick === 0 ? 'cdw1-zero' : 'cdw1-grid');
+      chart += label(left - 12, y(tick) + 5, tick < 0 ? '−0.5' : String(tick), 'cdw1-tick', 'end');
     }
-    const keyX = axis.left - 8;
-    const keyY = labelAbove ? y : y + 6;
-    const sample = style === 'cdw-chain-before' ? 'cdw-reference' : 'cdw-wave';
-    return '<g class="cdw-chain ' + style + '"><g clip-path="url(#' + axis.chainClipId + ')">' +
-      bonds + ghosts + ions + arrows + '</g>' +
-      (labelAbove ? label(3, y - 16, name) : label(keyX, y - 1, name, 'end')) +
-      line(keyX - 17, keyY, keyX, keyY, sample) + '</g>';
-  }
+    chart += line(left, top - 17, left, bottom + 18, 'cdw1-axis');
+    chart += line(x(0), top - 14, x(0), lowerRow + 9, 'cdw1-p03-focus-line');
+    chart += label(8, axisY, copy('位置', 'Position'), 'cdw1-tick', 'start');
+    chart += math(copy(46, 68), axisY - 5, 'x/a', { size: 16, width: 38, anchor: 'start', color: muted });
+    chart += math(x(0) - (japanese ? 6 : -4), 15, 'x=0',
+      { size: compact ? 17 : 18, width: 60, color: brown, anchor: japanese ? 'end' : 'middle' });
+    chart += label(x(0) + (japanese ? 2 : -30), 20, copy('に注目', 'At'),
+      'cdw1-p03-label', japanese ? 'start' : 'end');
 
-  // On the fixed [-1, 1] density scale, the mean is the middle shade of blue.
-  function bandOpacity(value) {
-    return ((1 + value) / 2).toFixed(4);
-  }
-
-  // Sample the plotted modulation at the same x positions along an atom row.
-  // Colour strength uses one fixed scale, independent of which row is selected.
-  function densityBand(axis, y, density) {
-    const id = axis.chainClipId + '-density-' + y;
-    const intervals = Math.ceil((axis.last - axis.first) * 24);
-    let stops = '';
-    for (let i = 0; i <= intervals; i++) {
-      const offset = i / intervals;
-      const value = density(axis.first + (axis.last - axis.first) * offset);
-      stops += '<stop offset="' + offset + '" stop-opacity="' + bandOpacity(value) + '"/>';
-    }
-    const bounds = ' x="' + axis.left + '" y="' + (y - 9) + '" width="' +
-      (axis.right - axis.left) + '" height="18"';
-    return '<g class="cdw-density-band" aria-hidden="true"><defs><linearGradient id="' + id +
-      '">' + stops + '</linearGradient></defs>' +
-      '<rect' + bounds + ' fill="var(--cdw-band-pale)"/>' +
-      '<rect' + bounds + ' class="cdw-band-ink" fill="url(#' + id + ')"/></g>';
-  }
-
-  function siteKey(axis, y) {
-    return atomDot(axis.right - 90, y - 4, 4.5, 'cdw-atom-ghost') +
-      label(axis.right, y, text("Original atom", '変位前の原子'), 'end');
-  }
-
-  function drawArrow(x1, y1, x2, y2, cls) {
-    const dx = x2 - x1;
-    const dy = y2 - y1;
-    const length = Math.hypot(dx, dy);
-    if (length === 0) return '';
-    const scale = Math.min(5, length * 0.48) / length;
-    const hx = dx * scale;
-    const hy = dy * scale;
-    return line(x1, y1, x2, y2, cls) +
-      `<path d="M ${x2-hx-hy/2},${y2-hy+hx/2} L ${x2},${y2} L ${x2-hx+hy/2},${y2-hy-hx/2}" class="${cls}"/>`;
-  }
-
-  // All subplots in a panel use the same position map and fixed ordinate scale.
-  function graph(axis, top, bottom, min, max, ticks, title,
-    {titleY = top - 8, titleEnd = axis.right, latticeTicksY} = {}) {
-    const Y = value => bottom - (bottom - top) * (value - min) / (max - min);
-    let axes = label(axis.left, titleY, title);
-    if (latticeTicksY !== undefined) {
-      axes += '<defs><clipPath id="' + axis.chainClipId + '"><rect x="' + axis.left +
-        '" y="' + bottom + '" width="' + (axis.right - axis.left) + '" height="' +
-        (latticeTicksY - bottom) + '"/></clipPath></defs>';
-    }
-    for (const x of axis.sites) {
-      axes += line(axis.X(x), top, axis.X(x), bottom, 'learn-panel-grid');
-      axes += label(axis.X(x), latticeTicksY ?? bottom + 15, String(x).replace('-', '−'), 'middle', 'learn-panel-tick');
-    }
-    for (const y of ticks) {
-      axes += line(axis.left, Y(y), axis.right, Y(y), y === 0 ? 'cdw-zero' : 'learn-panel-grid');
-      axes += label(axis.left - 6, Y(y) + 4, String(y).replace('-', '−'), 'end', 'learn-panel-tick');
-    }
-    axes += `<rect x="${axis.left}" y="${top}" width="${axis.right - axis.left}" height="${bottom - top}" class="learn-panel-axis"/>`;
-    const position = variable('x') + '/' + variable('a');
-    axes += latticeTicksY === undefined
-      ? label(titleEnd, bottom + 34, text("Position ", '位置 ') + position, 'end')
-      : label(axis.left - 11, latticeTicksY, position, 'end');
-    return {axes, Y};
-  }
-
-  function curve(axis, plot, fn, cls) {
-    const samples = Math.max(180, Math.ceil(axis.right - axis.left));
-    const points = [];
-    for (let i = 0; i <= samples; i++) {
-      const x = axis.first + (axis.last - axis.first) * i / samples;
-      points.push(axis.X(x).toFixed(2) + ',' + plot.Y(fn(x)).toFixed(2));
-    }
-    return `<polyline points="${points.join(' ')}" class="${cls}"/>`;
-  }
-
-  function bracket(axis, from, to, y, title) {
-    const start = axis.X(from);
-    const end = axis.X(to);
-    return `<path d="M ${start},${y - 4} v 8 m 0,-4 H ${end} m 0,-4 v 8" class="cdw-bracket"/>` +
-      label((start + end) / 2, y - 6, title, 'middle');
-  }
-
-  function makeDensityPlot(svg) {
-    const headerOffset = svg.clientWidth < 290 ? 19 : 0;
-    const plotTop = 29 + headerOffset;
-    const plotBottom = 173 + headerOffset;
-    const axis = positionAxis(svg, -1, 3, 300 + headerOffset);
-    const plot = graph(axis, plotTop, plotBottom, 0, 1.82, [0, 0.5, 1, 1.5],
-      text("Number density ", '電子数密度 ') + variable('n') + '(' + variable('x') + ') [1/' + variable('a') + ']',
-      {titleY: 21, titleEnd: axis.right + 10});
-    const meanY = plot.Y(meanDensity);
-    const chainY = 227 + headerOffset;
-    const spacing = axis.X(1) - axis.X(0);
-    const radius = Math.min(7, spacing * 0.145);
-    const sites = latticeSites(axis);
-    const compact = spacing < 60 ? 6 : 0;
-    // Include every bond center and every crossing of the mean in the sampling.
-    const count = 8 * Math.ceil((axis.right - axis.left) / 12);
-    const profile = Array.from({length: count + 1}, (_, j) => {
-      const x = axis.first + (axis.last - axis.first) * j / count;
-      return {x: axis.X(x).toFixed(2), dy: plot.Y(meanDensity + baseline(x)) - meanY};
+    const curve = offset => Array.from({ length: 161 }, (_, index) => {
+      const u = index / 40 - 1;
+      return [x(u), y(.5 * Math.cos(Math.PI * (u + offset)))];
     });
+    if (shift === 1) chart += path(curve(0), 'cdw1-p03-curve ' + before);
+    chart += path(curve(shift), 'cdw1-p03-curve ' + after);
 
-    const clip = (id, y, height) => '<clipPath id="' + id + '"><rect x="' + axis.left +
-      '" y="' + y + '" width="' + (axis.right - axis.left) + '" height="' + height + '"/></clipPath>';
-    const period = (from, to, title, cls) => {
-      const x1 = axis.X(from);
-      const x2 = axis.X(to);
-      const y = chainY + 41;
-      return '<g class="' + cls + '">' +
-        line(x1, chainY + radius + 2, x1, y, 'cdw-guide') +
-        line(x2, chainY + radius + 2, x2, y, 'cdw-guide') +
-        '<path class="cdw-bracket" d="M' + x1 + ',' + (y - 5) + 'v5H' + x2 + 'v-5"/>' +
-        label((x1 + x2) / 2, y + 20, title, 'middle') + '</g>';
-    };
-    svg.innerHTML = '<defs>' + clip('cdw-density-above', plotTop, meanY - plotTop) +
-      clip('cdw-density-below', meanY, plotBottom - meanY) + '</defs>' +
-      '<path class="cdw-density-excess" clip-path="url(#cdw-density-above)"/>' +
-      '<path class="cdw-density-deficit" clip-path="url(#cdw-density-below)"/>' +
-      densityBand(axis, chainY, baseline) +
-      '<g class="cdw-density-guides"></g>' + plot.axes + '<polyline class="cdw-wave"/>' +
-      line(axis.left, meanY, axis.right, meanY, 'cdw-reference') +
-      line(axis.right - 111, plotTop - 12, axis.right - 98, plotTop - 12, 'cdw-mean-key') +
-      label(axis.right + 6, plotTop - 8, text("Mean ", '平均 ') + variable('N') + '₀/' + variable('L') +
-        ' = 1/' + variable('a'), 'end', 'cdw-mean-label') +
-      label(axis.X(0), meanY - 9, text("Uniform ", '均一 ') + variable('δn') + ' = 0', 'middle', 'cdw-flat-label') +
-      '<g class="cdw-density-extrema"></g><g class="cdw-chain"></g>' +
-      period(0.5, 1.5, text("Lattice period ", '格子周期 ') + variable('a'), 'cdw-lattice-period') +
-      period(0, 2, text("Lattice/CDW period 2", '格子周期・CDW周期 2') + variable('a'), 'cdw-cdw-period');
+    const target = 2 - shift;
+    if (shift !== 0) {
+      const arrowY = 25;
+      const heading = (x(2) + x(target)) / 2 + (shift === 2 ? .13 * (x(2) - x(target)) : 0);
+      chart += line(x(2), arrowY, x(2), top, 'cdw1-p03-guide ' + before);
+      chart += line(x(target), arrowY, x(target), top, 'cdw1-p03-guide ' + after);
+      chart += arrow(x(2), arrowY, x(target), arrowY, { color: brown, width: 2.5, head: 11, half: 5.2 });
+      chart += label(heading - 1, 15, copy('山が左へ', 'Crest left by'), 'cdw1-p03-label', 'end');
+      chart += math(heading + 4, 10, shift === 1 ? 'a' : '2a', { size: 17, width: 48, color: brown, anchor: 'start' });
+    }
+    if (shift === 1) {
+      chart += dot(x(0), top, 7, 'cdw1-p03-extremum ' + before);
+      chart += dot(x(2), top, 7, 'cdw1-p03-extremum ' + before);
+      chart += dot(x(1), top, 8.25, 'cdw1-p03-extremum ' + after);
+      chart += dot(x(0), bottom, 8.25, 'cdw1-p03-extremum ' + after);
+      chart += label(x(0) + 16, top - 10, copy('山', 'Crest'), 'cdw1-p03-label ' + before, 'start');
+      chart += label(x(0) + 16, bottom + 9, copy('谷', 'Trough'), 'cdw1-p03-label ' + after, 'start');
+    } else {
+      chart += dot(x(0), top, 8.25, 'cdw1-p03-extremum ' + after);
+      chart += label(x(0) + 15, top - 10, copy('前後が一致', 'Curves coincide'), 'cdw1-p03-label ' + after, 'start');
+    }
+    chart += chain(x, upperRow, left, right, 0, before, copy('並進前', 'Before'), 8);
+    chart += chain(x, lowerRow, left, right, shift, after, copy('並進後', 'After'), 8);
+    chart += label(x(0), upperRow - 12, copy('短い', 'Short'), 'cdw1-p03-label ' + before);
+    chart += label(x(0), lowerRow - 12, shift === 1 ? copy('長い', 'Long') : copy('短い', 'Short'), 'cdw1-p03-label ' + after);
+    svg.innerHTML = chart;
+  }
 
-    const parts = name => svg.querySelector('.' + name);
-    const excess = parts('cdw-density-excess');
-    const deficit = parts('cdw-density-deficit');
-    const trace = parts('cdw-wave');
-    const flatLabel = parts('cdw-flat-label');
-    const guides = parts('cdw-density-guides');
-    const extrema = parts('cdw-density-extrema');
-    const bandStops = Array.from(svg.querySelectorAll('.cdw-density-band stop'), stop => {
-      const offset = Number(stop.getAttribute('offset'));
-      return {stop, delta: baseline(axis.first + (axis.last - axis.first) * offset)};
+  function resize() {
+    const next = svg.clientWidth < 395;
+    if (next !== narrow) {
+      narrow = next;
+      render();
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      shift = Number(button.dataset.cdw1Shift);
+      for (const choice of buttons) choice.setAttribute('aria-pressed', String(choice === button));
+      render();
+      status.textContent = result[shift];
     });
-    const atomsLayer = parts('cdw-chain');
-    const originalPeriod = parts('cdw-lattice-period');
-    const doubledPeriod = parts('cdw-cdw-period');
-
-    return function paint(progress) {
-      // Fade out the a bracket while the chain is still uniform. A nonzero
-      // dimerization has period 2a, including the intermediate configurations.
-      const f = Math.max(0, (progress - 0.12) / 0.88);
-      for (const {stop, delta} of bandStops) {
-        stop.setAttribute('stop-opacity', bandOpacity(f * delta));
-      }
-      const ink = Math.min(1, 2 * f);
-      const points = profile.map(point => point.x + ',' + (meanY + f * point.dy).toFixed(2));
-      trace.setAttribute('points', points.join(' '));
-      const area = 'M' + axis.left + ',' + meanY + 'L' + points.join(' ') +
-        'L' + axis.right + ',' + meanY + 'Z';
-      excess.setAttribute('d', f ? area : '');
-      deficit.setAttribute('d', f ? area : '');
-
-      let guidesMarkup = '';
-      let extremaMarkup = '';
-      for (const center of [0, 1, 2]) {
-        const x = axis.X(center);
-        const y = plot.Y(meanDensity + f * baseline(center));
-        const accent = center === 1 ? 'cdw-low' : 'cdw-high';
-        guidesMarkup += line(x, y, x, chainY, 'cdw-center-guide ' + accent);
-        extremaMarkup += dot(x, y, 3, 'cdw-density-point ' + accent);
-        if (center < 2) {
-          extremaMarkup += '<path class="cdw-density-delta ' + accent + '" d="M' + (x - 3) +
-            ',' + meanY + 'h6 M' + x + ',' + meanY + 'V' + y + ' M' + (x - 3) + ',' + y + 'h6"/>';
-        }
-        if (center === 0) extremaMarkup += label(x, y - 9, text("Excess ", '増加 ') + variable('δn') + ' &gt; 0', 'middle', accent);
-        if (center === 1) extremaMarkup += label(x, y + 17, text("Deficit ", '減少 ') + variable('δn') + ' &lt; 0', 'middle', accent);
-      }
-      guides.innerHTML = guidesMarkup;
-      extrema.innerHTML = extremaMarkup;
-      guides.setAttribute('opacity', ink);
-      extrema.setAttribute('opacity', ink);
-      flatLabel.setAttribute('opacity', f ? 0 : 1);
-
-      const atoms = sites.map(site => axis.X(site + ionDisplacement(site, pi, 0, ionAmplitude * f)));
-      const ends = [axis.left, ...atoms, axis.right];
-      let bonds = '';
-      for (let j = 1; j < ends.length; j++) {
-        // The two edge segments are parts of long bonds continuing off the plot.
-        const width = j % 2 === 0 ? 2.4 + 2.6 * f : 2.4 - f;
-        bonds += bond(ends[j - 1], ends[j], chainY, width);
-      }
-      let ghosts = '';
-      let shifts = '';
-      let ions = '';
-      for (const [j, site] of sites.entries()) {
-        const ref = axis.X(site);
-        ghosts += atomDot(ref, chainY, radius, 'cdw-atom-ghost');
-        shifts += drawArrow(ref, chainY - radius - 6, atoms[j], chainY - radius - 6, 'cdw-measure');
-        ions += atomDot(atoms[j], chainY, radius, 'cdw-atom');
-      }
-      atomsLayer.innerHTML = bonds + '<g opacity="' + ink + '">' + ghosts + shifts + '</g>' + ions +
-        '<g opacity="' + ink + '">' +
-        label(axis.X(0) - compact, chainY + 23, text("Short bond", '短い結合'), 'middle') +
-        label(axis.X(1) + compact, chainY + 23, text("Long bond", '長い結合'), 'middle') + '</g>';
-      originalPeriod.setAttribute('opacity', Math.max(0, 1 - progress / 0.12));
-      doubledPeriod.setAttribute('opacity', ink);
-    };
   }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(svg);
+  resize();
+})();
 
-  function animatedDensityPlot() {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let width = 0;
-    let language;
-    let paint;
-    let value;
-    let target;
-    let frame = 0;
+(() => {
+  'use strict';
 
-    function finish() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      value = target;
-      if (paint) paint(value);
-    }
-    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finish(); });
-
-    return function draw(svg, choice) {
-      const next = choice === 'on' ? 1 : 0;
-      const currentWidth = svg.clientWidth;
-      if (value === undefined) value = target = next;
-      if (width !== currentWidth || language !== pageLanguage()) {
-        width = currentWidth;
-        language = pageLanguage();
-        paint = makeDensityPlot(svg);
-        paint(value);
-      }
-      if (target === next) return;
-      target = next;
-      if (reducedMotion.matches || value === target) {
-        finish();
-        return;
-      }
-      cancelAnimationFrame(frame);
-      const from = value;
-      const started = performance.now();
-      const duration = 480 * Math.abs(target - from);
-      function advance(now) {
-        const t = Math.min(1, Math.max(0, (now - started) / duration));
-        value = from + (target - from) * t * t * (3 - 2 * t);
-        if (t === 1) {
-          finish();
-        } else {
-          paint(value);
-          frame = requestAnimationFrame(advance);
-        }
-      }
-      frame = requestAnimationFrame(advance);
-    };
-  }
-
-  function drawComparison(svg, choice) {
-    const width = svg.clientWidth;
-    const labelAbove = width < 300;
-    const keyRowOffset = width < 250 ? 26 : 0;
-    const height = (labelAbove ? 294 : 277) + keyRowOffset;
-    const axis = positionAxis(svg, -2, 5, height, labelAbove ? 48 : 76);
-    const top = 29;
-    const bottom = 173;
-    const originalRow = labelAbove ? 205 : 196;
-    const changedRow = labelAbove ? 243 : 226;
-    const plot = graph(axis, top, bottom, -1.2, 1.6, [-1, -0.5, 0, 0.5, 1],
-      text("Density change ", '密度変調 ') + variable('δn') + ' [1/' + variable('a') + ']', {latticeTicksY: changedRow + 22});
-
-    const baseAmplitude = 0.5;
-    const baseQ = pi / 2;
-    const compareWavelengths = choice === 'wavevector';
-    const q = compareWavelengths ? 2 * baseQ : baseQ;
-    const phase = choice === 'phase' ? pi / 2 : 0;
-    const factor = choice === 'amplitude' ? 2 : 1;
-    // For X_j/a = j + 1/2, |sin(Q X_j)| changes from 1/√2 to 1 when Q doubles.
-    // Match the displacement at the atoms so the comparison isolates the spacing.
-    const changedDisplacement = ionAmplitude * (compareWavelengths ? Math.SQRT1_2 : factor);
-    const chainOptions = {labelAbove, showArrows: !compareWavelengths};
-    const baseY = plot.Y(baseAmplitude);
-    const origin = axis.X(0);
-    const referencePeak = x => dot(axis.X(x), baseY, 4.7, 'cdw-mark-ref');
-    const changedPeak = (x, amplitude = baseAmplitude) =>
-      dot(axis.X(x), plot.Y(amplitude), 3.8, 'cdw-mark');
-    const latticeGuide = x => line(axis.X(x), baseY, axis.X(x), changedRow, 'cdw-guide');
-
-    let measurement;
-    let peaks;
-    let guides;
-    let comparisonLabel;
-    switch (choice) {
-      case 'amplitude': {
-        comparisonLabel = text("A ×2", '振幅2倍');
-        const amplitude = factor * baseAmplitude;
-        const measureX = origin + 10;
-        const topY = plot.Y(amplitude);
-        measurement = line(origin, baseY, measureX, baseY, 'cdw-guide') +
-          line(origin, topY, measureX, topY, 'cdw-guide') +
-          drawArrow(measureX, baseY, measureX, topY, 'cdw-measure');
-        peaks = referencePeak(0) + changedPeak(0, amplitude);
-        guides = latticeGuide(0);
-        break;
-      }
-      case 'wavevector': {
-        comparisonLabel = text("Q ×2", '波数2倍');
-        const referenceY = baseY - 37;
-        const changedY = baseY - 15;
-        const peakGuide = (x, y) => line(axis.X(x), y + 4, axis.X(x), baseY - 4, 'cdw-guide');
-        measurement = peakGuide(0, referenceY) + peakGuide(2, changedY) + peakGuide(4, referenceY) +
-          '<g class="cdw-span-ref">' + bracket(axis, 0, 4, referenceY, '4' + variable('a')) + '</g>' +
-          '<g class="cdw-span-changed">' + bracket(axis, 0, 2, changedY, '2' + variable('a')) + '</g>';
-        peaks = referencePeak(0) + changedPeak(0) + changedPeak(2) + referencePeak(4);
-        guides = latticeGuide(0) + latticeGuide(2) + latticeGuide(4);
-        break;
-      }
-      default: {
-        comparisonLabel = text("Phase +", '位相 +') + variable('π') + '/2';
-        const shift = -phase / baseQ;
-        const shifted = axis.X(shift);
-        const arrowY = baseY - 12;
-        measurement = line(origin, baseY, origin, arrowY, 'cdw-guide') +
-          line(shifted, baseY, shifted, arrowY, 'cdw-guide') +
-          drawArrow(origin, arrowY, shifted, arrowY, 'cdw-measure') +
-          label((origin + shifted) / 2, arrowY - 6, '−' + variable('a'), 'middle');
-        peaks = referencePeak(0) + changedPeak(shift);
-        guides = latticeGuide(0) + latticeGuide(shift);
-      }
-    }
-
-    const original = x => wave(x, baseAmplitude, baseQ);
-    const changed = x => wave(x, baseAmplitude * factor, q, phase);
-    const displacementLabel = choice === 'amplitude' ? text("Displacement ×2 (schematic)", '原子変位 ×2（模式）') : text("Displacement (schematic)", '原子変位（模式）');
-    const keyY = changedRow + 44;
-    svg.innerHTML = densityBand(axis, originalRow, original) + densityBand(axis, changedRow, changed) +
-      plot.axes + guides +
-      curve(axis, plot, changed, 'cdw-wave') + curve(axis, plot, original, 'cdw-reference') +
-      measurement + peaks +
-      distortedChain(axis, originalRow, baseQ, 0, ionAmplitude, text("Reference", '基準の変調'), 'cdw-chain-before', chainOptions) +
-      distortedChain(axis, changedRow, q, phase, changedDisplacement, comparisonLabel, 'cdw-chain-after', chainOptions) +
-      label(3, keyY, displacementLabel) + siteKey(axis, keyY + keyRowOffset);
-  }
-
-  // For a reduced rational wavelength, m is the shortest common period in units of a.
-  const ratios = {
-    double: {length: 2, m: 2},
-    rational: {length: 5 / 2, m: 5},
-    irrational: {length: Math.sqrt(5)}
+  const panel = document.getElementById('cdw01-commensurability');
+  if (!panel?.classList.contains('cdw1-panel-04')) return;
+  const ja = document.documentElement.lang.startsWith('ja');
+  const label = (japanese, english) => ja ? japanese : english;
+  const rootFive = Math.sqrt(5);
+  const wavelengths = {
+    double: { numerator: 2, denominator: 1 },
+    rational: { numerator: 5, denominator: 2 },
+    irrational: null,
   };
 
-  function isWholeWavePeriod(ratio, shift) {
-    const turns = shift / ratio.length;
-    return Math.abs(turns - Math.round(turns)) <= 8 * Number.EPSILON * Math.max(1, turns);
+  const slider = panel.querySelector('#cdw-shift');
+  const shiftValue = panel.querySelector('#cdw-shift-value');
+  const diagram = panel.querySelector('#cdw-period-plot');
+  const rail = diagram.querySelector('.cdw1p04-rail');
+  const grid = diagram.querySelector('.cdw1p04-grid');
+  const ticks = diagram.querySelector('.cdw1p04-ticks');
+  const minimumBand = diagram.querySelector('.cdw1p04-minimum');
+  const latticeRow = diagram.querySelector('[data-markers="lattice"]');
+  const waveRow = diagram.querySelector('[data-markers="wave"]');
+  const selectedShift = panel.querySelector('[data-selected-shift]');
+  const alignment = panel.querySelector('[data-alignment]');
+  const minimumCaption = panel.querySelector('[data-minimum-caption]');
+  const wavelengthsButtons = [...panel.querySelectorAll('button[data-period]')];
+  const tableRows = [...panel.querySelectorAll('[data-period-row]')];
+
+  let mode = 'rational';
+  // Store ordinary shifts as integer tenths. A wave marker at an irrational
+  // distance keeps its exact multiple of √5 when the wavelength changes.
+  let position = { tenths: Math.round(Number(slider.defaultValue) * 10) };
+
+  function numeric(shift) {
+    return shift.rootMultiple === undefined ? shift.tenths / 10 : shift.rootMultiple * rootFive;
   }
 
-  function drawPeriods(svg, choice, shift) {
-    const axis = positionAxis(svg, -1, 7, 257, 48);
-    const plotTop = 29;
-    const plotBottom = 147;
-    const originalRow = 167;
-    const translatedRow = 197;
-    const plot = graph(axis, plotTop, plotBottom, -1.25, 1.25, [-1, 0, 1],
-      text("Modulation ", '変調 ') + variable('δn') + '/' + variable('A'), {latticeTicksY: 228});
-    const ratio = ratios[choice];
-    const q = tau / ratio.length;
-    const original = x => Math.cos(q * x);
-    const waveMatches = isWholeWavePeriod(ratio, shift);
-    const translated = waveMatches ? original : x => original(x + shift);
-
-    const start = axis.X(0);
-    const end = axis.X(shift);
-    const floor = translatedRow + 12;
-    const startY = plot.Y(1);
-    const endY = plot.Y(translated(0));
-    const selectedSpan = '<rect class="cdw-period-window" x="' + start + '" y="' + plotTop +
-      '" width="' + (end - start) + '" height="' + (floor - plotTop) + '"/>';
-    const boundaries = line(start, plotTop, start, floor, 'cdw-period-guide') +
-      line(end, plotTop, end, floor, 'cdw-period-guide');
-    const correspondence = waveMatches ? '' : line(start, endY, end, endY, 'cdw-period-guide');
-    const marks = dot(start, startY, 4.8, 'cdw-mark-ref') +
-      dot(end, endY, 4.8, 'cdw-mark-ref') + dot(start, endY, 3.1, 'cdw-mark');
-
-    const commonPeriod = ratio.m
-      ? text("Shortest common period ", '最短共通周期 ') + ratio.m + variable('a')
-      : text("No common period", '共通周期なし');
-
-    svg.innerHTML = selectedSpan +
-      densityBand(axis, originalRow, original) + densityBand(axis, translatedRow, translated) +
-      boundaries + plot.axes + correspondence +
-      // Draw the dashed original on top of the solid curve, including at exact matches.
-      curve(axis, plot, translated, 'cdw-wave') + curve(axis, plot, original, 'cdw-reference') +
-      marks + label(axis.right, plotTop - 8, commonPeriod, 'end') +
-      distortedChain(axis, originalRow, q, 0, ionAmplitude, text("Before shift", '並進前'), 'cdw-chain-before') +
-      distortedChain(axis, translatedRow, q, 0, ionAmplitude, text("After shift", '並進後'), 'cdw-chain-after', {shift}) +
-      line(start, floor, end, floor, 'cdw-bracket') + siteKey(axis, 250);
+  function coefficient(shift, tex = false) {
+    if (shift.rootMultiple === undefined) return String(shift.tenths / 10);
+    const multiplier = shift.rootMultiple === 1 ? '' : String(shift.rootMultiple);
+    return multiplier + (tex ? '\\sqrt{5}' : '√5');
   }
 
-  function alignment(choice, shift) {
-    const ratio = ratios[choice];
-    const latticeMatches = Number.isInteger(shift);
-    if (isWholeWavePeriod(ratio, shift)) {
-      return latticeMatches
-        ? text("The atomic arrangement and density wave both coincide with their original configurations.", '原子の配置と密度波がともに重なる。')
-        : text("The density wave coincides with its original pattern. The reference lattice and atomic arrangement are shifted.", '密度波は重なる。基準格子と原子の配置はずれる。');
-    }
-    if (latticeMatches && choice === 'double') return text("Peaks and troughs interchange, as do short and long bonds.", '山と谷、短い結合と長い結合がそれぞれ入れ替わる。');
-    return latticeMatches
-      ? text("The reference lattice coincides with itself. The displaced atomic arrangement and density wave are shifted.", '基準格子は重なる。変位した原子の配置と密度波はずれる。')
-      : text("The reference lattice, displaced atomic arrangement, and density wave are all shifted from their original configurations.", '基準格子、変位した原子の配置、密度波はそれぞれ元からずれる。');
+  function mathTeX(element, tex, fallback) {
+    if (window.katex?.render) window.katex.render(tex, element, { throwOnError: false });
+    else element.textContent = fallback;
   }
 
-  function enableShiftControl(slider) {
-    function setValue(value) {
-      slider.valueAsNumber = value;
-      slider.dispatchEvent(new Event('input', {bubbles: true}));
-    }
-    // A pressed thumb stays on an integer throughout the detent. On the next
-    // native input outside it the thumb resumes tracking the pointer directly.
-    let dragPointer = null;
-    slider.addEventListener('pointerdown', event => {
-      if (event.isPrimary && event.button === 0) dragPointer = event.pointerId;
-    });
-    function snapToInteger() {
-      const value = slider.valueAsNumber;
-      const nearest = Math.round(value);
-      const snapRadius = 0.12;
-      if (value === nearest || Math.abs(value - nearest) > snapRadius + Number.EPSILON * nearest) return false;
-      slider.valueAsNumber = nearest;
-      return true;
-    }
-    slider.addEventListener('input', () => {
-      if (dragPointer !== null) snapToInteger();
-    }, {capture: true});
-    function finishDrag(event) {
-      if (event.pointerId !== dragPointer) return;
-      dragPointer = null;
-      if (event.type === 'pointerup' && snapToInteger()) {
-        slider.dispatchEvent(new Event('input', {bubbles: true}));
-      }
-    }
-    window.addEventListener('pointerup', finishDrag);
-    window.addEventListener('pointercancel', finishDrag);
-    slider.addEventListener('keydown', event => {
-      dragPointer = null;
-      const steps = {ArrowLeft: -0.01, ArrowDown: -0.01, ArrowRight: 0.01, ArrowUp: 0.01, PageDown: -1, PageUp: 1};
-      if (!Object.hasOwn(steps, event.key)) return;
-      event.preventDefault();
-      const value = slider.valueAsNumber + steps[event.key];
-      setValue(Math.max(Number(slider.min), Math.min(Number(slider.max), Number(value.toFixed(12)))));
-    });
+  function place(element, value) {
+    element.style.setProperty('--pos', (value / 6 * 100) + '%');
+    return element;
   }
 
-  function connect(panel, draw, update) {
-    const svg = panel.querySelector('svg.learn-panel-plot');
-    const buttons = Array.from(panel.querySelectorAll('button[data-choice]'));
-    const slider = panel.querySelector('input[type="range"]');
-    const selected = () => buttons.find(button => button.getAttribute('aria-pressed') === 'true').dataset.choice;
-    const renderPlot = () => {
-      if (svg.clientWidth > 0) draw(svg, selected(), slider ? Number(slider.value) : 0);
+  function wavePosition(index) {
+    const ratio = wavelengths[mode];
+    if (index === 0) return { tenths: 0 };
+    if (ratio) return { tenths: 10 * index * ratio.numerator / ratio.denominator };
+    return { rootMultiple: index };
+  }
+
+  function matchesLattice() {
+    return position.tenths !== undefined && position.tenths % 10 === 0;
+  }
+
+  function matchesWave() {
+    if (position.tenths === 0) return true;
+    const ratio = wavelengths[mode];
+    if (!ratio) return position.rootMultiple !== undefined;
+    return position.tenths !== undefined &&
+      position.tenths * ratio.denominator % (10 * ratio.numerator) === 0;
+  }
+
+  function selectShift(next) {
+    position = next;
+    update();
+  }
+
+  function createMarker(row, shift, kind, index) {
+    const button = place(document.createElement('button'), numeric(shift));
+    const formatted = coefficient(shift) + 'a';
+    button.type = 'button';
+    button.setAttribute('aria-label', kind === 'lattice'
+      ? label('格子が一致する距離 ' + formatted, 'Lattice alignment at ' + formatted)
+      : label('波が一致する距離 ' + formatted, 'Wave alignment at ' + formatted));
+    button.dataset[kind + 'Multiple'] = String(index);
+    button.addEventListener('click', () => selectShift(shift));
+    row.append(button);
+  }
+
+  function plotWaveMarkers() {
+    waveRow.replaceChildren();
+    for (let index = 0; numeric(wavePosition(index)) <= 6; index++) {
+      createMarker(waveRow, wavePosition(index), 'wave', index);
+    }
+  }
+
+  function plotTicks(shift, minimum, waveMatches) {
+    ticks.replaceChildren();
+    for (let index = 0; index <= 6; index++) {
+      const tick = place(document.createElement('span'), index);
+      tick.textContent = String(index);
+      tick.classList.toggle('is-current', shift === index);
+      tick.classList.toggle('is-minimum', minimum === index);
+      ticks.append(tick);
+      rail.children[index].classList.toggle('is-passed', index <= shift);
+    }
+    if (waveMatches && position.tenths !== undefined && !Number.isInteger(shift)) {
+      const tick = place(document.createElement('span'), shift);
+      tick.className = 'is-current';
+      tick.textContent = coefficient(position);
+      ticks.append(tick);
+    }
+  }
+
+  function update() {
+    const ratio = wavelengths[mode];
+    const minimum = ratio?.numerator;
+    const shift = numeric(position);
+    const latticeMatches = matchesLattice();
+    const waveMatches = matchesWave();
+
+    diagram.style.setProperty('--shift', (shift / 6 * 100) + '%');
+    diagram.style.setProperty('--minimum', (minimum ?? 0) / 6 * 100 + '%');
+    minimumBand.hidden = minimum === undefined;
+    slider.value = String(shift);
+    slider.setAttribute('aria-valuetext', coefficient(position) + 'a');
+    const tex = 's=' + coefficient(position, true) + 'a';
+    const fallback = 's = ' + coefficient(position) + 'a';
+    mathTeX(shiftValue, '\\vphantom{\\sqrt{5}}' + tex, fallback);
+    mathTeX(selectedShift, tex, fallback);
+
+    const activeKind = latticeMatches && waveMatches ? 'both' :
+      latticeMatches ? 'lattice' : waveMatches ? 'wave' : 'neither';
+    const status = {
+      both: position.tenths === 0
+        ? label('出発点で両方が一致', 'Both align at the starting point')
+        : label('格子と波がともに元に重なる', 'Both the lattice and wave align'),
+      lattice: label('格子だけが元に重なる', 'Only the lattice aligns'),
+      wave: label('波だけが元に重なる', 'Only the wave aligns'),
+      neither: label('どちらも元に重ならない', 'Neither aligns'),
     };
-    function refresh() {
-      const choice = selected();
-      if (update) update(choice, slider);
-      renderPlot();
+    alignment.textContent = status[activeKind];
+    alignment.dataset.alignment = activeKind;
+    if (minimum === undefined) {
+      minimumCaption.textContent = label('最短の共通周期なし', 'No positive common period');
+    } else {
+      const unit = document.createElement('span');
+      mathTeX(unit, minimum + 'a', minimum + 'a');
+      minimumCaption.replaceChildren(...(ja
+        ? [unit, ' で初めて両方が一致']
+        : ['First common alignment at ', unit]));
     }
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-        refresh();
-      });
+    plotTicks(shift, minimum, waveMatches);
+
+    for (const button of latticeRow.children) {
+      button.setAttribute('aria-pressed', String(latticeMatches && Number(button.dataset.latticeMultiple) === shift));
     }
-    if (slider) slider.addEventListener('input', refresh);
-    languageRefreshers.push(refresh);
-    refresh();
-    new ResizeObserver(renderPlot).observe(svg.parentElement);
+    for (const button of waveRow.children) {
+      const marker = wavePosition(Number(button.dataset.waveMultiple));
+      const selected = marker.tenths !== undefined ? marker.tenths === position.tenths :
+        marker.rootMultiple === position.rootMultiple;
+      button.setAttribute('aria-pressed', String(selected));
+    }
   }
 
-  const densityPanel = document.getElementById('cdw01-density');
-  connect(densityPanel, animatedDensityPlot(), choice => {
-    document.getElementById('cdw-density-result').textContent = choice === 'on'
-      ? text("The atoms form pairs. Electron number density is highest at the centers of short bonds and lowest at the centers of long bonds. The density modulation period is twice the lattice spacing.", '原子は対を作り、電子数密度は短い結合の中央で最大、長い結合の中央で最小。密度変調の周期は格子間隔の2倍。')
-      : text("The atoms are equally spaced and the electron number density is uniform. The density modulation is zero.", '原子は等間隔に並び、電子数密度は一定。密度変調はゼロ。');
+  for (let index = 0; index <= 6; index++) {
+    rail.append(place(document.createElement('i'), index));
+    grid.append(place(document.createElement('i'), index));
+    createMarker(latticeRow, { tenths: 10 * index }, 'lattice', index);
+  }
+  plotWaveMarkers();
+
+  for (const button of wavelengthsButtons) {
+    button.addEventListener('click', () => {
+      if (button.dataset.period === mode) return;
+      mode = button.dataset.period;
+      wavelengthsButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      tableRows.forEach(row => row.classList.toggle('is-selected', row.dataset.periodRow === mode));
+      plotWaveMarkers();
+      update();
+    });
+  }
+  slider.addEventListener('input', () => selectShift({ tenths: Math.round(Number(slider.value) * 10) }));
+  slider.addEventListener('keydown', event => {
+    const directions = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 };
+    let next;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = 60;
+    else if (Object.hasOwn(directions, event.key)) {
+      next = Math.round(numeric(position) * 10) + directions[event.key];
+    } else return;
+    event.preventDefault();
+    selectShift({ tenths: Math.min(60, Math.max(0, next)) });
   });
-  const comparisonDescriptions = {
-    amplitude: () => text("The peak height increases from 0.5/a to 1/a. In this example the atomic displacement also doubles, and the short bonds become shorter.", '山の高さは0.5/aから1/aになり、この例では原子の変位も2倍になる。短い結合はさらに縮む。'),
-    phase: () => text("The peaks and short bonds move together to the left by one lattice spacing. The period remains 4a.", '山と短い結合がそろって左へ格子間隔一つ分だけ移る。周期は4aのまま。'),
-    wavevector: () => text("The wavelength from one peak to the next decreases from 4a to 2a. The magnitude of each atomic displacement is the same in both rows. Short and long bonds alternate in the lower row.", '山から次の山までの波長が4aから2aに縮む。各原子の変位の大きさは両列で同じ。下段では短い結合と長い結合が交互に並ぶ。')
-  };
-  connect(document.getElementById('cdw01-amplitude-phase'), drawComparison, choice => {
-    document.getElementById('cdw-wave-result').textContent = comparisonDescriptions[choice]();
-  });
-  enableShiftControl(document.getElementById('cdw-shift'));
-  connect(document.getElementById('cdw01-commensurability'), drawPeriods, (choice, slider) => {
-    const shift = Number(slider.value);
-    const displayed = Number(shift.toFixed(3));
-    const rounded = displayed !== shift;
-    const multiple = displayed === 1 ? '' : String(displayed);
-    document.getElementById('cdw-shift-value').innerHTML = (rounded ? '≈ ' : '') + multiple + '<i class="rp-variable">a</i>';
-    slider.setAttribute('aria-valuetext', text((rounded ? 'Approximately ' : '') + displayed + ' lattice spacings',
-      '格子間隔の' + (rounded ? '約' : '') + displayed + '倍'));
-    const minimum = ratios[choice].m;
-    document.getElementById('cdw-period-result').textContent = alignment(choice, shift) + text(' ', '') +
-      (minimum ? text('The shortest common period is ' + minimum + ' lattice spacings.',
-        '最短の共通周期は格子間隔の' + minimum + '倍。') : text("There is no finite common period.", '有限の共通周期はない。'));
-  });
-  new MutationObserver(() => languageRefreshers.forEach(refresh => refresh())).observe(
-    document.documentElement, {attributes: true, attributeFilter: ['data-lang', 'data-page-lang']});
+  update();
 })();

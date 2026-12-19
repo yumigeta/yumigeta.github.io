@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tight-Binding Model of Graphene</title>
+  <meta name="description" content="How graphene’s two orbital amplitudes and three nearest-neighbour hoppings produce the π and π* bands that touch at K and K′.">
+  <meta name="keywords" content="graphene, tight-binding, structure factor, pi band, dispersion, Brillouin zone corner, nearest-neighbour hopping">
+  <link rel="canonical" href="https://yumigeta.com/learn/graphene-tight-binding-model/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tight-Binding Model of Graphene">
+  <meta property="og:description" content="How graphene’s two orbital amplitudes and three nearest-neighbour hoppings produce the π and π* bands that touch at K and K′.">
+  <meta property="og:url" content="https://yumigeta.com/learn/graphene-tight-binding-model/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tight-Binding Model of Graphene">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tight-Binding Model of Graphene",
+  "description": "How graphene’s two orbital amplitudes and three nearest-neighbour hoppings produce the π and π* bands that touch at K and K′.",
+  "url": "https://yumigeta.com/learn/graphene-tight-binding-model/",
+  "author": {
+    "@type": "Person",
+    "name": "Kentaro Yumigeta",
+    "url": "https://yumigeta.com",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Arizona"
+    }
+  },
+  "educationalLevel": "Undergraduate",
+  "learningResourceType": "Tutorial",
+  "teaches": [
+    "Graphene nearest-neighbour model",
+    "A/B orbital amplitudes",
+    "Structure factor",
+    "Band touching at K and K-prime"
+  ],
+  "inLanguage": [
+    "ja",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "interactivityType": "mixed"
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/bands-series.css">
+  <link rel="stylesheet" href="/assets/css/graphene-tight-binding-model.css">
+  <link rel="stylesheet" href="/assets/css/eq-hover.css">
+
+  <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
+
+  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script defer src="/assets/js/eq-number.js"></script>
+  <script src="/assets/js/analytics.js"></script>  <script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
+  <link rel="stylesheet" href="/assets/css/graphene-tb-sheet.css?v=20261219-panel-toggles-numbers-r1">
+  <link rel="stylesheet" href="/assets/css/graphene-tb-phase.css?v=20261219-panel-toggles-numbers-r1">
+  <link rel="stylesheet" href="/assets/css/graphene-tb-energy.css">
+</head>
+<body class="new-curriculum-bridge learn-article-standard" data-learn-slug="graphene-tight-binding-model">
+  <script src="/assets/js/lang-toggle.js"></script>
+  <header class="site-nav">
+    <div class="nav">
+      <a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a>
+      <nav class="links">
+        <a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a>
+        <a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a>
+        <a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a>
+        <a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a>
+        <a href="/#cv">CV</a>
+      </nav>
+      <a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a>
+    </div>
+  </header>
+
+  <div class="phead">
+    <div class="container">
+      <div class="phead-top"><div class="crumb"><a href="/">Home</a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span><span><span class="i18n-en">Graphene Tight-Binding</span><span class="i18n-ja">グラフェンの強結合近似</span></span></div><button class="lang-btn" aria-label="Switch language / 言語切替"><span class="l-en">EN</span><span class="l-sep">/</span><span class="l-ja">日本語</span></button></div>
+      <div class="ptop">
+        <h1><span class="i18n-en">Tight-Binding Model of Graphene</span><span class="i18n-ja">グラフェンの強結合近似</span></h1>
+      </div>
+        <p class="pintro"><span class="i18n-en">In graphene, one $\mathrm{p}_{\mathrm{z}}$ orbital remains on each carbon atom, and each atom is connected to its three nearest neighbors. How does this local bonding determine the wavevector-dependent electronic energy? Using a nearest-neighbor tight-binding model, we will derive the $\text{π}$-band dispersion $E(\boldsymbol{k})$ from the $\mathrm{p}_{\mathrm{z}}$ orbitals.</span><span class="i18n-ja">グラフェンでは、各炭素原子に一つずつ残る $\mathrm{p}_{\mathrm{z}}$ 軌道が、三方向に並ぶ隣り合う炭素原子の $\mathrm{p}_{\mathrm{z}}$ 軌道と重なり合っている。一見すると単純なこの幾何学配置から、普通の金属とも半導体とも異なるグラフェン特有の電子状態はどのように生まれるのだろうか。隣り合う原子間を電子が飛び移る効果を取り入れた強結合近似から、二つのエネルギーバンドが生まれ、特定の波数で接する仕組みを調べていこう。</span></p>
+    </div>
+  </div>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">01</span><h2><span class="i18n-en">From one bond to three nearest neighbors</span><span class="i18n-ja">1本の結合から、3つの隣接原子へ</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>Each carbon atom in graphene has one $\mathrm{p}_{\mathrm{z}}$ orbital perpendicular to the sheet. Here we use only these $\mathrm{p}_{\mathrm{z}}$ orbitals to derive the graphene $\text{π}$ and $\text{π}^\ast$ bands.</p>
+<p>Because neighboring carbon $\mathrm{p}_{\mathrm{z}}$ orbitals overlap in space, electronic states on different sites are coupled. We begin with the nearest-neighbor approximation, retaining only the coupling between the closest carbon atoms.</p>
+<h3>Local A–B block of the graphene Hamiltonian</h3>
+<p>Start from the nearest-neighbor graphene Hamiltonian and isolate the local A–B block corresponding to a single bond. Use localized $\mathrm{p}_{\mathrm{z}}$ orbitals $\varphi_{\mathrm{A}},\varphi_{\mathrm{B}}$ as the basis and take their common orbital energy before coupling as zero. In the calculation, orbitals on different sites are approximated as orthogonal basis states, so their overlap is set to zero, while the Hamiltonian matrix element that couples nearest-neighbor sites—the hopping—is retained.</p>
+<p>The localized A and B orbitals are coupled by hopping. Write a state of this local block as the linear combination</p>
+<div class="eq-block">$$\psi=c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_{\mathrm{B}}\varphi_{\mathrm{B}}.$$</div>
+<p>The coefficient</p>
+<div class="eq-block">$$c_j=|c_j|e^{i\theta_j}$$</div>
+<p>is a complex probability amplitude. Its magnitude is $|c_j|$, its phase is $\theta_j$, and the probability associated with orbital $j$ is proportional to $|c_j|^2$. A state with definite energy satisfies the eigenvalue equation</p>
+<div class="eq-block">$$H\psi=E\psi.$$</div>
+<p>Apply this condition to the two A–B orbitals.</p>
+<p>Denote this local block by $H_2$, and write the graphene hopping matrix element as $-t$, with $t>0$. Then</p>
+<div class="eq-block">$$\begin{aligned}H_2\varphi_{\mathrm{A}}&=0\varphi_{\mathrm{A}}-t\varphi_{\mathrm{B}},\\H_2\varphi_{\mathrm{B}}&=0\varphi_{\mathrm{B}}-t\varphi_{\mathrm{A}}.\end{aligned}$$</div>
+<p>The onsite energy of both A and B has been chosen as the zero of energy, so the diagonal terms vanish. The off-diagonal quantity $-t$ is the hopping matrix element coupling the localized A and B orbitals and has dimensions of energy.</p>
+<p>Neither orbital alone is an energy eigenstate because applying $H_2$ produces a term on the other site. An energy eigenstate has a definite energy, and its probability distribution stays constant in time. Add the two equations to obtain the in-phase combination, or subtract them to obtain the out-of-phase combination. Normalizing both states gives</p>
+<p class="eq-block raman-result-eq">$$\begin{aligned}H_2\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=-t\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right),\\H_2\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=+t\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right).\end{aligned}$$</p>
+<p>The in-phase state has energy $-t$ and the out-of-phase state has energy $+t$. In either state, the probability of finding the electron on A or on B is $1/2$, and the two energies are separated by $2t$.</p>
+<h3>Restore the other two neighbors</h3>
+<p>In graphene’s honeycomb lattice, each A site has three neighboring B sites. Restore the other two bonds and label the neighboring sites $\mathrm{B}_1,\mathrm{B}_2,\mathrm{B}_3$. In an ideal sheet the three bonds are equivalent, so the same hopping $t$ is used for all three.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>グラフェンの各炭素原子には、面に垂直な $\mathrm{p}_{\mathrm{z}}$ 軌道が一つずつ残っている。隣り合う炭素原子の $\mathrm{p}_{\mathrm{z}}$ 軌道が重なり合うため、電子は複数の原子にまたがる状態をとりうる。まずは最も近い炭素原子どうしの結びつきだけを残す最近接近似で、この模型が与えるエネルギー固有状態を調べよう。</p>
+        <p>隣り合うAとBだけを取り出した二原子模型を考え、そのハミルトニアンを $H_2$ と書く。各サイトに局在した $\mathrm{p}_{\mathrm{z}}$ 軌道を $\varphi_{\mathrm{A}}, \varphi_{\mathrm{B}}$ とし、AとBに共通するオンサイトエネルギーを $0$ に取る。異なる原子の軌道どうしの内積は $0$ と近似しつつ、隣り合う軌道どうしを結ぶホッピング行列要素 $-t$（$t > 0$）を残す。</p>
+        <p>Aだけ（あるいはBだけ）に局在した状態に $H_2$ を作用させると、もう一方のサイトへの成分が現れるため、単独の軌道は固有状態になれない。</p>
+        <p class="eq-block">$$\begin{aligned}H_2\varphi_{\mathrm{A}}&=-t\varphi_{\mathrm{B}},\\H_2\varphi_{\mathrm{B}}&=-t\varphi_{\mathrm{A}}.\end{aligned}$$</p>
+        <p>これに対し、AとBの両方に広がり、時間がたっても確率分布が変わらない定常状態（エネルギー固有状態）は、$H_2$ を作用させたときに波動関数全体が同じ $E$ 倍になる重ね合わせとして得られる。上の二式を足すと同位相の重ね合わせが、引くと逆位相の重ね合わせが得られる。どちらも全体の確率が $1$ になるようにそろえると、</p>
+        <p class="eq-block raman-result-eq">$$\begin{aligned}H_2\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=-t\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right),\\H_2\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=+t\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right).\end{aligned}$$</p>
+        <p>となり、固有エネルギーは $-t$ と $+t$ に分かれる。どちらの状態でもA・Bそれぞれで電子を見いだす確率は $1/2$ で保たれ、二状態のエネルギー差は $2t$ となる。</p>
+        <p>隣が一つだけの二原子模型ではエネルギー差が $2t$ だったが、隣り合う相手が三つに増える蜂の巣格子ではどうなるだろうか。蜂の巣格子では、どのAサイトにも三つのBサイトが隣り合い、どのBサイトにも三つのAサイトが隣り合う。各サイトのオンサイトエネルギーを $0$、各結合のホッピングを $-t$ としたまま、結晶全体のハミルトニアン $H$ に対する固有方程式 $H\psi=E\psi$ が成り立つ条件を考えよう。</p>
+      </div>
+
+<figure class="gfig learn-panel tb-sheet tb-lattice-sheet" id="tb-local-neighbours-panel">
+  <figcaption class="cc-panel-head"><span class="tb-sheet-number" aria-hidden="true">01</span><span class="cc-panel-title"><span class="i18n-ja">格子と最近接ホッピング</span><span class="i18n-en">Lattice and nearest-neighbour hopping</span></span></figcaption>
+  <p class="tb-sheet-intro"><span class="i18n-ja">Aサイトと結ばれる三つのBサイトのうち、同じ基本単位胞に入るのはどれか。</span><span class="i18n-en">Which of the three B sites connected to A belongs to the same primitive cell?</span></p>
+  <div class="learn-panel-field tb-sheet-field">
+    <div class="tb-lattice-head">
+      <strong><span class="i18n-ja">実空間</span><span class="i18n-en">Real space</span></strong>
+      <div class="tb-lattice-key">
+        <span><i class="tb-lattice-a" aria-hidden="true"></i><span class="i18n-ja">A副格子</span><span class="i18n-en">A sublattice</span></span>
+        <span><i class="tb-lattice-b" aria-hidden="true"></i><span class="i18n-ja">B副格子</span><span class="i18n-en">B sublattice</span></span>
+        <span><i class="tb-lattice-cell" aria-hidden="true"></i><span class="i18n-ja">基本単位胞</span><span class="i18n-en">Primitive cell</span></span>
+      </div>
+    </div>
+    <canvas id="tb-lattice-diagram" role="img"
+      aria-label="A primitive cell containing A and B₁. Three coloured arrows point from A to B₁, B₂ and B₃."
+      data-label-ja="基本単位胞はAとB₁を含む。三色の結合ベクトルはAからB₁、B₂、B₃へ向かう。"
+      data-label-en="A primitive cell containing A and B₁. Three coloured bond vectors point from A to B₁, B₂ and B₃."></canvas>
+    <dl class="tb-lattice-facts">
+      <div>
+        <dt><span class="i18n-ja">結合ベクトル</span><span class="i18n-en">Bond vectors</span></dt>
+        <dd><span class="tb-lattice-delta1">$\boldsymbol{\delta}_1$</span> <span class="tb-lattice-delta2">$\boldsymbol{\delta}_2$</span> <span class="tb-lattice-delta3">$\boldsymbol{\delta}_3$</span></dd>
+      </div>
+      <div>
+        <dt><span class="i18n-ja">炭素間距離</span><span class="i18n-en">C–C distance</span></dt>
+        <dd>$|\boldsymbol{\delta}_j|=a_0$</dd>
+      </div>
+      <div>
+        <dt><span class="i18n-ja">ホッピング積分</span><span class="i18n-en">Hopping integral</span></dt>
+        <dd>$-t\ (t>0)$</dd>
+      </div>
+    </dl>
+    <p class="tb-sheet-note"><span class="i18n-ja">矢印の始点はA。この図で選んだ基本単位胞にはAとB₁が入る。</span><span class="i18n-en">The arrows start at A. The chosen primitive cell contains A and B₁.</span></p>
+  </div>
+</figure>
+      <div class="i18n-en">
+<p>Let the coefficients of the three orbitals $\varphi_{\mathrm{B}1},\varphi_{\mathrm{B}2},\varphi_{\mathrm{B}3}$ be $c_1,c_2,c_3$. The electronic wavefunction extending through the crystal can be written as</p>
+<div class="eq-block">$$\begin{aligned}\psi={}&c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_1\varphi_{\mathrm{B}_1}\\&+c_2\varphi_{\mathrm{B}_2}+c_3\varphi_{\mathrm{B}_3}+\cdots.\end{aligned}$$</div>
+<p>The ellipsis includes the orbitals on all remaining atoms. Let $H$ be the Hamiltonian of the entire crystal and substitute this $\psi$ into the left side of $H\psi=E\psi$. Applying $H$ to each orbital term gives</p>
+<div class="eq-block">$$\begin{aligned}H\psi&=H\bigl(c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_1\varphi_{\mathrm{B}_1}+c_2\varphi_{\mathrm{B}_2}+c_3\varphi_{\mathrm{B}_3}+\cdots\bigr)\\&=H(c_{\mathrm{A}}\varphi_{\mathrm{A}})+H(c_1\varphi_{\mathrm{B}_1})\\&\quad+H(c_2\varphi_{\mathrm{B}_2})+H(c_3\varphi_{\mathrm{B}_3})+\cdots.\end{aligned}$$</div>
+<p>First collect the terms multiplying the orbital $\varphi_{\mathrm{A}}$ on the central A site. In the nearest-neighbor approximation, only $\mathrm{B}_1,\mathrm{B}_2,\mathrm{B}_3$ couple directly to this A site.</p>
+<p>The $\mathrm{B}_1\rightarrow \mathrm{A}$ bond produces a term $-t\varphi_{\mathrm{A}}$ in $H\varphi_{\mathrm{B}1}$. For the term $c_1\varphi_{\mathrm{B}1}$ in $\psi$,</p>
+<div class="eq-block">$$\begin{aligned}H(c_1\varphi_{\mathrm{B}_1})&=c_1H\varphi_{\mathrm{B}_1}\\&=-tc_1\varphi_{\mathrm{A}}+\cdots.\end{aligned}$$</div>
+<p>The $\mathrm{B}_2$ and $\mathrm{B}_3$ terms similarly contribute $-tc_2\varphi_{\mathrm{A}}$ and $-tc_3\varphi_{\mathrm{A}}$. Collecting the coefficients of the same orbital $\varphi_{\mathrm{A}}$ gives a sum of the three contributions. The onsite contribution at A is $0\times c_{\mathrm{A}}$, so</p>
+<div class="eq-block">$$H\psi=-t(c_1+c_2+c_3)\varphi_{\mathrm{A}}+\cdots.$$</div>
+<p>On the right side $E\psi$, every coefficient is multiplied by $E$. The eigenvalue equation requires the coefficient of each atomic orbital to match on the two sides. The coefficient of $\varphi_{\mathrm{A}}$ on the right is $Ec_{\mathrm{A}}$, so</p>
+<div class="eq-block">$$-t(c_1+c_2+c_3)=Ec_{\mathrm{A}}.$$</div>
+<p>Now compare the coefficient of $\varphi_{\mathrm{B}1}$ in the same equation $H\psi=E\psi$. Site $\mathrm{B}_1$ has three neighboring A sites: the central A site and two additional sites, call them $\mathrm{A}_2$ and $\mathrm{A}_3$, with coefficients $c_{\mathrm{A}2},c_{\mathrm{A}3}$. Then</p>
+<div class="eq-block">$$-t(c_{\mathrm{A}}+c_{\mathrm{A}_2}+c_{\mathrm{A}_3})=Ec_1.$$</div>
+<p>The equations for $\mathrm{B}_2$ and $\mathrm{B}_3$ have the same form, using their own three neighboring A sites. The energy $E$ is common to the entire electronic state extending through the crystal. We now use the crystal periodicity to find a coefficient pattern satisfying all of these equations at once.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>注目するAサイトの振幅係数を $c_{\mathrm{A}}$、その周囲の三つのBサイトの振幅係数を $c_1, c_2, c_3$ とすると、$H\psi$ の $\varphi_{\mathrm{A}}$ 成分には三つの隣接Bサイトからのホッピング寄与が集まり、固有方程式 $H\psi=E\psi$ から次の関係が導かれる。</p>
+        <p class="eq-block" id="eqlocal-a">$$-t(c_1+c_2+c_3)=Ec_{\mathrm{A}}$$</p>
+        <p>どのBサイトについても同様で、そのBサイトを囲む三つのAサイトからのホッピング寄与の和が、そのBサイトの振幅を $E$ 倍したものと等しくなる。結晶全体では、すべてのAサイトとBサイトでこの関係が同時に成り立つ必要がある。無限に続く格子でこれを一つひとつ直接解くのは大変だが、格子の繰り返し（並進対称性）を手がかりにすれば、波数ごとにすっきりと整理できる。</p>
+      </div>
+      <div hidden><p class="eq-block" id="eqlocal-b1">$$-t(c_{\mathrm{A}}+c_{\mathrm{A}_2}+c_{\mathrm{A}_3})=Ec_1.$$</p></div>
+    </div></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">02</span><h2><span class="i18n-en">The sum of the three contributions changes with wavevector</span><span class="i18n-ja">3つの寄与の足し算は、波数によって変化する</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>In the nearest-neighbor model, we assigned a coefficient to every atom and wrote the equations those coefficients must satisfy. Instead of solving separately for infinitely many atomic coefficients, use the periodic repetition of the crystal.</p>
+<p>For a Bloch state, coefficients on equivalent sites separated by a lattice translation differ by a wavevector-dependent phase. For a site of sublattice $\alpha=\mathrm{A},\mathrm{B}$ at position $\boldsymbol{r}$, write</p>
+<div class="eq-block">$$c_\alpha(\boldsymbol{r})=u_\alpha e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$$</div>
+<p>All A-site coefficients are therefore generated from one coefficient $u_{\mathrm{A}}$, and all B-site coefficients from one coefficient $u_{\mathrm{B}}$.</p>
+<p>Place the central A site at the origin and let $a_0$ be the C–C bond length. Take $+y$ along the bond to B₁ directly above A and $+x$ to the right. The three neighboring B sites lie at</p>
+<div class="eq-block">$$\begin{aligned}
+\boldsymbol{\delta}_1 &= a_0(0,1),\\
+\boldsymbol{\delta}_2 &= a_0(\sqrt3/2,-1/2),\\
+\boldsymbol{\delta}_3 &= a_0(-\sqrt3/2,-1/2).
+\end{aligned}$$</div>
+<p>Writing the common B-sublattice part as $u_{\mathrm{B}}$ gives</p>
+<div class="eq-block">$$\begin{aligned}c_1&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1},\\c_2&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_2},\\c_3&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_3}.\end{aligned} \tag{1}$$</div>
+<p>The coefficient $u_{\mathrm{B}}$ is complex and contains both magnitude and phase. Each exponential factor has magnitude one, so the magnitudes of the three coefficients are all $|u_{\mathrm{B}}|$. The A sublattice has an analogous common coefficient $u_{\mathrm{A}}$, and because the central A site is at the origin, $c_{\mathrm{A}}=u_{\mathrm{A}}$.</p>
+<p>Along the path from $\Gamma$ to $\mathrm{K}$, $k_y=0$. The three phase factors at the neighboring B sites have angles $0,+\theta,-\theta$, with</p>
+<div class="eq-block">$$\theta\equiv\frac{\sqrt3\,a_0}{2}k_x$$</div>
+      </div>
+      <div class="i18n-ja">
+        <p>蜂の巣格子には同じ単位胞が規則正しく繰り返す並進対称性があり、結晶全体にわたる電子の固有状態は波数ベクトル $\boldsymbol{k}$ で特徴づけられるブロッホ状態をとる。副格子 $\alpha=\mathrm{A},\mathrm{B}$ に属する位置 $\boldsymbol{r}$ のサイトの振幅係数は、格子並進に伴う位相因子を用いて次のように表せる。</p>
+        <div class="eq-block">$$c_\alpha(\boldsymbol{r})=u_\alpha e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$$</div>
+        <p>ここで $u_{\mathrm{A}},u_{\mathrm{B}}$ は副格子ごとの複素振幅であり、位置に応じた位相は $e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$ で表される。</p>
+        <p>C–C結合長を $a_0$ とし、注目するAサイトを原点 $\boldsymbol{0}$ にとる。上方向（$+y$）の隣接Bサイトを $\mathrm{B}_1$、右下と左下の隣接Bサイトをそれぞれ $\mathrm{B}_2,\mathrm{B}_3$ とすると、原点から三つのBサイトへ向かう結合ベクトルは次のようになる。</p>
+        <div class="eq-block">$$\begin{aligned}
+        \boldsymbol{\delta}_1&=a_0(0,1),\\
+        \boldsymbol{\delta}_2&=a_0(\sqrt3/2,-1/2),\\
+        \boldsymbol{\delta}_3&=a_0(-\sqrt3/2,-1/2)
+        \end{aligned}$$</div>
+        <p>原点にあるAサイトの係数は $u_{\mathrm{A}}$ となる。三つの隣接Bサイトの係数には、位置 $\boldsymbol{\delta}_1,\boldsymbol{\delta}_2,\boldsymbol{\delta}_3$ に応じた位相因子が掛かり、大きさはいずれも $|u_{\mathrm{B}}|$ にそろう。</p>
+        <p class="eq-block" id="eq1">$$\begin{aligned}
+        c_1&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1},\\
+        c_2&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_2},\\
+        c_3&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_3}
+        \end{aligned}\tag{1}$$</p>
+        <p>$\Gamma$ 点から $K$ 点へ向かう経路では $k_y=0$ なので、三つの位相因子の角度は $0,+\theta,-\theta$ と書ける。ここで $\theta=\sqrt{3}\,a_0 k_x/2$ である。</p>
+      </div>
+<figure class="learn-panel tb-sheet tb-phase-sheet" id="tb-real-phase">
+  <figcaption class="cc-panel-head"><span class="tb-sheet-number" aria-hidden="true">02</span><span class="cc-panel-title"><span class="i18n-ja">実空間で見るブロッホ位相</span><span class="i18n-en">Bloch phase in real space</span></span></figcaption>
+  <p class="tb-sheet-intro"><span class="i18n-ja">$\boldsymbol{k}$ を $\Gamma$ から $\mathrm{K}$ へ動かすと、Aサイトから三つのBサイトへの位相差はどう変わるか。</span><span class="i18n-en">As $\boldsymbol{k}$ moves from $\Gamma$ to $\mathrm{K}$, how do the phase shifts along the three A–B bonds change?</span></p>
+  <div class="learn-panel-field tb-sheet-field">
+    <div class="tb-phase-top">
+      <div class="tb-phase-zone">
+        <canvas data-phase-zone role="img" aria-label="First Brillouin zone, with the path from Gamma to K" data-ja="第一ブリルアンゾーンのΓ–K経路と現在位置" data-en="First Brillouin zone with the Gamma–K path and the selected point"></canvas>
+        <p><span class="i18n-ja">第一ブリルアンゾーン</span><span class="i18n-en">First Brillouin zone</span></p>
+      </div>
+      <div class="tb-phase-position">
+        <div class="tb-phase-position-line">
+          <label for="tb-real-phase-slider"><span class="i18n-ja">波数ベクトル</span><span class="i18n-en">Wavevector</span> $\boldsymbol{k}$</label>
+          <output data-phase-location for="tb-real-phase-slider"><span class="i18n-ja">ΓとKの中点</span><span class="i18n-en">Γ–K midpoint</span></output>
+        </div>
+        <div class="tb-phase-slider">
+          <input id="tb-real-phase-slider" data-phase-slider type="range" min="0" max="1" step="any" value="0.5">
+          <div class="tb-phase-stops tb-phase-stops-two" aria-hidden="true"><span>Γ</span><span>K</span></div>
+        </div>
+        <p class="tb-phase-formula">$\theta_j=\boldsymbol{k}\cdot\boldsymbol{\delta}_j=k_x x_j$</p>
+      </div>
+    </div>
+    <div class="tb-phase-real-body">
+      <div class="tb-phase-toolbar">
+        <div class="tb-phase-component">
+          <strong data-phase-component><span class="i18n-ja">位相因子の実部</span><span class="i18n-en">Real part</span></strong>
+          <span data-phase-wave-form="cos">$\cos(k_x x)$</span><span data-phase-wave-form="sin" hidden>$\sin(k_x x)$</span>
+        </div>
+        <div class="tb-phase-color-key" aria-label="−1, 0, +1"><span>−1</span><i aria-hidden="true"></i><span>+1</span></div>
+        <div class="tb-phase-switch" role="group" aria-label="Phase-factor component">
+          <button type="button" data-phase-mode="cos" aria-pressed="true"><span class="i18n-ja">実部</span><span class="i18n-en">Real</span></button>
+          <button type="button" data-phase-mode="sin" aria-pressed="false"><span class="i18n-ja">虚部</span><span class="i18n-en">Imaginary</span></button>
+        </div>
+      </div>
+      <canvas class="tb-phase-real-plot" data-phase-plot role="img" aria-label="Real-space phase factor evaluated at the three nearest-neighbour sites"></canvas>
+    </div>
+    <div class="tb-phase-notes">
+      <p data-phase-note></p>
+      <p><span class="i18n-ja">背景の色と曲線は位相因子の成分を表す。電子の存在確率とは区別する。</span><span class="i18n-en">The background and curve show a component of the phase factor. The probability density is a separate quantity.</span></p>
+    </div>
+  </div>
+</figure>
+      <div class="i18n-en">
+<p>Represent the three phase factors as unit-length arrows in the complex plane. Their vector sum represents the complex sum of the three hopping-path contributions.</p>
+<p>The three neighboring B-site coefficients enter the A-site equation through their sum. Factoring out the common amplitude $u_{\mathrm{B}}$ gives</p>
+<div class="eq-block">$$\begin{gathered}c_1+c_2+c_3\\=u_{\mathrm{B}}\bigl(e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}+e^{i\boldsymbol{k}\cdot\boldsymbol\delta_2}+e^{i\boldsymbol{k}\cdot\boldsymbol\delta_3}\bigr).\end{gathered} \tag{2}$$</div>
+<p>Call the remaining sum of the three directional phase factors the structure factor $f(\boldsymbol{k})$:</p>
+<div class="eq-block">$$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol\delta_j}. \tag{3}$$</div>
+<p>Varying $\boldsymbol{k}$ changes the directions of the three phase factors and the magnitude of their sum. At $\Gamma$ all three point in the same direction, giving $f(\Gamma)=3$. At $\mathrm{K}$ they cancel, giving $f(\boldsymbol{K})=0$.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>三つのBサイトの係数を足し合わせ、共通の振幅 $u_{\mathrm{B}}$ をくくり出す。</p>
+        <p class="eq-block" id="eq2">$$\begin{gathered}
+        c_1+c_2+c_3\\
+        =u_{\mathrm{B}}\bigl(e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}+e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_2}+e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_3}\bigr)
+        \end{gathered}\tag{2}$$</p>
+        <p>括弧の中に残った三つの位相因子の和を、構造因子 $f(\boldsymbol{k})$ と呼ぶ。</p>
+        <p class="eq-block" id="eq3">$$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}\tag{3}$$</p>
+        <p>波数ベクトル $\boldsymbol{k}$ を変えると三方向の位相因子の向きが変わり、$f(\boldsymbol{k})$ の大きさも変化する。$\Gamma$ 点では三つの位相因子がそろい、$f(\boldsymbol{k})=3$ になる。$K$ 点では三つの寄与が打ち消し合い、$f(\boldsymbol{k})=0$ になる。</p>
+      </div>
+<figure class="learn-panel tb-sheet tb-phase-sheet" id="tb-phase">
+  <figcaption class="cc-panel-head"><span class="tb-sheet-number" aria-hidden="true">03</span><span class="cc-panel-title"><span class="i18n-ja">ブロッホ位相と構造因子</span><span class="i18n-en">Bloch phases and the structure factor</span></span></figcaption>
+  <p class="tb-sheet-intro"><span class="i18n-ja">三本の矢印の向きに注目し、和の大きさが最大になる波数とゼロになる波数を探す。</span><span class="i18n-en">Compare the directions of the three arrows. At which wavevectors is their sum largest in magnitude, and where is it zero?</span></p>
+  <div class="learn-panel-field tb-sheet-field">
+    <div class="tb-phase-top">
+      <div class="tb-phase-zone">
+        <div class="tb-phase-select-map">
+          <canvas data-phase-zone role="img" aria-label="First Brillouin zone, with the Gamma–K–M–Gamma path" data-ja="第一ブリルアンゾーンのΓ–K–M–Γ経路と現在位置。ゾーン内をクリックまたはドラッグして波数を選べる。" data-en="First Brillouin zone and the Gamma–K–M–Gamma route. Click or drag inside to select a wavevector."></canvas>
+          <button type="button" data-phase-kprime aria-label="Select K′ outside the route" aria-pressed="false">K′</button>
+        </div>
+        <p><span class="i18n-ja">第一ブリルアンゾーン</span><span class="i18n-en">First Brillouin zone</span></p>
+      </div>
+      <div class="tb-phase-position">
+        <div class="tb-phase-position-line">
+          <label for="tb-phase-path"><span class="i18n-ja">波数ベクトル</span><span class="i18n-en">Wavevector</span> $\boldsymbol{k}$</label>
+          <output data-phase-location for="tb-phase-path"><span class="i18n-ja">ΓとKの中点</span><span class="i18n-en">Γ–K midpoint</span></output>
+        </div>
+        <div class="tb-phase-slider">
+          <input id="tb-phase-path" data-phase-slider type="range" min="0" max="1" step="any" value="0.21132486540518713" style="--tb-progress:21.132486540518713%">
+          <div class="tb-phase-stops">
+            <button data-phase-stop="0" type="button" aria-label="Initial Gamma">Γ</button>
+            <button data-phase-stop="1" type="button">K</button>
+            <button data-phase-stop="2" type="button">M</button>
+            <button data-phase-stop="3" type="button" aria-label="Final Gamma">Γ</button>
+          </div>
+        </div>
+        <p class="tb-phase-formula">$f(\boldsymbol{k})=$<span class="tb-phase-term-1">$e^{i\theta_1}$</span>$+$<span class="tb-phase-term-2">$e^{i\theta_2}$</span>$+$<span class="tb-phase-term-3">$e^{i\theta_3}$</span></p>
+      </div>
+    </div>
+    <div class="tb-phase-complex-body">
+      <div>
+        <div class="tb-phase-complex-title">
+          <strong><span class="i18n-ja">複素平面</span><span class="i18n-en">Complex plane</span></strong>
+          <span>$e^{i\theta_j}=\cos\theta_j+i\sin\theta_j$</span>
+        </div>
+        <canvas id="fig-phase" class="tb-phase-complex-plot" data-phase-plot role="img" aria-label="Sum of three unit arrows in the complex plane"></canvas>
+        <p class="tb-phase-caption"><span class="i18n-ja">矢印を順につなぎ、原点から終点への変位を和 $f(\boldsymbol{k})$ として読む。</span><span class="i18n-en">Join the arrows tip to tail. The displacement from the origin to the endpoint is their sum $f(\boldsymbol{k})$.</span></p>
+      </div>
+      <div class="tb-phase-readout">
+        <strong><span class="i18n-ja">各結合方向の位相</span><span class="i18n-en">Phase by bond direction</span></strong>
+        <div class="tb-phase-angle tb-phase-term-1">$\theta_1=$<span data-phase-angle>0°</span></div>
+        <div class="tb-phase-angle tb-phase-term-2">$\theta_2=$<span data-phase-angle>+60°</span></div>
+        <div class="tb-phase-angle tb-phase-term-3">$\theta_3=$<span data-phase-angle>−60°</span></div>
+        <div class="tb-phase-end">
+          <span><i aria-hidden="true"></i><span class="i18n-ja">終点</span><span class="i18n-en">Endpoint</span> $f(\boldsymbol{k})$</span>
+          <output data-phase-value>2</output>
+        </div>
+      </div>
+    </div>
+    <div class="tb-phase-magnitude">
+      <strong id="tb-phase-magnitude-label"><span class="i18n-ja">構造因子の大きさ</span><span class="i18n-en">Structure factor magnitude</span></strong>
+      <div class="tb-phase-meter">
+        <meter data-phase-meter min="0" max="3" value="2" aria-labelledby="tb-phase-magnitude-label"></meter>
+        <div aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+      </div>
+      <span class="tb-phase-magnitude-value"><span>$\lvert f(\boldsymbol{k})\rvert=$</span><output data-phase-magnitude>2</output></span>
+    </div>
+    <p class="tb-phase-caption" data-phase-note></p>
+  </div>
+</figure>
+      <div class="i18n-en">
+<p>Thus $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{k})$. Substitute this relation and $c_{\mathrm{A}}=u_{\mathrm{A}}$ into the A-site equation.</p>
+<p>Now construct the equation for $\mathrm{B}_1$. The position of $\mathrm{B}_1$ is $\boldsymbol\delta_1$. From that site, the vectors to its three neighboring A sites are $-\boldsymbol\delta_j$ for $j=1,2,3$. Adding the displacement vector to the starting position gives the A-site positions $\boldsymbol\delta_1-\boldsymbol\delta_j$. For $j=1$, the position is zero and we return to the central A site.</p>
+<p>Substituting these positions into the Bloch phases gives the A-site coefficients $u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol\delta_1-\boldsymbol\delta_j)}$. The coefficient on $\mathrm{B}_1$ itself is $c_1=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$. Substituting these coefficients into the equation for $\mathrm{B}_1$ gives</p>
+<div class="eq-block">$$\begin{gathered}E u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}\\=-t\sum_{j=1}^3u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol\delta_1-\boldsymbol\delta_j)}\\=-t u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}\sum_{j=1}^3e^{-i\boldsymbol{k}\cdot\boldsymbol\delta_j}.\end{gathered}$$</div>
+<p>In the final line, factor out the common term $u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$. Reversing the sign of each phase in the structure factor $f(\boldsymbol{k})$ gives the remaining sum, its complex conjugate $f^\ast(\boldsymbol{k})$. Removing the common factor $e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$ from both sides and placing the A and B equations together gives</p>
+<div class="eq-block">$$\begin{aligned}Eu_{\mathrm{A}}&=-tf(\boldsymbol{k})u_{\mathrm{B}},\\Eu_{\mathrm{B}}&=-tf^*(\boldsymbol{k})u_{\mathrm{A}}.\end{aligned} \tag{4}$$</div>
+      </div>
+      <div class="i18n-ja">
+        <p>三つのBサイトの係数の和 $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{k})$ と、原点の係数 $c_{\mathrm{A}}=u_{\mathrm{A}}$ を、<button type="button" class="eqref" data-eq="local-a">Aサイトの式</button>に代入すると、AとBの振幅を結ぶ一つ目の関係が得られる。</p>
+        <p>Bサイトの式には、逆向きの結合ベクトルが入る。位置 $\boldsymbol{\delta}_1$ にある $\mathrm{B}_1$ の隣接Aサイトは、$\mathrm{B}_1$ から見て $-\boldsymbol{\delta}_j$ だけ離れているので、原点から測ると位置は $\boldsymbol{\delta}_1-\boldsymbol{\delta}_j$（$j=1,2,3$）になる。各Aサイトの係数と<button type="button" class="eqref" data-eq="1">ブロッホ状態の式</button>で与えられる $c_1$ を、<button type="button" class="eqref" data-eq="local-b1">$\mathrm{B}_1$ サイトの式</button>に代入すると、</p>
+        <p class="eq-block" id="eqbloch-b1">$$\begin{gathered}
+        E u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}\\
+        =-t\sum_{j=1}^3u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol{\delta}_1-\boldsymbol{\delta}_j)}\\
+        =-tu_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}\sum_{j=1}^3e^{-i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}
+        \end{gathered}$$</p>
+        <p>となる。<button type="button" class="eqref" data-eq="bloch-b1">右辺の最後の行</button>に残る三項の和は、<button type="button" class="eqref" data-eq="3">構造因子</button>に含まれる位相の符号をすべて反転したものなので、複素共役 $f^*(\boldsymbol{k})$ になる。$\mathrm{B}_1$ 自身の係数にも同じ位相因子 $e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}$ が掛かっているので、B側の式ではこの因子が両辺で消える。A側の式と合わせると、次の二本の関係が得られる。</p>
+        <p class="eq-block raman-result-eq" id="eq4"><span class="i18n-en">$$\begin{aligned}Eu_{\mathrm{A}}&=-tf(\boldsymbol{k})u_{\mathrm{B}},\\Eu_{\mathrm{B}}&=-tf^*(\boldsymbol{k})u_{\mathrm{A}}.\end{aligned} \tag{4}$$</span><span class="i18n-ja">$$\begin{aligned}Eu_{\mathrm{A}}&=-tf(\boldsymbol{k})u_{\mathrm{B}},\\Eu_{\mathrm{B}}&=-tf^*(\boldsymbol{k})u_{\mathrm{A}}\end{aligned}\tag{4}$$</span></p>
+        <p>このように、波数ベクトル $\boldsymbol{k}$ ごとに三つの隣接サイトからの寄与の重なり $f(\boldsymbol{k})$ が決まることで、副格子AとBの振幅 $u_{\mathrm{A}},u_{\mathrm{B}}$ がどのように結びつくかが定まる。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">03</span><h2><span class="i18n-en">The A–B superposition produces two bands</span><span class="i18n-ja">AとBの重ね合わせ方が、二つのエネルギー分散を生む</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>The A and B amplitudes are coupled by $-tf(\boldsymbol{k})$ in the A equation and its complex conjugate $-tf^*(\boldsymbol{k})$ in the B equation.</p>
+<p>Multiply the A-side equation by $E$, then replace the resulting $Eu_{\mathrm{B}}$ using the B equation:</p>
+<div class="eq-block">$$\begin{aligned}E^2u_{\mathrm{A}}&=-tf(Eu_{\mathrm{B}})\\&=t^2ff^*u_{\mathrm{A}}=t^2|f|^2u_{\mathrm{A}}.\end{aligned}$$</div>
+<p>Starting from B gives the same relation for $u_{\mathrm{B}}$. A physical electronic state requires at least one of $u_{\mathrm{A}},u_{\mathrm{B}}$ to be nonzero, so</p>
+      </div>
+      <div class="i18n-ja">
+        <p>隣り合うAとBの副格子振幅を結びつけるのは、A側では $-t f(\boldsymbol{k})$、B側では複素共役の $-t f^*(\boldsymbol{k})$ である。</p>
+        <p><button type="button" class="eqref" data-eq="4">A側の式</button>の両辺に $E$ を掛け、右辺の $Eu_{\mathrm{B}}$ に<button type="button" class="eqref" data-eq="4">B側の式</button>を代入すると、</p>
+        <p class="eq-block">$$\begin{aligned}
+        E^2u_{\mathrm{A}}&=-tf(\boldsymbol{k})(Eu_{\mathrm{B}})\\
+        &=t^2f(\boldsymbol{k})f^*(\boldsymbol{k})u_{\mathrm{A}}
+          =t^2|f(\boldsymbol{k})|^2u_{\mathrm{A}}.
+        \end{aligned}$$</p>
+        <p>$u_{\mathrm{B}}$ についても同じ関係が成り立つ。電子状態を表すには $u_{\mathrm{A}},u_{\mathrm{B}}$ の少なくとも一方がゼロでないので、許されるエネルギーは次のように定まる。</p>
+      </div>
+      <p class="eq-block raman-result-eq" id="eq5">$$E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|. \tag{5}$$</p>
+      <div class="i18n-en">
+<p>The positive and negative energies correspond to different superpositions of the A and B components. At $\Gamma$, for example, all three directional phases are aligned and $f=3$. The equations coupling the A and B amplitudes then give</p>
+<div class="eq-block">$$\begin{aligned}E=-3t&:\quad u_{\mathrm{B}}=u_{\mathrm{A}},\\E=+3t&:\quad u_{\mathrm{B}}=-u_{\mathrm{A}}.\end{aligned}$$</div>
+<p>At $\Gamma$, the lower state has A and B components of equal magnitude and the same phase, while the upper state has equal magnitude and opposite phase. The sum and difference first seen in the two-orbital model have become extended crystal states.</p>
+<p>Connecting the eigenenergies as the wavevector changes produces two bands. The lower one is the $\text{π}$ band and the upper one is the $\text{π}^\ast$ band.</p>
+<p>The separation between the two bands is $2t|f(\boldsymbol{k})|$. The hopping $t$ along each individual bond is unchanged, but the energy splitting changes with the sum of the three directional phase factors. At $\Gamma$, where the sum has maximum magnitude, the separation is $6t$. At wavevectors where the sum vanishes, the two bands touch.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>波数 $\boldsymbol{k}$ を動かしながら固有エネルギーをつなぐと上下二本の分散曲線が描かれ、下側を $\pi$ バンド、上側を $\pi^*$ バンドと呼ぶ。二本の隔たりは $2t|f(\boldsymbol{k})|$ で与えられ、ホッピングの強さ $t$ が同じでも、波数 $\boldsymbol{k}$ に応じた三方向からの波の重なり方によって隔たりが変化する。三方向の寄与が最も強く重なる $\Gamma$ 点（$f(\boldsymbol{k})=3$）では隔たりが最大の $6t$ に達し、三方向の寄与が打ち消し合って $f(\boldsymbol{k})=0$ となる波数では二本が $E=0$ で接する。</p>
+        <p>これら二本の分散は、副格子AとBの波をどのような相対位相で重ね合わせるかに対応している。たとえば $\Gamma$ 点では $f(\boldsymbol{k})=3$ なのでエネルギーは $-3t$ と $+3t$ に分かれ、<button type="button" class="eqref" data-eq="4">AとBの振幅を結ぶ式</button>より、下側（$-3t$）ではAとBが同じ位相でそろい、上側（$+3t$）では逆位相になる。</p>
+      </div>
+        <p><span class="i18n-ja">より一般に、構造因子を $f(\boldsymbol{k})=|f(\boldsymbol{k})|e^{i\phi(\boldsymbol{k})}$ と表すと、$f(\boldsymbol{k})\ne0$ では $u_{\mathrm{B}}/u_{\mathrm{A}}=-E/(tf(\boldsymbol{k}))$ となる関係から、上下どちらの固有状態でも副格子AとBの振幅の大きさが等しくなり、Aの振幅を正の実数にとったとき、Bの振幅の位相は下側で $-\phi(\boldsymbol{k})$、上側で $\pi-\phi(\boldsymbol{k})$ となる。</span><span class="i18n-en">More generally, write $f(\boldsymbol{k})=|f(\boldsymbol{k})|e^{i\phi(\boldsymbol{k})}$. For $f(\boldsymbol{k})\ne0$, the ratio $u_{\mathrm{B}}/u_{\mathrm{A}}=-E/[tf(\boldsymbol{k})]$ shows that the two sublattices have equal amplitude magnitudes in either band. If $u_{\mathrm{A}}$ is chosen real and positive, the phase of $u_{\mathrm{B}}$ is $-\phi(\boldsymbol{k})$ in the lower band and $\pi-\phi(\boldsymbol{k})$ in the upper band.</span></p>
+    </div></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">04</span><h2><span class="i18n-en">At <span class="rp-point">K</span>, the three contributions cancel</span><span class="i18n-ja"><span class="rp-point">K</span>点では、3つの寄与が打ち消し合う</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>The two bands touch where $f(\boldsymbol{k})=0$. Comparing the phase-factor sum throughout the hexagonal Brillouin zone shows where this occurs.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>上下二本の分散が接するのは、構造因子 $f(\boldsymbol{k})=0$ となる波数である。</p>
+      </div>
+
+      <div class="i18n-en">
+<p>At the right-hand corner $\boldsymbol{K}=\bigl(4\pi/(3\sqrt{3}a_0),\,0\bigr)$, the three phases $\boldsymbol{K}\cdot\boldsymbol{\delta}_j$ are $0,\,2\pi/3,\,-2\pi/3$. The three unit-length arrows point 120° apart in the complex plane. Joining them tip to tail forms a closed equilateral triangle.</p>
+<div class="eq-block">$$\begin{aligned}f(\boldsymbol{K})&=1+e^{i2\pi/3}+e^{-i2\pi/3}\\&=1+2\cos\frac{2\pi}{3}=0.\end{aligned} \tag{6}$$</div>
+<p>The sum of the three neighboring B-site coefficients is $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{K})=0$. Multiplying the sum by $-t$ gives the hopping term in the A-site equation, which therefore vanishes. In the B-site equation, $f^*(\boldsymbol{K})=0$ makes the hopping term vanish as well. The two bands meet at $E=0$.</p>
+<p>At the opposite corner $\boldsymbol{K}^{\prime}=-\boldsymbol{K}$, all three phases change sign, giving $f(\boldsymbol{K}^{\prime})=f^*(\boldsymbol{K})=0$. The bands touch at all six corners. Grouping corners related by reciprocal-lattice vectors gives two inequivalent sets, represented by $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$. In graphene, these band-touching points are called Dirac points.</p>
+<p>How does the separation between the two bands change as the wavevector moves away from a touching point?</p>
+      </div>
+      <div class="i18n-ja">
+        <p>六角形のブリルアンゾーンの右端の角 $\boldsymbol{K}=\bigl(4\pi/(3\sqrt{3}a_0),\,0\bigr)$ では、三つの結合ベクトルに対応する位相 $\boldsymbol{K}\cdot\boldsymbol{\delta}_j$ は $0,\,2\pi/3,\,-2\pi/3$ になる。複素平面上で長さ $1$ の三つの位相因子が $120^\circ$ ずつ異なる方向を向くため、矢印を順につなぐと正三角形を描いて元の位置に戻る。</p>
+        <p class="eq-block raman-result-eq" id="eq6"><span class="i18n-en">$$\begin{aligned}f(\boldsymbol{K})&=1+e^{i2\pi/3}+e^{-i2\pi/3}\\&=1+2\cos\frac{2\pi}{3}=0.\end{aligned} \tag{6}$$</span><span class="i18n-ja">$$\begin{aligned}f(\boldsymbol{K})&=1+e^{i2\pi/3}+e^{-i2\pi/3}\\&=1+2\cos\frac{2\pi}{3}=0.\end{aligned} \tag{6}$$</span></p>
+        <p>三つの隣接Bサイトの振幅係数の和は $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{K})=0$ となる。この和に $-t$ を掛けた<button type="button" class="eqref" data-eq="local-a">Aサイトの式</button>のホッピング項も消える。Bサイトの式でも $f^*(\boldsymbol{K})=0$ なのでホッピング項が消え、二本のバンドは $E=0$ で接する。</p>
+        <p>反対側の角 $\boldsymbol{K}^{\prime}=-\boldsymbol{K}$ では三つの位相の符号が反転するので、$f(\boldsymbol{K}^{\prime})=f^*(\boldsymbol{K})=0$ となり、ここでも二本のバンドが $E=0$ で接する。六角形の六つの角すべてに接点があり、逆格子ベクトルだけ離れた等価な角をまとめると、$\boldsymbol{K}$ と $\boldsymbol{K}^{\prime}$ の二種類に分かれる。グラフェンでは、これらの接点をディラック点と呼ぶ。</p>
+        <p>では、接点を離れると、二本のバンドの間隔は波数とともにどう変わるだろうか。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">05</span><h2><span class="i18n-en">Build the full π-band dispersion from the three bonds</span><span class="i18n-ja">三本の結合からπバンド全体を描く</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>At $\mathrm{K}$, the three hopping-path phases cancel and the two bands meet. What happens to the two energies throughout the entire first Brillouin zone?</p>
+<p>Substitute the three nearest-neighbor bond vectors into the structure factor</p>
+<p>$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol\delta_j}$</p>
+<div class="eq-block">$$
+\boldsymbol{\delta}_1
+=
+a_0(0,1),
+$$
+
+$$
+\boldsymbol{\delta}_2
+=
+a_0\left(
+\frac{\sqrt3}{2},
+-\frac12
+\right),
+\qquad
+\boldsymbol{\delta}_3
+=
+a_0\left(
+-\frac{\sqrt3}{2},
+-\frac12
+\right)
+$$</div>
+<p>The intermediate expression is</p>
+<div class="eq-block">$$
+\begin{aligned}
+f(\boldsymbol{k})
+&=
+e^{ia_0k_y}
++
+e^{i(\sqrt3a_0k_x/2-a_0k_y/2)}
++
+e^{i(-\sqrt3a_0k_x/2-a_0k_y/2)}
+\\
+&=
+e^{ia_0k_y}
++
+e^{-ia_0k_y/2}
+\left(
+e^{i\sqrt3a_0k_x/2}
++
+e^{-i\sqrt3a_0k_x/2}
+\right)
+\\
+&=
+e^{ia_0k_y}
++
+2e^{-ia_0k_y/2}
+\cos\left(
+\frac{\sqrt3a_0k_x}{2}
+\right).
+\end{aligned}
+$$</div>
+<p>The band energy depends on $|f(\boldsymbol{k})|$, so multiply by the complex conjugate:</p>
+<div class="eq-block">$$
+\begin{aligned}
+|f(\boldsymbol{k})|^2
+&=
+f(\boldsymbol{k})f^*(\boldsymbol{k})
+\\
+&=
+1
++
+4\cos^2\left(
+\frac{\sqrt3a_0k_x}{2}
+\right)
++
+4\cos\left(
+\frac{\sqrt3a_0k_x}{2}
+\right)
+\cos\left(
+\frac{3a_0k_y}{2}
+\right).
+\end{aligned}
+$$</div>
+<p>Substituting this result into</p>
+<div class="eq-block">$$E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$$</div>
+<p>gives the two band energies for any wavevector in the first Brillouin zone.</p>
+<p>First follow the energy along the path from the zone center $\Gamma$ to the corner $\mathrm{K}$, then to the edge midpoint $\mathrm{M}$, and back to $\Gamma$.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>$\boldsymbol{K}$ 点と $\boldsymbol{K}^{\prime}$ 点から離れ、第一ブリルアンゾーン全体で波数ベクトル $\boldsymbol{k}$ を変えると、二本のバンドの分散を描ける。最近接結合ベクトル $\boldsymbol{\delta}_1=a_0(0,1)$、$\boldsymbol{\delta}_2=a_0(\sqrt{3}/2,-1/2)$、$\boldsymbol{\delta}_3=a_0(-\sqrt{3}/2,-1/2)$ を<button type="button" class="eqref" data-eq="3">構造因子</button> $f(\boldsymbol{k})=\sum_{j=1}^{3}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}$ に代入すると、$\boldsymbol{k}=(k_x,k_y)$ に対して</p>
+        <p class="eq-block">$$\begin{aligned}
+        f(\boldsymbol{k})
+        &=e^{ia_0k_y}+e^{i(\sqrt{3}a_0k_x/2-a_0k_y/2)}
+          +e^{i(-\sqrt{3}a_0k_x/2-a_0k_y/2)}\\
+        &=e^{ia_0k_y}+2e^{-ia_0k_y/2}\cos\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+        \end{aligned}$$</p>
+        <p>となる。複素共役との積を取ると $|f(\boldsymbol{k})|^2$ は次のように表され、<button type="button" class="eqref" data-eq="5">固有エネルギーの式</button> $E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$ から、第一ブリルアンゾーン全体のエネルギー分散が決まる。</p>
+        <p class="eq-block">$$\begin{aligned}
+        |f(\boldsymbol{k})|^2&=f(\boldsymbol{k})f^*(\boldsymbol{k})\\
+        &=1+4\cos^2\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+          +4\cos\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+             \cos\!\left(\frac{3a_0k_y}{2}\right).
+        \end{aligned}$$</p>
+        <p>まず、中心 $\Gamma$ から角の $\boldsymbol{K}$、辺の中点 $\boldsymbol{M}$ を経て $\Gamma$ に戻る経路に沿って、二本の分散を見てみよう。</p>
+      </div>
+<figure class="learn-panel tb-sheet gfig tb-path-sheet" id="tb-energy-path">
+  <figcaption class="cc-panel-head">
+    <span class="tb-sheet-number" aria-hidden="true">04</span>
+    <span class="cc-panel-title"><span class="i18n-ja">Γ–K–M–Γに沿うバンド分散</span><span class="i18n-en">Band dispersion along Γ–K–M–Γ</span></span>
+  </figcaption>
+  <p class="tb-sheet-intro"><span class="i18n-ja">構造因子の大きさ $\lvert f(\boldsymbol{k})\rvert$ が変わると、二本のバンドのエネルギー差はどう変わるか。</span><span class="i18n-en">How does the energy separation between the two bands change with the structure factor magnitude $\lvert f(\boldsymbol{k})\rvert$?</span></p>
+  <div class="learn-panel-field tb-sheet-field tb-path-field">
+    <div class="gfig-stage tb-path-stage">
+      <div class="tb-path-overview">
+        <div class="tb-path-inset">
+          <canvas class="tb-path-zone" data-tb-zone-inset role="img"
+            aria-label="The selected point on the path in the first Brillouin zone"
+            data-label-ja="第一ブリルアンゾーン内の経路と現在の波数"
+            data-label-en="The selected point on the path in the first Brillouin zone"></canvas>
+          <div class="tb-energy-position" data-energy-position><span class="i18n-ja">ΓとKの中点</span><span class="i18n-en">Γ–K midpoint</span></div>
+        </div>
+        <div class="tb-path-readout">
+          <div class="tb-energy-formula">$E_\pm(\boldsymbol{k})/t=\pm|f(\boldsymbol{k})|$</div>
+          <div class="tb-energy-magnitude tb-path-reading"><span>$|f(\boldsymbol{k})|={}$</span><output data-energy-value="magnitude" aria-label="|f|"><span data-energy-sign></span><span data-energy-digits>2</span></output></div>
+          <div class="tb-path-key tb-energy-upper"><i class="tb-energy-swatch" aria-hidden="true"></i><span class="tb-path-key-name"><span class="i18n-ja">伝導帯</span><span class="i18n-en">Conduction band</span></span></div>
+          <div class="tb-energy-number tb-path-reading tb-energy-upper"><span>$E_+/t={}$</span><output data-energy-value="upper" aria-label="E+/t"><span data-energy-sign>+</span><span data-energy-digits>2</span></output></div>
+          <div class="tb-path-key tb-energy-lower"><i class="tb-energy-swatch" aria-hidden="true"></i><span class="tb-path-key-name"><span class="i18n-ja">価電子帯</span><span class="i18n-en">Valence band</span></span></div>
+          <div class="tb-energy-number tb-path-reading tb-energy-lower"><span>$E_-/t={}$</span><output data-energy-value="lower" aria-label="E-/t"><span data-energy-sign>−</span><span data-energy-digits>2</span></output></div>
+        </div>
+      </div>
+      <canvas class="tb-path-chart" data-tb-dispersion role="slider" tabindex="0" aria-valuemin="0" aria-valuenow="1.2091995761561452" aria-valuemax="5.7219938308616305" aria-valuetext="Γ–K midpoint, E+/t = +2, E−/t = −2" aria-orientation="horizontal"
+        aria-label="Band dispersion and the selected path position"
+        data-label-ja="バンド分散と経路上の位置。挿入図は第一ブリルアンゾーン内の経路と現在位置を示す。"
+        data-label-en="Band dispersion and selected position. The inset shows the path in the first Brillouin zone."></canvas>
+    </div>
+    <div class="tb-energy-slider" style="--tb-range-progress:21.132486540518713%">
+      <input id="tb-energy-path-range" data-energy-slider type="range" min="0" max="5.7219938308616305" step="any" value="1.2091995761561452" aria-valuetext="Γ–K midpoint, E+/t = +2, E−/t = −2">
+      <div class="tb-energy-nodes" role="group" aria-label="Γ–K–M–Γ">
+        <button type="button" class="rp-point" data-tb-node="0" aria-pressed="false" aria-label="Initial Γ">Γ</button>
+        <button type="button" class="rp-point" data-tb-node="1" aria-pressed="false">K</button>
+        <button type="button" class="rp-point" data-tb-node="2" aria-pressed="false">M</button>
+        <button type="button" class="rp-point" data-tb-node="3" aria-pressed="false" aria-label="Final Γ">Γ</button>
+      </div>
+      <label for="tb-energy-path-range"><span class="i18n-ja">波数空間の経路に沿った距離</span><span class="i18n-en">Distance along the path in reciprocal space</span></label>
+    </div>
+  </div>
+</figure>
+      <div class="i18n-en">
+<p>At $\Gamma$, $E_\pm=\pm3t$; at $\mathrm{K}$, $E_+=E_-=0$; at $\mathrm{M}$, $E_\pm=\pm t$; and the final $\Gamma$ returns to the starting energies.</p>
+<p>At the upper-right edge midpoint $\boldsymbol{M}=\bigl(\pi/(\sqrt{3}a_0),\,\pi/(3a_0)\bigr)$, both cosine arguments are $\pi/2$, giving</p>
+<p class="eq-block">$$|f(\boldsymbol{M})|^2=1+4\cos^2(\pi/2)+4\cos(\pi/2)\cos(\pi/2)=1.$$</p>
+<p>Take $k_x,k_y$ as the horizontal coordinates and energy as the vertical coordinate. Then $E_-(\boldsymbol{k})$ and $E_+(\boldsymbol{k})$ each form an energy surface.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>エネルギーは $\Gamma$ で $E_\pm=\pm3t$、$\boldsymbol{K}$ で $E_\pm=0$、$\boldsymbol{M}$ で $E_\pm=\pm t$ となり、再び $\Gamma$ へ戻る。右上の辺の中点 $\boldsymbol{M}=\bigl(\pi/(\sqrt{3}a_0),\,\pi/(3a_0)\bigr)$ を代入すると、二つの余弦の角度はどちらも $\pi/2$ なので、</p>
+        <p class="eq-block">$$|f(\boldsymbol{M})|^2
+        =1+4\cos^2(\pi/2)+4\cos(\pi/2)\cos(\pi/2)=1$$</p>
+        <p>となる。第一ブリルアンゾーン全体で同じ式を評価し、横方向に $k_x,k_y$、高さにエネルギーを取ると、二本の分散を曲面として描ける。</p>
+      </div>
+<figure class="learn-panel tb-sheet gfig tb-surface-sheet" id="tb-energy-surfaces">
+  <figcaption class="cc-panel-head">
+    <span class="tb-sheet-number" aria-hidden="true">05</span>
+    <span class="cc-panel-title"><span class="i18n-ja">第一ブリルアンゾーンのエネルギー面</span><span class="i18n-en">Energy surfaces across the first Brillouin zone</span></span>
+  </figcaption>
+  <p class="tb-sheet-intro"><span class="i18n-ja">エネルギー面を回し、六角形のどこで上下の面が接するかを確かめる。</span><span class="i18n-en">Rotate the energy surfaces to see where the two bands meet in the hexagonal zone.</span></p>
+  <div class="learn-panel-field tb-sheet-field tb-surface-field">
+    <div class="tb-surface-summary">
+      <span class="tb-energy-upper"><i class="tb-energy-swatch" aria-hidden="true"></i>$\pi^*$ <span class="i18n-ja">伝導帯</span><span class="i18n-en">conduction band</span> <span class="tb-energy-number">$E_+/t=$<output data-energy-value="upper" aria-label="E+/t">+2</output></span></span>
+      <span class="tb-energy-lower"><i class="tb-energy-swatch" aria-hidden="true"></i>$\pi$ <span class="i18n-ja">価電子帯</span><span class="i18n-en">valence band</span> <span class="tb-energy-number">$E_-/t=$<output data-energy-value="lower" aria-label="E-/t">−2</output></span></span>
+      <span class="tb-energy-position" data-energy-position><span class="i18n-ja">ΓとKの中点</span><span class="i18n-en">Γ–K midpoint</span></span>
+    </div>
+    <div class="gfig-stage">
+      <canvas id="fig-band3d" data-graphene-tb data-tb-surface-path role="img"
+        aria-label="Energy surfaces and the Γ–K–M–Γ path projected onto reciprocal space"
+        data-label-ja="第一ブリルアンゾーンのエネルギー面とΓ–K–M–Γ経路。底面は波数平面への投影。ドラッグか矢印キーで回転。"
+        data-label-en="Energy surfaces and the Γ–K–M–Γ path. The base is the projection onto reciprocal space. Drag or use the arrow keys to rotate."></canvas>
+    </div>
+    <div class="tb-surface-projection"><span class="i18n-ja">波数空間への投影</span><span class="i18n-en">Projection onto reciprocal space</span></div>
+    <p class="tb-surface-note"><span class="i18n-ja">太線は $\Gamma$–$\mathrm{K}$–$\mathrm{M}$–$\Gamma$ に沿う分散を示す。</span><span class="i18n-en">The bold curves show the dispersion along $\Gamma$–$\mathrm{K}$–$\mathrm{M}$–$\Gamma$.</span></p>
+    <div class="tb-energy-slider tb-surface-slider" style="--tb-range-progress:21.132486540518713%">
+      <input id="tb-surface-path-range" data-energy-slider type="range" min="0" max="5.7219938308616305" step="any" value="1.2091995761561452" aria-valuetext="Γ–K midpoint, E+/t = +2, E−/t = −2" aria-label="Position along Γ–K–M–Γ">
+      <div class="tb-energy-nodes" role="group" aria-label="Γ–K–M–Γ">
+        <button type="button" class="rp-point" data-tb-node="0" aria-pressed="false" aria-label="Initial Γ">Γ</button>
+        <button type="button" class="rp-point" data-tb-node="1" aria-pressed="false">K</button>
+        <button type="button" class="rp-point" data-tb-node="2" aria-pressed="false">M</button>
+        <button type="button" class="rp-point" data-tb-node="3" aria-pressed="false" aria-label="Final Γ">Γ</button>
+      </div>
+    </div>
+  </div>
+</figure>
+      <div class="i18n-en">
+<p>The lower $\pi$ band and upper $\pi^*$ band form two energy surfaces that meet at all six corners. Corners related by reciprocal-lattice vectors fall into two inequivalent sets, represented by $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
+<p>Starting only from nearest-neighbor hopping along the three bond directions and the Bloch phases associated with those paths, we have obtained the $\text{π}$- and $\text{π}^\ast$-band dispersion of the nearest-neighbor $\mathrm{p}_{\mathrm{z}}$ model throughout the first Brillouin zone.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>下側の $\pi$ バンドと上側の $\pi^*$ バンドはそれぞれ一枚のエネルギー曲面をなし、六角形の六つの角すべてで接する。逆格子ベクトルだけ離れた等価な角をまとめると、接点は $\boldsymbol{K}$ と $\boldsymbol{K}^{\prime}$ の二種類に分かれる。</p>
+        <p>三方向の最近接ホッピングとブロッホ位相から、最近接 $p_z$ 軌道模型における $\pi$・$\pi^*$ バンドの分散が、第一ブリルアンゾーン全体にわたって得られた。</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="demo">
+    <div class="demo-head"><span class="demo-num">06</span><h2><span class="i18n-en">At charge neutrality, the Fermi level lies at the band-touching point</span><span class="i18n-ja">電荷中性ではフェルミ準位が接点に位置する</span></h2></div>
+    <div class="demo-stage"><div class="derivation">
+      <div class="i18n-en">
+<p>Consider graphene with $N$ unit cells and periodic boundary conditions. Each band contains $N$ allowed wavevectors in the first Brillouin zone, and two electrons of opposite spin can occupy each wavevector state. One band therefore holds $2N$ electrons, or two per unit cell. At charge neutrality, each carbon atom contributes one $p_z$ electron, giving exactly $2N$ electrons for the two carbon atoms per cell. At absolute zero, these electrons fill the lower $\pi$ band, leaving the upper $\pi^*$ band empty.</p>
+<p>In the dispersion $E_{\pm}(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$, the top of the lower band and bottom of the upper band both occur at $E=0$, where the structure factor vanishes. The Fermi level therefore lies at $E=0$, the energy of the band-touching points at $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
+<p>To understand excitations that require very little energy, we need to see how the energy changes near these points.</p>
+      </div>
+      <div class="i18n-ja">
+        <p>最近接 $p_z$ 軌道模型で、周期境界条件を用いて $N$ 個の単位胞からなるグラフェンを考える。各バンドには第一ブリルアンゾーン内に $N$ 個の波数 $\boldsymbol{k}$ があり、それぞれの波数状態にスピンの異なる二電子が入れるため、ひとつのバンドが収容できる電子数は $2N$ 個（単位胞あたり二個）となる。一方、電荷中性のグラフェンでは炭素原子一個につき $p_z$ 電子が一個あり、単位胞に炭素原子が二個含まれるため、$p_z$ 電子の総数もちょうど $2N$ 個となる。したがって絶対零度では下側の $\pi$ バンドが満たされ、上側の $\pi^*$ バンドは空のまま残る。</p>
+        <p>エネルギー分散 $E_{\pm}(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$ において、下側バンドの最高エネルギーと上側バンドの最低エネルギーは、構造因子が消える接点でともに $E=0$ となる。満ちたバンドの上端と空のバンドの下端を分けるフェルミ準位はこのエネルギー $E=0$ に定まり、$\boldsymbol{K}$ と $\boldsymbol{K}^{\prime}$ はそれに対応する波数である。</p>
+        <p>わずかなエネルギーで起こる励起を理解するには、接点の近くでエネルギーがどう変わるかが重要になる。</p>
+      </div>
+    </div></div>
+  </section>
+  <div class="backrow">
+    <div class="container">
+      <a class="back-home" href="/learn/">
+        <span class="i18n-en">&larr; Back to Notes</span>
+        <span class="i18n-ja">&larr; ノート に戻る</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="foot">
+      <span class="foot-l">&copy; 2026 Kentaro Yumigeta</span>
+      <img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true">
+    </div>
+  </footer>
+
+  <script src="/assets/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
+  <script src="/assets/js/learn-panel-canvas.js"></script>
+  <script src="/assets/js/graphene-tight-binding-physics.js?v=initial-panel-states-20261218"></script>
+  <script>
+    {
+      const model = globalThis.GrapheneTightBindingModel;
+      if (model) model.pathState.set(model.path.breaks[1] / 2);
+    }
+  </script>
+  <script src="/assets/js/graphene-tb-figures.js" data-band-surface-only></script>
+  <script src="/assets/js/graphene-tb-lattice.js"></script>
+  <script src="/assets/js/graphene-tb-phase.js?v=initial-panel-states-20261218"></script>
+  <script src="/assets/js/graphene-tb-energy.js"></script>
+  <script src="/assets/js/eq-hover.js"></script>
+</body>
+</html>

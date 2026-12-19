@@ -1,6 +1,6 @@
 body[data-learn-slug="crystal-raman-momentum-higher-order"] { --r03-red:#e45d51; --r03-red-soft:rgba(228,93,81,.18); --r03-blue:#79b9dd; --r03-gold:#f0c36d; --r03-panel-line:rgba(255,255,255,.17); }
 body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose { overflow-wrap:anywhere; }
-.r03-equation { max-width:100%; margin:1.35rem 0; padding:1rem clamp(.45rem,2.4vw,1.2rem); border-left:3px solid var(--accent); background:rgba(191,47,37,.045); text-align:center; font-size:clamp(.78rem,.7rem + .38vw,1rem); }
+.r03-equation { max-width:100%; margin:1.35rem 0; padding:1rem clamp(.45rem,2.4vw,1.2rem); border-left:3px solid var(--accent); background:rgba(191,47,37,.045); text-align:center;  }
 .r03-equation-stack { display:grid; gap:.65rem; }
 .r03-equation .katex-display { margin:.25em 0; }
 .r03-equation-result { color:#7f211d; font-weight:700; }
@@ -28,10 +28,10 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] {
 }
 body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose {
   overflow-wrap:anywhere;
-  color:var(--soft);
-  font-family:var(--gothic);
-  font-size:1rem;
-  line-height:1.7;
+
+
+
+
 }
 body[data-learn-slug="crystal-raman-momentum-higher-order"] .curriculum-prose p {
   max-width:var(--read-measure);
@@ -80,7 +80,7 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-equation {
   overflow-y:hidden;
   border-left:0;
   background:transparent;
-  color:var(--ink);
+
 }
 body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { color:var(--ink); }
 
@@ -116,11 +116,11 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { 
 .r03-bz-axis { position:absolute; left:0; right:0; top:92px; height:2px; background:var(--color-neutral); }
 .r03-bz-axis::before,.r03-bz-axis::after { content:""; position:absolute; top:-8px; width:2px; height:18px; background:var(--ink); }
 .r03-bz-axis::before { left:0; } .r03-bz-axis::after { right:0; }
-.r03-bz-boundary,.r03-gamma,.r03-axis-name { position:absolute; font-size:var(--panel-tick-size); white-space:nowrap; }
+.r03-bz-boundary,.r03-gamma,.r03-axis-name { position:absolute;  white-space:nowrap; }
 .r03-bz-boundary { top:16px; } .r03-bz-left { left:0; } .r03-bz-right { right:0; }
 .r03-gamma { left:50%; top:16px; transform:translateX(-50%); }
 .r03-gamma::before { content:""; position:absolute; left:50%; top:-16px; width:2px; height:13px; background:var(--r03-gold); }
-.r03-axis-name { right:0; top:-24px; font-size:var(--panel-symbol-size); }
+.r03-axis-name { right:0; top:-24px;  }
 .r03-wave-scene { position:absolute; inset:0; }
 .r03-q-point { position:absolute; top:86px; width:12px; height:12px; border:2px solid var(--color-bg); border-radius:50%; background:var(--r03-red); transform:translate(-50%,-50%); }
 .r03-q-point b { position:absolute; bottom:20px; color:var(--r03-red); font-size:var(--panel-label-size); white-space:nowrap; }
@@ -137,7 +137,7 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { 
 .r03-wave-formula { display:block; }
 /* Existing article-only reflow is retained; panels use shared containers. */
 @media (max-width:720px) {
-  .r03-equation { font-size:clamp(.66rem,2.8vw,.82rem); }
+
   .r03-derivation { grid-template-columns:1fr; }
   .r03-times { transform:rotate(90deg); justify-self:center; }
   .r03-summary-table { font-size:.76rem; }
@@ -160,7 +160,7 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { 
 #panel-a .r03-sum-plot { width:100%; height:auto; min-height:0; }
 #panel-a .r03-complex-axis { stroke:var(--ink-2); stroke-width:1; stroke-dasharray:3 3; opacity:.6; }
 #panel-a .r03-axis-tip { fill:var(--ink-2); }
-#panel-a .r03-axis-name { fill:var(--ink); font-size:var(--panel-tick-size); }
+#panel-a .r03-axis-name { fill:var(--ink);  }
 #panel-a .r03-vector-line { stroke:var(--color-teal); stroke-width:2; }
 #panel-a .r03-vector-tip { fill:var(--color-teal); }
 #panel-a .r03-vector-origin { fill:black; }
@@ -190,12 +190,10 @@ body[data-learn-slug="crystal-raman-momentum-higher-order"] .r03-phase-factor { 
 #panel-c .r03-wave-caption { margin:0; text-align:center; line-height:1.5; }
 #panel-c .r03-common-note { margin:0; }
 /* Shared plot/tick sizing; retain the accepted notation family, posture and weight. */
-#panel-c .learn-panel-plot text { font-weight:400; }
-#panel-c .learn-panel-plot text.rp-notation { font-family:var(--panel-math-font); }
-#panel-c .learn-panel-plot text.rp-variable { font-style:italic; }
+
+
+
 #panel-c .r03-wave-axis { stroke:#0d1721; stroke-width:2.4; }
-#panel-c .r03-wave-tick { fill:#0d1721; }
-#panel-c .r03-wave-axis-name { fill:#0d1721; }
 #panel-c .r03-phonon-point { fill:#b43e25; }
 #panel-c .r03-phonon-label { fill:#b43e25; }
 #panel-c .r03-pair-vector { stroke:#1b555a; stroke-width:3; }

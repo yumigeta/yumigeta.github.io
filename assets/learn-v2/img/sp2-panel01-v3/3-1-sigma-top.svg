@@ -1,0 +1,385 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="384" viewBox="67 369 446 384"><title id="head">格子全体　σ結合の骨格 ｜ sp²混成軌道と σ・π 結合</title>
+  <desc id="about">蜂の巣格子と、隣り合う炭素に伸びる三方向の結合の向きを比較する。</desc>
+  <defs id="defs30">
+    <radialGradient id="pos" cx="0.33" cy="0.22" r="0.84">
+      <stop offset="0" stop-color="#F3927C" id="stop3" />
+      <stop offset="0.42" stop-color="#E86956" id="stop4" />
+      <stop offset="0.76" stop-color="#D35242" id="stop5" />
+      <stop offset="1" stop-color="#B93F32" id="stop6" />
+    </radialGradient>
+    <radialGradient id="neg" cx="0.33" cy="0.22" r="0.84">
+      <stop offset="0" stop-color="#7EC4B7" id="stop7" />
+      <stop offset="0.42" stop-color="#4FA298" id="stop8" />
+      <stop offset="0.76" stop-color="#368B82" id="stop9" />
+      <stop offset="1" stop-color="#206E69" id="stop10" />
+    </radialGradient>
+    <radialGradient id="at" cx="0.33" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#616863" id="stop11" />
+      <stop offset="0.42" stop-color="#3F4642" id="stop12" />
+      <stop offset="0.76" stop-color="#2E332F" id="stop13" />
+      <stop offset="1" stop-color="#1F211E" id="stop14" />
+    </radialGradient>
+    <radialGradient id="smallpos" cx="0.28" cy="0.24" r="0.89">
+      <stop offset="0" stop-color="#FBD2BC" id="stop15" />
+      <stop offset="0.42" stop-color="#F4917D" id="stop16" />
+      <stop offset="0.76" stop-color="#E47763" id="stop17" />
+      <stop offset="1" stop-color="#D05847" id="stop18" />
+    </radialGradient>
+    <radialGradient id="smallneg" cx="0.28" cy="0.24" r="0.89">
+      <stop offset="0" stop-color="#B2E0D5" id="stop19" />
+      <stop offset="0.42" stop-color="#73B8AA" id="stop20" />
+      <stop offset="0.76" stop-color="#56A396" id="stop21" />
+      <stop offset="1" stop-color="#378477" id="stop22" />
+    </radialGradient>
+    <radialGradient id="fP" cx="0.34" cy="0.33" r="0.8">
+      <stop offset="0" stop-color="#F8CBBF" id="stop23" />
+      <stop offset="0.42" stop-color="#F6B2A1" id="stop24" />
+      <stop offset="0.76" stop-color="#F2A08D" id="stop25" />
+      <stop offset="1" stop-color="#EC9380" id="stop26" />
+    </radialGradient>
+    <radialGradient id="fN" cx="0.34" cy="0.33" r="0.8">
+      <stop offset="0" stop-color="#BAE5DD" id="stop27" />
+      <stop offset="0.42" stop-color="#A0D8CD" id="stop28" />
+      <stop offset="0.76" stop-color="#8CCABE" id="stop29" />
+      <stop offset="1" stop-color="#72B5A8" id="stop30" />
+    </radialGradient>
+  </defs>
+  <defs id="defs92">
+    <radialGradient id="amber" cx="0.37" cy="0.23" r="0.77">
+      <stop offset="0" stop-color="#F7D290" id="stop33" />
+      <stop offset="0.4" stop-color="#E3AA60" id="stop34" />
+      <stop offset="0.75" stop-color="#CD883A" id="stop35" />
+      <stop offset="1" stop-color="#B8752F" id="stop36" />
+    </radialGradient>
+    <radialGradient id="tan" cx="0.37" cy="0.23" r="0.77">
+      <stop offset="0" stop-color="#F8E8CD" id="stop37" />
+      <stop offset="0.4" stop-color="#EDD1AA" id="stop38" />
+      <stop offset="0.75" stop-color="#DDB483" id="stop39" />
+      <stop offset="1" stop-color="#C69965" id="stop40" />
+    </radialGradient>
+    <radialGradient id="violet" cx="0.32" cy="0.24" r="0.94">
+      <stop offset="0" stop-color="#E3D8EF" id="stop41" />
+      <stop offset="0.4" stop-color="#C5B1D9" id="stop42" />
+      <stop offset="0.75" stop-color="#B19ACA" id="stop43" />
+      <stop offset="1" stop-color="#9678B5" id="stop44" />
+    </radialGradient>
+    <radialGradient id="sheetInk" cx="0.46" cy="0.5" r="0.68">
+      <stop offset="0" stop-color="#A189BD" id="stop45" />
+      <stop offset="0.4" stop-color="#AA8CC5" id="stop46" />
+      <stop offset="0.75" stop-color="#B69BCC" id="stop47" />
+      <stop offset="1" stop-color="#DECEE8" id="stop48" />
+    </radialGradient>
+    <radialGradient id="ambient" cx="0.32" cy="0.23" r="0.85">
+      <stop offset="0" stop-color="#FBE7E1" id="stop49" />
+      <stop offset="0.4" stop-color="#F8DAD2" id="stop50" />
+      <stop offset="0.75" stop-color="#F4C6BC" id="stop51" />
+      <stop offset="1" stop-color="#EDB6AD" id="stop52" />
+    </radialGradient>
+    <radialGradient id="cover" cx="0.35" cy="0.23" r="0.8">
+      <stop offset="0" stop-color="#E5D8F5" id="stop53" />
+      <stop offset="0.4" stop-color="#DDC8F3" id="stop54" />
+      <stop offset="0.75" stop-color="#C5ADDF" id="stop55" />
+      <stop offset="1" stop-color="#B59ACC" id="stop56" />
+    </radialGradient>
+    <radialGradient id="satin" cx="0.445" cy="0.408" r=".55">
+      <stop offset="0" stop-color="#E7DAF3" stop-opacity=".84" id="stop57" />
+      <stop offset=".46" stop-color="#DAC5EB" stop-opacity=".47" id="stop58" />
+      <stop offset=".79" stop-color="#D4BCE7" stop-opacity=".15" id="stop59" />
+      <stop offset="1" stop-color="#D2BEE8" stop-opacity="0" id="stop60" />
+    </radialGradient>
+    <linearGradient id="fadex" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity="1" id="stop61" />
+      <stop offset="0.011099999999999999" stop-color="white" stop-opacity="1" id="stop62" />
+      <stop offset="0.02775" stop-color="white" stop-opacity="0.95" id="stop63" />
+      <stop offset="0.0555" stop-color="white" stop-opacity="0.78" id="stop64" />
+      <stop offset="0.09435" stop-color="white" stop-opacity="0.49" id="stop65" />
+      <stop offset="0.13874999999999998" stop-color="white" stop-opacity="0.17" id="stop66" />
+      <stop offset="0.16465" stop-color="white" stop-opacity="0.05" id="stop67" />
+      <stop offset="0.185" stop-color="white" stop-opacity="0" id="stop68" />
+      <stop offset="0.815" stop-color="white" stop-opacity="0" id="stop69" />
+      <stop offset="0.83535" stop-color="white" stop-opacity="0.05" id="stop70" />
+      <stop offset="0.8612500000000001" stop-color="white" stop-opacity="0.17" id="stop71" />
+      <stop offset="0.90565" stop-color="white" stop-opacity="0.49" id="stop72" />
+      <stop offset="0.9445" stop-color="white" stop-opacity="0.78" id="stop73" />
+      <stop offset="0.97225" stop-color="white" stop-opacity="0.95" id="stop74" />
+      <stop offset="0.9889" stop-color="white" stop-opacity="1" id="stop75" />
+      <stop offset="1" stop-color="white" stop-opacity="1" id="stop76" />
+    </linearGradient>
+    <linearGradient id="fadey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="1" id="stop77" />
+      <stop offset="0.0102" stop-color="white" stop-opacity="1" id="stop78" />
+      <stop offset="0.025500000000000002" stop-color="white" stop-opacity="0.95" id="stop79" />
+      <stop offset="0.051000000000000004" stop-color="white" stop-opacity="0.78" id="stop80" />
+      <stop offset="0.08670000000000001" stop-color="white" stop-opacity="0.49" id="stop81" />
+      <stop offset="0.1275" stop-color="white" stop-opacity="0.17" id="stop82" />
+      <stop offset="0.15130000000000002" stop-color="white" stop-opacity="0.05" id="stop83" />
+      <stop offset="0.17" stop-color="white" stop-opacity="0" id="stop84" />
+      <stop offset="0.83" stop-color="white" stop-opacity="0" id="stop85" />
+      <stop offset="0.8487" stop-color="white" stop-opacity="0.05" id="stop86" />
+      <stop offset="0.8725" stop-color="white" stop-opacity="0.17" id="stop87" />
+      <stop offset="0.9133" stop-color="white" stop-opacity="0.49" id="stop88" />
+      <stop offset="0.949" stop-color="white" stop-opacity="0.78" id="stop89" />
+      <stop offset="0.9745" stop-color="white" stop-opacity="0.95" id="stop90" />
+      <stop offset="0.9898" stop-color="white" stop-opacity="1" id="stop91" />
+      <stop offset="1" stop-color="white" stop-opacity="1" id="stop92" />
+    </linearGradient>
+  </defs>
+  <g id="network">
+    <defs id="defs100">
+      <clipPath id="cut-sheet">
+        <rect x="67" y="369" width="446" height="384" rx="0" id="rect100" />
+      </clipPath>
+    </defs>
+    <g clip-path="url(#cut-sheet)" id="g206">
+      <g transform="translate(3 844.056) rotate(0)" id="g100">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path100" />
+      </g>
+      <g transform="translate(3 844.056) rotate(-120)" id="g101">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path101" />
+      </g>
+      <g transform="translate(3 844.056) rotate(120)" id="g102">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path102" />
+      </g>
+      <g transform="translate(3 702.028) rotate(0)" id="g103">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path103" />
+      </g>
+      <g transform="translate(3 702.028) rotate(-120)" id="g104">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path104" />
+      </g>
+      <g transform="translate(3 702.028) rotate(120)" id="g105">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path105" />
+      </g>
+      <g transform="translate(126 773.042) rotate(0)" id="g106">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path106" />
+      </g>
+      <g transform="translate(126 773.042) rotate(-120)" id="g107">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path107" />
+      </g>
+      <g transform="translate(126 773.042) rotate(120)" id="g108">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path108" />
+      </g>
+      <g transform="translate(249 844.056) rotate(0)" id="g109">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path109" />
+      </g>
+      <g transform="translate(249 844.056) rotate(-120)" id="g110">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path110" />
+      </g>
+      <g transform="translate(249 844.056) rotate(120)" id="g111">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path111" />
+      </g>
+      <g transform="translate(3 560) rotate(0)" id="g112">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path112" />
+      </g>
+      <g transform="translate(3 560) rotate(-120)" id="g113">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path113" />
+      </g>
+      <g transform="translate(3 560) rotate(120)" id="g114">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path114" />
+      </g>
+      <g transform="translate(126 631.014) rotate(0)" id="g115">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path115" />
+      </g>
+      <g transform="translate(126 631.014) rotate(-120)" id="g116">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path116" />
+      </g>
+      <g transform="translate(126 631.014) rotate(120)" id="g117">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path117" />
+      </g>
+      <g transform="translate(249 702.028) rotate(0)" id="g118">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path118" />
+      </g>
+      <g transform="translate(249 702.028) rotate(-120)" id="g119">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path119" />
+      </g>
+      <g transform="translate(249 702.028) rotate(120)" id="g120">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path120" />
+      </g>
+      <g transform="translate(372 773.042) rotate(0)" id="g121">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path121" />
+      </g>
+      <g transform="translate(372 773.042) rotate(-120)" id="g122">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path122" />
+      </g>
+      <g transform="translate(372 773.042) rotate(120)" id="g123">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path123" />
+      </g>
+      <g transform="translate(495 844.056) rotate(0)" id="g124">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path124" />
+      </g>
+      <g transform="translate(495 844.056) rotate(-120)" id="g125">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path125" />
+      </g>
+      <g transform="translate(495 844.056) rotate(120)" id="g126">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path126" />
+      </g>
+      <g transform="translate(3 417.972) rotate(0)" id="g127">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path127" />
+      </g>
+      <g transform="translate(3 417.972) rotate(-120)" id="g128">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path128" />
+      </g>
+      <g transform="translate(3 417.972) rotate(120)" id="g129">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path129" />
+      </g>
+      <g transform="translate(126 488.986) rotate(0)" id="g130">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path130" />
+      </g>
+      <g transform="translate(126 488.986) rotate(-120)" id="g131">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path131" />
+      </g>
+      <g transform="translate(126 488.986) rotate(120)" id="g132">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path132" />
+      </g>
+      <g transform="translate(249 560) rotate(0)" id="g133">
+        <path d="M 0.574 0 C 13.12 -9.717 22.55 -12.956 41 -12.956 C 59.45 -12.956 68.88 -9.717 81.426 0 C 68.88 9.717 59.45 12.956 41 12.956 C 22.55 12.956 13.12 9.717 0.574 0 Z" stroke="#A6682B" stroke-width="1.35" fill="url(#amber)" stroke-linecap="round" stroke-linejoin="round" id="path133" />
+      </g>
+      <g transform="translate(249 560) rotate(-120)" id="g134">
+        <path d="M 0.574 0 C 13.12 -9.717 22.55 -12.956 41 -12.956 C 59.45 -12.956 68.88 -9.717 81.426 0 C 68.88 9.717 59.45 12.956 41 12.956 C 22.55 12.956 13.12 9.717 0.574 0 Z" stroke="#A6682B" stroke-width="1.35" fill="url(#amber)" stroke-linecap="round" stroke-linejoin="round" id="path134" />
+      </g>
+      <g transform="translate(249 560) rotate(120)" id="g135">
+        <path d="M 0.574 0 C 13.12 -9.717 22.55 -12.956 41 -12.956 C 59.45 -12.956 68.88 -9.717 81.426 0 C 68.88 9.717 59.45 12.956 41 12.956 C 22.55 12.956 13.12 9.717 0.574 0 Z" stroke="#A6682B" stroke-width="1.35" fill="url(#amber)" stroke-linecap="round" stroke-linejoin="round" id="path135" />
+      </g>
+      <g transform="translate(372 631.014) rotate(0)" id="g136">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path136" />
+      </g>
+      <g transform="translate(372 631.014) rotate(-120)" id="g137">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path137" />
+      </g>
+      <g transform="translate(372 631.014) rotate(120)" id="g138">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path138" />
+      </g>
+      <g transform="translate(495 702.028) rotate(0)" id="g139">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path139" />
+      </g>
+      <g transform="translate(495 702.028) rotate(-120)" id="g140">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path140" />
+      </g>
+      <g transform="translate(495 702.028) rotate(120)" id="g141">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path141" />
+      </g>
+      <g transform="translate(3 275.944) rotate(0)" id="g142">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path142" />
+      </g>
+      <g transform="translate(3 275.944) rotate(-120)" id="g143">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path143" />
+      </g>
+      <g transform="translate(3 275.944) rotate(120)" id="g144">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path144" />
+      </g>
+      <g transform="translate(126 346.958) rotate(0)" id="g145">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path145" />
+      </g>
+      <g transform="translate(126 346.958) rotate(-120)" id="g146">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path146" />
+      </g>
+      <g transform="translate(126 346.958) rotate(120)" id="g147">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path147" />
+      </g>
+      <g transform="translate(249 417.972) rotate(0)" id="g148">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path148" />
+      </g>
+      <g transform="translate(249 417.972) rotate(-120)" id="g149">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path149" />
+      </g>
+      <g transform="translate(249 417.972) rotate(120)" id="g150">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path150" />
+      </g>
+      <g transform="translate(372 488.986) rotate(0)" id="g151">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path151" />
+      </g>
+      <g transform="translate(372 488.986) rotate(-120)" id="g152">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path152" />
+      </g>
+      <g transform="translate(372 488.986) rotate(120)" id="g153">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path153" />
+      </g>
+      <g transform="translate(495 560) rotate(0)" id="g154">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path154" />
+      </g>
+      <g transform="translate(495 560) rotate(-120)" id="g155">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path155" />
+      </g>
+      <g transform="translate(495 560) rotate(120)" id="g156">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path156" />
+      </g>
+      <g transform="translate(249 275.944) rotate(0)" id="g157">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path157" />
+      </g>
+      <g transform="translate(249 275.944) rotate(-120)" id="g158">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path158" />
+      </g>
+      <g transform="translate(249 275.944) rotate(120)" id="g159">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path159" />
+      </g>
+      <g transform="translate(372 346.958) rotate(0)" id="g160">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path160" />
+      </g>
+      <g transform="translate(372 346.958) rotate(-120)" id="g161">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path161" />
+      </g>
+      <g transform="translate(372 346.958) rotate(120)" id="g162">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path162" />
+      </g>
+      <g transform="translate(495 417.972) rotate(0)" id="g163">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path163" />
+      </g>
+      <g transform="translate(495 417.972) rotate(-120)" id="g164">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path164" />
+      </g>
+      <g transform="translate(495 417.972) rotate(120)" id="g165">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path165" />
+      </g>
+      <g transform="translate(495 275.944) rotate(0)" id="g166">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path166" />
+      </g>
+      <g transform="translate(495 275.944) rotate(-120)" id="g167">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path167" />
+      </g>
+      <g transform="translate(495 275.944) rotate(120)" id="g168">
+        <path d="M 0.574 0 C 13.12 -7.503 22.55 -10.004 41 -10.004 C 59.45 -10.004 68.88 -7.503 81.426 0 C 68.88 7.503 59.45 10.004 41 10.004 C 22.55 10.004 13.12 7.503 0.574 0 Z" stroke="#B89166" stroke-width="1.05" fill="url(#tan)" stroke-linecap="round" stroke-linejoin="round" id="path168" />
+      </g>
+      <circle cx="3" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle168" />
+      <circle cx="85" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle169" />
+      <circle cx="126" cy="773.042" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle170" />
+      <circle cx="208" cy="773.042" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle171" />
+      <circle cx="3" cy="560" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle172" />
+      <circle cx="85" cy="560" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle173" />
+      <circle cx="126" cy="631.014" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle174" />
+      <circle cx="208" cy="631.014" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle175" />
+      <circle cx="249" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle176" />
+      <circle cx="331" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle177" />
+      <circle cx="372" cy="773.042" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle178" />
+      <circle cx="454" cy="773.042" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle179" />
+      <circle cx="3" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle180" />
+      <circle cx="85" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle181" />
+      <circle cx="126" cy="488.986" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle182" />
+      <circle cx="208" cy="488.986" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle183" />
+      <circle cx="249" cy="560" r="16.200000000000003" fill="white" stroke="white" stroke-width="2.8" id="circle184" />
+      <circle cx="249" cy="560" r="14.600000000000001" fill="white" stroke="#81532D" stroke-width="2.35" id="circle185" />
+      <circle cx="249" cy="560" r="10.8" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.7280000000000002" id="circle186" />
+      <circle cx="331" cy="560" r="16.200000000000003" fill="white" stroke="white" stroke-width="2.8" id="circle187" />
+      <circle cx="331" cy="560" r="14.600000000000001" fill="white" stroke="#81532D" stroke-width="2.35" id="circle188" />
+      <circle cx="331" cy="560" r="10.8" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.7280000000000002" id="circle189" />
+      <circle cx="372" cy="631.014" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle190" />
+      <circle cx="454" cy="631.014" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle191" />
+      <circle cx="495" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle192" />
+      <circle cx="577" cy="702.028" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle193" />
+      <circle cx="126" cy="346.958" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle194" />
+      <circle cx="208" cy="346.958" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle195" />
+      <circle cx="249" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle196" />
+      <circle cx="331" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle197" />
+      <circle cx="372" cy="488.986" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle198" />
+      <circle cx="454" cy="488.986" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle199" />
+      <circle cx="495" cy="560" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle200" />
+      <circle cx="577" cy="560" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle201" />
+      <circle cx="372" cy="346.958" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle202" />
+      <circle cx="454" cy="346.958" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle203" />
+      <circle cx="495" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle204" />
+      <circle cx="577" cy="417.972" r="9.35" fill="url(#at)" stroke="#FFFFFF" stroke-width="1.496" id="circle205" />
+      <rect x="66.97" y="368.97" width="446.06" height="384.06" rx="0" fill="url(#fadex)" stroke="none" stroke-width="1.5" id="rect205" />
+      <rect x="66.97" y="368.97" width="446.06" height="384.06" rx="0" fill="url(#fadey)" stroke="none" stroke-width="1.5" id="rect206" />
+    </g>
+    <rect x="67" y="369" width="446" height="384" rx="0" fill="none" stroke="white" stroke-width="2.5" id="rect207" />
+  </g>
+  </svg>

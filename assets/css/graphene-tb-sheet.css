@@ -1,0 +1,156 @@
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/Inter-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+.learn-panel.tb-sheet {
+  --tb-phase-1: var(--color-indigo);
+  --tb-phase-2: var(--color-ochre);
+  --tb-phase-3: var(--color-violet);
+  --tb-selection: var(--color-jade);
+  --tb-band-upper: var(--color-madder);
+  --tb-band-lower: var(--color-indigo);
+  --panel-math-font: KaTeX_Main, var(--mincho);
+  --panel-variable-font: KaTeX_Math, var(--mincho);
+  --panel-number-font: var(--panel-math-font);
+  --tb-rule: var(--panel-field-border);
+  --tb-sheet-pad: clamp(12px, 2.9vw, 23px);
+  padding: var(--tb-sheet-pad) !important;
+  border-radius: 14px !important;
+}
+.tb-sheet > .cc-panel-head {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: clamp(9px, 2.25cqi, 15px);
+  padding: 0;
+}
+.tb-sheet > .cc-panel-head > .cc-panel-title {
+  font-size: clamp(1rem, 4.2cqi, 1.6rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.tb-sheet-number {
+  flex: none;
+  box-sizing: content-box;
+  min-inline-size: 2ch;
+  padding-right: clamp(9px, 2.25cqi, 15px);
+  border-right: 1px solid color-mix(in srgb, var(--color-neutral) 50%, var(--color-plate));
+  color: var(--tb-phase-2);
+  font: 700 clamp(.98rem, 4.1cqi, 1.5rem)/1.22 Inter, var(--gothic);
+  font-variant-numeric: proportional-nums;
+}
+.learn-panel.tb-sheet > .tb-sheet-intro {
+  margin: clamp(8px, 2.3cqi, 15px) 0 clamp(10px, 2.9cqi, 18px);
+  color: var(--ink-2);
+  font: 400 clamp(.72rem, 2.55cqi, 1rem)/1.55 var(--gothic);
+}
+.learn-panel.tb-sheet .tb-sheet-field {
+  margin: 0;
+  padding: clamp(10px, 2.9cqi, 22px);
+  border-radius: 11px;
+}
+.learn-panel.tb-sheet .tb-sheet-note {
+  margin: clamp(6px, 1.75cqi, 11px) 0 0;
+  color: var(--ink-2);
+  font: 400 clamp(.68rem, 2.35cqi, .94rem)/1.5 var(--gothic);
+  text-align: center;
+}
+.tb-sheet .tb-lattice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px clamp(10px, 2.3cqi, 18px);
+  margin-bottom: clamp(5px, 1.5cqi, 11px);
+}
+.tb-lattice-head strong {
+  color: var(--ink);
+  font-size: clamp(.83rem, 3.05cqi, 1.25rem);
+  line-height: 1.3;
+}
+.tb-lattice-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(8px, 2.8cqi, 22px);
+  color: var(--ink-2);
+  font-size: clamp(.655rem, 2.36cqi, .96rem);
+}
+.tb-lattice-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.tb-lattice-key i {
+  display: inline-block;
+  width: clamp(8px, 1.7cqi, 13px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.tb-lattice-key .tb-lattice-a { background: var(--color-accent-suo); }
+.tb-lattice-key .tb-lattice-b { background: var(--color-sage); }
+.tb-lattice-key .tb-lattice-cell {
+  width: clamp(7px, 1.5cqi, 11px);
+  border: 1px dashed var(--color-neutral);
+  border-radius: 0;
+  background: var(--color-plate);
+  transform: rotate(45deg);
+}
+.tb-lattice-sheet #tb-lattice-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.62;
+  touch-action: auto;
+}
+.tb-lattice-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 6px;
+  padding-top: clamp(8px, 2.6cqi, 18px);
+  border-top: 1px solid var(--tb-rule);
+  text-align: center;
+}
+.tb-lattice-facts > div { min-width: 0; }
+.tb-lattice-facts > div + div { border-left: 1px solid var(--tb-rule); }
+.tb-lattice-facts dt {
+  color: var(--ink-2);
+  font-size: clamp(.65rem, 2.35cqi, .95rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.tb-lattice-facts dd {
+  margin-top: 4px;
+  font-size: clamp(.66rem, 2.78cqi, 1.1rem);
+  line-height: 1.35;
+}
+.tb-lattice-delta1 { color: var(--tb-phase-1); }
+.tb-lattice-delta2 { color: var(--tb-phase-2); }
+.tb-lattice-delta3 { color: var(--tb-phase-3); }
+
+.learn-panel.tb-sheet :is(.rp-point, .rp-number, .tb-phase-stops button, [data-phase-kprime],
+  [data-phase-angle], [data-phase-magnitude], [data-phase-value], .tb-phase-meter > div,
+  .tb-phase-color-key > span, [data-energy-value]) {
+  font-family: var(--panel-math-font);
+  font-style: normal;
+  font-weight: 400;
+}
+.learn-panel.tb-sheet .rp-variable,
+.learn-panel.tb-sheet [data-phase-value] em {
+  font-family: var(--panel-variable-font);
+  font-style: italic;
+}
+.learn-panel.tb-sheet :is([data-phase-angle], [data-phase-magnitude], [data-energy-value]) {
+  font-size: 1.21em;
+}
+
+:root {
+  --color-indigo:     #225e9a;   /* blue for phase vectors and lower bands */
+  --color-violet:     #8043a5;   /* third phase factor */
+  --color-ochre:      #ae520c;   /* warm accent for phase vectors */
+  --color-jade:       #096e6b;   /* selected wavevector */
+  --color-madder:     #a33052;   /* upper energy band */
+}
