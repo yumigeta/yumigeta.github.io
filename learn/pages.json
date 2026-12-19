@@ -2702,7 +2702,7 @@
         "#R01"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-17"
+      "lastmod": "2026-12-19"
     },
     {
       "slug": "quantum-vibrational-raman",
@@ -2735,7 +2735,7 @@
         "#R04"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-09-16"
+      "lastmod": "2026-12-19"
     },
     {
       "slug": "graphene-sp2-geometry",
@@ -2782,7 +2782,56 @@
         "#G01"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-19",
+      "seo_description_ja": "炭素のsp²結合からグラフェンの蜂の巣格子と逆格子を組み立て、第一ブリルアンゾーンのΓ・M・K・K′点を求める。"
+    },
+    {
+      "slug": "graphene-tight-binding-model",
+      "category": "materials-phenomena-devices-v2",
+      "layoutType": "theme",
+      "color": "material",
+      "published": true,
+      "title_en": "Tight-Binding Model of Graphene",
+      "title_ja": "グラフェンの強結合近似",
+      "nav_en": "Graphene tight-binding model",
+      "nav_ja": "グラフェンの強結合近似",
+      "level_en": "Standard",
+      "level_ja": "標準",
+      "readingTime_en": "12 min",
+      "readingTime_ja": "12分",
+      "summary_en": "Build graphene’s π bands from three nearest-neighbor hopping terms and see why they meet at the Dirac points.",
+      "summary_ja": "三方向の最近接ホッピングからグラフェンのπバンドを組み立て、ディラック点でバンドが接する理由をたどる。",
+      "theme": [
+        "graphene",
+        "raman"
+      ],
+      "prerequisites": [
+        "bloch-states-band-structure",
+        "graphene-sp2-geometry"
+      ],
+      "basicsUsed": [],
+      "referenceLinks": [],
+      "nextLinks": {
+        "theory": [
+          "graphene-dirac-cones"
+        ],
+        "application": [],
+        "experiment": [],
+        "frontier": []
+      },
+      "usedBy": [
+        "graphene-dirac-cones",
+        "graphene-multilayer-electronic-structure"
+      ],
+      "tags": [
+        "#Theme",
+        "#Graphene",
+        "#G02"
+      ],
+      "isVariantOf": "",
+      "lastmod": "2026-12-19",
+      "seo_description_en": "Derive graphene’s π and π* bands from three nearest-neighbor hopping terms and see why they touch at K and K′.",
+      "seo_description_ja": "三方向の最近接ホッピングから、グラフェンのπ・π*バンドがK点とK′点で接する仕組みを導く。"
     },
     {
       "slug": "crystal-raman-momentum-higher-order",
@@ -2812,7 +2861,7 @@
         "#Raman"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-12-07"
+      "lastmod": "2026-12-19"
     },
     {
       "slug": "charge-density-waves",
@@ -2830,7 +2879,7 @@
       "tags": [
         "#電荷密度波"
       ],
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-19",
       "title_en": "Charge Density Waves and Translational Symmetry",
       "nav_en": "Charge Density Waves and Translational Symmetry",
       "summary_en": "Read a density modulation through its amplitude, phase, and wavevector, and use its common period with the lattice to understand translational symmetry and commensurability.",
@@ -2852,7 +2901,7 @@
       "tags": [
         "#電荷密度波"
       ],
-      "lastmod": "2026-12-15",
+      "lastmod": "2026-12-19",
       "title_en": "Electron Density Response and the Lindhard Function",
       "nav_en": "Electron Density Response and the Lindhard Function",
       "summary_en": "Derive the response to a weak periodic potential in one dimension, then compare how the static Lindhard function changes in two and three dimensions.",
@@ -2904,7 +2953,8 @@
               "name_en": "Structure & Electronic States",
               "name_ja": "構造と電子状態",
               "pages": [
-                "graphene-sp2-geometry"
+                "graphene-sp2-geometry",
+                "graphene-tight-binding-model"
               ]
             }
           ]
@@ -2976,6 +3026,17 @@
         "charge-density-waves"
       ],
       "related": []
+    },
+    "graphene-tight-binding-model": {
+      "prerequisite": [
+        "bloch-states-band-structure",
+        "graphene-sp2-geometry"
+      ],
+      "helpful": [],
+      "related": [],
+      "next": {
+        "page": "graphene-dirac-cones"
+      }
     }
   },
   "learning_order": [
@@ -2983,6 +3044,7 @@
     "quantum-vibrational-raman",
     "crystal-raman-momentum-higher-order",
     "graphene-sp2-geometry",
+    "graphene-tight-binding-model",
     "charge-density-waves",
     "cdw-wavevector"
   ]

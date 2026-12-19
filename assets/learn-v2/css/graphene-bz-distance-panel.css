@@ -1,53 +1,125 @@
-#g01-bz-distance { max-width: 640px; margin-inline: auto; }
-
-#g01-bz-distance > .cc-panel-head { padding-block-end: 14px; }
-#g01-bz-distance > .cc-panel-body {
-  display: grid;
-  gap: var(--panel-related-gap);
-  padding-block-start: 0;
+#g01-bz-distance {
+  --p08-teal: #106e71;
+  --p08-violet: #713cad;
 }
-#g01-bz-distance .g01-bz-distance-plot { min-width: 0; padding: 0; }
-#g01-bz-distance canvas { display: block; width: 100%; aspect-ratio: 1.62; cursor: crosshair; touch-action: none; }
+
+#g01-bz-distance .p08-toolbar,
+#g01-bz-distance .p08-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+}
+
+#g01-bz-distance .p08-toolbar { justify-content: space-between; }
+#g01-bz-distance .g01-bz-distance-plot { min-inline-size: 0; }
+#g01-bz-distance canvas {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1.7;
+  cursor: crosshair;
+  touch-action: none;
+}
+
 #g01-bz-distance canvas.g01-bz-distance-over-point { cursor: pointer; }
 #g01-bz-distance canvas.g01-bz-distance-measuring { cursor: crosshair; }
-#g01-bz-distance canvas:focus-visible { outline-color: var(--color-accent-suo); outline-offset: -3px; }
+#g01-bz-distance canvas.g01-bz-distance-over-handle { cursor: grab; }
+#g01-bz-distance canvas.g01-bz-distance-moving-handle { cursor: grabbing; }
+.g01-sheet .g01-sheet-field .p08-interaction {
+  margin-block: .5em .2em;
+  color: var(--g01-muted);
+  font-size: .9em;
+}
+#g01-bz-distance canvas:focus-visible { outline-color: var(--p08-teal); outline-offset: -3px; }
+#g01-bz-distance .p08-legend { margin-block: 5px 10px; }
+#g01-bz-distance .p08-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .89em;
+}
+
+#g01-bz-distance .p08-legend .p08-scale { margin-inline-start: auto; gap: 0; }
+#g01-bz-distance .p08-scale sub { align-self: flex-end; }
+#g01-bz-distance .p08-solid,
+#g01-bz-distance .p08-dashed {
+  inline-size: 1.6em;
+  block-size: 0;
+  border-radius: 0;
+  border-block-start: 2px solid currentColor;
+}
+
+#g01-bz-distance .p08-solid,
+#g01-bz-distance .p08-direct dd { color: var(--p08-teal); }
+#g01-bz-distance .p08-dashed,
+#g01-bz-distance .p08-shortest dd { color: var(--p08-violet); }
+#g01-bz-distance .p08-dashed { border-block-start-style: dashed; }
 #g01-bz-distance .g01-bz-distance-readout {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--panel-gap);
   align-items: stretch;
+  row-gap: 10px;
+  margin: 0;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--panel-field-border, #d8d8d3);
 }
+
 #g01-bz-distance .g01-bz-distance-readout > div {
+  min-inline-size: 0;
   display: grid;
-  grid-template-rows: auto 2.85em;
+  grid-template-rows: minmax(2.2em, auto) minmax(2.25em, auto);
+  align-content: start;
   justify-items: center;
-  align-items: center;
-  min-width: 0;
-  padding-inline: var(--panel-related-gap);
+  padding-inline: 4px;
+  text-align: center;
 }
-#g01-bz-distance dt { display: flex; align-items: center; gap: 5px; color: var(--ink-2); font-weight: 500; white-space: nowrap; }
-#g01-bz-distance dd { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
-#g01-bz-distance .g01-bz-distance-point { width: 9px; height: 9px; border: 1.5px solid var(--color-accent-suo); }
-#g01-bz-distance .g01-bz-distance-point.g01-bz-distance-start-mark { border-radius: 50%; }
-#g01-bz-distance .g01-bz-distance-point.g01-bz-distance-end-mark { border-color: var(--color-text); }
-#g01-bz-distance .g01-bz-distance-point-name { margin-inline-end: .35em; }
+
+#g01-bz-distance .g01-bz-distance-readout > div:nth-child(3n+2),
+#g01-bz-distance .g01-bz-distance-readout > div:nth-child(3n+3) {
+  border-inline-start: 1px solid var(--panel-field-border, #d8d8d3);
+}
+
+#g01-bz-distance dt {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: .86em;
+  font-weight: 650;
+  line-height: 1.08;
+  align-self: center;
+}
+
+#g01-bz-distance dd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
 #g01-bz-distance .g01-bz-distance-math {
   vertical-align: middle;
   math-style: normal;
   font-family: "Cambria Math", "STIX Two Math", "Latin Modern Math", math;
 }
 
+#g01-bz-distance .p08-note {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: .84em;
+  text-align: center;
+}
+
+#g01-bz-distance [data-p08-folded][hidden] { display: none; }
+
 @container (max-width: 500px) {
-  #g01-bz-distance canvas { aspect-ratio: 1.28; }
-  #g01-bz-distance .g01-bz-distance-readout > div { padding-inline: 3px; }
+  #g01-bz-distance canvas { aspect-ratio: 1.43; }
+  #g01-bz-distance .g01-bz-distance-readout > div { padding-inline: 2px; }
+  #g01-bz-distance .g01-bz-distance-readout dt { font-size: .81em; }
 }
 
 @container (max-width: 330px) {
-  #g01-bz-distance .g01-bz-distance-readout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--panel-related-gap);
-  }
-  #g01-bz-distance .g01-bz-distance-readout > .g01-bz-distance-length {
-    grid-column: 1 / -1;
-  }
+  #g01-bz-distance .p08-toolbar { gap: 6px; }
+  #g01-bz-distance .g01-bz-distance-math { font-size: .81em; }
 }

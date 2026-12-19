@@ -1,52 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raman Scattering in Crystals</title>
-  <meta name="description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
-  <link rel="canonical" href="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Raman Scattering in Crystals">
-  <meta property="og:description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
-  <meta property="og:url" content="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
-  
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "name": "Raman Scattering in Crystals",
-  "description": "A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.",
-  "url": "https://yumigeta.com/learn/crystal-raman-momentum-higher-order/",
-  "author": {"@type":"Person","name":"Kentaro Yumigeta","url":"https://yumigeta.github.io","affiliation":{"@type":"Organization","name":"University of Arizona"}},
-  "educationalLevel": "Undergraduate",
-  "learningResourceType": "Interactive explainer",
-  "inLanguage": ["en", "ja"],
-  "isAccessibleForFree": true,
-  "interactivityType": "mixed"
-}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <link rel="stylesheet" href="/assets/css/raman.css?v=20260916-r2">
-  <link rel="stylesheet" href="/assets/css/article-shell.css?v=raman-layout-20260923-r2">
-
-  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
-  <link rel="stylesheet" href="/assets/css/eq-hover.css">
-  <link rel="stylesheet" href="/learn/crystal-raman-momentum-higher-order/r03.css?v=20260923-body-link-style">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
-  <script defer src="/assets/js/eq-number.js"></script>
-  <script src="/assets/js/analytics.js"></script><script defer src="/assets/js/site-nav.js"></script>
-  <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
-  <link rel="stylesheet" href="/assets/css/learn-panel.css">
-  <link rel="stylesheet" href="/assets/css/crystal-raman-optical-path.css">
-  <style>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Raman Scattering in Crystals", "description": "A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.", "url": "https://yumigeta.com/learn/crystal-raman-momentum-higher-order/", "author": {"@type": "Person", "name": "Kentaro Yumigeta", "url": "https://yumigeta.github.io", "affiliation": {"@type": "Organization", "name": "University of Arizona"}}, "educationalLevel": "Undergraduate", "learningResourceType": "Interactive explainer", "inLanguage": "en", "isAccessibleForFree": true, "interactivityType": "mixed"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/learn-v2/css/style.css">
+<link rel="stylesheet" href="/assets/learn-v2/css/raman.css?v=20260916-r2">
+<link rel="stylesheet" href="/assets/learn-v2/css/article-shell.css?v=raman-layout-20260923-r2">
+<link rel="stylesheet" href="/assets/learn-v2/vendor/katex.min.css">
+<link rel="stylesheet" href="/assets/learn-v2/css/eq-hover.css">
+<link rel="stylesheet" href="/learn/crystal-raman-momentum-higher-order/r03.css?v=20260923-body-link-style">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<script defer src="/assets/learn-v2/js/eq-number.js"></script>
+<script src="/assets/learn-v2/js/analytics.js"></script>
+<script defer src="/assets/learn-v2/js/site-nav.js"></script>
+<link rel="stylesheet" href="/assets/learn-v2/css/curriculum-route-bridge.css">
+<link rel="stylesheet" href="/assets/learn-v2/css/learn-panel.css">
+<link rel="stylesheet" href="/assets/css/crystal-raman-panels.css?v=20261219-crystal-raman-optical-paths-r2">
+<style>
     body[data-learn-slug="crystal-raman-momentum-higher-order"] .phead-top .crumb {
       min-width: 0;
       max-width: 100%;
@@ -56,17 +37,26 @@
       white-space: normal;
     }
   </style>
+<title>Raman Scattering in Crystals</title>
+<meta name="description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
+<link rel="canonical" href="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
+<meta property="og:title" content="Raman Scattering in Crystals">
+<meta property="og:description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
+<meta property="og:url" content="https://yumigeta.com/learn/crystal-raman-momentum-higher-order/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:title" content="Raman Scattering in Crystals">
+<meta name="twitter:description" content="A phase-based derivation of crystal-wavevector conservation for one-phonon, two-phonon, and defect-assisted Raman processes.">
 </head>
 <body class="new-curriculum-bridge learn-article-standard" data-learn-slug="crystal-raman-momentum-higher-order">
-  <script src="/assets/js/lang-toggle.js"></script>
-  <header class="site-nav"><div class="nav"><a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a><nav class="links"><a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a><a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a><a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a><a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><a href="/#cv">CV</a></nav><a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a></div></header>
-  <div class="phead"><div class="container"><div class="phead-top"><div class="crumb"><a href="/">Home</a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span><span><span class="i18n-en">Raman Scattering in Crystals</span><span class="i18n-ja">結晶のラマン散乱</span></span></div><button class="lang-btn" aria-label="Switch language / 言語切替"><span class="l-en">EN</span><span class="l-sep">/</span><span class="l-ja">日本語</span></button></div><div class="ptop"><h1><span class="i18n-en">Raman Scattering in Crystals</span><span class="i18n-ja">結晶のラマン散乱</span></h1></div><div class="i18n-en">
+<script src="/assets/learn-v2/js/lang-toggle.js"></script>
+<header class="site-nav"><div class="nav"><a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a><nav class="links"><a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a><a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a><a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a><a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><a href="/#cv">CV</a></nav><a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a></div></header>
+<div class="phead"><div class="container"><div class="phead-top"><div class="crumb"></div></div><div class="ptop"><h1><span class="i18n-en">Raman Scattering in Crystals</span><span class="i18n-ja">結晶のラマン散乱</span></h1></div><div class="i18n-en">
         <p class="pintro">Even when the conditions under which the Raman amplitude can become large are met, not every lattice vibration, or phonon, in a crystal can participate in scattering. A phonon propagating through a crystal has a wavevector $\boldsymbol{q}$ as well as a frequency. This $\boldsymbol{q}$ describes how the vibrational phase shifts through space from one unit cell to another. Because the scattered light generated by the unit cells interferes at the observation point, the wavevector $\boldsymbol{q}$ must satisfy certain conditions.</p>
         <p class="pintro">Why, then, are the phonons involved in first-order Raman scattering in a perfect crystal with visible light restricted to wavevectors near $\boldsymbol{q}\simeq 0$, whereas two-phonon processes or the presence of defects and edges allow phonons with wavevectors farther away to participate?</p>
       </div><div class="i18n-ja"><p class="pintro">ラマン振幅が大きくなり得る条件を満たしていても、結晶中のあらゆる格子振動、すなわちフォノンが散乱に関与できるわけではない。結晶中を伝わるフォノンは、振動数だけでなく波数ベクトル $\boldsymbol{q}$ を持つ。この $\boldsymbol{q}$ は、単位胞ごとの振動位相の空間的なずれ方を表す量である。結晶では、各単位胞から生じる散乱光が観測点で干渉するため、波数 $\boldsymbol{q}$ に対して一定の条件が課される。</p>
 <p class="pintro">では、可視光を用いる完全結晶の一次ラマン散乱では、なぜ散乱に関与するフォノンの波数が $\boldsymbol{q}\simeq 0$ 付近に限られ、二フォノン過程や欠陥・端がある場合には、そこから離れた波数のフォノンも関与できるのだろうか。</p></div></div></div>
-
-  <section class="demo" id="section-01">
+<section class="demo shell-anchor" id="section-01">
     <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">01</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">Superpose the scattered waves arriving from unit cells</span><span class="i18n-ja">単位胞から届く散乱波を重ねる</span></h2></div>
     <div class="demo-stage"><div class="curriculum-prose">
       <div class="i18n-en">
@@ -136,17 +126,99 @@ L(\boldsymbol{R})
 \simeq
  L_0-\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}
 $$</div>
-        <figure class="learn-panel r03-optical-path" id="panel-optical-path-en" aria-labelledby="panel-optical-path-en-title">
-          <figcaption class="cc-panel-head">
-            <span class="cc-panel-title" id="panel-optical-path-en-title"><span class="i18n-ja">散乱光の光路差</span><span class="i18n-en">Optical path difference of scattered light</span></span>
-          </figcaption>
-          <div class="cc-panel-body">
-            <div class="r03-optical-path-scroll" tabindex="0" role="region" aria-labelledby="panel-optical-path-en-title">
-              <img class="i18n-ja" src="/assets/img/learn/crystal-raman-optical-path/ja.svg" width="775" height="378" alt="原点と位置Rの単位胞から同じ検出点Pへ向かう二つの光路。赤い寸法線は散乱方向への位置Rの射影を示す。">
-              <img class="i18n-en" src="/assets/img/learn/crystal-raman-optical-path/en.svg" width="775" height="378" alt="Two optical paths from the origin and the unit cell at R to the same detection point P. The red dimension line shows the projection of R along the scattering direction.">
-            </div>
-          </div>
-        </figure>
+        <p>Figure 1 isolates the phase difference caused by propagation. In the arrival-time example, the two continuous waves have the same phase and frequency at their sources and equal amplitudes at the detector.</p>
+        <figure class="learn-panel cr-sheet cr01" id="panel-optical-path-en" aria-labelledby="panel-optical-path-title-en" data-cr01-lang="en">
+  <figcaption class="cr-title" id="panel-optical-path-title-en"><span class="cr-number" aria-hidden="true">01</span><span>Optical path difference and phase</span></figcaption>
+  <p class="cr-intro">How does the difference in path length from two unit cells to detector $P$ affect the way the waves overlap?</p>
+  <div class="cr-field">
+    <div class="cr01-toolbar">
+      <div class="cr-segments" role="group" aria-label="Diagram view">
+        <button type="button" data-cr01-select="length" aria-pressed="true" aria-controls="cr01-length">Path difference</button>
+        <button type="button" data-cr01-select="arrival" aria-pressed="false" aria-controls="cr01-arrival">Phase on arrival</button>
+      </div>
+      <span class="cr01-direction" data-cr01-mode="length"><span class="cr01-slate">$\hat{\boldsymbol n}_{\mathrm s}$</span> Unit vector in the scattering direction</span>
+      <div class="cr01-arrival-tools" data-cr01-mode="arrival" hidden>
+        <span class="cr01-units cr-note"><span>$\lambda_{\mathrm s}$ wavelength</span><span>$T_{\mathrm s}$ period</span></span>
+        <button type="button" class="cr01-play" data-cr01-play data-cr01-mode="arrival" aria-controls="cr01-arrival" hidden>
+          <span data-cr01-play-icon aria-hidden="true">▶</span><span data-cr01-play-label>Follow the crests</span>
+        </button>
+      </div>
+    </div>
+    <div id="cr01-length" data-cr01-mode="length">
+      <svg class="cr01-diagram" data-cr01-geometry viewBox="0 0 820 345" role="img" aria-label="Two light paths to a distant detector. The red dimension line shows the displacement projected along the scattering direction."></svg>
+      <div class="cr01-equation">
+        <strong>Difference in path length</strong>
+        <span>$\Delta L=\textcolor{#b8531f}{L(\boldsymbol R)}-\textcolor{#225c95}{L_0}\simeq\textcolor{#a62e2a}{-\hat{\boldsymbol n}_{\mathrm s}\cdot\boldsymbol R}$<small>For a distant detector, the two paths are nearly parallel.</small></span>
+      </div>
+      <div class="cr01-equation">
+        <strong>Phase difference from propagation</strong>
+        <span>$k_{\mathrm s}\Delta L\simeq\textcolor{#a62e2a}{-\boldsymbol k_{\mathrm s}\cdot\boldsymbol R}$<small>$k_{\mathrm s}=2\pi/\lambda_{\mathrm s}\quad\boldsymbol k_{\mathrm s}=k_{\mathrm s}\hat{\boldsymbol n}_{\mathrm s}$</small></span>
+      </div>
+      <div class="cr01-phase-summary">
+        <strong>Phase difference at the detector</strong><span>=</span><span>Phase difference at emission</span><span>+</span><strong class="cr01-red">Phase difference from propagation</strong>
+      </div>
+    </div>
+    <div id="cr01-arrival" data-cr01-mode="arrival" hidden>
+      <div class="cr01-gap-controls">
+        <strong id="cr01-gap-label">Magnitude of the path difference $|\Delta L|$</strong>
+        <div class="cr-segments" role="group" aria-labelledby="cr01-gap-label">
+          <button type="button" data-cr01-gap="0" aria-pressed="false" aria-label="Zero">0</button>
+          <button type="button" data-cr01-gap="0.25" aria-pressed="true" aria-label="A quarter wavelength">$\lambda_{\mathrm s}/4$</button>
+          <button type="button" data-cr01-gap="0.5" aria-pressed="false" aria-label="Half a wavelength">$\lambda_{\mathrm s}/2$</button>
+          <button type="button" data-cr01-gap="1" aria-pressed="false" aria-label="One wavelength">$\lambda_{\mathrm s}$</button>
+        </div>
+      </div>
+      <p class="cr01-assumptions cr-note">The continuous waves have the same frequency and polarization and are emitted in phase. Each has amplitude 1 at detector $P$.</p>
+      <hr class="cr-rule">
+      <div class="cr01-path-head">
+        <strong>Two light paths</strong>
+        <span class="cr-note">Paths shown with their detector ends aligned</span>
+        <span class="cr01-crest-key"><i class="cr01-blue" aria-hidden="true"></i><i class="cr01-orange" aria-hidden="true"></i>Crests emitted together</span>
+      </div>
+      <svg class="cr01-diagram" data-cr01-arrival viewBox="0 0 820 235" role="img" aria-label="The two paths are drawn with their detector ends aligned. Follow two crests emitted at the same time."></svg>
+      <div class="cr01-legend">
+        <strong>Electric field at $P$</strong>
+        <span><i class="cr01-key cr01-blue" aria-hidden="true"></i>From the origin</span>
+        <span><i class="cr01-key cr01-orange" aria-hidden="true"></i>From $\boldsymbol R$</span>
+        <span><i class="cr01-key" aria-hidden="true"></i>Sum</span>
+      </div>
+      <svg class="cr01-diagram cr01-field-plot" data-cr01-field viewBox="0 0 820 255" role="img" aria-label="The two electric fields at the detector and their sum as functions of time."></svg>
+      <div data-cr01-preset="0" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>Arrival time difference</dt><dd>0</dd></div>
+          <div><dt>Phase offset</dt><dd>0°</dd></div>
+          <div><dt>Combined amplitude</dt><dd>2</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>The crests arrive together and the electric fields reinforce each other.</strong></p>
+      </div>
+      <div data-cr01-preset="0.25">
+        <dl class="cr01-readouts">
+          <div><dt>Arrival time difference</dt><dd>$T_{\mathrm s}/4$</dd></div>
+          <div><dt>Phase offset</dt><dd>90°</dd></div>
+          <div><dt>Combined amplitude</dt><dd>$\sqrt{2}\simeq 1.41$</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>The sum peaks halfway between the arrivals of the two marked crests.</strong></p>
+      </div>
+      <div data-cr01-preset="0.5" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>Arrival time difference</dt><dd>$T_{\mathrm s}/2$</dd></div>
+          <div><dt>Phase offset</dt><dd>180°</dd></div>
+          <div><dt>Combined amplitude</dt><dd>0</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>Crests coincide with troughs, so the total electric field stays at zero.</strong></p>
+      </div>
+      <div data-cr01-preset="1" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>Arrival time difference</dt><dd>$T_{\mathrm s}$</dd></div>
+          <div><dt>Phase offset</dt><dd>360° <small>(in phase)</small></dd></div>
+          <div><dt>Combined amplitude</dt><dd>2</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>The marked crests arrive one period apart. At the detector, a crest of one wave overlaps a different crest of the other.</strong></p>
+      </div>
+    </div>
+    <p class="cr01-announcement" data-cr01-announce role="status" aria-live="polite"></p>
+  </div>
+</figure>
         <p>Next, convert this distance difference into a phase shift. If $k_{\mathrm{s}}$ is the magnitude of the scattered-light wavevector, propagation over a distance $L$ gives the phase factor $e^{ik_{\mathrm{s}}L}$. The propagation-phase factor from the unit cell at position $\boldsymbol{R}$ is therefore</p>
         <div class="r03-equation">$$
 e^{ik_{\mathrm{s}}L(\boldsymbol{R})}
@@ -169,8 +241,7 @@ A(\boldsymbol{q})
 \tag{6}
 $$</div>
         <p>$\sum_{\boldsymbol{R}}$ denotes the sum over all unit cells. With other conditions held equal, the observed scattered-light intensity is proportional to the squared modulus of this lattice sum.</p>
-      </div>
-      <div class="i18n-ja">
+      </div><div class="i18n-ja">
         <p>まず、十分大きく、原子配置の周期性が保たれた完全結晶をモデルとして考える。</p>
         <p>結晶は「単位胞」と呼ばれる基本構造が規則正しく並んだものである。単位胞の中で原子がどのように動くかという振動パターンをひとつ選ぶと、同じパターンがすべての単位胞で繰り返される。ただし、振動のタイミング（位相）は単位胞ごとにずれてよい。この単位胞ごとの空間的な振動のずれ方を表すのが、フォノンの波数ベクトル $\boldsymbol{q}$ である（エネルギー差の目盛りであるラマンシフトとは別の量である）。</p>
         <p>位置 $\boldsymbol{R}$ にある単位胞の振動モード座標 $Q(\boldsymbol{R},t)$ は、振幅を $Q_0$、角振動数を $\omega$ とすると、次のように書ける。</p>
@@ -237,17 +308,99 @@ L(\boldsymbol{R})
 \simeq
  L_0-\hat{\boldsymbol{n}}_{\mathrm{s}}\cdot\boldsymbol{R}
 $$</div>
-        <figure class="learn-panel r03-optical-path" id="panel-optical-path" aria-labelledby="panel-optical-path-title">
-          <figcaption class="cc-panel-head">
-            <span class="cc-panel-title" id="panel-optical-path-title"><span class="i18n-ja">散乱光の光路差</span><span class="i18n-en">Optical path difference of scattered light</span></span>
-          </figcaption>
-          <div class="cc-panel-body">
-            <div class="r03-optical-path-scroll" tabindex="0" role="region" aria-labelledby="panel-optical-path-title">
-              <img class="i18n-ja" src="/assets/img/learn/crystal-raman-optical-path/ja.svg" width="775" height="378" alt="原点と位置Rの単位胞から同じ検出点Pへ向かう二つの光路。赤い寸法線は散乱方向への位置Rの射影を示す。">
-              <img class="i18n-en" src="/assets/img/learn/crystal-raman-optical-path/en.svg" width="775" height="378" alt="Two optical paths from the origin and the unit cell at R to the same detection point P. The red dimension line shows the projection of R along the scattering direction.">
-            </div>
-          </div>
-        </figure>
+        <p>図1では、光が伝わる間に生じる位相差だけを取り出す。到着時刻の例では、出発点で位相と周波数が等しく、検出点でも振幅が等しい二つの連続波を考える。</p>
+        <figure class="learn-panel cr-sheet cr01" id="panel-optical-path" aria-labelledby="panel-optical-path-title" data-cr01-lang="ja">
+  <figcaption class="cr-title" id="panel-optical-path-title"><span class="cr-number" aria-hidden="true">01</span><span>散乱光の光路差と位相差</span></figcaption>
+  <p class="cr-intro">二つの単位胞から検出点 $P$ までの光路差は、波の重なり方にどう影響するか。</p>
+  <div class="cr-field">
+    <div class="cr01-toolbar">
+      <div class="cr-segments" role="group" aria-label="図の表示">
+        <button type="button" data-cr01-select="length" aria-pressed="true" aria-controls="cr01-length">光路差の求め方</button>
+        <button type="button" data-cr01-select="arrival" aria-pressed="false" aria-controls="cr01-arrival">到着時の位相</button>
+      </div>
+      <span class="cr01-direction" data-cr01-mode="length"><span class="cr01-slate">$\hat{\boldsymbol n}_{\mathrm s}$</span> 散乱方向の単位ベクトル</span>
+      <div class="cr01-arrival-tools" data-cr01-mode="arrival" hidden>
+        <span class="cr01-units cr-note"><span>$\lambda_{\mathrm s}$ 波長</span><span>$T_{\mathrm s}$ 周期</span></span>
+        <button type="button" class="cr01-play" data-cr01-play data-cr01-mode="arrival" aria-controls="cr01-arrival" hidden>
+          <span data-cr01-play-icon aria-hidden="true">▶</span><span data-cr01-play-label>波の到着を追う</span>
+        </button>
+      </div>
+    </div>
+    <div id="cr01-length" data-cr01-mode="length">
+      <svg class="cr01-diagram" data-cr01-geometry viewBox="0 0 820 345" role="img" aria-label="遠方の検出点に向かう二つの光路。赤い寸法線は位置ベクトルを散乱方向に射影した長さを表す。"></svg>
+      <div class="cr01-equation">
+        <strong>伝搬距離の差</strong>
+        <span>$\Delta L=\textcolor{#b8531f}{L(\boldsymbol R)}-\textcolor{#225c95}{L_0}\simeq\textcolor{#a62e2a}{-\hat{\boldsymbol n}_{\mathrm s}\cdot\boldsymbol R}$<small>遠方では、二つの光路をほぼ平行とみなせる。</small></span>
+      </div>
+      <div class="cr01-equation">
+        <strong>伝搬による位相差</strong>
+        <span>$k_{\mathrm s}\Delta L\simeq\textcolor{#a62e2a}{-\boldsymbol k_{\mathrm s}\cdot\boldsymbol R}$<small>$k_{\mathrm s}=2\pi/\lambda_{\mathrm s}\quad\boldsymbol k_{\mathrm s}=k_{\mathrm s}\hat{\boldsymbol n}_{\mathrm s}$</small></span>
+      </div>
+      <div class="cr01-phase-summary">
+        <strong>検出点での位相差</strong><span>=</span><span>発生時の位相差</span><span>+</span><strong class="cr01-red">伝搬による位相差</strong>
+      </div>
+    </div>
+    <div id="cr01-arrival" data-cr01-mode="arrival" hidden>
+      <div class="cr01-gap-controls">
+        <strong id="cr01-gap-label">光路差の大きさ $|\Delta L|$</strong>
+        <div class="cr-segments" role="group" aria-labelledby="cr01-gap-label">
+          <button type="button" data-cr01-gap="0" aria-pressed="false" aria-label="0">0</button>
+          <button type="button" data-cr01-gap="0.25" aria-pressed="true" aria-label="4分の1波長">$\lambda_{\mathrm s}/4$</button>
+          <button type="button" data-cr01-gap="0.5" aria-pressed="false" aria-label="半波長">$\lambda_{\mathrm s}/2$</button>
+          <button type="button" data-cr01-gap="1" aria-pressed="false" aria-label="1波長">$\lambda_{\mathrm s}$</button>
+        </div>
+      </div>
+      <p class="cr01-assumptions cr-note">同じ周波数・偏光の連続波が同位相で出る。検出点 $P$ での振幅は各1とする。</p>
+      <hr class="cr-rule">
+      <div class="cr01-path-head">
+        <strong>二つの光路</strong>
+        <span class="cr-note">検出点を右端にそろえた模式図</span>
+        <span class="cr01-crest-key"><i class="cr01-blue" aria-hidden="true"></i><i class="cr01-orange" aria-hidden="true"></i>同時に出た山</span>
+      </div>
+      <svg class="cr01-diagram" data-cr01-arrival viewBox="0 0 820 235" role="img" aria-label="検出点を右端にそろえた二つの光路。同時に出た波の山を追う。"></svg>
+      <div class="cr01-legend">
+        <strong>$P$ での電場</strong>
+        <span><i class="cr01-key cr01-blue" aria-hidden="true"></i>原点から</span>
+        <span><i class="cr01-key cr01-orange" aria-hidden="true"></i>位置 $\boldsymbol R$ から</span>
+        <span><i class="cr01-key" aria-hidden="true"></i>合成</span>
+      </div>
+      <svg class="cr01-diagram cr01-field-plot" data-cr01-field viewBox="0 0 820 255" role="img" aria-label="検出点での二つの電場と、その和の時間波形。"></svg>
+      <div data-cr01-preset="0" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>到着時間の差</dt><dd>0</dd></div>
+          <div><dt>位相のずれ</dt><dd>0°</dd></div>
+          <div><dt>合成振幅</dt><dd>2</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>二つの波の山は同時に届き、電場は強め合う。</strong></p>
+      </div>
+      <div data-cr01-preset="0.25">
+        <dl class="cr01-readouts">
+          <div><dt>到着時間の差</dt><dd>$T_{\mathrm s}/4$</dd></div>
+          <div><dt>位相のずれ</dt><dd>90°</dd></div>
+          <div><dt>合成振幅</dt><dd>$\sqrt{2}\simeq 1.41$</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>印を付けた二つの山が届く時刻の中間で、電場の和が最大になる。</strong></p>
+      </div>
+      <div data-cr01-preset="0.5" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>到着時間の差</dt><dd>$T_{\mathrm s}/2$</dd></div>
+          <div><dt>位相のずれ</dt><dd>180°</dd></div>
+          <div><dt>合成振幅</dt><dd>0</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>山と谷が重なり、検出点での電場の和は常にゼロになる。</strong></p>
+      </div>
+      <div data-cr01-preset="1" hidden>
+        <dl class="cr01-readouts">
+          <div><dt>到着時間の差</dt><dd>$T_{\mathrm s}$</dd></div>
+          <div><dt>位相のずれ</dt><dd>360° <small>(同位相)</small></dd></div>
+          <div><dt>合成振幅</dt><dd>2</dd></div>
+        </dl>
+        <p class="cr01-preset-summary"><strong>印を付けた山の到着は1周期ずれる。検出点では、一方の山にもう一方の波の別の山が重なる。</strong></p>
+      </div>
+    </div>
+    <p class="cr01-announcement" data-cr01-announce role="status" aria-live="polite"></p>
+  </div>
+</figure>
         <p>次に、この距離の違いを位相のずれへ換算する。散乱光の波数の大きさを $k_{\mathrm{s}}$ とすると、光が距離 $L$ だけ進むことによる位相因子は $e^{ik_{\mathrm{s}}L}$ で表される。したがって、位置 $\boldsymbol{R}$ の単位胞からの伝搬による位相因子は、</p>
         <div class="r03-equation">$$
 e^{ik_{\mathrm{s}}L(\boldsymbol{R})}
@@ -271,31 +424,64 @@ A(\boldsymbol{q})
 $$</div>
         <p>$\sum_{\boldsymbol{R}}$ は、すべての単位胞について足すことを表す。ほかの条件が同じなら、観測される散乱強度はこの格子和の絶対値二乗に比例する。</p>
       </div>
-      <figure class="curriculum-panel r03-panel r03-phase-panel learn-panel" id="panel-a" data-panel-kind="phase-sum">
-        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Add the scattering amplitudes from different unit cells</span><span class="i18n-ja">単位胞から届く散乱振幅を足し合わせる</span></span></div>
-        <div class="cc-panel-body learn-panel-stack">
-          <div class="r03-panel-controls learn-panel-buttons learn-panel-button-row" role="group" aria-label="位相関係"><button type="button" class="r03-choice is-active" data-phase-mode="aligned" aria-pressed="true"><span class="i18n-en">Phases aligned</span><span class="i18n-ja">位相がそろう</span></button><button type="button" class="r03-choice" data-phase-mode="mismatch" aria-pressed="false"><span class="i18n-en">Phases shifted</span><span class="i18n-ja">位相がずれる</span></button></div>
-          <p class="r03-panel-formula"><span class="i18n-en">$\mathit{\Phi}(\boldsymbol{R})=(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}$</span><span class="i18n-ja">$\mathit{\Phi}(\boldsymbol{R})=(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{R}$</span></p>
-          <div class="r03-phase-layout">
-            <div class="r03-real-space learn-panel-field learn-panel-stack">
-              <h4><span class="i18n-en">Real-space crystal</span><span class="i18n-ja">実空間の結晶</span> <span class="learn-panel-note"><span class="i18n-en">(repeated unit cells · schematic)</span><span class="i18n-ja">（同じ単位胞の繰り返し・模式）</span></span></h4>
-              <div class="r03-real-labels"><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">0</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">1</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">2</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">3</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">4</sub></span><span class="rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">5</sub></span></div>
-              <div class="r03-crystal-plot"></div>
-            </div>
-            <div class="r03-amplitudes learn-panel-field learn-panel-stack">
-              <h4><span class="i18n-en">Scattering amplitude from each unit cell</span><span class="i18n-ja">各単位胞からの散乱振幅</span></h4>
-              <p class="learn-panel-note"><span class="i18n-en">Direction: phase · length: amplitude</span><span class="i18n-ja">向き：位相 · 長さ：振幅</span></p>
-              <div class="r03-cell-strip learn-panel-six-grid" role="group" aria-label="各単位胞からの複素散乱振幅"><div class="r03-cell learn-panel-card" data-cell-index="0"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">0</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="1"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">1</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="2"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">2</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="3"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">3</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="4"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">4</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div><div class="r03-cell learn-panel-card" data-cell-index="5"><span class="r03-cell-name rp-notation"><span class="rp-variable rp-vector">R</span><sub class="rp-sub rp-roman">5</sub></span><svg class="r03-cell-vector" role="img" data-cell-vector></svg></div></div>
-            </div>
-            <div class="r03-sum-readout learn-panel-field learn-panel-stack">
-              <h4 class="r03-sum-label"><span class="i18n-en">Vector sum (complex plane)</span><span class="i18n-ja">ベクトル和（複素平面）</span></h4>
-              <div class="r03-sum-plot"></div>
-              <p class="learn-panel-note r03-result-legend"><span class="r03-result-swatch" aria-hidden="true"></span><span class="i18n-en">Resultant amplitude</span><span class="i18n-ja">合成振幅</span></p>
-            </div>
-          </div>
-          <strong class="r03-phase-status" aria-live="polite"><span class="i18n-en">In phase: scattering amplitudes add</span><span class="i18n-ja">同位相：散乱振幅が加わる</span></strong>
-        </div>
-      </figure>
+
+      <figure class="learn-panel cr-sheet cr-panel-02" id="panel-a" aria-labelledby="cr02-title" data-cr02>
+ <figcaption class="cr-title cr02-header">
+  <span class="cr02-caption"><span class="cr-number" aria-hidden="true">02</span><span class="i18n-en" id="cr02-title">Adding the scattered amplitudes from unit cells</span><span class="i18n-ja" id="cr02-title">単位胞から届く散乱振幅の和</span></span>
+  <span class="cr02-player">
+   <button class="i18n-en" type="button" data-cr02-finish hidden>Show result</button><button class="i18n-ja" type="button" data-cr02-finish hidden>完成図へ</button>
+   <button class="i18n-en" type="button" data-cr02-play data-start="Play" data-pause="Pause" data-resume="Resume" aria-controls="cr02-field">
+    <span data-cr02-icon aria-hidden="true">▶</span> <span data-cr02-action>Play</span>
+   </button><button class="i18n-ja" type="button" data-cr02-play data-start="再生" data-pause="一時停止" data-resume="続きから" aria-controls="cr02-field">
+    <span data-cr02-icon aria-hidden="true">▶</span> <span data-cr02-action>再生</span>
+   </button>
+  </span>
+ </figcaption>
+ <p class="i18n-en cr-intro">Take six unit cells in a row as an example. Change the vibrational phase difference between neighbors and compare the magnitude of the combined Stokes amplitude.</p><p class="i18n-ja cr-intro">一列に並ぶ6個の単位胞を例に、隣り合う単位胞の振動の位相差を切り替え、ストークス光の合成振幅の大きさを比べる。</p>
+ <div class="cr-field cr02-field" id="cr02-field" data-mode="-60">
+  <div class="cr02-options">
+   <strong class="i18n-en" id="cr02-choice-label">Phase step $\boldsymbol{q}\cdot\boldsymbol{a}$</strong><strong class="i18n-ja" id="cr02-choice-label">隣との振動位相差 $\boldsymbol{q}\cdot\boldsymbol{a}$</strong>
+   <div class="cr-segments" role="group" aria-labelledby="cr02-choice-label">
+    <button type="button" data-cr02-choice="0" aria-pressed="false">0°</button>
+    <button type="button" data-cr02-choice="-60" aria-pressed="true">−60°</button>
+   </div>
+   <span class="i18n-en cr02-annotation">$\boldsymbol{a}$ to the next cell</span><span class="i18n-ja cr02-annotation">$\boldsymbol{a}$ は隣への並進</span>
+  </div>
+  <hr class="cr-rule">
+  <div class="cr02-block-title"><h4 class="i18n-en">Lattice vibration</h4><h4 class="i18n-ja">格子振動</h4><span class="i18n-en cr02-annotation">Each dashed box marks one unit cell</span><span class="i18n-ja cr02-annotation">点線の枠が一つの単位胞</span></div>
+  <div class="cr02-strip" data-cr02-lattice></div>
+  <div class="cr02-block-title"><h4 class="i18n-en">Scattered amplitude at detector $P$</h4><h4 class="i18n-ja">検出点 $P$ での散乱振幅</h4><span class="i18n-en cr02-annotation">Direction gives phase, length gives magnitude</span><span class="i18n-ja cr02-annotation">矢印の向きが位相、長さが振幅</span></div>
+  <div class="cr02-strip" data-cr02-phasors></div>
+  <hr class="cr-rule">
+  <div class="cr02-combine">
+   <section>
+    <div class="cr02-block-title"><h4 class="i18n-en">Adding the arrows</h4><h4 class="i18n-ja">矢印を順に足す</h4><span class="i18n-en cr02-annotation">Each arrow has unit magnitude</span><span class="i18n-ja cr02-annotation">各振幅の大きさを1とする</span></div>
+    <div class="cr02-sum-graphic">
+     <svg class="i18n-en" viewBox="0 -15 420 205" role="img" aria-label="Sum of the scattered amplitudes in the complex plane" data-cr02-sum data-adding="Adding"></svg><svg class="i18n-ja" viewBox="0 -15 420 205" role="img" aria-label="散乱振幅を複素平面上で足し合わせる図" data-cr02-sum data-adding="加算中"></svg>
+     <span class="i18n-en cr02-sum-origin cr02-sum-close" data-cr02-closed>Start = end</span><span class="i18n-ja cr02-sum-origin cr02-sum-close" data-cr02-closed>始点＝終点</span>
+     <span class="i18n-en cr02-sum-origin cr02-sum-open" data-cr02-open hidden>Start</span><span class="i18n-ja cr02-sum-origin cr02-sum-open" data-cr02-open hidden>始点</span>
+     <span class="i18n-en cr02-sum-origin cr02-sum-end" data-cr02-open hidden>End</span><span class="i18n-ja cr02-sum-origin cr02-sum-end" data-cr02-open hidden>終点</span>
+    </div>
+   </section>
+   <section class="cr02-result-column">
+    <h4 class="i18n-en">Phase step at the detector</h4><h4 class="i18n-ja">届く光の位相差</h4>
+    <div class="cr02-phase-equation">
+     <span>$\Delta\Phi=(\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q})\cdot\boldsymbol{a}$</span>
+     <span>$\simeq-\boldsymbol{q}\cdot\boldsymbol{a}=$ <strong data-cr02-phase>+60°</strong></span>
+    </div>
+    <div class="cr02-result-box" data-cr02-result>
+     <strong class="i18n-en">Resultant amplitude</strong><strong class="i18n-ja">合成振幅</strong><span>$|A|=$ <output data-cr02-value>0</output></span>
+     <p class="i18n-en cr02-progress" data-cr02-progress data-period="One period of lattice vibration" data-adding="Adding" hidden></p><p class="i18n-ja cr02-progress" data-cr02-progress data-period="格子振動を1周期見る" data-adding="加算中" hidden></p>
+    </div>
+   </section>
+  </div>
+  <hr class="cr-rule">
+  <p class="cr02-takeaway"><strong class="i18n-en" data-cr02-takeaway data-aligned="The six aligned arrows add to a resultant of magnitude 6." data-closed="The six arrows turn by 60° each and close into a hexagon, so their sum is zero.">The six arrows turn by 60° each and close into a hexagon, so their sum is zero.</strong><strong class="i18n-ja" data-cr02-takeaway data-aligned="同じ向きの6本がつながり、合成振幅の大きさは6になる。" data-closed="向きが60°ずつ変わる6本は正六角形を作り、打ち消し合う。">向きが60°ずつ変わる6本は正六角形を作り、打ち消し合う。</strong></p>
+  <p class="i18n-en cr02-annotation cr02-footnote">The phase step $\Delta\Phi$ is a multiple of $2\pi$ for every primitive translation when $\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}=\boldsymbol{G}$.</p><p class="i18n-ja cr02-annotation cr02-footnote">すべての基本並進で $\Delta\Phi$ が $2\pi$ の整数倍になる条件は $\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{q}=\boldsymbol{G}$ である。</p>
+  <p class="i18n-en cr02-annotation cr02-footnote cr02-order" data-cr02-order hidden>The arrows are added in calculation order, independently of when the light arrives.</p><p class="i18n-ja cr02-annotation cr02-footnote cr02-order" data-cr02-order hidden>足す順は計算手順であり、光の到着順とは関係しない。</p>
+  <span class="cr02-sr" aria-live="polite" data-cr02-live></span>
+ </div>
+</figure>
       <div class="i18n-en">
         <p>Viewed as a vector sum in the complex plane, the scattering amplitude becomes larger as the arrows representing the individual terms become more closely aligned in direction, or phase. Under what conditions does the scattered light from the entire crystal interfere constructively?</p>
         <p>Introduce a reciprocal-lattice vector $\boldsymbol{G}$ that satisfies the following relation for every lattice vector $\boldsymbol{R}$.</p>
@@ -313,8 +499,7 @@ $$</div>
 $$</div>
         <p>This is the wavevector condition, or selection rule, for one-phonon Stokes scattering in a perfect crystal. The difference between the incident and scattered light wavevectors equals the phonon wavevector up to a reciprocal-lattice vector $\boldsymbol{G}$. This is the crystal-momentum conservation law.</p>
         <p>To determine the range of phonon wavevectors that can satisfy this condition, estimate the magnitude of the wavevector difference $\Delta\boldsymbol{k}_{\mathrm{light}}$ for visible light.</p>
-      </div>
-      <div class="i18n-ja">
+      </div><div class="i18n-ja">
         <p>複素平面上のベクトル和として考えると、各項の矢印の向き（位相）がそろうほど、足し合わせた散乱振幅は大きくなる。では、どのような条件のとき結晶全体からの散乱光が強め合うのだろうか。</p>
         <p>ここで、任意の格子ベクトル $\boldsymbol{R}$ に対して次の関係を満たす逆格子ベクトル $\boldsymbol{G}$ を導入する。</p>
         <div class="r03-equation">$$
@@ -332,10 +517,10 @@ $$</div>
         <p>これが、完全結晶における一フォノンストークス散乱の波数条件（選択則）である。入射光と散乱光の波数差は、逆格子ベクトル $\boldsymbol{G}$ だけの違いを除いて、フォノンの波数ベクトルと一致する。これが結晶運動量保存則である。</p>
         <p>この波数条件を満たせるフォノンの波数範囲を知るため、可視光を用いたときの波数差 $\Delta\boldsymbol{k}_{\mathrm{light}}$ の大きさを具体的に見積もる。</p>
       </div>
+
     </div></div>
   </section>
-
-  <section class="demo" id="section-02">
+<section class="demo shell-anchor" id="section-02">
     <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">02</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">Why does one-phonon Raman scattering select wavevectors near <span class="rp-point">Γ</span>?</span><span class="i18n-ja">一個のフォノンでは、なぜ<span class="rp-point">Γ</span>近傍が選ばれるのか</span></h2></div>
     <div class="demo-stage"><div class="curriculum-prose">
       <div class="i18n-en">
@@ -366,8 +551,7 @@ $$</div>
 \frac{4\pi}{3a}=\frac{4\pi}{3\sqrt3a_0}\simeq17\,\mathrm{nm}^{-1}
 $$</div>
         <p>In this example, the light-wavevector difference is at most about one seven-hundredth of the Brillouin-zone size and can be treated as effectively zero.</p>
-      </div>
-      <div class="i18n-ja">
+      </div><div class="i18n-ja">
         <p>散乱による周波数変化は入射光の周波数に比べて小さいため、$\omega_{\mathrm{s}}\simeq\omega_{\mathrm{i}}$ と近似する。入射光と散乱光に対する屈折率を共通の値 $n$ で近似し、真空中の光速を $c$ とすると、両者の波数の大きさはどちらもおよそ</p>
         <div class="r03-equation">$$
 |\boldsymbol{k}_{\mathrm{i}}|\simeq|\boldsymbol{k}_{\mathrm{s}}|\simeq\frac{n\omega_{\mathrm{i}}}{c}
@@ -396,41 +580,103 @@ $$</div>
 $$</div>
         <p>に達する。この例では、光の波数差はブリルアンゾーンの約700分の1以下にすぎず、実質的にゼロとみなせる。</p>
       </div>
-      <figure class="curriculum-panel r03-panel r03-scale-panel learn-panel" id="panel-b" data-panel-kind="scale">
-        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Compare the light-wavevector difference with the <span class="rp-point">Γ–K</span> distance</span><span class="i18n-ja">光の波数差と<span class="rp-point">Γ–K</span>の距離を比べる</span></span></div>
-        <div class="cc-panel-body learn-panel-stack">
-          <div class="r03-scale-diagram learn-panel-field learn-panel-stack" role="img" aria-label="波長532 nmの真空中の光について、波数差の上限の目安0.024 nm^-1と、グラフェンのΓ–K間隔約17 nm^-1を比較する図。Γ付近の拡大表示を併記する。">
-            <div class="r03-scale-summary">
-              <div class="r03-scale-math">$\Gamma\text{–}\mathrm{K} \approx$ <span class="r03-scale-number rp-number">17&#8239;nm<sup class="rp-sup">−1</sup></span></div>
-              <div class="r03-scale-ratio"><span class="i18n-en">The <span class="rp-point">Γ–K</span> distance is about <span class="r03-scale-number rp-number">700</span> times larger</span><span class="i18n-ja"><span class="rp-point">Γ–K</span>間隔は、その約<span class="r03-scale-number rp-number">700</span>倍</span></div>
-            </div>
-            <div class="r03-scale-axis r03-scale-full">
-              <span class="r03-scale-tick r03-scale-start r03-scale-math">$\Gamma$</span>
-              <span class="r03-scale-tick r03-scale-end r03-scale-math">$\mathrm{K}$</span>
-              <span class="r03-light-sliver" aria-hidden="true"></span>
-              <span class="r03-scale-value r03-scale-math"><span class="i18n-en">Upper estimate for the light-wavevector difference: $\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span><span class="i18n-ja">光の波数差の上限の目安：$\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span></span>
-            </div>
-            <svg class="r03-scale-guide" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><line x1="0" y1="0" x2="1200" y2="44" /></svg>
-            <div class="r03-scale-zoom-label"><span class="i18n-en">Zoom near $\Gamma$</span><span class="i18n-ja">$\Gamma$ 付近を拡大</span></div>
-            <div class="r03-scale-axis r03-scale-zoom">
-              <span class="r03-scale-tick r03-scale-start r03-scale-math">$\Gamma$</span>
-              <span class="r03-scale-tick r03-scale-end"><span class="i18n-en">Near $\Gamma$</span><span class="i18n-ja">$\Gamma$ 付近</span></span>
-              <span class="r03-light-range" aria-hidden="true"></span>
-              <span class="r03-scale-value r03-scale-math"><span class="i18n-en">Upper estimate for the light-wavevector difference: $\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span><span class="i18n-ja">光の波数差の上限の目安：$\lesssim$ <span class="r03-scale-number rp-number">0.024&#8239;nm<sup class="rp-sup">−1</sup></span></span></span>
-            </div>
-          </div>
-          <div class="learn-panel-note">$n=1$, $\lambda_0=532\,\mathrm{nm}$</div>
-        </div>
-      </figure>
-      <div class="i18n-ja">
-        <p>ここで一フォノン過程の波数条件 $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$（<button type="button" class="eqref" data-eq="7">式(7)</button>）へ戻り、$\boldsymbol{q}=\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{G}$ と書き直す。逆格子ベクトル $\boldsymbol{G}$ による周期性を考慮し、$\boldsymbol{G}$ だけ異なる波数を同じ組とみなして第一ブリルアンゾーン内の代表で表すと、次の結論が得られる。</p>
-        <div class="r03-equation raman-result-eq" id="eq9">$$
-\boldsymbol{q}\simeq\Delta\boldsymbol{k}_{\mathrm{light}}\simeq0
-\tag{9}
-$$</div>
-        <p>これが、ゾーン中心 $\Gamma$ の近傍が選ばれる理由である。実空間で見ると、可視光の波長は原子間隔に比べてはるかに長いため、結晶内の場所による光の位相変化は非常に緩やかである。散乱光が強め合うには、入射光と散乱光の波数差による空間的な位相のずれを、原子振動の位相のずれがちょうど打ち消す必要がある。そのため、隣り合う単位胞の振動位相の差が小さい、波長の長いフォノン（$\boldsymbol{q}\simeq0$ 付近）だけが関与できる。</p>
-        <p>一個のフォノンを作る場合は、その波数を光の小さな波数差に合わせる必要があった。では、二個のフォノンを同時に作る場合も、一個ずつ $\Gamma$ 近傍でなければならないのだろうか。</p>
+
+      <figure class="learn-panel cr-sheet cr345 cr03" id="panel-b" aria-labelledby="panel-b-title">
+  <figcaption class="cr-title" id="panel-b-title"><span class="cr-number" aria-hidden="true">03</span><span class="i18n-en">Wavevectors selected in one-phonon scattering</span><span class="i18n-ja">一フォノン散乱で選ばれる波数</span></figcaption>
+  <p class="i18n-en cr-intro">How small is the upper bound on the visible-light wavevector transfer neglected in panel 02 compared with the $\Gamma$–$\mathrm{K}$ distance in graphene?</p><p class="i18n-ja cr-intro">②で無視した可視光の波数ベクトル差の上限は、グラフェンの $\Gamma$–$\mathrm{K}$ 間の距離に比べてどれほど小さいか。</p>
+  <div class="cr-field">
+    <strong class="i18n-en cr345-head">Graphene’s first Brillouin zone</strong><strong class="i18n-ja cr345-head">グラフェンの第一ブリルアンゾーン</strong>
+    <div class="cr03-overview">
+      <div class="cr03-zone">
+        <svg viewBox="43 3 306 228" aria-hidden="true">
+<polygon points="307,118 249,18 133,18 75,118 133,218 249,218" fill="#f6f4eb" stroke="var(--cr345-line)" stroke-width="2"/>
+<line x1="191.000" y1="118.000" x2="307.000" y2="118.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="191.000" y1="118.000" x2="249.000" y2="18.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="191.000" y1="118.000" x2="133.000" y2="18.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="191.000" y1="118.000" x2="75.000" y2="118.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="191.000" y1="118.000" x2="133.000" y2="218.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<line x1="191.000" y1="118.000" x2="249.000" y2="218.000" stroke="var(--cr-line)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<circle cx="307.000" cy="118.000" r="4.2" fill="var(--cr345-line)"/>
+<circle cx="249.000" cy="18.000" r="4.2" fill="var(--cr345-line)"/>
+<circle cx="133.000" cy="18.000" r="4.2" fill="var(--cr345-line)"/>
+<circle cx="75.000" cy="118.000" r="4.2" fill="var(--cr345-line)"/>
+<circle cx="133.000" cy="218.000" r="4.2" fill="var(--cr345-line)"/>
+<circle cx="249.000" cy="218.000" r="4.2" fill="var(--cr345-line)"/>
+<line x1="193.000" y1="118.000" x2="293.500" y2="118.000" stroke="var(--cr345-scale-ink)" stroke-width="3.6" stroke-linecap="round"/><polygon points="303.000,118.000 293.000,122.700 293.000,113.300" fill="var(--cr345-scale-ink)" stroke="var(--cr345-scale-ink)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="191.000" cy="118.000" r="6.8" fill="var(--cr-ink)" stroke="white" stroke-width="1.7"/>
+<circle cx="307.000" cy="118.000" r="7.5" fill="var(--cr345-scale-ink)" stroke="white" stroke-width="1.7"/>
+<text x="184.000" y="145.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="22" font-weight="400" class="cr345-svg-math">Γ</text>
+<text x="324.000" y="110.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="22" font-weight="400" class="cr345-svg-math">K</text>
+<text x="254.000" y="103.000" style="color:var(--cr345-scale-ink)" text-anchor="middle" font-size="22" font-weight="400" class="cr345-svg-math">ΓK</text>
+</svg>
       </div>
+      <div class="cr03-facts cr345-math">
+        <header><strong class="i18n-en">Lattice constant</strong><strong class="i18n-ja">格子定数</strong><span>$a=0.246\,\mathrm{nm}$</span></header>
+        <p><span>$\Gamma\mathrm{K}=4\pi/(3a)$</span> <strong class="cr03-scale-distance">$\simeq17.0\,\mathrm{nm}^{-1}$</strong></p>
+        <hr class="cr-rule">
+        <strong class="i18n-en cr345-teal">Upper bound on light wavevector transfer</strong><strong class="i18n-ja cr345-teal">光の波数差の上限</strong>
+        <p><span>$\lambda_0=532\,\mathrm{nm}$</span><span>$n=1$</span><span class="i18n-en cr-note">(example)</span><span class="i18n-ja cr-note">（参考値）</span></p>
+        <p><span>$4\pi n/\lambda_0$</span> <strong class="cr345-teal">$\simeq0.024\,\mathrm{nm}^{-1}$</strong></p>
+      </div>
+    </div>
+    <hr class="cr-rule">
+    <div class="cr03-scale">
+      <div class="cr03-scale-header"><strong class="i18n-en cr345-head">From Γ to K</strong><strong class="i18n-ja cr345-head">Γ から K まで</strong><span class="i18n-en cr345-small cr345-muted">Light wavevector transfer <span class="cr345-teal">$|\Delta\boldsymbol{k}_{\mathrm{light}}|$</span></span><span class="i18n-ja cr345-small cr345-muted">光の波数差 <span class="cr345-teal">$|\Delta\boldsymbol{k}_{\mathrm{light}}|$</span></span></div>
+      <svg class="i18n-en" viewBox="0 0 744 254" role="img" aria-label="Both scales share Γ as their origin. The upper axis spans 17.0 nm⁻¹ to K. The lower axis zooms from 0 to 0.030 nm⁻¹ to show the approximate upper bound of 0.024 nm⁻¹.">
+<path d="M38 52 L706 184 H38 Z" fill="var(--cr345-wash)"/>
+<path d="M38 52 L706 184 M38 53 V188" fill="none" stroke="var(--cr-teal)" stroke-opacity=".48" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="38.000" y1="39.000" x2="706.000" y2="39.000" stroke="var(--cr345-line)" stroke-width="6.8" />
+<line x1="38.000" y1="39.000" x2="38.927" y2="39.000" stroke="var(--cr-teal)" stroke-width="6.8" />
+<line x1="706.000" y1="30.000" x2="706.000" y2="48.000" stroke="var(--cr345-scale-ink)" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="38.000" cy="39.000" r="12" fill="none" stroke="var(--cr-teal)" stroke-width="2"/>
+<text x="27.000" y="78.000" style="color:var(--cr-ink)" text-anchor="end" font-size="23" font-weight="400" class="cr345-svg-math">Γ</text>
+<text x="706.000" y="78.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="23" font-weight="400" class="cr345-svg-math">K</text>
+<text x="703.000" y="23.000" style="color:var(--cr345-scale-ink)" text-anchor="end" font-size="20" font-weight="400" class="cr345-svg-math">17.0 nm⁻¹</text>
+<text x="91.000" y="122.000" style="color:var(--cr-teal)" text-anchor="start" font-size="20" font-weight="700" class="cr345-halo">Zoom near Γ</text>
+<text x="703.000" y="120.000" style="color:var(--cr-muted)" text-anchor="end" font-size="18" font-weight="400" class="">Units: nm⁻¹</text>
+<line x1="38.000" y1="201.000" x2="706.000" y2="201.000" stroke="var(--cr345-line)" stroke-width="7.2" />
+<line x1="38.000" y1="201.000" x2="563.961" y2="201.000" stroke="var(--cr-teal)" stroke-width="14" />
+<line x1="563.961" y1="181.000" x2="563.961" y2="211.000" stroke="var(--cr-teal)" stroke-width="2.1" stroke-linecap="round"/>
+<text x="563.961" y="173.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-halo">Upper bound 0.024</text>
+<line x1="38.000" y1="211.000" x2="38.000" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="38.000" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">Γ (0)</text>
+<line x1="260.667" y1="211.000" x2="260.667" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="260.667" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.010</text>
+<line x1="483.333" y1="211.000" x2="483.333" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="483.333" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.020</text>
+<line x1="706.000" y1="211.000" x2="706.000" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="706.000" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.030</text>
+</svg><svg class="i18n-ja" viewBox="0 0 744 254" role="img" aria-label="二本の目盛りは同じ Γ を原点とする。上は Γ–K の 17.0 nm⁻¹、下は 0 から 0.030 nm⁻¹ までを拡大し、光の波数差の上限 0.024 nm⁻¹ を示す。">
+<path d="M38 52 L706 184 H38 Z" fill="var(--cr345-wash)"/>
+<path d="M38 52 L706 184 M38 53 V188" fill="none" stroke="var(--cr-teal)" stroke-opacity=".48" stroke-width="1.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+<line x1="38.000" y1="39.000" x2="706.000" y2="39.000" stroke="var(--cr345-line)" stroke-width="6.8" />
+<line x1="38.000" y1="39.000" x2="38.927" y2="39.000" stroke="var(--cr-teal)" stroke-width="6.8" />
+<line x1="706.000" y1="30.000" x2="706.000" y2="48.000" stroke="var(--cr345-scale-ink)" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="38.000" cy="39.000" r="12" fill="none" stroke="var(--cr-teal)" stroke-width="2"/>
+<text x="27.000" y="78.000" style="color:var(--cr-ink)" text-anchor="end" font-size="23" font-weight="400" class="cr345-svg-math">Γ</text>
+<text x="706.000" y="78.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="23" font-weight="400" class="cr345-svg-math">K</text>
+<text x="703.000" y="23.000" style="color:var(--cr345-scale-ink)" text-anchor="end" font-size="20" font-weight="400" class="cr345-svg-math">17.0 nm⁻¹</text>
+<text x="91.000" y="122.000" style="color:var(--cr-teal)" text-anchor="start" font-size="20" font-weight="700" class="cr345-halo">Γ 付近を拡大</text>
+<text x="703.000" y="120.000" style="color:var(--cr-muted)" text-anchor="end" font-size="18" font-weight="400" class="">単位 nm⁻¹</text>
+<line x1="38.000" y1="201.000" x2="706.000" y2="201.000" stroke="var(--cr345-line)" stroke-width="7.2" />
+<line x1="38.000" y1="201.000" x2="563.961" y2="201.000" stroke="var(--cr-teal)" stroke-width="14" />
+<line x1="563.961" y1="181.000" x2="563.961" y2="211.000" stroke="var(--cr-teal)" stroke-width="2.1" stroke-linecap="round"/>
+<text x="563.961" y="173.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-halo">上限 0.024</text>
+<line x1="38.000" y1="211.000" x2="38.000" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="38.000" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">Γ (0)</text>
+<line x1="260.667" y1="211.000" x2="260.667" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="260.667" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.010</text>
+<line x1="483.333" y1="211.000" x2="483.333" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="483.333" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.020</text>
+<line x1="706.000" y1="211.000" x2="706.000" y2="218.000" stroke="var(--cr-muted)" stroke-width="1.7" stroke-linecap="round"/>
+<text x="706.000" y="241.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="19" font-weight="400" class="">0.030</text>
+</svg>
+    </div>
+    <hr class="cr-rule">
+    <div class="cr345-summary"><strong class="i18n-en">In this example the upper bound is about <span class="cr345-teal">0.14%</span> of Γ–K (about 1/700).</strong><strong class="i18n-ja">この例で、光の波数差の上限は Γ–K 間の距離の約 <span class="cr345-teal">0.14%</span>（約700分の1）である。</strong><span class="i18n-en cr-note">One-phonon scattering in a perfect crystal selects phonons near $\boldsymbol{q}\simeq0$ (near Γ).</span><span class="i18n-ja cr-note">完全結晶の一フォノン散乱では、$\boldsymbol{q}\simeq0$（Γ 近傍）の振動が選ばれる。</span></div>
+  </div>
+</figure>
+
       <div class="i18n-en">
         <p>Return to the one-phonon wavevector condition $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$ in <button type="button" class="eqref" data-eq="7-en">Equation (7)</button>, and rewrite it as $\boldsymbol{q}=\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{G}$. Accounting for the periodicity associated with the reciprocal-lattice vector $\boldsymbol{G}$, identify wavevectors differing by $\boldsymbol{G}$ and use their representative in the first Brillouin zone. This gives the following result.</p>
         <div class="r03-equation raman-result-eq" id="eq9-en">$$
@@ -439,11 +685,18 @@ $$</div>
 $$</div>
         <p>This is why wavevectors near the zone center $\Gamma$ are selected. In real space, the wavelength of visible light is much longer than the atomic spacing, so the light's phase varies very slowly with position inside the crystal. For the scattered light to interfere constructively, the spatial phase shift associated with the difference between the incident and scattered wavevectors must be canceled by the phase shift of the atomic vibration. Only long-wavelength phonons near $\boldsymbol{q}\simeq0$, whose vibrational phases differ little between neighboring unit cells, can therefore participate.</p>
         <p>When one phonon is created, its wavevector must match the small light-wavevector difference. If two phonons are created simultaneously, must each one also be near $\Gamma$?</p>
+      </div><div class="i18n-ja">
+        <p>ここで一フォノン過程の波数条件 $\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$（<button type="button" class="eqref" data-eq="7">式(7)</button>）へ戻り、$\boldsymbol{q}=\Delta\boldsymbol{k}_{\mathrm{light}}-\boldsymbol{G}$ と書き直す。逆格子ベクトル $\boldsymbol{G}$ による周期性を考慮し、$\boldsymbol{G}$ だけ異なる波数を同じ組とみなして第一ブリルアンゾーン内の代表で表すと、次の結論が得られる。</p>
+        <div class="r03-equation raman-result-eq" id="eq9">$$
+\boldsymbol{q}\simeq\Delta\boldsymbol{k}_{\mathrm{light}}\simeq0
+\tag{9}
+$$</div>
+        <p>これが、ゾーン中心 $\Gamma$ の近傍が選ばれる理由である。実空間で見ると、可視光の波長は原子間隔に比べてはるかに長いため、結晶内の場所による光の位相変化は非常に緩やかである。散乱光が強め合うには、入射光と散乱光の波数差による空間的な位相のずれを、原子振動の位相のずれがちょうど打ち消す必要がある。そのため、隣り合う単位胞の振動位相の差が小さい、波長の長いフォノン（$\boldsymbol{q}\simeq0$ 付近）だけが関与できる。</p>
+        <p>一個のフォノンを作る場合は、その波数を光の小さな波数差に合わせる必要があった。では、二個のフォノンを同時に作る場合も、一個ずつ $\Gamma$ 近傍でなければならないのだろうか。</p>
       </div>
     </div></div>
   </section>
-
-  <section class="demo" id="section-03">
+<section class="demo shell-anchor" id="section-03">
     <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">03</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">With two phonons, the sum of their wavevectors can satisfy the condition</span><span class="i18n-ja">二個のフォノンなら、波数の和で条件を満たせる</span></h2></div>
     <div class="demo-stage"><div class="curriculum-prose">
       <div class="i18n-en">
@@ -488,8 +741,7 @@ $$</div>
 $$</div>
         <p>so the representative of the sum of the phonon wavevectors in the first Brillouin zone is nearly zero. Individual phonons can therefore participate in scattering even if they have large wavevectors.</p>
         <p>So far, we have considered a sufficiently large perfect crystal with preserved periodicity. How do wave cancellation and the wavevector condition change when a defect or edge interrupts that periodicity?</p>
-      </div>
-      <div class="i18n-ja">
+      </div><div class="i18n-ja">
         <p>一フォノン過程に対し、二個以上のフォノンが関与する散乱を多フォノン過程と呼ぶ。その最も基本的な例として、二個のフォノンを生成するストークス側の「二フォノン過程」を考える。</p>
         <p>先ほど導いたストークス成分では、一つのフォノンにつき位相因子 $e^{-i\boldsymbol{q}\cdot\boldsymbol{R}}e^{i\omega t}$ が掛かっていた。二フォノン過程では、分極率の変化のうち、二つの振動座標の積に比例する項を取り入れる。そのため、波数が $\boldsymbol{q}_1,\boldsymbol{q}_2$、角振動数が $\omega_1,\omega_2$ である二つのフォノンが同時に関与する場合、散乱振幅には両者の積による位相因子が現れる。</p>
         <div class="r03-equation" id="eq10">$$
@@ -532,13 +784,13 @@ $$</div>
         <p>となり、フォノンの波数の和を第一ブリルアンゾーン内の代表で表すと、その代表はほぼゼロになる。そのため、個々のフォノンが大きな波数を持っていても散乱に関与できる。</p>
         <p>ここまでは、周期性が保たれた十分大きい完全結晶を考えてきた。では、結晶に欠陥や端があり、周期性が途中で途切れている場合には、波の打ち消し合いと波数条件はどう変わるのだろうか。</p>
       </div>
+
     </div></div>
   </section>
-
-  <section class="demo" id="section-04">
+<section class="demo shell-anchor" id="section-04">
     <div class="demo-head r03-section-head"><div class="r03-section-rule"><span class="demo-num">04</span><span aria-hidden="true"></span></div><h2><span class="i18n-en">How do defects and edges change wave cancellation?</span><span class="i18n-ja">欠陥や端は、波の打ち消し合いをどう変えるか</span></h2></div>
     <div class="demo-stage"><div class="curriculum-prose">
-      <div class="i18n-en">
+<div class="i18n-en">
         <p>So far, we have considered a perfect crystal in which all unit cells contribute equally to scattering. Because their contributions are uniform, the scattered waves from different unit cells cancel and are suppressed for $\boldsymbol{q}$ that do not satisfy the wavevector condition ($\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$).</p>
         <p>If the crystal has a defect or an edge or surface, however, the regularity of the atomic arrangement is disrupted nearby and translational symmetry is lost. To describe this effect with a phenomenological model, introduce a coefficient $C(\boldsymbol{R})$ that includes both the magnitude and phase of the local scattering amplitude in the unit cell at position $\boldsymbol{R}$. Write it as the constant perfect-crystal value $C_0$ plus the position-dependent deviation $\delta C(\boldsymbol{R})$:</p>
         <div class="r03-equation">$$
@@ -553,6 +805,102 @@ A(\boldsymbol{q})&amp;\propto\sum_{\boldsymbol{R}}C(\boldsymbol{R})e^{i(\Delta\b
 \end{aligned}
 $$</div>
         <p>The first term on the right is the same lattice sum as in the perfect crystal and is suppressed by cancellation for $\boldsymbol{q}$ that do not satisfy the wavevector condition. In the second term, however, the position-dependent coefficient $\delta C(\boldsymbol{R})$ disrupts the uniform cancellation, so a nonzero scattering amplitude can remain.</p>
+        <figure class="learn-panel cr-sheet cr345 cr04" id="panel-defect" aria-labelledby="panel-defect-title">
+  <figcaption class="cr-title" id="panel-defect-title"><span class="cr-number" aria-hidden="true">04</span><span>Why can scattering persist with a defect?</span></figcaption>
+  <p class="cr-intro">Use the −60° configuration from panel 02 and vary only the final unit cell’s scattering amplitude. How far does the tip of the arrow chain lie from its starting point?</p>
+  <div class="cr-field">
+    <div class="cr04-controls">
+      <strong class="cr345-head">Amplitude <span class="cr345-defect">$c$</span> at <span class="cr345-defect">$\boldsymbol{R}_5$</span></strong>
+      <div class="cr-segments" role="group" aria-label="Scattering amplitude of the final unit cell"><button type="button" data-cr04-choice="0" aria-pressed="true">0</button><button type="button" data-cr04-choice="0.5" aria-pressed="false">0.5</button><button type="button" data-cr04-choice="1" aria-pressed="false">1</button></div>
+      <span class="cr-note cr04-fixed">The other five stay at 1</span>
+    </div>
+    <div class="cr04-cells"><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_0$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="58.500" y2="38.000" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="67.000,38.000 58.000,42.400 58.000,33.600" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_1$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="48.250" y2="20.246" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="52.500,12.885 51.811,22.879 44.189,18.479" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_2$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="27.750" y2="20.246" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="23.500,12.885 31.811,18.479 24.189,22.879" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_3$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="17.500" y2="38.000" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="9.000,38.000 18.000,33.600 18.000,42.400" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_4$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="27.750" y2="55.754" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="23.500,63.115 24.189,53.121 31.811,57.521" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math cr345-defect"><strong>$\boldsymbol{R}_5$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="#f8f7f5" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<g data-cr04-variant="0"><line x1="38.000" y1="38.000" x2="52.500" y2="63.115" stroke="var(--cr345-line)" stroke-width="2.0" stroke-dasharray="3 4" stroke-linecap="round"/></g>
+<g data-cr04-variant="0.5" hidden><line x1="45.250" y1="50.557" x2="52.500" y2="63.115" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 4"/><line x1="38.000" y1="38.000" x2="41.500" y2="44.062" stroke="var(--cr345-defect)" stroke-width="3.4" stroke-linecap="round"/><polygon points="45.250,50.557 37.439,45.829 45.061,41.429" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/></g>
+<g data-cr04-variant="1" hidden><line x1="38.000" y1="38.000" x2="48.250" y2="55.754" stroke="var(--cr345-defect)" stroke-width="3.4" stroke-linecap="round"/><polygon points="52.500,63.115 44.189,57.521 51.811,53.121" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/></g>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr345-defect)"/>
+</svg><span><strong data-cr04-cell-value>0</strong></span></div></div>
+    <hr class="cr-rule">
+    <div class="cr04-pair">
+      <div class="cr04-diagram">
+        <header><strong class="cr345-head">All six equal</strong><span class="cr345-muted">$c=1$</span></header>
+        <svg viewBox="4 0 264 229" aria-hidden="true">
+<line x1="97.570" y1="196.000" x2="181.950" y2="196.000" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="193.450,196.000 181.450,201.500 181.450,190.500" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="197.785" y1="192.908" x2="239.975" y2="119.833" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="245.725,109.874 244.488,123.016 234.962,117.516" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="245.215" y1="104.574" x2="203.025" y2="31.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="197.275,21.539 208.038,29.181 198.512,34.681" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="192.430" y1="19.331" x2="108.050" y2="19.331" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="96.550,19.331 108.550,13.831 108.550,24.831" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="92.215" y1="22.423" x2="50.025" y2="95.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="44.275,105.457 45.512,92.315 55.038,97.815" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="145.000" y="223.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">0</tspan></text>
+<text x="241.900" y="170.383" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">1</tspan></text>
+<text x="241.900" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">2</tspan></text>
+<text x="145.000" y="5.331" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">3</tspan></text>
+<text x="47.080" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">4</tspan></text>
+<line x1="44.785" y1="110.757" x2="86.975" y2="183.832" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="92.725,193.792 81.962,186.149 91.488,180.649" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="48.100" y="170.383" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text>
+<circle cx="94.000" cy="196.000" r="10" fill="none" stroke="var(--cr345-defect)" stroke-width="2"/>
+<text x="145.000" y="114.665" style="color:var(--cr-teal)" text-anchor="middle" font-size="17" font-weight="700" class="">Closed</text>
+<circle cx="94.000" cy="196.000" r="5.8" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+</svg>
+        <p class="cr04-result cr345-teal">$|A|=0$</p>
+      </div>
+      <div class="cr04-diagram">
+        <header><strong class="cr345-head">Selected case</strong><span class="cr345-defect">$c=$<strong data-cr04-selected>0</strong></span></header>
+        <svg viewBox="4 0 264 229" aria-hidden="true">
+<line x1="97.570" y1="196.000" x2="181.950" y2="196.000" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="193.450,196.000 181.450,201.500 181.450,190.500" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="197.785" y1="192.908" x2="239.975" y2="119.833" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="245.725,109.874 244.488,123.016 234.962,117.516" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="245.215" y1="104.574" x2="203.025" y2="31.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="197.275,21.539 208.038,29.181 198.512,34.681" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="192.430" y1="19.331" x2="108.050" y2="19.331" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="96.550,19.331 108.550,13.831 108.550,24.831" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="92.215" y1="22.423" x2="50.025" y2="95.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="44.275,105.457 45.512,92.315 55.038,97.815" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="145.000" y="223.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">0</tspan></text>
+<text x="241.900" y="170.383" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">1</tspan></text>
+<text x="241.900" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">2</tspan></text>
+<text x="145.000" y="5.331" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">3</tspan></text>
+<text x="47.080" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">4</tspan></text>
+<g data-cr04-variant="0"><line x1="94.000" y1="196.000" x2="43.000" y2="107.665" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="94.000" y1="196.000" x2="117.000" y2="183.000" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="43.000" y1="107.665" x2="66.000" y2="94.665" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="117.000" y1="183.000" x2="71.250" y2="103.759" stroke="var(--cr-red)" stroke-width="4.3" stroke-linecap="round"/><polygon points="66.000,94.665 75.657,101.792 67.343,106.592" fill="var(--cr-red)" stroke="var(--cr-red)" stroke-linejoin="round" stroke-width=".45"/><circle cx="43.000" cy="107.665" r="6" fill="var(--cr-red)" stroke="white" stroke-width="1.5"/><text x="33.000" y="111.665" style="color:var(--cr-red)" text-anchor="end" font-size="15.2" font-weight="400" class="cr345-end-label">End</text><line x1="91.500" y1="138.833" x2="142.000" y2="125.000" stroke="var(--cr-red)" stroke-width="1.4" stroke-opacity=".54"/><text x="149.000" y="119.000" style="color:var(--cr-red)" text-anchor="start" font-size="16.2" font-weight="700" class="">Resultant</text><text x="87.000" y="219.000" style="color:var(--cr-muted)" text-anchor="end" font-size="15.2" font-weight="400" class="">Start</text></g>
+<g data-cr04-variant="0.5" hidden><line x1="94.000" y1="196.000" x2="68.500" y2="151.833" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="44.785" y1="110.757" x2="61.373" y2="139.488" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="67.123,149.448 56.360,141.805 65.886,136.305" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/><line x1="94.000" y1="196.000" x2="117.000" y2="183.000" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="68.500" y1="151.833" x2="91.500" y2="138.833" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="117.000" y1="183.000" x2="96.750" y2="147.926" stroke="var(--cr-red)" stroke-width="4.3" stroke-linecap="round"/><polygon points="91.500,138.833 101.157,145.959 92.843,150.759" fill="var(--cr-red)" stroke="var(--cr-red)" stroke-linejoin="round" stroke-width=".45"/><circle cx="68.500" cy="151.833" r="6" fill="var(--cr-red)" stroke="white" stroke-width="1.5"/><text x="58.500" y="155.833" style="color:var(--cr-red)" text-anchor="end" font-size="15.2" font-weight="400" class="cr345-end-label">End</text><line x1="104.250" y1="160.916" x2="142.000" y2="125.000" stroke="var(--cr-red)" stroke-width="1.4" stroke-opacity=".54"/><text x="149.000" y="119.000" style="color:var(--cr-red)" text-anchor="start" font-size="16.2" font-weight="700" class="">Resultant</text><text x="87.000" y="219.000" style="color:var(--cr-muted)" text-anchor="end" font-size="15.2" font-weight="400" class="">Start</text><text x="38.920" y="184.000" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text></g>
+<g data-cr04-variant="1" hidden><line x1="44.785" y1="110.757" x2="86.873" y2="183.656" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="92.623,193.615 81.860,185.973 91.386,180.473" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/><circle cx="94.000" cy="196.000" r="10" fill="none" stroke="var(--cr345-defect)" stroke-width="2"/><text x="145.000" y="114.665" style="color:var(--cr-teal)" text-anchor="middle" font-size="17" font-weight="700" class="">Closed</text><text x="38.920" y="184.000" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text></g>
+<circle cx="94.000" cy="196.000" r="5.8" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+</svg>
+        <p class="cr04-result cr345-red" aria-live="polite">$|A|=1-c=$ <strong data-cr04-result>1</strong></p>
+      </div>
+    </div>
+    <hr class="cr-rule">
+    <div class="cr345-summary"><strong><span data-cr04-note="0">Removing the last contribution leaves one arrow’s worth of amplitude.</span><span data-cr04-note="0.5" hidden>Halving the last contribution leaves half an arrow’s worth of amplitude.</span><span data-cr04-note="1" hidden>When all six contributions are equal, the arrows close and the resultant is zero.</span></strong><span class="cr-note">When a defect changes the contribution from some unit cells, cancellation at the same wavevector can break down.</span></div>
+  </div>
+</figure>
         <p>This mechanism becomes clearer in wavevector space, or Fourier space. For a crystal of $N$ unit cells with periodic boundary conditions, a discrete Fourier expansion expresses the spatial inhomogeneity $\delta C(\boldsymbol{R})$ as a superposition of spatial patterns with different wavevectors $\boldsymbol{q}_{\mathrm{d}}$.</p>
         <div class="r03-equation" id="eq16-en">$$
 \delta C(\boldsymbol{R})=\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})e^{-i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
@@ -593,8 +941,7 @@ $$</div>
 \Delta E=\hbar(\omega_{\mathrm{i}}-\omega_{\mathrm{s}})=\hbar\omega
 $$</div>
         <p>as before.</p>
-      </div>
-      <div class="i18n-ja">
+      </div><div class="i18n-ja">
         <p>ここまで、すべての単位胞が等価に散乱へ寄与する完全結晶を考えてきた。すべての単位胞の寄与が一様であるため、波数条件（$\Delta\boldsymbol{k}_{\mathrm{light}}=\boldsymbol{q}+\boldsymbol{G}$）を満たさない $\boldsymbol{q}$ については、各単位胞からの散乱波が相殺されて抑えられた。</p>
         <p>しかし、結晶に「欠陥」や「端（表面）」があると、その周辺では原子配列の規則性が崩れ、並進対称性が失われる。この効果を現象論的な模型として表すため、位置 $\boldsymbol{R}$ の単位胞における局所的な散乱振幅の大きさと位相を含む係数 $C(\boldsymbol{R})$ を導入する。完全結晶での一定値 $C_0$ に、場所ごとのずれ $\delta C(\boldsymbol{R})$ を加えて次のように書く。</p>
         <div class="r03-equation">$$
@@ -609,6 +956,102 @@ A(\boldsymbol{q})&amp;\propto\sum_{\boldsymbol{R}}C(\boldsymbol{R})e^{i(\Delta\b
 \end{aligned}
 $$</div>
         <p>右辺の第一項は完全結晶と同じ格子和であり、波数条件を満たさない $\boldsymbol{q}$ に対しては相殺されて抑えられる。しかし第二項では、場所ごとに異なる係数 $\delta C(\boldsymbol{R})$ が掛かっているため、一様な相殺が崩れて非ゼロの散乱振幅が残り得る。</p>
+        <figure class="learn-panel cr-sheet cr345 cr04" id="panel-defect" aria-labelledby="panel-defect-title">
+  <figcaption class="cr-title" id="panel-defect-title"><span class="cr-number" aria-hidden="true">04</span><span>欠陥があると、なぜ散乱光が残るのか</span></figcaption>
+  <p class="cr-intro">②の −60° と同じ配置で、最後の単位胞の散乱振幅だけを変えると、矢印をつないだ終点は始点からどれだけ離れるか。</p>
+  <div class="cr-field">
+    <div class="cr04-controls">
+      <strong class="cr345-head"><span class="cr345-defect">$\boldsymbol{R}_5$</span> の振幅 <span class="cr345-defect">$c$</span></strong>
+      <div class="cr-segments" role="group" aria-label="最後の単位胞の散乱振幅"><button type="button" data-cr04-choice="0" aria-pressed="true">0</button><button type="button" data-cr04-choice="0.5" aria-pressed="false">0.5</button><button type="button" data-cr04-choice="1" aria-pressed="false">1</button></div>
+      <span class="cr-note cr04-fixed">ほかの5本は1に固定</span>
+    </div>
+    <div class="cr04-cells"><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_0$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="58.500" y2="38.000" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="67.000,38.000 58.000,42.400 58.000,33.600" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_1$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="48.250" y2="20.246" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="52.500,12.885 51.811,22.879 44.189,18.479" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_2$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="27.750" y2="20.246" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="23.500,12.885 31.811,18.479 24.189,22.879" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_3$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="17.500" y2="38.000" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="9.000,38.000 18.000,33.600 18.000,42.400" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math"><strong>$\boldsymbol{R}_4$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="white" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="38.000" x2="27.750" y2="55.754" stroke="var(--cr-teal)" stroke-width="3.4" stroke-linecap="round"/><polygon points="23.500,63.115 24.189,53.121 31.811,57.521" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr-ink)"/>
+</svg><span>1</span></div><div class="cr04-cell cr345-math cr345-defect"><strong>$\boldsymbol{R}_5$</strong><svg viewBox="1 1 74 74" aria-hidden="true">
+<circle cx="38.000" cy="38.000" r="34" fill="#f8f7f5" stroke="var(--cr-line)" stroke-width="1.45"/>
+<line x1="6.000" y1="38.000" x2="70.000" y2="38.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<line x1="38.000" y1="6.000" x2="38.000" y2="70.000" stroke="var(--cr-line)" stroke-width="1.1" />
+<g data-cr04-variant="0"><line x1="38.000" y1="38.000" x2="52.500" y2="63.115" stroke="var(--cr345-line)" stroke-width="2.0" stroke-dasharray="3 4" stroke-linecap="round"/></g>
+<g data-cr04-variant="0.5" hidden><line x1="45.250" y1="50.557" x2="52.500" y2="63.115" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 4"/><line x1="38.000" y1="38.000" x2="41.500" y2="44.062" stroke="var(--cr345-defect)" stroke-width="3.4" stroke-linecap="round"/><polygon points="45.250,50.557 37.439,45.829 45.061,41.429" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/></g>
+<g data-cr04-variant="1" hidden><line x1="38.000" y1="38.000" x2="48.250" y2="55.754" stroke="var(--cr345-defect)" stroke-width="3.4" stroke-linecap="round"/><polygon points="52.500,63.115 44.189,57.521 51.811,53.121" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/></g>
+<circle cx="38.000" cy="38.000" r="3.4" fill="var(--cr345-defect)"/>
+</svg><span><strong data-cr04-cell-value>0</strong></span></div></div>
+    <hr class="cr-rule">
+    <div class="cr04-pair">
+      <div class="cr04-diagram">
+        <header><strong class="cr345-head">すべて等しい場合</strong><span class="cr345-muted">$c=1$</span></header>
+        <svg viewBox="4 0 264 229" aria-hidden="true">
+<line x1="97.570" y1="196.000" x2="181.950" y2="196.000" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="193.450,196.000 181.450,201.500 181.450,190.500" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="197.785" y1="192.908" x2="239.975" y2="119.833" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="245.725,109.874 244.488,123.016 234.962,117.516" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="245.215" y1="104.574" x2="203.025" y2="31.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="197.275,21.539 208.038,29.181 198.512,34.681" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="192.430" y1="19.331" x2="108.050" y2="19.331" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="96.550,19.331 108.550,13.831 108.550,24.831" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="92.215" y1="22.423" x2="50.025" y2="95.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="44.275,105.457 45.512,92.315 55.038,97.815" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="145.000" y="223.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">0</tspan></text>
+<text x="241.900" y="170.383" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">1</tspan></text>
+<text x="241.900" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">2</tspan></text>
+<text x="145.000" y="5.331" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">3</tspan></text>
+<text x="47.080" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">4</tspan></text>
+<line x1="44.785" y1="110.757" x2="86.975" y2="183.832" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="92.725,193.792 81.962,186.149 91.488,180.649" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="48.100" y="170.383" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text>
+<circle cx="94.000" cy="196.000" r="10" fill="none" stroke="var(--cr345-defect)" stroke-width="2"/>
+<text x="145.000" y="114.665" style="color:var(--cr-teal)" text-anchor="middle" font-size="17" font-weight="700" class="">閉じる</text>
+<circle cx="94.000" cy="196.000" r="5.8" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+</svg>
+        <p class="cr04-result cr345-teal">$|A|=0$</p>
+      </div>
+      <div class="cr04-diagram">
+        <header><strong class="cr345-head">選んだ条件</strong><span class="cr345-defect">$c=$<strong data-cr04-selected>0</strong></span></header>
+        <svg viewBox="4 0 264 229" aria-hidden="true">
+<line x1="97.570" y1="196.000" x2="181.950" y2="196.000" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="193.450,196.000 181.450,201.500 181.450,190.500" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="197.785" y1="192.908" x2="239.975" y2="119.833" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="245.725,109.874 244.488,123.016 234.962,117.516" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="245.215" y1="104.574" x2="203.025" y2="31.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="197.275,21.539 208.038,29.181 198.512,34.681" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="192.430" y1="19.331" x2="108.050" y2="19.331" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="96.550,19.331 108.550,13.831 108.550,24.831" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="92.215" y1="22.423" x2="50.025" y2="95.498" stroke="var(--cr-teal)" stroke-width="4.1" stroke-linecap="round"/><polygon points="44.275,105.457 45.512,92.315 55.038,97.815" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<text x="145.000" y="223.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">0</tspan></text>
+<text x="241.900" y="170.383" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">1</tspan></text>
+<text x="241.900" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">2</tspan></text>
+<text x="145.000" y="5.331" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">3</tspan></text>
+<text x="47.080" y="57.315" style="color:var(--cr-muted)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">4</tspan></text>
+<g data-cr04-variant="0"><line x1="94.000" y1="196.000" x2="43.000" y2="107.665" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="94.000" y1="196.000" x2="117.000" y2="183.000" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="43.000" y1="107.665" x2="66.000" y2="94.665" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="117.000" y1="183.000" x2="71.250" y2="103.759" stroke="var(--cr-red)" stroke-width="4.3" stroke-linecap="round"/><polygon points="66.000,94.665 75.657,101.792 67.343,106.592" fill="var(--cr-red)" stroke="var(--cr-red)" stroke-linejoin="round" stroke-width=".45"/><circle cx="43.000" cy="107.665" r="6" fill="var(--cr-red)" stroke="white" stroke-width="1.5"/><text x="33.000" y="111.665" style="color:var(--cr-red)" text-anchor="end" font-size="15.2" font-weight="400" class="cr345-end-label">終点</text><line x1="91.500" y1="138.833" x2="142.000" y2="125.000" stroke="var(--cr-red)" stroke-width="1.4" stroke-opacity=".54"/><text x="149.000" y="119.000" style="color:var(--cr-red)" text-anchor="start" font-size="16.2" font-weight="700" class="">合成振幅</text><text x="87.000" y="219.000" style="color:var(--cr-muted)" text-anchor="end" font-size="15.2" font-weight="400" class="">始点</text></g>
+<g data-cr04-variant="0.5" hidden><line x1="94.000" y1="196.000" x2="68.500" y2="151.833" stroke="var(--cr345-line)" stroke-width="1.9" stroke-dasharray="3 5" stroke-linecap="round"/><line x1="44.785" y1="110.757" x2="61.373" y2="139.488" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="67.123,149.448 56.360,141.805 65.886,136.305" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/><line x1="94.000" y1="196.000" x2="117.000" y2="183.000" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="68.500" y1="151.833" x2="91.500" y2="138.833" stroke="var(--cr-red)" stroke-width="1.45" stroke-opacity=".57"/><line x1="117.000" y1="183.000" x2="96.750" y2="147.926" stroke="var(--cr-red)" stroke-width="4.3" stroke-linecap="round"/><polygon points="91.500,138.833 101.157,145.959 92.843,150.759" fill="var(--cr-red)" stroke="var(--cr-red)" stroke-linejoin="round" stroke-width=".45"/><circle cx="68.500" cy="151.833" r="6" fill="var(--cr-red)" stroke="white" stroke-width="1.5"/><text x="58.500" y="155.833" style="color:var(--cr-red)" text-anchor="end" font-size="15.2" font-weight="400" class="cr345-end-label">終点</text><line x1="104.250" y1="160.916" x2="142.000" y2="125.000" stroke="var(--cr-red)" stroke-width="1.4" stroke-opacity=".54"/><text x="149.000" y="119.000" style="color:var(--cr-red)" text-anchor="start" font-size="16.2" font-weight="700" class="">合成振幅</text><text x="87.000" y="219.000" style="color:var(--cr-muted)" text-anchor="end" font-size="15.2" font-weight="400" class="">始点</text><text x="38.920" y="184.000" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text></g>
+<g data-cr04-variant="1" hidden><line x1="44.785" y1="110.757" x2="86.873" y2="183.656" stroke="var(--cr345-defect)" stroke-width="4.1" stroke-linecap="round"/><polygon points="92.623,193.615 81.860,185.973 91.386,180.473" fill="var(--cr345-defect)" stroke="var(--cr345-defect)" stroke-linejoin="round" stroke-width=".45"/><circle cx="94.000" cy="196.000" r="10" fill="none" stroke="var(--cr345-defect)" stroke-width="2"/><text x="145.000" y="114.665" style="color:var(--cr-teal)" text-anchor="middle" font-size="17" font-weight="700" class="">閉じる</text><text x="38.920" y="184.000" style="color:var(--cr345-defect)" text-anchor="middle" font-size="18" font-weight="700" class="cr345-svg-math">R<tspan baseline-shift="sub" font-size="68%">5</tspan></text></g>
+<circle cx="94.000" cy="196.000" r="5.8" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+</svg>
+        <p class="cr04-result cr345-red" aria-live="polite">$|A|=1-c=$ <strong data-cr04-result>1</strong></p>
+      </div>
+    </div>
+    <hr class="cr-rule">
+    <div class="cr345-summary"><strong><span data-cr04-note="0">最後の1本が欠けると、矢印1本分の振幅が残る。</span><span data-cr04-note="0.5" hidden>最後の1本の大きさを半分にすると、残る振幅も矢印の半分になる。</span><span data-cr04-note="1" hidden>6本の大きさが等しいと、矢印が閉じて合成振幅は0になる。</span></strong><span class="cr-note">欠陥で一部の単位胞の寄与が変わると、同じ波数でも相殺が崩れうる。</span></div>
+  </div>
+</figure>
         <p>この仕組みは、波数空間（フーリエ空間）で捉え直すとより明快になる。$N$ 個の単位胞からなる結晶（周期境界条件のもと）において、空間的な不均一性 $\delta C(\boldsymbol{R})$ を離散フーリエ展開すると、さまざまな波数 $\boldsymbol{q}_{\mathrm{d}}$ を持つ空間パターンの重ね合わせとして表せる。</p>
         <div class="r03-equation" id="eq16">$$
 \delta C(\boldsymbol{R})=\sum_{\boldsymbol{q}_{\mathrm{d}}}\widetilde{\delta C}(\boldsymbol{q}_{\mathrm{d}})e^{-i\boldsymbol{q}_{\mathrm{d}}\cdot\boldsymbol{R}}
@@ -650,38 +1093,83 @@ $$</div>
 $$</div>
         <p>のまま保たれる。</p>
       </div>
-      <figure class="curriculum-panel r03-panel r03-wavevector-panel learn-panel" id="panel-c" data-panel-kind="wavevector-modes">
-        <div class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Compare wavevector balance in three processes</span><span class="i18n-ja">三つの過程で、波数のつり合いを比べる</span></span></div>
-        <div class="cc-panel-body learn-panel-stack">
-          <p class="learn-panel-note r03-common-note"><span class="i18n-en">Schematic neglecting the light-wavevector change (zone edge = 1)</span><span class="i18n-ja">光の波数変化を無視した模式図（ゾーン端＝1）</span></p>
-          <div class="r03-mode-controls r03-process-grid learn-panel-triptych" role="group" aria-label="波数過程">
-            <div class="r03-wave-card learn-panel-card" data-process="one"><h4 class="r03-wave-heading"><span class="i18n-en">One phonon — perfect crystal</span><span class="i18n-ja">一フォノン（完全結晶）</span></h4><div class="r03-wave-scene" data-wave-scene="one"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">Phonons near <span class="rp-point">Γ</span></span><span class="i18n-ja"><span class="rp-point">Γ</span>点近くのフォノン</span></p></div>
-            <div class="r03-wave-card learn-panel-card" data-process="two"><h4 class="r03-wave-heading"><span class="i18n-en">Two phonons — perfect crystal</span><span class="i18n-ja">二フォノン（完全結晶）</span></h4><div class="r03-wave-scene" data-wave-scene="two"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span><sub class="rp-sub rp-roman">1</sub> + <span class="rp-variable">q</span><sub class="rp-sub rp-roman">2</sub> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">Opposite wavevector pairs</span><span class="i18n-ja">反対向きの波数の対</span></p></div>
-            <div class="r03-wave-card learn-panel-card" data-process="defect"><h4 class="r03-wave-heading"><span class="i18n-en">Defect-assisted one phonon</span><span class="i18n-ja">欠陥補助一フォノン</span></h4><div class="r03-wave-scene" data-wave-scene="defect"></div><div class="r03-wave-formula rp-notation"><span class="rp-variable">q</span> + <span class="rp-variable">q</span><sub class="rp-sub rp-roman">d</sub> ≃ 0</div><p class="r03-wave-caption"><span class="i18n-en">The defect supplies the wavevector</span><span class="i18n-ja">欠陥が波数を補う</span></p></div>
-          </div>
-<script>
-(() => {
-  const targets = [["#panel-a .r03-panel-controls[role=\"group\"]","位相関係","Phase relation"],["#panel-c .r03-mode-controls[role=\"group\"]","波数過程","Wavevector process"]].map(([selector, ja, en]) => ({ element: document.querySelector(selector), ja, en }));
-  const updateNames = () => {
-    const ja = document.documentElement.getAttribute('data-lang') === 'ja';
-    targets.forEach(target => target.element.setAttribute('aria-label', ja ? target.ja : target.en));
-  };
-  updateNames();
-  new MutationObserver(updateNames).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
-})();
-</script>
-        </div>
-      </figure>
-      <div class="i18n-en">
+<figure class="learn-panel cr-sheet cr345 cr05" id="panel-c" aria-labelledby="panel-c-title">
+  <figcaption class="cr-title" id="panel-c-title"><span class="cr-number" aria-hidden="true">05</span><span class="i18n-en">Wavevector and energy in Stokes scattering</span><span class="i18n-ja">ストークス散乱の波数とエネルギー</span></figcaption>
+  <p class="i18n-en cr-intro">Compare how wavevectors balance and how much energy the light loses in the three scattering processes.</p><p class="i18n-ja cr-intro">三つの散乱過程で、波数のつり合い方と光が失うエネルギーを比べる。</p>
+  <div class="cr-field">
+    <div class="cr05-legend cr345-small">
+      <span class="cr05-key"><svg viewBox="0 0 50 14" aria-hidden="true">
+<line x1="2.000" y1="7.000" x2="36.500" y2="7.000" stroke="var(--cr-teal)" stroke-width="3.6" stroke-linecap="round"/><polygon points="47.000,7.000 36.000,12.000 36.000,2.000" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+</svg><strong class="i18n-en">Created phonon</strong><strong class="i18n-ja">生成するフォノン</strong></span>
+      <span class="cr05-key"><svg viewBox="0 0 50 14" aria-hidden="true">
+<line x1="2.000" y1="7.000" x2="36.500" y2="7.000" stroke="var(--cr-purple)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 5"/><polygon points="47.000,7.000 36.000,12.000 36.000,2.000" fill="var(--cr-purple)" stroke="var(--cr-purple)" stroke-linejoin="round" stroke-width=".45"/>
+</svg><strong class="i18n-en">Wavevector component of a static defect</strong><strong class="i18n-ja">静的な欠陥に含まれる波数成分</strong></span>
+    </div>
+    <p class="i18n-en cr-note">The comparison neglects the light’s wavevector transfer and treats wavevectors that differ by a reciprocal lattice vector as equivalent.</p><p class="i18n-ja cr-note">この表では光の波数ベクトル差を無視し、逆格子ベクトルだけ異なる波数を同一視する。</p>
+    <table class="cr05-comparison">
+      <colgroup><col><col><col></colgroup>
+      <thead><tr><th class="i18n-en" scope="col">Wavevectors relative to Γ</th><th class="i18n-ja" scope="col">Γ を基準にした波数</th><th class="i18n-en" scope="col">Wavevector condition</th><th class="i18n-ja" scope="col">波数の条件</th><th class="i18n-en" scope="col">Energy lost by light</th><th class="i18n-ja" scope="col">光が失うエネルギー</th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row"><strong class="i18n-en cr345-head">Perfect crystal · one phonon</strong><strong class="i18n-ja cr345-head">完全結晶・一フォノン</strong><svg viewBox="0 0 340 82" aria-hidden="true">
+<line x1="33.000" y1="32.000" x2="307.000" y2="32.000" stroke="var(--cr345-line)" stroke-width="1.75" />
+<line x1="33.000" y1="26.000" x2="33.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<line x1="307.000" y1="26.000" x2="307.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<text x="170.000" y="72.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="21" font-weight="400" class="cr345-svg-math">Γ</text>
+<circle cx="170.000" cy="32.000" r="9" fill="var(--cr-teal)" stroke="var(--cr345-wash)" stroke-width="3.1"/>
+<text x="170.000" y="15.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-svg-math">q</text>
+<text x="33.000" y="71.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="14" font-weight="400" class="i18n-en ">Zone edge</text><text x="33.000" y="71.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="14" font-weight="400" class="i18n-ja ">ゾーン端</text>
+<text x="307.000" y="71.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="14" font-weight="400" class="i18n-en ">Zone edge</text><text x="307.000" y="71.000" style="color:var(--cr-muted)" text-anchor="middle" font-size="14" font-weight="400" class="i18n-ja ">ゾーン端</text>
+</svg></th>
+        <td><span class="cr05-relation"><span class="cr345-teal">$\boldsymbol{q}$</span> $\simeq0$</span><span class="i18n-en cr-note">Near Γ</span><span class="i18n-ja cr-note">Γ 近傍</span></td>
+        <td><span class="cr05-relation">$\hbar\omega$</span><span class="i18n-en cr-note">One phonon</span><span class="i18n-ja cr-note">1個分</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong class="i18n-en cr345-head">Perfect crystal · two phonons</strong><strong class="i18n-ja cr345-head">完全結晶・二フォノン</strong><svg viewBox="0 0 340 82" aria-hidden="true">
+<line x1="33.000" y1="32.000" x2="307.000" y2="32.000" stroke="var(--cr345-line)" stroke-width="1.75" />
+<line x1="33.000" y1="26.000" x2="33.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<line x1="307.000" y1="26.000" x2="307.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<text x="170.000" y="72.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="21" font-weight="400" class="cr345-svg-math">Γ</text>
+<line x1="173.000" y1="32.000" x2="263.500" y2="32.000" stroke="var(--cr-teal)" stroke-width="3.9" stroke-linecap="round"/><polygon points="276.000,32.000 263.000,38.000 263.000,26.000" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="167.000" y1="32.000" x2="76.500" y2="32.000" stroke="var(--cr-teal)" stroke-width="3.9" stroke-linecap="round"/><polygon points="64.000,32.000 77.000,26.000 77.000,38.000" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="170.000" cy="32.000" r="5.5" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+<text x="266.000" y="15.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-svg-math">q<tspan baseline-shift="sub" font-size="65%">1</tspan></text>
+<text x="75.000" y="15.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-svg-math">q<tspan baseline-shift="sub" font-size="65%">2</tspan></text>
+</svg></th>
+        <td><span class="cr05-relation"><span class="cr345-teal">$\boldsymbol{q}_1$</span> $+$ <span class="cr345-teal">$\boldsymbol{q}_2$</span> $\simeq0$</span><span class="i18n-en cr-note">The two cancel</span><span class="i18n-ja cr-note">二つで相殺</span></td>
+        <td><span class="cr05-relation">$\hbar(\omega_1+\omega_2)$</span><span class="i18n-en cr-note">Sum of both</span><span class="i18n-ja cr-note">2個分の和</span></td>
+      </tr>
+      <tr>
+        <th scope="row"><strong class="i18n-en cr345-head">Defect-assisted · one phonon</strong><strong class="i18n-ja cr345-head">欠陥補助・一フォノン</strong><svg viewBox="0 0 340 82" aria-hidden="true">
+<line x1="33.000" y1="32.000" x2="307.000" y2="32.000" stroke="var(--cr345-line)" stroke-width="1.75" />
+<line x1="33.000" y1="26.000" x2="33.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<line x1="307.000" y1="26.000" x2="307.000" y2="38.000" stroke="var(--cr345-line)" stroke-width="1.75" stroke-linecap="round"/>
+<text x="170.000" y="72.000" style="color:var(--cr-ink)" text-anchor="middle" font-size="21" font-weight="400" class="cr345-svg-math">Γ</text>
+<line x1="173.000" y1="32.000" x2="263.500" y2="32.000" stroke="var(--cr-teal)" stroke-width="3.9" stroke-linecap="round"/><polygon points="276.000,32.000 263.000,38.000 263.000,26.000" fill="var(--cr-teal)" stroke="var(--cr-teal)" stroke-linejoin="round" stroke-width=".45"/>
+<line x1="167.000" y1="32.000" x2="76.500" y2="32.000" stroke="var(--cr-purple)" stroke-width="3.9" stroke-linecap="round" stroke-dasharray="6 5"/><polygon points="64.000,32.000 77.000,26.000 77.000,38.000" fill="var(--cr-purple)" stroke="var(--cr-purple)" stroke-linejoin="round" stroke-width=".45"/>
+<circle cx="170.000" cy="32.000" r="5.5" fill="var(--cr-ink)" stroke="white" stroke-width="1.5"/>
+<text x="266.000" y="15.000" style="color:var(--cr-teal)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-svg-math">q</text>
+<text x="75.000" y="15.000" style="color:var(--cr-purple)" text-anchor="middle" font-size="20" font-weight="700" class="cr345-svg-math">q<tspan baseline-shift="sub" font-size="65%">d</tspan></text>
+</svg></th>
+        <td><span class="cr05-relation"><span class="cr345-teal">$\boldsymbol{q}$</span> $+$ <span class="cr345-purple">$\boldsymbol{q}_{\mathrm d}$</span> $\simeq0$</span><span class="i18n-en cr-note">Defect supplies the difference</span><span class="i18n-ja cr-note">欠陥が波数を補う</span></td>
+        <td><span class="cr05-relation">$\hbar\omega$</span><span class="i18n-en cr-note">One phonon</span><span class="i18n-ja cr-note">1個分</span></td>
+      </tr>
+      </tbody>
+    </table>
+    <hr class="cr-rule">
+    <div class="cr345-summary"><strong class="i18n-en">In two-phonon scattering, light loses both phonon energies even when their wavevectors cancel.</strong><strong class="i18n-ja">二フォノン散乱では、波数が相殺しても光は2個分のエネルギーを失う。</strong><span class="i18n-en cr-note">The defect-assisted process loses one phonon’s energy. A static defect transfers no energy.</span><span class="i18n-ja cr-note">欠陥補助では1個分である。静的な欠陥はエネルギーを受け渡さない。</span></div>
+  </div>
+</figure>
+<div class="i18n-en">
         <p>In a perfect crystal, interference between the waves scattered from the unit cells determines the wavevector condition. In a multiphonon process, the sum of the phonon wavevectors enters that condition. When defects or edges are present, spatial inhomogeneity of the scattering-amplitude coefficient disrupts the cancellation. These mechanisms relax the wavevector restriction that confines one-phonon scattering in a perfect crystal to the vicinity of $\Gamma$, allowing phonons with various wavevectors throughout the Brillouin zone to participate in Raman scattering.</p>
       </div>
-      <p class="i18n-ja">完全結晶では、各単位胞からの散乱波の干渉によって波数条件が定まる。多フォノン過程ではフォノンの波数の和がその条件に入り、欠陥や端がある場合には、散乱振幅係数の空間的な不均一性によって相殺が崩れる。このようにして、完全結晶の一フォノン過程では $\Gamma$ 点近傍に限られていた波数の制限が緩和され、ブリルアンゾーン内のさまざまな波数を持つフォノンがラマン散乱に関与できるようになる。</p>
-    </div></div>
+<p class="i18n-ja">完全結晶では、各単位胞からの散乱波の干渉によって波数条件が定まる。多フォノン過程ではフォノンの波数の和がその条件に入り、欠陥や端がある場合には、散乱振幅係数の空間的な不均一性によって相殺が崩れる。このようにして、完全結晶の一フォノン過程では $\Gamma$ 点近傍に限られていた波数の制限が緩和され、ブリルアンゾーン内のさまざまな波数を持つフォノンがラマン散乱に関与できるようになる。</p>
+</div></div>
   </section>
-  <footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
-  <script src="/assets/js/article-shell.js?v=raman-exit-20260923-r1"></script>
-  <script src="/assets/js/curriculum-core.js"></script>
-  <script src="/learn/crystal-raman-momentum-higher-order/r03.js?v=20260924-r1"></script>
-  <script src="/assets/js/eq-hover.js"></script>
+<footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
+<script src="/assets/learn-v2/js/article-shell.js?v=raman-exit-20260923-r1"></script>
+<script src="/assets/js/curriculum-core.js"></script>
+<script defer src="/assets/js/crystal-raman-panels.js?v=20261219-crystal-raman-optical-paths-r2"></script>
+<script src="/assets/learn-v2/js/eq-hover.js"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+.tb-reference { margin: 20px 0; padding: 12px 0; border-top: 1px solid rgba(120,98,58,.16); }
+.tb-reference summary { cursor: pointer; color: var(--ink-2); font: 500 .85rem var(--gothic); }
+.tb-reference[open] summary { margin-bottom: 16px; }
+
+#fig-phase { touch-action: none; }
+body[data-learn-slug="graphene-tight-binding-model"] #b3-view-status { display: none; }
+body[data-learn-slug="graphene-tight-binding-model"] .derivation .eqref { white-space: normal; max-width: 100%; text-align: inherit; }
+
+body[data-learn-slug="graphene-tight-binding-model"] #ph-keyboard-status { display: block; margin-bottom: 0; }

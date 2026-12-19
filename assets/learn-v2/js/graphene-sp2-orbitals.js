@@ -4,14 +4,24 @@
   // Textbook schematic: large forward / small rear sp2 lobes and equal pz lobes.
   // These smooth teardrops are illustrative geometry, not wavefunction isosurfaces.
 
+  var THREE = window.THREE;
+  var revised = document.querySelector('[data-g01-orbitals-revised]');
+  if (revised) { installRevisedOrbitals(revised); return; }
+
   var canvas = document.getElementById('sp2-orbital-model');
   if (!canvas) return;
 
-  var fallback = canvas.parentElement.querySelector('.sp2-model-fallback');
-  var THREE = window.THREE;
+  function showUnavailable(target) {
+    target.hidden = true;
+    var message = target.parentElement.querySelector('.sp2-model-fallback');
+    if (message) message.hidden = false;
+  }
+  function showAllUnavailable() {
+    [canvas, document.getElementById('sp2-structure-model'), document.getElementById('g01-sigma-orbitals'), document.getElementById('g01-pi-orbitals')]
+      .filter(Boolean).forEach(showUnavailable);
+  }
   if (!THREE) {
-    canvas.hidden = true;
-    if (fallback) fallback.hidden = false;
+    showAllUnavailable();
     return;
   }
 
@@ -19,8 +29,7 @@
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
   } catch (error) {
-    canvas.hidden = true;
-    if (fallback) fallback.hidden = false;
+    showAllUnavailable();
     return;
   }
 
@@ -117,6 +126,83 @@
   addOrbitalLobe(pLobe, positiveMaterial, new THREE.Vector3(0, 0, 1), pz, 0);
   addOrbitalLobe(pLobe, negativeMaterial, new THREE.Vector3(0, 0, -1), pz, 0);
   updateMode();
+
+  // Bond views use the same orbitals as the selectable atomic and lattice models.
+  function initBondView(id, pi) {
+    var target = document.getElementById(id);
+    if (!target) return;
+    var bondRenderer;
+    try { bondRenderer = new THREE.WebGLRenderer({canvas: target, antialias: true, alpha: true}); }
+    catch (error) { showUnavailable(target); return; }
+    bondRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    bondRenderer.setClearColor(0x000000, 0);
+    if ('outputColorSpace' in bondRenderer && THREE.SRGBColorSpace) bondRenderer.outputColorSpace = THREE.SRGBColorSpace;
+    var bondScene = new THREE.Scene();
+    bondScene.add(new THREE.HemisphereLight(0xffffff, 0x8b8173, .72));
+    var bondKey = new THREE.DirectionalLight(0xffffff, 1.06);
+    bondKey.position.set(2, -5, 6);
+    bondScene.add(bondKey);
+    var bondFill = new THREE.DirectionalLight(0xfff5e9, .38);
+    bondFill.position.set(-4, -6, -2);
+    bondScene.add(bondFill);
+
+    var bondCamera = new THREE.OrthographicCamera(-4, 4, 3, -3, .1, 40);
+    bondCamera.up.set(0, 0, 1);
+    bondCamera.position.set(0, -13, 0);
+    bondCamera.lookAt(0, 0, 0);
+    bondCamera.updateMatrixWorld();
+    var spread = pi ? 1.12 : 1.71;
+    var atoms = [new THREE.Vector3(-spread, 0, 0), new THREE.Vector3(spread, 0, 0)];
+    var plus = positiveMaterial.clone(), minus = negativeMaterial.clone();
+    [plus, minus].forEach(function (mat) { mat.transparent = true; mat.opacity = .78; mat.depthWrite = false; mat.side = THREE.FrontSide; });
+    var axis = new THREE.Line(new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-7, .8, 0), new THREE.Vector3(7, .8, 0)
+    ]), new THREE.LineDashedMaterial({color:0x948874,dashSize:.13,gapSize:.1}));
+    axis.computeLineDistances();
+    bondScene.add(axis);
+    var nucleus = new THREE.SphereGeometry(pi ? .18 : .16, 24, 16);
+    atoms.forEach(function (point, i) {
+      var atom = new THREE.Mesh(nucleus, carbonMaterial);
+      atom.position.copy(point);
+      bondScene.add(atom);
+      var group = new THREE.Group();
+      group.position.copy(point);
+      bondScene.add(group);
+      if (pi) {
+        addOrbitalLobe(pLobe, plus, new THREE.Vector3(0, 0, 1), group, i).scale.set(2, 2, .96);
+        addOrbitalLobe(pLobe, minus, new THREE.Vector3(0, 0, -1), group, i).scale.set(2, 2, .96);
+      } else {
+        var direction = new THREE.Vector3(i === 0 ? 1 : -1, 0, 0);
+        addOrbitalLobe(frontLobe, plus, direction, group, i);
+        addOrbitalLobe(rearLobe, minus, direction.clone().negate(), group, i);
+      }
+    });
+    function drawPair() {
+      var w = target.clientWidth, h = target.clientHeight;
+      if (!w || !h) return;
+      var ratio = w / h, aspectScale = Math.max(pi ? 2.5 : 1.7, (pi ? 2.65 : 2.96) / ratio);
+      var lift = pi ? 0 : .45;
+      bondRenderer.setSize(w, h, false);
+      bondCamera.left = -aspectScale * ratio; bondCamera.right = aspectScale * ratio;
+      bondCamera.top = aspectScale + lift; bondCamera.bottom = -aspectScale + lift;
+      bondCamera.updateProjectionMatrix();
+      bondRenderer.render(bondScene, bondCamera);
+      target.dataset.threeRevision = THREE.REVISION;
+      target.dataset.atomCount = String(atoms.length);
+      atoms.forEach(function (point, i) {
+        var label = target.parentElement.querySelector('[data-g01-carbon="'+i+'"]');
+        if (!label) return;
+        var p = point.clone().project(bondCamera);
+        label.style.left = ((p.x + 1) * 50) + '%';
+        label.style.top = ((1 - p.y) * 50 + (pi ? 3.3 : 7.5)) + '%';
+      });
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(drawPair).observe(target);
+    window.addEventListener('resize', drawPair);
+    drawPair();
+  }
+  initBondView('g01-sigma-orbitals', false);
+  initBondView('g01-pi-orbitals', true);
 
   var plane = new THREE.Mesh(
     new THREE.CircleGeometry(3.75, 96),
@@ -299,7 +385,7 @@
     if(structureCanvas){structureCanvas.setAttribute('aria-label',(ja?'グラフェンの有限構造中のsp²とσ結合、面外p_z基底と側方重なりによるπ電子系の出発点。ローブと結合の重なりは模式表示。色は軌道の符号。':'Finite graphene structure: planar sp2/sigma bonding and out-of-plane pz basis orbitals with sidewise overlap as the basis for pi electronic states. Schematic orbital shapes and overlap; colors encode orbital signs.')+emphasis+view+zoom);structureCanvas.dataset.mode=modelMode;structureCanvas.dataset.yaw=String(yaw);structureCanvas.dataset.elevation=String(elevation);structureCanvas.dataset.distance=String(distance);}
   }
   function resizeStructure(){
-    if(!structureRenderer)return;var width=Math.max(1,Math.round(structureCanvas.clientWidth)),height=Math.max(1,Math.round(structureCanvas.clientHeight));structureRenderer.setSize(width,height,false);structureCamera.aspect=width/height;structureCamera.updateProjectionMatrix();updateCamera();
+    if(!structureRenderer||!structureCanvas.clientWidth||!structureCanvas.clientHeight)return;var width=Math.max(1,Math.round(structureCanvas.clientWidth)),height=Math.max(1,Math.round(structureCanvas.clientHeight));structureRenderer.setSize(width,height,false);structureCamera.aspect=width/height;structureCamera.updateProjectionMatrix();updateCamera();
   }
 
   var yaw = -Math.PI/2;
@@ -309,10 +395,12 @@
   function updateCamera() {
     var gap=parseFloat(getComputedStyle(canvas.closest('.learn-panel')).getPropertyValue('--panel-related-gap'));
     var planeLabel=canvas.parentElement.querySelector('.sp2-plane-label'),top=(planeLabel?planeLabel.offsetHeight:0)+2*gap;
-    var fit=fitFixedViewport(camera,atomFitPoints,new THREE.Vector3(0,0,0),canvas.clientWidth,canvas.clientHeight,{x:26,top:top,bottom:20});
-    canvas.dataset.projectedModelBounds=JSON.stringify(fit.bounds);
-    placeLabels(canvas,camera,[{id:'sp2-axis-x',p:new THREE.Vector3(4,0,0),dx:12},{id:'sp2-axis-y',p:new THREE.Vector3(0,4,0),dx:12},{id:'sp2-axis-z',p:new THREE.Vector3(0,0,4),dx:-12}]);
-    if(structureCamera){fitStructureCamera();placeLabels(structureCanvas,structureCamera,structureLabels);}
+    if(canvas.clientWidth&&canvas.clientHeight){
+      var fit=fitFixedViewport(camera,atomFitPoints,new THREE.Vector3(0,0,0),canvas.clientWidth,canvas.clientHeight,{x:26,top:top,bottom:20});
+      canvas.dataset.projectedModelBounds=JSON.stringify(fit.bounds);
+      placeLabels(canvas,camera,[{id:'sp2-axis-x',p:new THREE.Vector3(4,0,0),dx:12},{id:'sp2-axis-y',p:new THREE.Vector3(0,4,0),dx:12},{id:'sp2-axis-z',p:new THREE.Vector3(0,0,4),dx:-12}]);
+    }
+    if(structureCamera&&structureCanvas.clientWidth&&structureCanvas.clientHeight){fitStructureCamera();placeLabels(structureCanvas,structureCamera,structureLabels);}
     updateOrbitalAlternatives();
   }
 
@@ -392,6 +480,7 @@
 
   function resize() {
     var rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
     var width = Math.max(1, Math.round(rect.width));
     var height = Math.max(1, Math.round(rect.height));
     var pixelRatio = renderer.getPixelRatio();
@@ -427,4 +516,34 @@
     if(visible)renderer.render(scene,camera);if(structureRenderer&&structureVisible)structureRenderer.render(structureScene,structureCamera);
   }
   requestAnimationFrame(animate);
+
+  function installRevisedOrbitals(panel) {
+    var latticeButtons = panel.querySelectorAll('[data-g01-lattice-mode]');
+    var latticePanes = panel.querySelectorAll('[data-g01-lattice-pane]');
+    var overlap = panel.querySelector('[data-g01-overlap]');
+    var overlapArt = panel.querySelectorAll('[data-g01-overlap-art]');
+
+    function selectMode(mode) {
+      latticeButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.dataset.g01LatticeMode === mode));
+      });
+      latticePanes.forEach(function (pane) {
+        pane.hidden = pane.dataset.g01LatticePane !== mode;
+      });
+    }
+    latticeButtons.forEach(function (button) {
+      button.addEventListener('click', function () { selectMode(button.dataset.g01LatticeMode); });
+    });
+    selectMode('sigma');
+
+    if (overlap) {
+      function updateOverlap() {
+        var state = overlap.checked ? 'on' : 'off';
+        overlapArt.forEach(function (art) { art.hidden = art.dataset.g01OverlapArt !== state; });
+      }
+      overlap.addEventListener('change', updateOverlap);
+      overlap.checked = false;
+      updateOverlap();
+    }
+  }
 }());

@@ -1,33 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Electron Density Response and the Lindhard Function</title>
-  <meta name="description" content="How does the wavelength of a charge density wave emerge? Apply a weak periodic potential to free electrons, derive the static Lindhard function in one dimension, and compare the density response in two and three dimensions.">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/cdw/css/style.css">
-  <link rel="stylesheet" href="/assets/cdw/css/raman.css">
-  <link rel="stylesheet" href="/assets/cdw/css/curriculum-core.css">
-  <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
-  <link rel="stylesheet" href="/assets/cdw/css/curriculum-route-bridge.css">
-  <link rel="stylesheet" href="/assets/cdw/css/learn-panel.css">
-  <link rel="stylesheet" href="/assets/css/cdw-wavevector-panels.css">
-  <link rel="stylesheet" href="/assets/css/cdw-drafts.css">
-  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
-  <script defer src="/assets/js/site-nav.js"></script>
-  <link rel="stylesheet" href="/assets/css/eq-hover.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/cdw/css/style.css">
+<link rel="stylesheet" href="/assets/cdw/css/raman.css">
+<link rel="stylesheet" href="/assets/cdw/css/curriculum-core.css">
+<link rel="stylesheet" href="/assets/learn-v2/css/article-shell.css?v=topic-spacing-20260915-r3">
+<link rel="stylesheet" href="/assets/cdw/css/curriculum-route-bridge.css">
+<link rel="stylesheet" href="/assets/cdw/css/learn-panel.css">
+<link rel="stylesheet" href="/assets/css/cdw-wavevector-sheets.css?v=20261219-pair-response-tabs-r2">
+<link rel="stylesheet" href="/assets/css/cdw-drafts.css">
+<link rel="stylesheet" href="/assets/learn-v2/vendor/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<script defer src="/assets/learn-v2/js/site-nav.js"></script>
+<link rel="stylesheet" href="/assets/learn-v2/css/eq-hover.css">
+<title>Electron Density Response and the Lindhard Function</title>
+<meta name="description" content="How does the wavelength of a charge density wave emerge? Apply a weak periodic potential to free electrons, derive the static Lindhard function in one dimension, and compare the density response in two and three dimensions.">
+<link rel="canonical" href="https://yumigeta.com/learn/cdw-wavevector/">
+<meta property="og:title" content="Electron Density Response and the Lindhard Function">
+<meta property="og:description" content="How does the wavelength of a charge density wave emerge? Apply a weak periodic potential to free electrons, derive the static Lindhard function in one dimension, and compare the density response in two and three dimensions.">
+<meta property="og:url" content="https://yumigeta.com/learn/cdw-wavevector/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:title" content="Electron Density Response and the Lindhard Function">
+<meta name="twitter:description" content="How does the wavelength of a charge density wave emerge? Apply a weak periodic potential to free electrons, derive the static Lindhard function in one dimension, and compare the density response in two and three dimensions.">
 </head>
 <body class="new-curriculum-bridge learn-article-standard curriculum-page" data-learn-slug="cdw-wavevector">
-  <script src="/assets/js/lang-toggle.js"></script>
-  <header class="site-nav">
+<script src="/assets/learn-v2/js/lang-toggle.js"></script>
+<header class="site-nav">
     <div class="nav">
       <a class="brand" href="/" aria-label="Home" data-cdw-i18n-aria-en="Home" data-cdw-i18n-aria-ja="ホーム"><img class="seal-img" src="/assets/img/hanko-seal.png" alt=""></a>
       <nav class="links" aria-label="Main navigation" data-cdw-i18n-aria-en="Main navigation" data-cdw-i18n-aria-ja="メインナビゲーション">
@@ -40,11 +48,14 @@
       <a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a>
     </div>
   </header>
-
-  <div class="phead">
+<div class="phead">
     <div class="container">
       <div class="phead-top">
-        <div class="crumb"><a href="/"><span class="i18n-en">Home</span><span class="i18n-ja">ホーム</span></a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span><span><span class="i18n-en">Electron Density Response and the Lindhard Function</span><span class="i18n-ja">電子系の密度応答とリンドハード関数</span></span></div>
+        <div class="crumb"><span class="crumb-item"><a href="/"><span class="i18n-en">Home</span><span class="i18n-ja">ホーム</span></a></span><span class="crumb-item">
+<span class="sep" aria-hidden="true">/</span>
+<a class="i18n-en" href="/learn/"><span class="i18n-en">Notes</span></a>
+<a class="i18n-ja" href="/ja/learn/"><span class="i18n-ja">ノート</span></a>
+</span><span class="crumb-item"><span class="sep" aria-hidden="true">/</span><span><span class="i18n-en">Materials, Phenomena &amp; Devices</span><span class="i18n-ja">材料・現象・デバイス</span></span></span><span class="crumb-item"><span class="sep" aria-hidden="true">/</span><span><span class="i18n-en">Charge Density Waves</span><span class="i18n-ja">電荷密度波</span></span></span><span class="crumb-item crumb-current" aria-current="page"><span class="sep" aria-hidden="true">/</span><span><span class="i18n-en">Electron Density Response and the Lindhard Function</span><span class="i18n-ja">電子系の密度応答とリンドハード関数</span></span></span></div>
       </div>
       <div class="ptop"><h1><span class="i18n-en">Electron Density Response and the Lindhard Function</span><span class="i18n-ja">電子系の密度応答とリンドハード関数</span></h1></div>
       <p class="pintro"><span class="i18n-en">What determines the wavelength of a charge density wave (CDW)? The coupling between electrons and the lattice plays an important role in real crystals. Let us first focus on the electrons alone and ask which period of an applied potential produces a strong change in electron density.</span><span class="i18n-ja">電荷密度波（CDW）が生まれるとき、その波長はどのように決まるのだろうか。実際の結晶では電子と格子の結びつきが重要な役割を果たすが、まずは電子系だけの性質に注目し、どの周期の電位に対して電子密度が強く変化するかを調べてみよう。</span></p>
@@ -52,8 +63,7 @@
       <p class="pintro"><span class="i18n-en">Here we calculate the response of free electrons to a time-independent electrostatic potential and examine the <strong>static Lindhard function</strong>. We first derive it in one dimension, where the calculation is easiest to follow, and then compare it with two and three dimensions.</span><span class="i18n-ja">このページでは、時間変化しない静電位に対する自由電子の応答を計算し、<strong>静的リンドハード関数</strong>の性質を調べる。まずは計算の見通しがよい一次元でその式を導き、続いて二次元や三次元の場合と比べる。</span></p>
     </div>
   </div>
-
-  <section class="demo" id="periodic-potential">
+<section class="demo shell-anchor" id="periodic-potential">
     <div class="demo-head">
       <div class="demo-head-rule"><span class="demo-num">§01</span><span class="demo-rule" aria-hidden="true"></span></div>
       <h2><span class="i18n-en">A periodic potential mixes electron waves</span><span class="i18n-ja">周期的な電位が電子波を混ぜる</span></h2>
@@ -104,35 +114,125 @@ c_-=\frac{U_q^*}{\varepsilon_k-\varepsilon_{k-q}}
       <p><span class="i18n-en">In the derivation, we assumed that the mixing coefficients $c_\pm$ are small ($\vert{}c_\pm\vert{}\ll 1$). From the relation $\vert{}c_\pm\vert{} = \vert{}U_q\vert{}/\vert{}\varepsilon_k - \varepsilon_{k\pm q}\vert{}$ in <button type="button" class="eqref" data-eq="2">Eq. (2)</button>, we can check that this approximation holds when the energy difference between the original state $k$ and its mixing partner ($k+q$ or $k-q$) is much greater than $\vert{}U_q\vert{}$, that is, $\vert{}\varepsilon_k - \varepsilon_{k\pm q}\vert{} \gg \vert{}U_q\vert{}$. Within this range, the same potential mixes states more strongly when their original energies are closer. Let us now use the resulting wavefunction $\tilde{\varphi}_k(x)$ to find the probability density $|\tilde{\varphi}_k(x)|^2$ and see how it varies in space.</span><span class="i18n-ja">導出の途中で、混成係数 $c_\pm$ は十分に小さい（$\vert{}c_\pm\vert{}\ll 1$）と仮定した。<button type="button" class="eqref" data-eq="2">式(2)</button>の $\vert{}c_\pm\vert{} = \vert{}U_q\vert{}/\vert{}\varepsilon_k - \varepsilon_{k\pm q}\vert{}$ から、この近似はもとの状態 $k$ と混ざる相手（$k+q$ または $k-q$）のエネルギー差が $\vert{}U_q\vert{}$ より十分大きい範囲（$\vert{}\varepsilon_k - \varepsilon_{k\pm q}\vert{} \gg \vert{}U_q\vert{}$）で成り立つことが確かめられる。この範囲では、同じ強さの電位でも、もとのエネルギーが近い状態どうしほど大きく混ざる。次に、こうして得られた波動関数 $\tilde{\varphi}_k(x)$ から確率密度 $|\tilde{\varphi}_k(x)|^2$ を求め、空間にどのような濃淡が生じるかを調べよう。</span></p>
     </div></div>
   </section>
-
-  <section class="demo" id="density-interference">
+<section class="demo shell-anchor" id="density-interference">
     <div class="demo-head">
       <div class="demo-head-rule"><span class="demo-num">§02</span><span class="demo-rule" aria-hidden="true"></span></div>
       <h2><span class="i18n-en">Interference between electron waves modulates the density</span><span class="i18n-ja">電子波の干渉が密度の濃淡を作る</span></h2>
     </div>
     <div class="demo-stage"><div class="derivation">
-      <p><span class="i18n-en">For the original plane wave, the probability density $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ is uniform everywhere. For the mixed state $\tilde{\varphi}_k$, however, calculating $\vert{}\tilde{\varphi}_k(x)\vert{}^2 = \tilde{\varphi}_k^*(x)\tilde{\varphi}_k(x)$ produces cross terms, or interference terms, between different waves as well as products of each wave with itself. This interference creates regions where the probability density increases and regions where it decreases.</span><span class="i18n-ja">もとの平面波では、確率密度 $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ は空間のどこでも一様である。ところが、異なる波数の成分が混ざった状態 $\tilde{\varphi}_k$ では、確率密度 $\vert{}\tilde{\varphi}_k(x)\vert{}^2 = \tilde{\varphi}_k^*(x)\tilde{\varphi}_k(x)$ を計算するときに、同じ波どうしの積だけでなく、異なる波どうしを掛け合わせた交差項（干渉項）が現れる。この波どうしの干渉によって、空間に確率密度が増える場所と減る場所が生じる。</span></p>
-      <p><span class="i18n-en">Let us calculate the probability density using $\tilde{\varphi}_k(x) \simeq \varphi_k(x) + c_+\varphi_{k+q}(x) + c_-\varphi_{k-q}(x)$ from <button type="button" class="eqref" data-eq="2">Eq. (2)</button>. Taking the complex conjugate conjugates the coefficients as well as the wavefunctions, giving</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="2">式(2)</button>の $\tilde{\varphi}_k(x) \simeq \varphi_k(x) + c_+\varphi_{k+q}(x) + c_-\varphi_{k-q}(x)$ を用いて確率密度を求めよう。複素共役をとると波動関数だけでなく係数にも共役が付くため、</span></p>
-      <div class="eq-block">$$\begin{gathered}
+<p><span class="i18n-en">For the original plane wave, the probability density $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ is uniform everywhere. For the mixed state $\tilde{\varphi}_k$, however, calculating $\vert{}\tilde{\varphi}_k(x)\vert{}^2 = \tilde{\varphi}_k^*(x)\tilde{\varphi}_k(x)$ produces cross terms, or interference terms, between different waves as well as products of each wave with itself. This interference creates regions where the probability density increases and regions where it decreases.</span><span class="i18n-ja">もとの平面波では、確率密度 $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ は空間のどこでも一様である。ところが、異なる波数の成分が混ざった状態 $\tilde{\varphi}_k$ では、確率密度 $\vert{}\tilde{\varphi}_k(x)\vert{}^2 = \tilde{\varphi}_k^*(x)\tilde{\varphi}_k(x)$ を計算するときに、同じ波どうしの積だけでなく、異なる波どうしを掛け合わせた交差項（干渉項）が現れる。この波どうしの干渉によって、空間に確率密度が増える場所と減る場所が生じる。</span></p>
+<p><span class="i18n-en">Let us calculate the probability density using $\tilde{\varphi}_k(x) \simeq \varphi_k(x) + c_+\varphi_{k+q}(x) + c_-\varphi_{k-q}(x)$ from <button type="button" class="eqref" data-eq="2">Eq. (2)</button>. Taking the complex conjugate conjugates the coefficients as well as the wavefunctions, giving</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="2">式(2)</button>の $\tilde{\varphi}_k(x) \simeq \varphi_k(x) + c_+\varphi_{k+q}(x) + c_-\varphi_{k-q}(x)$ を用いて確率密度を求めよう。複素共役をとると波動関数だけでなく係数にも共役が付くため、</span></p>
+<div class="eq-block">$$\begin{gathered}
 \vert{}\tilde{\varphi}_k(x)\vert{}^2 = \tilde{\varphi}_k^*(x)\tilde{\varphi}_k(x) \\
 \simeq \bigl(\varphi_k^*(x) + c_+^*\varphi_{k+q}^*(x) + c_-^*\varphi_{k-q}^*(x)\bigr)\bigl(\varphi_k(x) + c_+\varphi_{k+q}(x) + c_-\varphi_{k-q}(x)\bigr)
 \end{gathered}$$</div>
-      <p><span class="i18n-en">Expanding this product gives the original-wave term $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ and four cross terms between the main component and an admixed component. Each cross term contains one coefficient $c_\pm$ or $c_\pm^*$ and is first order in the potential. Products of two admixed components contain two coefficients and are second order. Omitting those products gives, to first order,</span><span class="i18n-ja">となる。この積を展開すると、もとの波どうしの項 $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ に加えて、主成分と混成成分の積（係数 $c_\pm$ や $c_\pm^*$ を一つ含む電位の一次）が四つの交差項として現れる。一方、混成成分どうしの積は係数を二つ含む電位の二次になるため省くと、一次の精度で</span></p>
-      <div class="eq-block">$$\begin{aligned}
+<p><span class="i18n-en">Expanding this product gives the original-wave term $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ and four cross terms between the main component and an admixed component. Each cross term contains one coefficient $c_\pm$ or $c_\pm^*$ and is first order in the potential. Products of two admixed components contain two coefficients and are second order. Omitting those products gives, to first order,</span><span class="i18n-ja">となる。この積を展開すると、もとの波どうしの項 $\vert{}\varphi_k(x)\vert{}^2 = 1/L$ に加えて、主成分と混成成分の積（係数 $c_\pm$ や $c_\pm^*$ を一つ含む電位の一次）が四つの交差項として現れる。一方、混成成分どうしの積は係数を二つ含む電位の二次になるため省くと、一次の精度で</span></p>
+<div class="eq-block">$$\begin{aligned}
 &amp;\vert{}\tilde{\varphi}_k(x)\vert{}^2 \simeq \frac{1}{L} + c_+\varphi_k^*(x)\varphi_{k+q}(x) + c_-^*\varphi_{k-q}^*(x)\varphi_k(x) \\
 &amp;\quad + c_-\varphi_k^*(x)\varphi_{k-q}(x) + c_+^*\varphi_{k+q}^*(x)\varphi_k(x)
 \end{aligned}$$</div>
-      <p><span class="i18n-en">These are the four interference terms.</span><span class="i18n-ja">が得られる。</span></p>
-      <p><span class="i18n-en">Now calculate the plane-wave products in the cross terms. For the first two, the plane-wave factors are</span><span class="i18n-ja">ここで、交差項に含まれる平面波の積を計算しよう。前二つの交差項の平面波部分は</span></p>
-      <div class="eq-block">$$\begin{aligned} \varphi_k^*(x)\varphi_{k+q}(x) &amp;= \frac{e^{-ikx}e^{i(k+q)x}}{L} = \frac{e^{iqx}}{L}, \\ \varphi_{k-q}^*(x)\varphi_k(x) &amp;= \frac{e^{-i(k-q)x}e^{ikx}}{L} = \frac{e^{iqx}}{L} \end{aligned}$$</div>
-      <p><span class="i18n-en">The remaining two are their complex conjugates, $e^{-iqx}/L$. In every term, the phase from the original wavevector $k$ cancels, leaving only the wavevector difference $q$. The density modulation produced by any electron state $k$ therefore has the same spatial period $2\pi/q$ as the applied potential.</span><span class="i18n-ja">となり、残りの二項もこれらの複素共役として $e^{-iqx}/L$ になる。いずれの項でももとの波数 $k$ に由来する位相が打ち消し合い、二つの波の波数差 $q$ だけが残る。そのため、どの電子状態 $k$ から生じる濃淡も、加えた電位と同じ空間周期 $2\pi/q$ をもつ。</span></p>
-      <p><span class="i18n-en">Grouping terms with the same exponential, we can write the probability density as</span><span class="i18n-ja">これらを同じ指数ごとにまとめると、確率密度は</span></p>
-      <div class="eq-block" id="eq3">$$\vert{}\tilde{\varphi}_k(x)\vert{}^2 \simeq \frac{1}{L} + \frac{c_+ + c_-^*}{L}e^{iqx} + \frac{c_- + c_+^*}{L}e^{-iqx} \tag{3}$$</div>
-      <p><span class="i18n-en">The last two terms are complex conjugates. Together they describe a real density modulation with period $2\pi/q$. This period is common to all states $k$, while the amplitude and phase of the modulation—where electrons accumulate or become depleted relative to the potential—depend on each state $k$ through the complex coefficient $c_+ + c_-^*$.</span><span class="i18n-ja">と書ける。後ろの二項は互いに複素共役であり、合わせると周期 $2\pi/q$ で繰り返す実数の濃淡を表す。繰り返しの周期はすべての状態 $k$ で共通だが、変調の振幅と位相（電位に対してどの位置に電子が集まり、どこで減るか）は、複素係数 $c_+ + c_-^*$ を通じて状態 $k$ ごとに決まる。</span></p>
-    </div></div>
+<p><span class="i18n-en">These are the four interference terms.</span><span class="i18n-ja">が得られる。</span></p>
+<p><span class="i18n-en">Now calculate the plane-wave products in the cross terms. For the first two, the plane-wave factors are</span><span class="i18n-ja">ここで、交差項に含まれる平面波の積を計算しよう。前二つの交差項の平面波部分は</span></p>
+<div class="eq-block">$$\begin{aligned} \varphi_k^*(x)\varphi_{k+q}(x) &amp;= \frac{e^{-ikx}e^{i(k+q)x}}{L} = \frac{e^{iqx}}{L}, \\ \varphi_{k-q}^*(x)\varphi_k(x) &amp;= \frac{e^{-i(k-q)x}e^{ikx}}{L} = \frac{e^{iqx}}{L} \end{aligned}$$</div>
+<p><span class="i18n-en">The remaining two are their complex conjugates, $e^{-iqx}/L$. In every term, the phase from the original wavevector $k$ cancels, leaving only the wavevector difference $q$. The density modulation produced by any electron state $k$ therefore has the same spatial period $2\pi/q$ as the applied potential.</span><span class="i18n-ja">となり、残りの二項もこれらの複素共役として $e^{-iqx}/L$ になる。いずれの項でももとの波数 $k$ に由来する位相が打ち消し合い、二つの波の波数差 $q$ だけが残る。そのため、どの電子状態 $k$ から生じる濃淡も、加えた電位と同じ空間周期 $2\pi/q$ をもつ。</span></p>
+<p><span class="i18n-en">Grouping terms with the same exponential, we can write the probability density as</span><span class="i18n-ja">これらを同じ指数ごとにまとめると、確率密度は</span></p>
+<div class="eq-block" id="eq3">$$\vert{}\tilde{\varphi}_k(x)\vert{}^2 \simeq \frac{1}{L} + \frac{c_+ + c_-^*}{L}e^{iqx} + \frac{c_- + c_+^*}{L}e^{-iqx} \tag{3}$$</div>
+<figure class="i18n-en learn-panel cdw-sheet cdw-panel-01" id="cdw02-interference" aria-labelledby="cdw-interference-title">
+  <figcaption class="cdw-sheet-title" id="cdw-interference-title"><span class="cdw-sheet-number">01</span><span>Periodic potential and electron-wave interference</span></figcaption>
+  <p class="cdw-sheet-intro">Start with the main component alone. How does the strength of the probability-density modulation change when you add either or both of the $+q$ and $-q$ components?</p>
+  <div class="cdw-sheet-field">
+    <div class="cdw-toolbar cdw-p12-strength">
+      <label for="cdw-interference-strength"><strong>Fourier coefficient</strong> <span class="cdw-math">$U_q/\varepsilon_q=$</span><output class="cdw-math cdw-p12-number" for="cdw-interference-strength" data-cdw-strength-value>0.040</output></label>
+      <div class="cdw-p12-track">
+        <div class="cdw-p12-range-wrap">
+          <input id="cdw-interference-strength" type="range" min="0" max="0.04" step="0.005" value="0.040" aria-controls="cdw-interference-diagram">
+          <div class="cdw-p12-track-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="cdw-p12-track-labels"><button type="button" data-cdw-strength="0" aria-pressed="false">0</button><button type="button" data-cdw-strength="0.02" aria-pressed="false">0.020</button><button type="button" data-cdw-strength="0.04" aria-pressed="true">0.040</button></div>
+      </div>
+    </div>
+    <div id="cdw-interference-diagram">
+      <div class="cdw-p12-plot-head">
+        <strong>Potential energy</strong>
+        <span class="cdw-p12-formula"><span class="cdw-math">$U(x)/\varepsilon_q=2(U_q/\varepsilon_q)\cos(qx)=$</span><span class="cdw-math cdw-p12-potential-value"><output data-cdw-potential-value>0.080</output><span class="cdw-math">$\cos(qx)$</span></span></span>
+      </div>
+      <svg class="cdw-diagram cdw-p12-plot" data-cdw-p12-plot="potential" role="img" aria-label="Periodic potential energy"></svg>
+      <hr class="cdw-rule cdw-p12-rule">
+      <div class="cdw-p12-mixing">
+        <div>
+          <strong>Wavevector mixing</strong>
+          <div>One-electron state at $k=0$</div>
+          <div class="cdw-math"><span class="cdw-math">$\varepsilon_q=\hbar^2 q^2/(2m_{\mathrm e})$</span></div>
+        </div>
+        <svg class="cdw-diagram cdw-p12-spectrum" data-cdw-p12-spectrum role="img" aria-label="The main wave and its two admixed components"></svg>
+      </div>
+      <hr class="cdw-rule cdw-p12-rule">
+      <div class="cdw-segments cdw-p12-components" role="group" aria-label="Wave components included in the density">
+        <button type="button" data-cdw-component="main" aria-pressed="false">Main component</button><button type="button" data-cdw-component="minus" aria-pressed="false">Add $-q$</button><button type="button" data-cdw-component="plus" aria-pressed="false">Add $+q$</button><button type="button" data-cdw-component="both" aria-pressed="true">Add both</button>
+      </div>
+      <div class="cdw-p12-plot-head cdw-p12-density-head">
+        <strong>One-electron probability density</strong>
+        <span class="cdw-p12-formula"><span class="cdw-math">$L|\psi(x)|^2\simeq 1$</span><span class="cdw-math cdw-p12-density-value" data-cdw-density-term> − <output data-cdw-density-value>0.160</output><span class="cdw-math">$\cos(qx)$</span></span></span>
+      </div>
+      <svg class="cdw-diagram cdw-p12-plot" data-cdw-p12-plot="probability" role="img" aria-label="First-order probability density"></svg>
+    </div>
+    <hr class="cdw-rule cdw-p12-rule">
+    <div class="cdw-p12-notes">
+      <p class="cdw-note" data-cdw-interference-note>The two interference terms add, giving an amplitude of 0.080 + 0.080 = 0.160.</p>
+      <p class="cdw-note">Here $U_q$ is real, and the probability density retains terms through first order in $U_q$.</p>
+    </div>
+  </div>
+</figure>
+<p><span class="i18n-en">The last two terms are complex conjugates. Together they describe a real density modulation with period $2\pi/q$. This period is common to all states $k$, while the amplitude and phase of the modulation—where electrons accumulate or become depleted relative to the potential—depend on each state $k$ through the complex coefficient $c_+ + c_-^*$.</span><span class="i18n-ja">と書ける。後ろの二項は互いに複素共役であり、合わせると周期 $2\pi/q$ で繰り返す実数の濃淡を表す。繰り返しの周期はすべての状態 $k$ で共通だが、変調の振幅と位相（電位に対してどの位置に電子が集まり、どこで減るか）は、複素係数 $c_+ + c_-^*$ を通じて状態 $k$ ごとに決まる。</span></p>
+<figure class="i18n-ja learn-panel cdw-sheet cdw-panel-01" id="cdw02-interference" aria-labelledby="cdw-interference-title">
+  <figcaption class="cdw-sheet-title" id="cdw-interference-title"><span class="cdw-sheet-number">01</span><span>周期電位と電子波の干渉</span></figcaption>
+  <p class="cdw-sheet-intro">主成分だけの場合を基準に、$+q$ と $-q$ の成分を片方または両方加え、確率密度の濃淡の強さを比べる。</p>
+  <div class="cdw-sheet-field">
+    <div class="cdw-toolbar cdw-p12-strength">
+      <label for="cdw-interference-strength"><strong>フーリエ係数</strong> <span class="cdw-math">$U_q/\varepsilon_q=$</span><output class="cdw-math cdw-p12-number" for="cdw-interference-strength" data-cdw-strength-value>0.040</output></label>
+      <div class="cdw-p12-track">
+        <div class="cdw-p12-range-wrap">
+          <input id="cdw-interference-strength" type="range" min="0" max="0.04" step="0.005" value="0.040" aria-controls="cdw-interference-diagram">
+          <div class="cdw-p12-track-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="cdw-p12-track-labels"><button type="button" data-cdw-strength="0" aria-pressed="false">0</button><button type="button" data-cdw-strength="0.02" aria-pressed="false">0.020</button><button type="button" data-cdw-strength="0.04" aria-pressed="true">0.040</button></div>
+      </div>
+    </div>
+    <div id="cdw-interference-diagram">
+      <div class="cdw-p12-plot-head">
+        <strong>ポテンシャルエネルギー</strong>
+        <span class="cdw-p12-formula"><span class="cdw-math">$U(x)/\varepsilon_q=2(U_q/\varepsilon_q)\cos(qx)=$</span><span class="cdw-math cdw-p12-potential-value"><output data-cdw-potential-value>0.080</output><span class="cdw-math">$\cos(qx)$</span></span></span>
+      </div>
+      <svg class="cdw-diagram cdw-p12-plot" data-cdw-p12-plot="potential" role="img" aria-label="周期電位のポテンシャルエネルギー"></svg>
+      <hr class="cdw-rule cdw-p12-rule">
+      <div class="cdw-p12-mixing">
+        <div>
+          <strong>波数成分の混成</strong>
+          <div>$k=0$ の一電子状態</div>
+          <div class="cdw-math"><span class="cdw-math">$\varepsilon_q=\hbar^2 q^2/(2m_{\mathrm e})$</span></div>
+        </div>
+        <svg class="cdw-diagram cdw-p12-spectrum" data-cdw-p12-spectrum role="img" aria-label="主成分と両側の混成成分"></svg>
+      </div>
+      <hr class="cdw-rule cdw-p12-rule">
+      <div class="cdw-segments cdw-p12-components" role="group" aria-label="確率密度に含める波の成分">
+        <button type="button" data-cdw-component="main" aria-pressed="false">主成分のみ</button><button type="button" data-cdw-component="minus" aria-pressed="false">$-q$ を加える</button><button type="button" data-cdw-component="plus" aria-pressed="false">$+q$ を加える</button><button type="button" data-cdw-component="both" aria-pressed="true">両方を加える</button>
+      </div>
+      <div class="cdw-p12-plot-head cdw-p12-density-head">
+        <strong>一電子の確率密度</strong>
+        <span class="cdw-p12-formula"><span class="cdw-math">$L|\psi(x)|^2\simeq 1$</span><span class="cdw-math cdw-p12-density-value" data-cdw-density-term> − <output data-cdw-density-value>0.160</output><span class="cdw-math">$\cos(qx)$</span></span></span>
+      </div>
+      <svg class="cdw-diagram cdw-p12-plot" data-cdw-p12-plot="probability" role="img" aria-label="一次近似で求めた確率密度"></svg>
+    </div>
+    <hr class="cdw-rule cdw-p12-rule">
+    <div class="cdw-p12-notes">
+      <p class="cdw-note" data-cdw-interference-note>二つの干渉項が重なり、変調の振幅は 0.080 + 0.080 = 0.160 になる。</p>
+      <p class="cdw-note">ここでは $U_q$ を実数とし、確率密度の計算では $U_q$ の一次までを残す。</p>
+    </div>
+  </div>
+</figure>
+</div></div>
   </section>
-
-  <section class="demo" id="lindhard-response">
+<section class="demo shell-anchor" id="lindhard-response">
     <div class="demo-head">
       <div class="demo-head-rule"><span class="demo-num">§03</span><span class="demo-rule" aria-hidden="true"></span></div>
       <h2><span class="i18n-en">Occupation differences enter the response</span><span class="i18n-ja">占有数の差が応答に現れる</span></h2>
@@ -156,6 +256,49 @@ n(x) &amp;= 2\sum_k f_k \vert{}\tilde{\varphi}_k(x)\vert{}^2 \\
       <p><span class="i18n-en">Because the sum runs over all wavevectors $k$, changing the summation variable in the second term to $k = p+q$ leaves the sum unchanged. Its numerator then becomes $f_{p+q}$ and its denominator $\varepsilon_{p+q} - \varepsilon_p$. Reversing the sign of the denominator, renaming the summation variable $p$ back to $k$, and combining the two terms gives</span><span class="i18n-ja">すべての波数 $k$ にわたって和をとるため、第二項で和の変数を $k = p+q$ と置き換えても和の値は変わらない。この置き換えを行うと第二項の分子は $f_{p+q}$、分母は $\varepsilon_{p+q} - \varepsilon_p$ になる。分母の符号を反転し、最後に和の変数 $p$ を $k$ に書き戻して第一項とまとめると、</span></p>
       <div class="eq-block" id="eq4">$$\begin{aligned} \delta n_q &amp;= \frac{2U_q}{L}\left(\sum_k \frac{f_k}{\varepsilon_k - \varepsilon_{k+q}} + \sum_p \frac{f_{p+q}}{\varepsilon_{p+q} - \varepsilon_p}\right) \\ &amp;= \frac{2U_q}{L}\sum_k \frac{f_k - f_{k+q}}{\varepsilon_k - \varepsilon_{k+q}} \end{aligned} \tag{4}$$</div>
       <p><span class="i18n-en">The occupation difference $f_k - f_{k+q}$ now appears in the numerator. For two states with different energies ($\varepsilon_k \neq \varepsilon_{k+q}$), equal occupations make the contribution zero. At absolute zero, for example, a pair of empty states ($f_k = f_{k+q} = 0$) contributes nothing. For a pair of occupied states ($f_k = f_{k+q} = 1$), the density modulations from state $k$ and state $k+q$ have opposite phases and cancel. Among pairs with different energies, only pairs with one occupied state and one empty state survive this cancellation and contribute to the response.</span><span class="i18n-ja">となり、分子に占有数の差 $f_k - f_{k+q}$ が現れる。エネルギーが異なる二状態（$\varepsilon_k \neq \varepsilon_{k+q}$）では、占有数が等しければその項の寄与は零になる。たとえば絶対零度では、ともに空の二状態（$f_k = f_{k+q} = 0$）はもちろん、ともに占有されている二状態（$f_k = f_{k+q} = 1$）でも、状態 $k$ からの密度変調と状態 $k+q$ からの密度変調が逆向き（逆位相）になって互いに打ち消し合い、結果として寄与が消える。そのため、エネルギーが異なる組のうち、一方が占有され、もう一方が空いている組だけが相殺を免れて応答に残る。</span></p>
+
+      <figure class="learn-panel cdw-sheet cdw-panel-02" id="cdw02-occupation-cancellation" aria-labelledby="cdw-cancellation-title">
+  <figcaption class="cdw-sheet-title" id="cdw-cancellation-title"><span class="cdw-sheet-number">02</span><span class="i18n-en">Occupation and cancellation of density modulations</span><span class="i18n-ja">占有と密度変調の相殺</span></figcaption>
+  <p class="i18n-en cdw-sheet-intro">Change which of the two states are occupied. When does their combined density modulation survive?</p><p class="i18n-ja cdw-sheet-intro">二つの状態の占有を切り替えると、密度変調の和はどのときに残るか。</p>
+  <div class="cdw-sheet-field">
+    <div class="i18n-en cdw-segments cdw-p12-components" role="group" aria-label="Occupation of the two states at absolute zero">
+      <button type="button" data-cdw-occupancy="lower" aria-pressed="true">Only the lower state</button><button type="button" data-cdw-occupancy="both" aria-pressed="false">Both occupied</button><button type="button" data-cdw-occupancy="neither" aria-pressed="false">Both empty</button>
+    </div><div class="i18n-ja cdw-segments cdw-p12-components" role="group" aria-label="二状態の占有（絶対零度）">
+      <button type="button" data-cdw-occupancy="lower" aria-pressed="true">低い状態のみ占有</button><button type="button" data-cdw-occupancy="both" aria-pressed="false">両方を占有</button><button type="button" data-cdw-occupancy="neither" aria-pressed="false">両方とも空</button>
+    </div>
+    <div class="cdw-p12-pair">
+      <svg class="i18n-en cdw-diagram cdw-p12-states" data-cdw-p12-states role="img" aria-label="States k and k+q separated by wavevector q"></svg><svg class="i18n-ja cdw-diagram cdw-p12-states" data-cdw-p12-states role="img" aria-label="波数差 q で結ばれた二つの状態 k と k+q"></svg>
+      <div class="cdw-p12-formula-list"><div><span class="cdw-math">$\Delta\varepsilon=\varepsilon_{k+q}-\varepsilon_k>0$</span></div><div><span class="cdw-math">$A=2U_q/\Delta\varepsilon$</span></div></div>
+    </div>
+    <hr class="cdw-rule cdw-p12-rule">
+    <div class="cdw-p12-cancellation">
+      <div class="cdw-p12-energy">
+        <strong class="i18n-en">Energy</strong><strong class="i18n-ja">エネルギー</strong>
+        <svg class="i18n-en cdw-diagram cdw-p12-levels" data-cdw-p12-levels role="img" aria-label="Energy levels with only the lower state occupied"></svg><svg class="i18n-ja cdw-diagram cdw-p12-levels" data-cdw-p12-levels role="img" aria-label="低い状態だけを占有した二状態のエネルギー準位"></svg>
+        <hr class="cdw-rule cdw-p12-rule">
+        <div class="cdw-p12-density-label"><strong class="i18n-en">Density modulation</strong><strong class="i18n-ja">密度変調</strong><p><span class="cdw-math">$L\,\delta n_{\mathrm{pair}}(x)$</span></p></div>
+      </div>
+      <div class="cdw-p12-traces">
+        <div class="cdw-p12-trace">
+          <div class="cdw-p12-plot-head"><strong class="i18n-en">Contribution from $k+q$</strong><strong class="i18n-ja">状態 $k+q$ の寄与</strong><span class="cdw-p12-potential-value"><span class="cdw-math">$+A f_{k+q}\cos(qx)$</span></span></div>
+          <svg class="i18n-en cdw-diagram cdw-p12-plot" data-cdw-p12-plot="upper" role="img" aria-label="Density modulation from state k+q"></svg><svg class="i18n-ja cdw-diagram cdw-p12-plot" data-cdw-p12-plot="upper" role="img" aria-label="状態 k+q の密度変調"></svg>
+        </div>
+        <div class="cdw-p12-trace">
+          <div class="cdw-p12-plot-head"><strong class="i18n-en">Contribution from $k$</strong><strong class="i18n-ja">状態 $k$ の寄与</strong><span class="cdw-p12-density-value"><span class="cdw-math">$-A f_k\cos(qx)$</span></span></div>
+          <svg class="i18n-en cdw-diagram cdw-p12-plot" data-cdw-p12-plot="lower" role="img" aria-label="Density modulation from state k"></svg><svg class="i18n-ja cdw-diagram cdw-p12-plot" data-cdw-p12-plot="lower" role="img" aria-label="状態 k の密度変調"></svg>
+        </div>
+        <div class="cdw-p12-trace">
+          <div class="cdw-p12-plot-head"><strong class="i18n-en">Total</strong><strong class="i18n-ja">合計</strong><span><span class="cdw-math">$-A({\color{#b72e23}f_k}-{\color{#126967}f_{k+q}})\cos(qx)$</span></span></div>
+          <svg class="i18n-en cdw-diagram cdw-p12-plot" data-cdw-p12-plot="total" role="img" aria-label="Total density modulation of the pair"></svg><svg class="i18n-ja cdw-diagram cdw-p12-plot" data-cdw-p12-plot="total" role="img" aria-label="二状態の密度変調の合計"></svg>
+        </div>
+      </div>
+    </div>
+    <hr class="cdw-rule cdw-p12-rule">
+    <div class="cdw-p12-notes">
+      <p class="i18n-en cdw-note" data-cdw-cancellation-note>Only the lower state is occupied, so its modulation remains.</p><p class="i18n-ja cdw-note" data-cdw-cancellation-note>低い状態だけが占有され、その密度変調が残る。</p>
+    </div>
+  </div>
+</figure>
       <p><span class="i18n-en"><button type="button" class="eqref" data-eq="4">Eq. (4)</button> shows that the induced density change $\delta n_q$ is proportional to the applied perturbation $U_q$, with a coefficient determined only by the electron system. To separate out the external-field strength and describe how readily the electron system responds—its susceptibility—we define the electron number density response coefficient $\chi_n(q, T)$ to the potential energy $U_q$ by</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="4">式(4)</button>を見ると、誘起される密度変化 $\delta n_q$ は外から加えた摂動の強さ $U_q$ に比例し、その比例係数は電子系の性質だけで決まっている。そこで、外場の強さを切り離して電子系そのものの応答のしやすさ（感受率）を取り出すため、ポテンシャルエネルギー $U_q$ に対する電子数密度の応答係数 $\chi_n(q, T)$ を</span></p>
       <div class="eq-block">$$\delta n_q = \chi_n(q, T)U_q, \qquad \chi_n(q, T) = \frac{2}{L}\sum_k \frac{f_k - f_{k+q}}{\varepsilon_k - \varepsilon_{k+q}}$$</div>
       <p><span class="i18n-en">This defines the number density response.</span><span class="i18n-ja">と定義する。</span></p>
@@ -166,8 +309,7 @@ n(x) &amp;= 2\sum_k f_k \vert{}\tilde{\varphi}_k(x)\vert{}^2 \\
       <p><span class="i18n-en">At low temperature, the occupation changes sharply only near the boundary between occupied and empty states. In <button type="button" class="eqref" data-eq="5">Eq. (5)</button>, <strong>pairs with different occupations ($f_k \neq f_{k+q}$) and a small energy difference $\vert{}\varepsilon_k - \varepsilon_{k+q}\vert{}$</strong>—pairs near this boundary—therefore make a strong contribution to the response magnitude. Let us specify the free-electron dispersion in one dimension, estimate which wavevectors $q$ meet this condition, and then evaluate the sum in <button type="button" class="eqref" data-eq="5">Eq. (5)</button> to find the wavevector dependence.</span><span class="i18n-ja">また、低温では占有数が急激に変化する領域が占有状態と空状態の境界付近に限られるため、<button type="button" class="eqref" data-eq="5">式(5)</button>では<strong>占有数に差があり（$f_k \neq f_{k+q}$）、かつエネルギー差 $\vert{}\varepsilon_k - \varepsilon_{k+q}\vert{}$ が小さい組</strong>、すなわち占有状態と空状態の境界付近にあるペアが応答の大きさに強く寄与する。一次元自由電子のエネルギー分散を具体的に与え、どの波数 $q$ でこの条件が満たされるかを見積もったうえで、<button type="button" class="eqref" data-eq="5">式(5)</button>の和を計算して応答の波数依存性を確かめよう。</span></p>
     </div></div>
   </section>
-
-  <section class="demo" id="two-fermi-points">
+<section class="demo shell-anchor" id="two-fermi-points">
     <div class="demo-head">
       <div class="demo-head-rule"><span class="demo-num">§04</span><span class="demo-rule" aria-hidden="true"></span></div>
       <h2><span class="i18n-en">The response is strongest at the wavevector connecting the Fermi points</span><span class="i18n-ja">二つのフェルミ点を結ぶ波数で応答が強くなる</span></h2>
@@ -180,46 +322,81 @@ n(x) &amp;= 2\sum_k f_k \vert{}\tilde{\varphi}_k(x)\vert{}^2 \\
       <p><span class="i18n-en">Now consider $q = 2k_{\mathrm{F}}$, the separation between the two Fermi points. This wavevector connects an occupied state just inside the left Fermi point, $k = -k_{\mathrm{F}} + p$ ($0 &lt; p \ll k_{\mathrm{F}}$), to an empty state just outside the right Fermi point, $k + 2k_{\mathrm{F}} = +k_{\mathrm{F}} + p$. The dispersion slopes at the two Fermi points have opposite signs, giving $\varepsilon_{-k_{\mathrm{F}}+p} \simeq \varepsilon_{\mathrm{F}} - \hbar v_{\mathrm{F}} p$ and $\varepsilon_{k_{\mathrm{F}}+p} \simeq \varepsilon_{\mathrm{F}} + \hbar v_{\mathrm{F}} p$. Their energy difference is therefore</span><span class="i18n-ja">これに対し、二つのフェルミ点の間隔に等しい波数 $q = 2k_{\mathrm{F}}$ を考えよう。この波数は、左のフェルミ点のすぐ内側にある占有状態 $k = -k_{\mathrm{F}} + p$（$0 &lt; p \ll k_{\mathrm{F}}$）と、右のフェルミ点のすぐ外側にある空状態 $k + 2k_{\mathrm{F}} = +k_{\mathrm{F}} + p$ を結びつける。左右のフェルミ点では分散の傾きが逆向きであるため、それぞれのエネルギーは $\varepsilon_{-k_{\mathrm{F}}+p} \simeq \varepsilon_{\mathrm{F}} - \hbar v_{\mathrm{F}} p$、$\varepsilon_{k_{\mathrm{F}}+p} \simeq \varepsilon_{\mathrm{F}} + \hbar v_{\mathrm{F}} p$ と展開でき、二状態のエネルギー差は</span></p>
       <div class="eq-block">$$\varepsilon_{-k_{\mathrm{F}}+p} - \varepsilon_{k_{\mathrm{F}}+p} \simeq -2\hbar v_{\mathrm{F}} p$$</div>
       <p><span class="i18n-en">As the states approach the Fermi points ($p \to 0$), the energy denominator approaches zero in proportion to $p$, while the occupation difference in the numerator remains $1 - 0 = 1$. The same holds for pairs connecting the inside of the right Fermi point to the outside of the left one. Because only the denominator approaches zero, we expect an exceptionally large response at $q = 2k_{\mathrm{F}}$.</span><span class="i18n-ja">となる。フェルミ点に近づく（$p \to 0$）につれて分母のエネルギー差が $p$ に比例して零へ近づく一方、分子の占有数差は $1 - 0 = 1$ のまま保たれる（右のフェルミ点の内側から左のフェルミ点の外側へ移る組も同様である）。このように分母だけが零へ近づくため、$q = 2k_{\mathrm{F}}$ では極めて大きな応答が生じると予想される。</span></p>
-      <figure class="learn-panel" id="cdw02-lindhard" data-cdw-panel="cdw02-lindhard" aria-labelledby="response-title">
-        <figcaption class="cc-panel-head">
-          <span class="cc-panel-title" id="response-title"><span class="i18n-en">The response grows near $2k_{\mathrm F}$</span><span class="i18n-ja">$2k_{\mathrm F}$ 付近で応答が強まる</span></span>
-          <div class="cw-temperature-control">
-            <span id="cw-temperature-label"><span class="i18n-en">Temperature</span><span class="i18n-ja">温度</span></span>
-            <div class="cw-temperature-options" role="group" aria-labelledby="cw-temperature-label">
-              <button type="button" data-t="0" aria-pressed="true">0</button>
-              <button type="button" data-t="0.03" aria-pressed="false"><span class="i18n-en">Low</span><span class="i18n-ja">低温</span></button>
-              <button type="button" data-t="0.1" aria-pressed="false"><span class="i18n-en">High</span><span class="i18n-ja">高温</span></button>
-            </div>
-          </div>
-        </figcaption>
-        <div class="learn-panel-comparison learn-panel-field">
-            <section class="cw-pair learn-panel-stack" aria-labelledby="cw-pair-title">
-              <h4 id="cw-pair-title"><span class="i18n-en">One pair of states</span><span class="i18n-ja">一組の状態</span></h4>
-              <div class="cw-pair-plots">
-                <div class="cw-plot-name learn-panel-figure-label" id="cw-band-name"><span class="i18n-en">Energy</span><span class="i18n-ja">エネルギー</span></div>
-                <div class="cw-chart" data-chart="band" aria-describedby="cw-band-name cw-y-axis-band" data-y-axis="\varepsilon_k/\varepsilon_{\mathrm F}" role="img" aria-label="Electron energy and the wavevector difference between two states" data-cdw-i18n-aria-en="Electron energy and the wavevector difference between two states" data-cdw-i18n-aria-ja="電子のエネルギーと二状態の波数の差"></div>
-                <div class="cw-bridge cw-plot-name learn-panel-figure-label"><span id="cw-occupation-name"><span class="i18n-en">Occupation</span><span class="i18n-ja">占有率</span></span></div>
-                <div class="cw-chart" data-chart="occupation" aria-describedby="cw-occupation-name cw-y-axis-occupation" data-y-axis="f(k)" role="img" aria-label="Occupations of the same two states and the Fermi distribution" data-cdw-i18n-aria-en="Occupations of the same two states and the Fermi distribution" data-cdw-i18n-aria-ja="同じ二状態の占有率とフェルミ分布"></div>
-              </div>
-              <div class="cw-x-label learn-panel-axis-title"><span class="i18n-en">Electron wavevector $k$</span><span class="i18n-ja">電子の波数 $k$</span></div>
-            </section>
-            <section class="cw-total learn-panel-stack" aria-labelledby="cw-total-title">
-              <h4 id="cw-total-title"><span class="i18n-en">Total response</span><span class="i18n-ja">全体の応答</span></h4>
-              <div class="cw-response-plot">
-                <div class="cw-plot-name learn-panel-figure-label" id="cw-response-name"><span class="i18n-en">Response</span><span class="i18n-ja">応答の強さ</span></div>
-                <div class="cw-chart" data-chart="response" aria-describedby="cw-response-name cw-y-axis-response" data-y-axis="R" role="img" aria-label="Normalized density response as a function of wavevector difference" data-cdw-i18n-aria-en="Normalized density response as a function of wavevector difference" data-cdw-i18n-aria-ja="波数の差による規格化した密度応答の強さ"></div>
-              </div>
-              <div class="cw-q-control">
-                <div class="cw-q-label"><label for="pair-q"><span class="i18n-en">Wavevector difference $q =$</span><span class="i18n-ja">波数の差 $q =$</span></label><output for="pair-q"></output></div>
-                <div class="cw-q-scale">
-                  <div class="cw-q-track learn-panel-track"><input id="pair-q" type="range" min="1" max="3" step="0.01" value="1.50">
-                  <div class="cw-q-marks learn-panel-range-ticks" aria-hidden="true"><span><i class="rp-variable">k</i><sub class="rp-sub">F</sub></span><span>2<i class="rp-variable">k</i><sub class="rp-sub">F</sub></span><span>3<i class="rp-variable">k</i><sub class="rp-sub">F</sub></span></div></div>
-                </div>
-              </div>
-            </section>
+      <figure class="learn-panel cdw-sheet cdw-panel-03" id="cdw02-pair-response" aria-labelledby="cdw-pair-response-title" data-cdw-pair-response>
+  <figcaption class="cdw-sheet-title" id="cdw-pair-response-title"><span class="cdw-sheet-number" aria-hidden="true">03</span><span class="i18n-en">From One Pair of States to the Full Density Response</span><span class="i18n-ja">一組の電子状態から全体の密度応答へ</span></figcaption>
+  <p class="i18n-en cdw-sheet-intro">Which pairs contribute most? How does the total response change with the potential wave number $q$?</p><p class="i18n-ja cdw-sheet-intro">どの組の寄与が大きいか。電位の波数 $q$ を変えると、全体の応答はどう変わるか。</p>
+  <div class="cdw-sheet-field">
+    <div class="i18n-en cdw-segments cdw-merge-tabs" role="tablist" aria-label="Contribution and response views">
+      <button type="button" role="tab" id="cdw03-tab-pair" aria-controls="cdw02-pair-contribution" aria-selected="true" data-cdw-tab="pair">One-pair contribution</button>
+      <button type="button" role="tab" id="cdw03-tab-response" aria-controls="cdw02-lindhard" aria-selected="false" tabindex="-1" data-cdw-tab="response">Total response</button>
+    </div><div class="i18n-ja cdw-segments cdw-merge-tabs" role="tablist" aria-label="表示内容">
+      <button type="button" role="tab" id="cdw03-tab-pair" aria-controls="cdw02-pair-contribution" aria-selected="true" data-cdw-tab="pair">一組の寄与</button>
+      <button type="button" role="tab" id="cdw03-tab-response" aria-controls="cdw02-lindhard" aria-selected="false" tabindex="-1" data-cdw-tab="response">全体の応答</button>
+    </div>
+    <div class="cdw-toolbar cdw-response-controls cdw-merge-controls">
+      <div class="cdw-response-group cdw-merge-q">
+        <span class="cdw-merge-control-label"><strong class="i18n-en">Potential wave number</strong><strong class="i18n-ja">電位の波数</strong> <span class="cdw-math cdw-brown">$q/k_{\mathrm{F}}$</span></span>
+        <div class="i18n-en cdw-segments" role="group" aria-label="Select potential wave number"><button type="button" data-cdw4-q="0.2" aria-pressed="false">0.2</button><button type="button" data-cdw4-q="1" aria-pressed="false">1</button><button type="button" data-cdw4-q="1.8" aria-pressed="true">1.8</button><button type="button" data-cdw4-q="1.99" aria-pressed="false">1.99</button><button type="button" data-cdw4-q="2" aria-pressed="false">2</button><button type="button" data-cdw4-q="2.5" aria-pressed="false">2.5</button></div><div class="i18n-ja cdw-segments" role="group" aria-label="電位の波数を選ぶ"><button type="button" data-cdw4-q="0.2" aria-pressed="false">0.2</button><button type="button" data-cdw4-q="1" aria-pressed="false">1</button><button type="button" data-cdw4-q="1.8" aria-pressed="true">1.8</button><button type="button" data-cdw4-q="1.99" aria-pressed="false">1.99</button><button type="button" data-cdw4-q="2" aria-pressed="false">2</button><button type="button" data-cdw4-q="2.5" aria-pressed="false">2.5</button></div>
+      </div>
+      <div class="cdw-response-group cdw-merge-temperature">
+        <span class="cdw-merge-control-label"><strong class="i18n-en">Temperature</strong><strong class="i18n-ja">温度</strong> <span class="cdw-math">$k_{\mathrm{B}}T/\varepsilon_{\mathrm{F}}$</span></span>
+        <div class="i18n-en cdw-segments" role="group" aria-label="Select temperature"><button type="button" data-cdw4-t="0" aria-pressed="true">0</button><button type="button" data-cdw4-t="0.05" aria-pressed="false">0.05</button><button type="button" data-cdw4-t="0.20" aria-pressed="false">0.20</button></div><div class="i18n-ja cdw-segments" role="group" aria-label="温度を選ぶ"><button type="button" data-cdw4-t="0" aria-pressed="true">0</button><button type="button" data-cdw4-t="0.05" aria-pressed="false">0.05</button><button type="button" data-cdw4-t="0.20" aria-pressed="false">0.20</button></div>
+      </div>
+    </div>
+    <hr class="cdw-rule">
+    <div class="cdw-pair-chart-head cdw-merge-weight-head">
+      <div class="cdw-merge-graph-label"><strong class="i18n-en">Contribution of each pair</strong><strong class="i18n-ja">各組の寄与</strong> <span class="cdw-math">$w_q(k)$</span></div>
+      <div class="cdw-merge-k cdw-pair-control-k" data-cdw-mode-only="pair">
+        <label for="cdw03-k"><strong class="i18n-en">Electron wave number <span class="cdw-math cdw-red">$k$</span></strong><strong class="i18n-ja">電子の波数 <span class="cdw-math cdw-red">$k$</span></strong></label>
+        <input type="range" id="cdw03-k" data-cdw3-k min="-3.6" max="1.5" step="0.01" value="-0.7">
+        <span class="cdw-math"><output for="cdw03-k" data-cdw3-value="k">−0.70</output> $k_{\mathrm{F}}$</span>
+      </div>
+      <div class="cdw-merge-area" data-cdw-mode-only="response" hidden>
+        <i class="cdw-merge-swatch" aria-hidden="true"></i><strong class="i18n-en">Area under the curve</strong><strong class="i18n-ja">曲線の下の面積</strong>
+        <span class="cdw-math">$R=$ <output data-cdw4-value="response">1.636</output></span>
+      </div>
+    </div>
+    <svg class="i18n-en cdw-diagram cdw-response-plot" viewBox="0 0 720 230" role="img" aria-label="Pair contributions as a function of k. The red point shows the selected pair." data-cdw4-weight></svg><svg class="i18n-ja cdw-diagram cdw-response-plot" viewBox="0 0 720 230" role="img" aria-label="波数 k ごとの寄与。赤い点は選択中の組を示す。" data-cdw4-weight></svg>
+    <div id="cdw02-pair-contribution" role="tabpanel" aria-labelledby="cdw03-tab-pair" tabindex="0" data-cdw-tab-panel="pair">
+      <hr class="cdw-rule">
+      <div class="cdw-pair-chart-head cdw-merge-pair-head">
+        <strong class="i18n-en">Pair at the red point</strong><strong class="i18n-ja">赤い点に対応する組</strong>
+        <div class="cdw-merge-momenta">
+          <span class="cdw-math cdw-red">$k=$ <output for="cdw03-k" data-cdw3-value="pair-k">−0.70</output> $k_{\mathrm{F}}$</span>
+          <span class="cdw-math cdw-teal">$k+q=$ <output for="cdw03-k" data-cdw3-value="partner">1.10</output> $k_{\mathrm{F}}$</span>
         </div>
-        <span class="cw-live" role="status" aria-live="polite" aria-atomic="true"></span>
-      </figure>
+        <div class="cdw-pair-key" data-cdw-binary-key>
+          <span class="i18n-en"><i aria-hidden="true" class="cdw-pair-key-dot"></i>Occupied</span><span class="i18n-ja"><i aria-hidden="true" class="cdw-pair-key-dot"></i>占有</span>
+          <span class="i18n-en"><i aria-hidden="true" class="cdw-pair-key-dot is-empty"></i>Empty</span><span class="i18n-ja"><i aria-hidden="true" class="cdw-pair-key-dot is-empty"></i>空</span>
+        </div>
+        <div class="i18n-en cdw-pair-key" data-cdw-fractional-key hidden>Occupation <span class="cdw-math">$f(k)$</span></div><div class="i18n-ja cdw-pair-key" data-cdw-fractional-key hidden>占有率 <span class="cdw-math">$f(k)$</span></div>
+      </div>
+      <svg class="i18n-en cdw-diagram cdw-pair-dispersion" viewBox="0 0 720 275" role="img" aria-label="Energies and occupations of the two selected states." data-cdw3-plot></svg><svg class="i18n-ja cdw-diagram cdw-pair-dispersion" viewBox="0 0 720 275" role="img" aria-label="選択した二つの状態のエネルギーと占有率。" data-cdw3-plot></svg>
+      <hr class="cdw-rule">
+      <div class="cdw-pair-result">
+        <div><strong class="i18n-en">Occupation difference</strong><strong class="i18n-ja">占有数差</strong><span class="cdw-math">$|f_k-f_{k+q}|$</span><output data-cdw3-value="difference">1</output></div>
+        <span class="cdw-pair-operator" aria-hidden="true" data-cdw3-operator>÷</span>
+        <div><strong class="i18n-en">Energy gap</strong><strong class="i18n-ja">エネルギー差</strong><span class="cdw-math">$|\Delta\varepsilon|/\varepsilon_{\mathrm{F}}$</span><output data-cdw3-value="gap">0.720</output></div>
+        <span class="cdw-pair-operator" aria-hidden="true" data-cdw3-operator>≈</span>
+        <div class="cdw-pair-result-weight"><strong class="i18n-en">One-pair contribution</strong><strong class="i18n-ja">一組の寄与</strong><span class="cdw-math">$w_q(k)$</span><output data-cdw3-value="weight">1.389</output></div>
+      </div>
+      <hr class="cdw-rule">
+      <p class="i18n-en cdw-note cdw-note-strong" data-cdw3-note aria-live="polite">When only one state is occupied, pairs with a smaller energy gap contribute more.</p><p class="i18n-ja cdw-note cdw-note-strong" data-cdw3-note aria-live="polite">一方だけが占有されているとき、エネルギー差が小さい組ほど寄与が大きい。</p>
+    </div>
+    <div id="cdw02-lindhard" role="tabpanel" aria-labelledby="cdw03-tab-response" tabindex="0" data-cdw-tab-panel="response" hidden>
+      <hr class="cdw-rule">
+      <div class="cdw-pair-chart-head cdw-merge-response-head">
+        <strong class="i18n-en">Total response</strong><strong class="i18n-ja">全体の応答</strong>
+        <div class="cdw-merge-integral"><span class="i18n-en">Integrate over electron wave number $k$</span><span class="i18n-ja">電子の波数 $k$ について積分</span> <span class="cdw-math">$R=\int w_q(k)\,\mathrm{d}(k/k_{\mathrm{F}})$</span></div>
+      </div>
+      <svg class="i18n-en cdw-diagram cdw-response-plot" viewBox="0 0 720 234" role="img" aria-label="Total normalized response versus the potential wave number q." data-cdw4-response></svg><svg class="i18n-ja cdw-diagram cdw-response-plot" viewBox="0 0 720 234" role="img" aria-label="電位の波数 q に対する全体の規格化応答。" data-cdw4-response></svg>
+      <p class="i18n-en cdw-note cdw-merge-normalization"><span class="cdw-math">$R=\chi(q,T)/\chi(0^+,0)$</span> Normalized to the long-wavelength response at absolute zero.</p><p class="i18n-ja cdw-note cdw-merge-normalization"><span class="cdw-math">$R=\chi(q,T)/\chi(0^+,0)$</span> 絶対零度の長波長極限を 1 として規格化。</p>
+      <hr class="cdw-rule">
+      <p class="i18n-en cdw-note cdw-note-strong">The area under the upper curve gives the height of the brown point below.</p><p class="i18n-ja cdw-note cdw-note-strong">上の曲線下の面積が、下の茶色の点の高さに対応する。</p>
+      <p class="i18n-en cdw-note" data-cdw4-note aria-live="polite">The divergence assumes absolute zero, an infinite one-dimensional system, and linear response.</p><p class="i18n-ja cdw-note" data-cdw4-note aria-live="polite">発散は、絶対零度・無限に長い一次元系・線形応答を仮定した結果。</p>
+    </div>
+  </div>
+</figure>
       <p><span class="i18n-en">Let us check this by calculating the static Lindhard function $\chi(q, 0)$ at absolute zero ($T = 0$) for all wavevectors $q &gt; 0$. In a very long system ($L \to \infty$), the wavevector spacing is $\Delta k = 2\pi/L$, so we can replace the sum over states by an integral.</span><span class="i18n-ja">すべての波数 $q &gt; 0$ について、絶対零度（$T = 0$）の静的リンドハード関数 $\chi(q, 0)$ を実際に計算して確かめよう。十分長い系（$L \to \infty$）では波数の間隔が $\Delta k = 2\pi/L$ であるから、状態の和を積分に置き換えられる。</span></p>
       <div class="eq-block">$$\frac{1}{L}\sum_k \longrightarrow \int_{-\infty}^{\infty} \frac{\mathrm d k}{2\pi}$$</div>
       <p><span class="i18n-en">Return to the expression just before <button type="button" class="eqref" data-eq="4">Eq. (4)</button>, where both terms have the common weight $f_k$. At absolute zero, only occupied states $\vert{}k\vert{} \le k_{\mathrm{F}}$ remain in the integral. Substituting the parabolic dispersion factorizes the denominators as</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="4">式(4)</button>の直前の、両項を $f_k$ で重みづけた式に戻ると、絶対零度では占有状態 $\vert{}k\vert{} \le k_{\mathrm{F}}$ だけが積分に残る。放物線分散を代入すると分母は</span></p>
@@ -236,11 +413,7 @@ n(x) &amp;= 2\sum_k f_k \vert{}\tilde{\varphi}_k(x)\vert{}^2 \\
       <p><span class="i18n-en">Does the sharp enhancement at $q = 2k_{\mathrm{F}}$ in one dimension also occur in two and three dimensions, where electrons can move sideways?</span><span class="i18n-ja">では、一次元で見られた $q = 2k_{\mathrm{F}}$ での鋭い増大は、電子が横方向にも動ける二次元や三次元の系でも同じように起きるのだろうか。</span></p>
     </div></div>
   </section>
-
-
-
-
-  <section class="demo" id="dimensional-response">
+<section class="demo shell-anchor" id="dimensional-response">
     <div class="demo-head">
       <div class="demo-head-rule"><span class="demo-num">§05</span><span class="demo-rule" aria-hidden="true"></span></div>
       <h2><span class="i18n-en">The response changes with dimensionality</span><span class="i18n-ja">電子が動ける次元で応答が変わる</span></h2>
@@ -254,6 +427,63 @@ n(x) &amp;= 2\sum_k f_k \vert{}\tilde{\varphi}_k(x)\vert{}^2 \\
 \end{aligned}$$</div>
       <p><span class="i18n-en">Similarly, $\varepsilon_{\mathbf{k}} - \varepsilon_{\mathbf{k}-\mathbf{q}} = \frac{\hbar^2 q}{m_{\mathrm e}}(u - q/2)$. The original Lindhard function contains the occupation difference $f_{\mathbf{k}} - f_{\mathbf{k}+\mathbf{q}}$ in its numerator. As in <button type="button" class="eqref" data-eq="6">Eq. (6)</button>, however, rewriting it as a sum of two inverse energy denominators over the common occupied region $\vert{}\mathbf{k}\vert{} \le k_{\mathrm{F}}$ makes the integrand depend only on those energy differences. All states with the same parallel component $u$ then have the same integrand, wherever their perpendicular components lie. We can therefore slice the occupied region at fixed $u$, count the states in each cross section first, and reduce the rest to a one-dimensional integral over $u$.</span><span class="i18n-ja">同様に $\varepsilon_{\mathbf{k}} - \varepsilon_{\mathbf{k}-\mathbf{q}} = \frac{\hbar^2 q}{m_{\mathrm e}}(u - q/2)$ となる。元のリンドハード関数には分子に占有数差 $f_{\mathbf{k}} - f_{\mathbf{k}+\mathbf{q}}$ が含まれるが、<button type="button" class="eqref" data-eq="6">式(6)</button>と同様に共通の占有領域 $\vert{}\mathbf{k}\vert{} \le k_{\mathrm{F}}$ 内で二つの分母を足す形に書き直すと、被積分関数はエネルギー差の逆数だけで決まるようになる。すると、平行成分 $u$ さえ同じであれば垂直成分がどこにあっても同じ値になるため、占有領域を $u$ が一定の位置で輪切りにし、その断面に含まれる状態を先に数えて、残りを $u$ だけの一次元積分にまとめることができる。</span></p>
       <p><span class="i18n-en">In $d$ dimensions, write the size of a cross section at fixed $u$ as $S_d(u)$. In one dimension there is no transverse direction, so set $S_1(u) = 1$. A vertical slice through the two-dimensional occupied disk of radius $k_{\mathrm{F}}$ is a line segment of length $S_2(u) = 2\sqrt{k_{\mathrm{F}}^2 - u^2}$. A slice through the three-dimensional occupied sphere of radius $k_{\mathrm{F}}$ is a disk with radius $\sqrt{k_{\mathrm{F}}^2 - u^2}$ and area $S_3(u) = \pi(k_{\mathrm{F}}^2 - u^2)$. In a sufficiently large system, the state sum per unit volume (per unit area in two dimensions) becomes $\int \mathrm d^d k / (2\pi)^d$, so each contribution at fixed $u$ is weighted by the cross section $S_d(u)$. The symmetry $S_d(-u) = S_d(u)$ then makes the two terms equal, giving the following static Lindhard function. For $0 &lt; q &lt; 2k_{\mathrm{F}}$, evaluate the integral as a principal value, as in §04.</span><span class="i18n-ja">次元を $d$ とし、$u$ が一定の位置で切った断面の大きさを $S_d(u)$ と書こう。一次元では横方向がないため $S_1(u) = 1$ とする。二次元の占有領域（半径 $k_{\mathrm{F}}$ の円）を縦に切ると切り口は長さ $S_2(u) = 2\sqrt{k_{\mathrm{F}}^2 - u^2}$ の線分になり、三次元の占有領域（半径 $k_{\mathrm{F}}$ の球）を輪切りにすると切り口は半径 $\sqrt{k_{\mathrm{F}}^2 - u^2}$・面積 $S_3(u) = \pi(k_{\mathrm{F}}^2 - u^2)$ の円板になる。十分大きな系では単位体積（二次元では単位面積）あたりの状態和が積分 $\int \mathrm d^d k / (2\pi)^d$ に置き換わるため、各 $u$ での寄与に断面の大きさ $S_d(u)$ が掛かる。さらに占有領域の左右対称性（$S_d(-u) = S_d(u)$）から二項が等しくなり、静的リンドハード関数は次のようにまとまる（$0 &lt; q &lt; 2k_{\mathrm{F}}$ の積分は§04 と同じく主値で評価する）。</span></p>
+      <figure class="learn-panel cdw-sheet cdw-panel-05" id="cdw02-fermi-section" aria-labelledby="cdw-fermi-section-title">
+  <figcaption class="cdw-sheet-title" id="cdw-fermi-section-title"><span class="cdw-sheet-number" aria-hidden="true">04</span><span class="i18n-en">Cross sections of the occupied region</span><span class="i18n-ja">占有領域の断面と次元の効果</span></figcaption>
+  <p class="i18n-en cdw-sheet-intro">How do differences in slice size affect the response contributed by intervals near the edge of the occupied region?</p><p class="i18n-ja cdw-sheet-intro">占有領域の端に近い区間では、断面の大きさの違いが応答への寄与にどう表れるか。</p>
+  <div class="cdw-sheet-field">
+    <div class="cdw-toolbar cdw56-slice-toolbar">
+      <div>
+        <label class="i18n-en cdw56-slider-label" for="cdw-fermi-section-u">Slice position <span class="cdw-math"><span class="cdw-math" data-cdw56-tex="u/k_{\mathrm F}="><i>u</i>/<i>k</i><sub>F</sub> =</span> <output for="cdw-fermi-section-u" data-p56-u>0.60</output></span></label><label class="i18n-ja cdw56-slider-label" for="cdw-fermi-section-u">切断位置 <span class="cdw-math"><span class="cdw-math" data-cdw56-tex="u/k_{\mathrm F}="><i>u</i>/<i>k</i><sub>F</sub> =</span> <output for="cdw-fermi-section-u" data-p56-u>0.60</output></span></label>
+      </div>
+      <div class="cdw56-range" style="--cdw56-progress:80%">
+        <div class="cdw56-ruler" aria-hidden="true"><i></i><i></i><i></i></div>
+        <input id="cdw-fermi-section-u" type="range" min="-1" max="1" step="0.01" value="0.6">
+            <div class="cdw56-ticks" aria-hidden="true"><span>−1</span><span>0</span><span>1</span></div>
+          </div>
+    </div>
+    <div class="cdw56-columns" id="cdw-fermi-section-plots">
+      <section class="cdw56-column">
+        <h4 class="i18n-en cdw56-column-title">1D <span>Point</span></h4><h4 class="i18n-ja cdw56-column-title">一次元 <span>点</span></h4>
+        <svg class="i18n-en cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="One point in the occupied interval" data-p56-region="1"></svg><svg class="i18n-ja cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="占有区間上の一点" data-p56-region="1"></svg>
+        <p class="cdw-math cdw56-equation"><span class="cdw-math" data-cdw56-tex="S_1=1"><i>S</i><sub>1</sub> = 1</span></p>
+      </section>
+      <section class="cdw56-column">
+        <h4 class="i18n-en cdw56-column-title">2D <span>Line segment</span></h4><h4 class="i18n-ja cdw56-column-title">二次元 <span>線分</span></h4>
+        <svg class="i18n-en cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="Line segment through the occupied disk" data-p56-region="2"></svg><svg class="i18n-ja cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="占有円板を切った線分" data-p56-region="2"></svg>
+        <p class="cdw-math cdw56-equation"><span class="cdw-math" data-cdw56-tex="S_2="><i>S</i><sub>2</sub> =</span> <span data-p56-length>1.60</span><span class="cdw-math" data-cdw56-tex="k_{\mathrm F}"><i>k</i><sub>F</sub></span></p>
+      </section>
+      <section class="cdw56-column">
+        <h4 class="i18n-en cdw56-column-title">3D <span>Disk</span></h4><h4 class="i18n-ja cdw56-column-title">三次元 <span>円板</span></h4>
+        <svg class="i18n-en cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="Disk through the occupied sphere" data-p56-region="3"></svg><svg class="i18n-ja cdw-diagram cdw56-region" viewBox="0 0 186 145" role="img" aria-label="占有球を切った円板" data-p56-region="3"></svg>
+        <p class="cdw-math cdw56-equation"><span class="cdw-math" data-cdw56-tex="S_3="><i>S</i><sub>3</sub> =</span> <span data-p56-area>0.64π</span><span class="cdw-math" data-cdw56-tex="k_{\mathrm F}^{2}"><i>k</i><sub>F</sub><sup>2</sup></span></p>
+      </section>
+    </div>
+    <hr class="cdw-rule">
+    <div class="cdw-toolbar cdw56-mode-toolbar">
+      <div class="i18n-en cdw-segments cdw56-modes" role="group" aria-label="Quantity to compare"><button type="button" data-p56-mode="section" aria-pressed="true">Cross section</button><button type="button" data-p56-mode="weight" aria-pressed="false">With energy denominator</button><button type="button" data-p56-mode="area" aria-pressed="false">Area per interval</button></div><div class="i18n-ja cdw-segments cdw56-modes" role="group" aria-label="比較する量"><button type="button" data-p56-mode="section" aria-pressed="true">断面の大きさ</button><button type="button" data-p56-mode="weight" aria-pressed="false">分母を含めた寄与</button><button type="button" data-p56-mode="area" aria-pressed="false">区間ごとの面積</button></div>
+    </div>
+    <p class="i18n-en cdw56-caption" data-p56-caption>Divide each cross section by its value at the center to compare how it shrinks near the edge.</p><p class="i18n-ja cdw56-caption" data-p56-caption>断面の大きさを中央の値で割ると、端でどれだけ減るかが見える。</p>
+    <template class="i18n-en" data-p56-area-caption>At <span class="cdw-math cdw56-brown" data-cdw56-tex="q=2k_{\mathrm F}"><i>q</i> = 2<i>k</i><sub>F</sub></span>, halve the distance <span class="cdw-math" data-cdw56-tex="r=k_{\mathrm F}-u"><i>r</i> = <i>k</i><sub>F</sub> − <i>u</i></span> from the right edge to compare successive areas.</template><template class="i18n-ja" data-p56-area-caption><span class="cdw-math cdw56-brown" data-cdw56-tex="q=2k_{\mathrm F}"><i>q</i> = 2<i>k</i><sub>F</sub></span> で、右端からの距離 <span class="cdw-math" data-cdw56-tex="r=k_{\mathrm F}-u"><i>r</i> = <i>k</i><sub>F</sub> − <i>u</i></span> を半分ずつにして面積を比べる。</template>
+    <div class="cdw56-columns cdw56-analyses">
+      <section class="cdw56-column cdw56-d1">
+        <h4 class="i18n-en cdw56-analysis-title" data-p56-analysis-title="1">Constant to the edge</h4><h4 class="i18n-ja cdw56-analysis-title" data-p56-analysis-title="1">端まで一定</h4>
+        <svg class="i18n-en cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="Constant to the edge" data-p56-analysis="1"></svg><svg class="i18n-ja cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="端まで一定" data-p56-analysis="1"></svg>
+      </section>
+      <section class="cdw56-column cdw56-d2">
+        <h4 class="i18n-en cdw56-analysis-title" data-p56-analysis-title="2">The segment shrinks</h4><h4 class="i18n-ja cdw56-analysis-title" data-p56-analysis-title="2">端で線分が縮む</h4>
+        <svg class="i18n-en cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="The segment shrinks" data-p56-analysis="2"></svg><svg class="i18n-ja cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="端で線分が縮む" data-p56-analysis="2"></svg>
+      </section>
+      <section class="cdw56-column cdw56-d3">
+        <h4 class="i18n-en cdw56-analysis-title" data-p56-analysis-title="3">The area drops faster</h4><h4 class="i18n-ja cdw56-analysis-title" data-p56-analysis-title="3">面積はさらに小さく</h4>
+        <svg class="i18n-en cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="The area drops faster" data-p56-analysis="3"></svg><svg class="i18n-ja cdw-diagram cdw56-analysis" viewBox="0 0 184 113" role="img" aria-label="面積はさらに小さく" data-p56-analysis="3"></svg>
+      </section>
+    </div>
+    <hr class="cdw-rule">
+    <p class="cdw-note cdw56-summary"><strong class="i18n-en">The integral diverges logarithmically in one dimension and stays finite in two and three dimensions.</strong><strong class="i18n-ja">一次元の積分は対数発散し、二次元と三次元では有限の値に収まる。</strong></p>
+    <p class="i18n-en cdw56-caption cdw56-small" data-p56-detail hidden>Each bar approximates the integral of <span class="cdw-math" data-cdw56-tex="S_d/r"><i>S</i><sub><i>d</i></sub>/<i>r</i></span> over <span class="cdw-math" data-cdw56-tex="[r,2r]">[<i>r</i>, 2<i>r</i>]</span> close to the edge. The first bar is set to 1.</p><p class="i18n-ja cdw56-caption cdw56-small" data-p56-detail hidden>各棒は、端の近くで <span class="cdw-math" data-cdw56-tex="S_d/r"><i>S</i><sub><i>d</i></sub>/<i>r</i></span> を区間 <span class="cdw-math" data-cdw56-tex="[r,2r]">[<i>r</i>, 2<i>r</i>]</span> で積分した近似値である。最初の棒を 1 とする。</p>
+  </div>
+</figure>
+
       <div class="eq-block raman-result-eq" id="eq7">$$\begin{aligned} \chi_d(q, 0) &amp;= \frac{2e^2 m_{\mathrm e}}{(2\pi)^d \hbar^2 q}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} S_d(u)\left(\frac{1}{u - q/2} - \frac{1}{u + q/2}\right)\,\mathrm d u \\ &amp;= \frac{4e^2 m_{\mathrm e}}{(2\pi)^d \hbar^2 q}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} \frac{S_d(u)}{u - q/2}\,\mathrm d u \end{aligned} \tag{7}$$</div>
       <p><span class="i18n-en">Setting $q = 2k_{\mathrm{F}}$ in <button type="button" class="eqref" data-eq="7">Eq. (7)</button> places the zero of the denominator—the end of the region with a small energy difference—at the edge of the occupied region, $u = k_{\mathrm{F}}$. In one dimension, $S_1(u) = 1$ stays constant right up to that edge. The two-dimensional disk and three-dimensional sphere taper toward their edges, so the number of states in a cross section falls rapidly near the tip where the energy difference is small. Write the distance from the edge as $r = k_{\mathrm{F}} - u$, with $0 &lt; r \ll k_{\mathrm{F}}$. The denominator is proportional to $r$, and $k_{\mathrm{F}}^2 - u^2 = (k_{\mathrm{F}} - u)(k_{\mathrm{F}} + u) \simeq 2k_{\mathrm{F}} r$. In one dimension, the integrand is therefore $1/r$, whose integral diverges logarithmically as $r \to 0$. In two dimensions, the line-segment length $S_2(u) \propto \sqrt{r}$ reduces it to $1/\sqrt{r}$; in three dimensions, the disk area $S_3(u) \propto r$ makes it approach a constant. Both integrals remain finite at the edge, so the divergence at $q = 2k_{\mathrm{F}}$ disappears in higher dimensions.</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="7">式(7)</button>において $q = 2k_{\mathrm{F}}$ とすると、分母が零になる位置（エネルギー差が小さくなる領域の端）は占有領域の端 $u = k_{\mathrm{F}}$ に一致する。一次元の占有領域は端の点まで $S_1(u) = 1$ が一定であるのに対し、二次元の円や三次元の球は端に向かって細くすぼまるため、エネルギー差が小さくなる先端付近では断面に含まれる状態数が急激に減る。端からの距離を $r = k_{\mathrm{F}} - u$（$0 &lt; r \ll k_{\mathrm{F}}$）とおくと、分母は $r$ に比例し、$k_{\mathrm{F}}^2 - u^2 = (k_{\mathrm{F}} - u)(k_{\mathrm{F}} + u) \simeq 2k_{\mathrm{F}} r$ と近似できる。そのため、一次元では被積分関数が $1/r$ となって端 $r \to 0$ への積分で対数発散するのに対し、二次元では線分の長さ $S_2(u) \propto \sqrt{r}$ により $1/\sqrt{r}$ に抑えられ、三次元では円板の面積 $S_3(u) \propto r$ により一定値に近づく。どちらも端まで積分した値は有限に収まり、高次元では $q = 2k_{\mathrm{F}}$ での発散が消えることがわかる。</span></p>
       <p><span class="i18n-en">Now substitute the cross section $S_d(u)$ for each dimension into <button type="button" class="eqref" data-eq="7">Eq. (7)</button> to obtain explicit response functions. In two dimensions, insert $S_2(u) = 2\sqrt{k_{\mathrm{F}}^2 - u^2}$ and use the principal-value integral formula</span><span class="i18n-ja">続いて、各次元の断面 $S_d(u)$ を<button type="button" class="eqref" data-eq="7">式(7)</button>に代入して応答関数を具体的に書き下そう。二次元では $S_2(u) = 2\sqrt{k_{\mathrm{F}}^2 - u^2}$ を代入し、主値積分の公式</span></p>
@@ -274,29 +504,55 @@ R_2(q) &amp;= \begin{cases} 1 &amp; (0 &lt; q \le 2k_{\mathrm{F}}) \\ 1 - \sqrt{
 R_3(q) &amp;= \frac{1}{2} + \frac{4k_{\mathrm{F}}^2 - q^2}{8k_{\mathrm{F}} q}\ln\left\vert{}\frac{q + 2k_{\mathrm{F}}}{q - 2k_{\mathrm{F}}}\right\vert{}
 \end{aligned}$$</div>
       <p><span class="i18n-en">Plotting these functions makes the dimensional differences clear. Only one dimension has a sharp divergent peak at $q = 2k_{\mathrm{F}}$. In two dimensions, the response stays constant up to $q = 2k_{\mathrm{F}}$, then bends downward and decreases. In three dimensions, the response magnitude decreases monotonically with wavevector and remains finite even at $q = 2k_{\mathrm{F}}$.</span><span class="i18n-ja">これらを図に比べると、次元ごとの違いがはっきり見える。一次元だけが $q = 2k_{\mathrm{F}}$ に鋭い発散ピークをもつのに対し、二次元では $q = 2k_{\mathrm{F}}$ まで一定値を保ったあと折れ曲がって減少し、三次元では、応答の大きさは波数とともに単調に減少し、$q = 2k_{\mathrm{F}}$ でも有限の値にとどまる。</span></p>
-      <figure class="learn-panel" id="cdw02-dimensional-response" data-cdw-panel="cdw02-dimensional-response" aria-labelledby="dimensional-response-title">
-        <figcaption class="cc-panel-head"><span class="cc-panel-title" id="dimensional-response-title"><span class="i18n-en">Density response at absolute zero</span><span class="i18n-ja">絶対零度の密度応答</span></span></figcaption>
-        <div class="learn-panel-stack">
-          <div class="learn-panel-field learn-panel-stack">
-            <div class="cw-chart" data-chart="dimensional-response" data-y-axis="R_d" role="img" aria-label="Normalized static density response at absolute zero. The one-dimensional response diverges at 2kF. The two-dimensional response is constant up to that wavevector. The three-dimensional response stays finite there with a steep slope." data-cdw-i18n-aria-en="Normalized static density response at absolute zero. The one-dimensional response diverges at 2kF. The two-dimensional response is constant up to that wavevector. The three-dimensional response stays finite there with a steep slope." data-cdw-i18n-aria-ja="絶対零度の規格化した静的密度応答。一次元は波数2kFで発散する。二次元は同じ波数まで一定で、三次元はそこで有限のまま傾きが急になる。"></div>
-            <div class="cw-x-label"><span class="i18n-en">Wavevector $q/k_{\mathrm F}$</span><span class="i18n-ja">波数　$q/k_{\mathrm F}$</span></div>
-            <div class="cw-legend">
-              <span><span class="cw-key" aria-hidden="true"></span> <span class="i18n-en">1D</span><span class="i18n-ja">一次元</span></span>
-              <span><span class="cw-key cw-key-2d" aria-hidden="true"></span> <span class="i18n-en">2D</span><span class="i18n-ja">二次元</span></span>
-              <span><span class="cw-key cw-key-3d" aria-hidden="true"></span> <span class="i18n-en">3D</span><span class="i18n-ja">三次元</span></span>
-            </div>
+      <figure class="learn-panel cdw-sheet cdw-panel-06" id="cdw02-dimensional-response" aria-labelledby="dimensional-response-title">
+  <figcaption class="cdw-sheet-title" id="dimensional-response-title"><span class="cdw-sheet-number" aria-hidden="true">05</span><span class="i18n-en">Density response at absolute zero</span><span class="i18n-ja">絶対零度での密度応答</span></figcaption>
+  <p class="i18n-en cdw-sheet-intro">How do the one-, two-, and three-dimensional response curves differ at and around $q=2k_{\mathrm{F}}$?</p><p class="i18n-ja cdw-sheet-intro">$q=2k_{\mathrm{F}}$ とその前後で、一次元・二次元・三次元の応答曲線はどう違うか。</p>
+  <div class="cdw-sheet-field">
+    <div class="cdw-toolbar cdw56-response-toolbar">
+      <strong class="i18n-en">Normalized response</strong><strong class="i18n-ja">規格化した応答</strong>
+      <span class="cdw-math" data-cdw56-tex="R_d(q)=\chi_d(q,0)\,/\,\chi_d(0^+,0)"><i>R</i><sub><i>d</i></sub>(<i>q</i>) = χ<sub><i>d</i></sub>(<i>q</i>, 0) / χ<sub><i>d</i></sub>(0<sup>+</sup>, 0)</span>
+    </div>
+    <hr class="cdw-rule">
+    <p class="i18n-en cdw-note">The response is 1 in the long-wavelength limit for each dimension.</p><p class="i18n-ja cdw-note">各次元の長波長極限の応答を 1 とする。</p>
+    <svg class="i18n-en cdw-diagram cdw56-response" viewBox="0 0 600 291" role="img" aria-label="Normalized static density response. At wave number 2kF, the 1D response diverges, the 2D response is 1, and the 3D response is one half." data-p56-response></svg><svg class="i18n-ja cdw-diagram cdw56-response" viewBox="0 0 600 291" role="img" aria-label="規格化した静的密度応答。波数2kFで一次元は発散し、二次元は1、三次元は1/2になる。" data-p56-response></svg>
+    <div class="cdw56-response-range">
+      <div class="cdw56-range" style="--cdw56-progress:50%">
+        <div class="cdw56-ruler" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <input class="i18n-en" id="cdw-response-q" type="range" min="0" max="4" step="0.01" value="2" aria-label="Perturbation wave number"><input class="i18n-ja" id="cdw-response-q" type="range" min="0" max="4" step="0.01" value="2" aria-label="電位の波数">
+            <div class="cdw56-ticks" aria-hidden="true"><span>0</span><span>1</span><span class="cdw56-selected">2</span><span>3</span><span>4</span></div>
           </div>
-        </div>
-      </figure>
+      <span class="cdw-math cdw56-range-unit" aria-hidden="true" data-cdw56-tex="q/k_{\mathrm F}"><i>q</i>/<i>k</i><sub>F</sub></span>
+    </div>
+    <div class="cdw56-q-readouts">
+      <div><span class="i18n-en">Selected wave number</span><span class="i18n-ja">選んだ波数</span> <span class="cdw-math"><span class="cdw-math" data-cdw56-tex="q="><i>q</i> =</span> <output for="cdw-response-q" data-p56-q>2</output><span class="cdw-math" data-cdw56-tex="k_{\mathrm F}"><i>k</i><sub>F</sub></span></span></div>
+      <div><span class="i18n-en">Wavelength</span><span class="i18n-ja">波長</span> <span class="cdw-math"><span class="cdw-math" data-cdw56-tex="\lambda"><i>λ</i></span><span data-p56-lambda-sign> = </span><output for="cdw-response-q" data-p56-lambda>π/<i>k</i><sub>F</sub></output></span></div>
+    </div>
+    <hr class="cdw-rule">
+    <div class="cdw56-columns cdw56-legends">
+      <section class="cdw56-column cdw56-d1">
+        <h4><span class="cdw56-line-key" aria-hidden="true"></span><span class="i18n-en">1D</span><span class="i18n-ja">一次元</span><output class="cdw-math" for="cdw-response-q" data-p56-reading="1">∞</output></h4>
+        <p class="i18n-en cdw56-small">Log divergence at $2k_{\mathrm{F}}$</p><p class="i18n-ja cdw56-small">$2k_{\mathrm{F}}$ で対数発散</p>
+      </section>
+      <section class="cdw56-column cdw56-d2">
+        <h4><span class="cdw56-line-key" aria-hidden="true"></span><span class="i18n-en">2D</span><span class="i18n-ja">二次元</span><output class="cdw-math" for="cdw-response-q" data-p56-reading="2">1</output></h4>
+        <p class="i18n-en cdw56-small">Constant up to $2k_{\mathrm{F}}$</p><p class="i18n-ja cdw56-small">$2k_{\mathrm{F}}$ まで一定</p>
+      </section>
+      <section class="cdw56-column cdw56-d3">
+        <h4><span class="cdw56-line-key" aria-hidden="true"></span><span class="i18n-en">3D</span><span class="i18n-ja">三次元</span><output class="cdw-math" for="cdw-response-q" data-p56-reading="3">1/2</output></h4>
+        <p class="i18n-en cdw56-small">Decreases with $q$</p><p class="i18n-ja cdw56-small">波数とともに減少</p>
+      </section>
+    </div>
+    <hr class="cdw-rule">
+    <p class="cdw-note cdw56-summary"><strong class="i18n-en">In one dimension the response is especially strong at wavelength <span class="cdw-math cdw56-brown" data-cdw56-tex="\pi/k_{\mathrm F}">π/<i>k</i><sub>F</sub></span>.</strong><strong class="i18n-ja">一次元では波長 <span class="cdw-math cdw56-brown" data-cdw56-tex="\pi/k_{\mathrm F}">π/<i>k</i><sub>F</sub></span> の電位に特に強く応答する。</strong></p>
+  </div>
+</figure>
       <p id="phonon-softening"><span class="i18n-en">In real crystals, the Fermi surface and band structure differ from those of isotropic free electrons. The response can be enhanced when a single wavevector connects broad regions of the Fermi surface. Determining a CDW wavevector also requires examining the coupling between electrons and the lattice. Let us return to one dimension and consider a lattice displacement that creates a periodic potential at $2k_{\mathrm{F}}$. If the electrons respond strongly to this potential, how does the force restoring the lattice change?</span><span class="i18n-ja">なお、実際の結晶ではフェルミ面の形やバンド構造が等方的な自由電子とは異なるため、フェルミ面の広い領域を同じ波数で結べる場合には、応答が増大することがある。また、CDW の波数を決めるには、電子の応答に加えて電子と格子の結合も調べる必要がある。ここからは一次元に戻り、格子の変位が $2k_{\mathrm{F}}$ の周期電位をつくる場合を考えよう。電子がその電位に強く応答すると、格子を元に戻す力はどう変わるだろうか。</span></p>
     </div></div>
   </section>
-
-  <footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
-  <script src="/assets/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
-  <script defer src="/assets/js/cdw-wavevector-data.js"></script>
-  <script defer src="/assets/js/cdw-wavevector-panels.js"></script>
-  <script defer src="/assets/js/eq-number.js"></script>
-  <script defer src="/assets/js/eq-hover.js"></script>
+<footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
+<script src="/assets/learn-v2/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
+<script defer src="/assets/js/cdw-wavevector-sheets.js?v=20261219-initial-occupancy-slice-r1"></script>
+<script defer src="/assets/learn-v2/js/eq-number.js"></script>
+<script defer src="/assets/learn-v2/js/eq-hover.js"></script>
 </body>
 </html>

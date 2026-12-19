@@ -53,19 +53,46 @@
     [origin, -8, 10], [corners[0], 8, 9], [corners[3], -8, 9], [midpoints[0], -7, -8],
   ];
   const labelledKeys = new Set(pointLabels.map(([p]) => pointKey(p)));
-  const style = getComputedStyle(document.documentElement);
+  const style = getComputedStyle(panel);
   const css = name => style.getPropertyValue(name).trim();
   const ink = css('--color-text');
   const paper = css('--color-bg');
-  const red = css('--color-accent-suo');
+  const teal = css('--p08-teal') || '#116f70';
+  const violet = css('--p08-violet') || '#713bad';
   const font = css('--panel-math-font');
   const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const modeButtons = [...panel.querySelectorAll('[data-p08-mode]')];
+  const foldedDisplay = [...panel.querySelectorAll('[data-p08-folded]')];
 
   let view;
   let drag = null;
   let start = origin;
-  let end = corners[0];
+  let end = symmetryPoints.get(pointKey(translate(corners[0], b1)));
   let hover = null;
+  let folded = false;
+
+  function firstZone(p) {
+    if (!p) return null;
+    const [u, v] = meshCoordinates(p);
+    const m0 = Math.round((u + 3 * v) / 12);
+    const n0 = Math.round((-u + 3 * v) / 12);
+    let best;
+    // The squared norm on the integer mesh avoids floating-point boundary ties.
+    for (let m = m0 - 1; m <= m0 + 1; m++) {
+      for (let n = n0 - 1; n <= n0 + 1; n++) {
+        const a = u - 6 * (m - n);
+        const b = v - 2 * (m + n);
+        const distance = a * a + 3 * b * b;
+        const shift = m * m - m * n + n * n;
+        if (!best || distance < best.distance || distance === best.distance && shift < best.shift) {
+          best = { a, b, m, n, distance, shift };
+        }
+      }
+    }
+    const reduced = { x: best.a / 4, y: best.b * Math.sqrt(3) / 4 };
+    // M, K and K′ keep their labels under reciprocal translations.
+    return { point: symmetryPoints.get(pointKey(reduced)) || reduced, m: best.m, n: best.n };
+  }
 
   function screen(p) {
     return { x: view.x + p.x * view.scale, y: view.y - p.y * view.scale };
@@ -148,7 +175,7 @@
     return !!b && gap(a, b) < 1e-8;
   }
 
-  function label(value, p, dx, dy, italic = false) {
+  function label(value, p, dx, dy, italic = false, color = ink) {
     const s = screen(p);
     ctx.font = (italic ? 'italic ' : '') +
       (view.width < 410 ? '12px ' : '13px ') + font;
@@ -157,7 +184,7 @@
     ctx.lineJoin = 'round';
     ctx.lineWidth = 2.6;
     ctx.strokeStyle = paper;
-    ctx.fillStyle = ink;
+    ctx.fillStyle = color;
     ctx.strokeText(value, s.x + dx, s.y + dy);
     ctx.fillText(value, s.x + dx, s.y + dy);
   }
@@ -202,7 +229,53 @@
     label('kᵧ', { x: 0, y }, 6, 0, true);
   }
 
-  function draw() {
+  function foldingArrow(from, result) {
+    if (!result || !result.m && !result.n) return;
+    const to = result.point;
+    const d = gap(from, to);
+    const dx = (to.x - from.x) / d;
+    const dy = (to.y - from.y) / d;
+    const size = 8 / view.scale;
+    const tip = { x: to.x - dx * size, y: to.y - dy * size };
+    const tail = { x: from.x + dx * size, y: from.y + dy * size };
+    const head = { x: tip.x - dx * size, y: tip.y - dy * size };
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    stroke([tail, tip], violet, 2);
+    ctx.setLineDash([]);
+    outline([tip, { x: head.x + dy * size / 2, y: head.y - dx * size / 2 },
+      { x: head.x - dy * size / 2, y: head.y + dx * size / 2 }], violet);
+    ctx.restore();
+    let text = '';
+    for (const [i, index] of [-result.m, -result.n].entries()) {
+      if (!index) continue;
+      text += (index < 0 ? '−' : text ? '+' : '') + (Math.abs(index) === 1 ? '' : Math.abs(index)) + 'b' + ['₁', '₂'][i];
+    }
+    label(text, { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 }, 13, dy > 0 ? -7 : 9, true, violet);
+  }
+
+  function endpoint(p, name, circleShape, color) {
+    if (!visible(p, 7)) return;
+    if (circleShape) {
+      circle(p, 6.9, paper, color, 1.9);
+      circle(p, 2.5, color);
+    } else {
+      const s = screen(p);
+      ctx.fillStyle = paper;
+      ctx.fillRect(s.x - 5.6, s.y - 5.6, 11.2, 11.2);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(s.x - 5.6, s.y - 5.6, 11.2, 11.2);
+      ctx.fillStyle = color;
+      ctx.fillRect(s.x - 2.2, s.y - 2.2, 4.4, 4.4);
+    }
+    const s = screen(p);
+    const bottom = view.plot.bottom;
+    const dy = circleShape ? (s.y > bottom - 20 ? -13 : 13) : (s.y < view.plot.top + 18 ? 13 : -13);
+    label(name, p, s.x > view.plot.right - 42 || circleShape ? -8 : 8, dy, true, color);
+  }
+
+  function draw(startReduced = firstZone(start), endReduced = firstZone(end)) {
     ctx.clearRect(0, 0, view.width, view.height);
     const { left, top, right, bottom } = view.plot;
     ctx.save();
@@ -215,35 +288,43 @@
     ctx.restore();
     drawAxes();
 
-    if (end) {
-      stroke([start, end], red, 1.85);
-    } else if (drag?.preview) {
+    const moving = drag?.preview && !drag.snapped ? drag.target : null;
+    const previewFrom = moving === 'start' ? end : start;
+    if (drag?.preview && (moving || !end) && previewFrom) {
       ctx.save();
       ctx.globalAlpha = .85;
       ctx.setLineDash([4, 3]);
-      stroke([start, drag.preview], red, 1.75);
+      stroke([previewFrom, drag.preview], teal, 1.75);
       ctx.restore();
+    } else if (end) {
+      stroke([start, end], teal, 2.25);
+    }
+    if (folded) {
+      if (moving !== 'start') foldingArrow(start, startReduced);
+      if (end && moving !== 'end') foldingArrow(end, endReduced);
     }
     view.markers.forEach(symbol);
-    circle(start, 7.4, null, paper, 3.5);
-    circle(start, 7.4, null, red, 1.85);
-    if (end) {
-      const s = screen(end);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1.4;
-      ctx.strokeRect(s.x - 6, s.y - 6, 12, 12);
-    }
     for (const [p, dx, dy] of pointLabels) {
-      if (visible(p, 16)) label(p.label, p, dx, dy);
+      if (visible(p, 16) && !samePoint(p, start) && !samePoint(p, end)) label(p.label, p, dx, dy);
     }
     const activeLabels = new Map();
-    for (const p of [start, end, hover]) {
-      if (p?.label && !labelledKeys.has(pointKey(p)) && visible(p, 12)) activeLabels.set(pointKey(p), p);
+    if (hover?.label && !samePoint(hover, start) && !samePoint(hover, end) && !labelledKeys.has(pointKey(hover)) && visible(hover, 12)) {
+      activeLabels.set(pointKey(hover), hover);
     }
     for (const p of activeLabels.values()) {
       const s = screen(p);
       label(p.label, p, s.x > right - 26 ? -9 : 9, s.y < top + 18 ? 10 : -9);
     }
+    if (folded && moving !== 'start' && (startReduced.m || startReduced.n)) {
+      endpoint(startReduced.point, 'P′', true, violet);
+    }
+    if (folded && moving !== 'end' && endReduced && (endReduced.m || endReduced.n)) {
+      endpoint(endReduced.point, 'Q′', false, violet);
+    }
+    const startDisplay = moving === 'start' ? drag.preview : start;
+    const endDisplay = moving === 'end' ? drag.preview : end;
+    endpoint(startDisplay, samePoint(startDisplay, origin) ? 'P = Γ' : 'P', true, teal);
+    if (endDisplay) endpoint(endDisplay, 'Q', false, teal);
   }
 
   function radical(n) {
@@ -265,8 +346,7 @@
   function coordinates(p) {
     if (!p) return '—';
     const [u, v] = meshCoordinates(p);
-    const name = '<span class="rp-point g01-bz-distance-point-name">' + p.label + '</span>';
-    return name + '<math class="g01-bz-distance-math"><mrow><mo stretchy="true">(</mo><mrow>' +
+    return '<math class="g01-bz-distance-math"><mrow><mo stretchy="true">(</mo><mrow>' +
       exactValue(u, 1, 3) + '<mo>,</mo>' + exactValue(v) + '</mrow><mo stretchy="true">)</mo></mrow></math>';
   }
 
@@ -286,11 +366,27 @@
   }
 
   function show() {
-    draw();
+    if (!view) return;
+    const startReduced = firstZone(start);
+    const endReduced = firstZone(end);
+    draw(startReduced, endReduced);
     element('start').innerHTML = coordinates(start);
     element('end').innerHTML = coordinates(end);
     element('distance').innerHTML = separation(start, end);
+    if (folded) {
+      element('fold-start').innerHTML = coordinates(startReduced.point);
+      element('fold-end').innerHTML = coordinates(endReduced?.point);
+      const difference = end ? firstZone({ x: end.x - start.x, y: end.y - start.y }).point : null;
+      element('shortest').innerHTML = separation(origin, difference);
+    }
   }
+
+  for (const button of modeButtons) button.addEventListener('click', () => {
+    folded = button.dataset.p08Mode === 'fold';
+    for (const mode of modeButtons) mode.setAttribute('aria-pressed', String(mode === button));
+    for (const display of foldedDisplay) display.hidden = !folded;
+    show();
+  });
 
   function visible(p, margin) {
     const s = screen(p);
@@ -299,9 +395,9 @@
       s.y >= top + margin && s.y <= bottom - margin;
   }
 
-  function pick(p) {
+  function pick(p, radius = 8) {
     let best = null;
-    let distance = 8 / view.scale;
+    let distance = radius / view.scale;
     for (const q of view.markers) {
       const d = gap(p, q);
       if (d < distance) { distance = d; best = q; }
@@ -318,35 +414,47 @@
     return { x: (p.x - view.x) / view.scale, y: (view.y - p.y) / view.scale };
   }
 
+  function pickHandle(p, selected, pointerType) {
+    const radius = pointerType === 'touch' ? 16 : 11;
+    const startDistance = visible(start, 7) ? gap(p, screen(start)) : Infinity;
+    const endDistance = end && visible(end, 7) ? gap(p, screen(end)) : Infinity;
+    const closest = Math.min(startDistance, endDistance);
+    if (closest > radius || selected && gap(p, screen(selected)) < closest) return null;
+    return startDistance < endDistance ? 'start' : 'end';
+  }
+
   canvas.addEventListener('pointerdown', event => {
     if (!view || drag || event.button !== 0) return;
     const p = pixel(event);
     const selected = pick(plotPoint(p));
-    if (!selected) return;
+    const target = pickHandle(p, selected, event.pointerType);
+    if (!target && !selected) return;
     canvas.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, pixel: p, preview: null, previous: { start, end } };
+    drag = { id: event.pointerId, pixel: p, selected, target, preview: null, snapped: false, previous: { start, end } };
     hover = null;
-    canvas.classList.add('g01-bz-distance-measuring');
-    start = selected;
-    end = null;
-    show();
+    canvas.classList.toggle('g01-bz-distance-measuring', !target);
+    canvas.classList.toggle('g01-bz-distance-moving-handle', !!target);
   });
 
   function move(event) {
     const p = pixel(event);
     if (!drag.preview && gap(p, drag.pixel) < 4) return;
-    const { left, top, right, bottom } = view.plot;
-    drag.preview = plotPoint({
-      x: Math.max(left, Math.min(right, p.x)),
-      y: Math.max(top, Math.min(bottom, p.y)),
-    });
-    const selected = pick(plotPoint(p));
-    if (selected !== end) {
-      end = selected;
-      show();
-    } else if (!end) {
-      draw();
+    if (!drag.preview && !drag.target) {
+      start = drag.selected;
+      end = null;
     }
+    const { left, top, right, bottom } = view.plot;
+    const margin = drag.target ? 8 : 0;
+    drag.preview = plotPoint({
+      x: Math.max(left + margin, Math.min(right - margin, p.x)),
+      y: Math.max(top + margin, Math.min(bottom - margin, p.y)),
+    });
+    const selected = pick(plotPoint(p), drag.target && event.pointerType === 'touch' ? 13 : 8);
+    drag.snapped = !!selected;
+    if (drag.target === 'start') start = selected || drag.previous.start;
+    else if (drag.target === 'end') end = selected || drag.previous.end;
+    else end = selected;
+    show();
   }
 
   canvas.addEventListener('pointermove', event => {
@@ -354,46 +462,56 @@
     if (drag?.id === event.pointerId) {
       move(event);
     } else if (!drag && event.pointerType === 'mouse') {
-      const next = pick(plotPoint(pixel(event)));
+      const p = pixel(event);
+      const next = pick(plotPoint(p));
+      const handle = pickHandle(p, next, event.pointerType);
+      canvas.classList.toggle('g01-bz-distance-over-handle', !!handle);
+      canvas.classList.toggle('g01-bz-distance-over-point', !!next && !handle);
       if (next === hover) return;
       hover = next;
-      canvas.classList.toggle('g01-bz-distance-over-point', !!hover);
       draw();
     }
   });
   canvas.addEventListener('pointerleave', () => {
+    canvas.classList.remove('g01-bz-distance-over-point', 'g01-bz-distance-over-handle');
     if (!hover) return;
     hover = null;
-    canvas.classList.remove('g01-bz-distance-over-point');
     draw();
   });
+
+  function finishDrag() {
+    drag = null;
+    canvas.classList.remove('g01-bz-distance-measuring', 'g01-bz-distance-moving-handle',
+      'g01-bz-distance-over-point', 'g01-bz-distance-over-handle');
+    show();
+  }
 
   canvas.addEventListener('pointerup', event => {
     if (drag?.id !== event.pointerId) return;
     move(event);
-    drag = null;
-    canvas.classList.remove('g01-bz-distance-measuring', 'g01-bz-distance-over-point');
-    if (!end) draw();
+    if (!drag.preview && !drag.target) end = drag.selected;
+    finishDrag();
   });
   function cancel(event) {
     if (drag?.id !== event.pointerId) return;
     ({ start, end } = drag.previous);
-    drag = null;
-    canvas.classList.remove('g01-bz-distance-measuring', 'g01-bz-distance-over-point');
-    show();
+    finishDrag();
   }
   canvas.addEventListener('pointercancel', cancel);
   canvas.addEventListener('lostpointercapture', cancel);
 
   canvas.addEventListener('keydown', event => {
-    if (!view) return;
-    if (event.key === 'Enter' && end) {
-      start = end;
-      end = null;
+    if (!view || drag) return;
+    if (event.key === 'Enter') {
+      if (end) {
+        start = end;
+        end = null;
+      }
     } else {
       const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, -1], ArrowUp: [0, 1] }[event.key];
       if (!direction) return;
-      const from = end ?? start;
+      const moveStart = event.shiftKey;
+      const from = moveStart ? start : end ?? start;
       let best = Infinity;
       for (const p of view.markers) {
         const x = p.x - from.x;
@@ -403,7 +521,8 @@
         const score = (x * x + y * y) / forward;
         if (score < best) {
           best = score;
-          end = p;
+          if (moveStart) start = p;
+          else end = p;
         }
       }
     }
@@ -425,4 +544,3 @@
     show();
   }).observe(canvas);
 })();
-

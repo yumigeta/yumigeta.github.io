@@ -1,0 +1,174 @@
+.tb-phase-sheet .tb-phase-top {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(10px, 3.4cqi, 23px);
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--tb-rule);
+}
+.tb-phase-sheet .tb-phase-zone { min-width: 0; text-align: center; }
+.tb-phase-sheet .tb-phase-zone canvas {
+  display: block; width: 100%; height: clamp(78px, 19cqi, 135px);
+}
+.tb-phase-sheet .tb-phase-select-map { position: relative; }
+.tb-phase-sheet .tb-phase-select-map canvas { cursor: crosshair; touch-action: none; }
+.tb-phase-sheet .tb-phase-select-map button {
+  position: absolute; left: 14px; top: 50%; transform: translate(-50%, -50%);
+  min-height: 20px; min-width: 20px; border: 0; padding: 0;
+  color: var(--color-neutral); background: transparent; border-radius: 3px;
+  font: 400 var(--panel-tick-size)/1 var(--panel-math-font);
+}
+.tb-phase-sheet .tb-phase-select-map button[aria-pressed="true"] {
+  color: var(--tb-selection); background: transparent;
+}
+.tb-phase-sheet .tb-phase-zone p {
+  color: var(--ink-2); font-size: var(--panel-tick-size); line-height: 1.35;
+}
+.tb-phase-sheet .tb-phase-position { min-width: 0; }
+.tb-phase-sheet .tb-phase-position-line {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 8px;
+}
+#tb-phase .tb-phase-position-line {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+#tb-phase .tb-phase-position-line output {
+  text-align: end;
+  white-space: nowrap;
+}
+.tb-phase-sheet .tb-phase-position-line label { color: var(--ink); font-weight: 700; }
+.tb-phase-sheet .tb-phase-position-line output { color: var(--tb-selection); font-weight: 700; line-height: 1.35; }
+.tb-phase-sheet .tb-phase-slider { margin: 9px 7px 0; }
+.tb-phase-sheet .tb-phase-slider input {
+  --tb-progress: 50%;
+  --tb-slider-track: linear-gradient(to right, var(--tb-selection) 0 var(--tb-progress), color-mix(in srgb, var(--color-neutral) 32%, var(--color-bg)) var(--tb-progress) 100%);
+}
+.tb-phase-sheet .tb-phase-slider input::-webkit-slider-runnable-track { height: 5px; border-radius: 999px; background: var(--tb-slider-track); }
+.tb-phase-sheet .tb-phase-slider input::-moz-range-track { height: 5px; border-radius: 999px; background: var(--tb-slider-track); }
+.tb-phase-sheet .tb-phase-slider input::-webkit-slider-thumb {
+  width: 17px; height: 17px; margin-top: -6px; border: 2px solid var(--color-bg); border-radius: 50%; background: var(--tb-selection);
+}
+.tb-phase-sheet .tb-phase-slider input::-moz-range-thumb {
+  width: 14px; height: 14px; border: 2px solid var(--color-bg); border-radius: 50%; background: var(--tb-selection);
+}
+.tb-phase-sheet .tb-phase-stops {
+  height: 21px; position: relative; margin-inline: 8.5px; color: var(--color-text); font-family: var(--panel-math-font);
+}
+.tb-phase-sheet .tb-phase-stops-two { display: flex; justify-content: space-between; }
+.tb-phase-sheet .tb-phase-stops-two > span:first-child { transform: translateX(-50%); }
+.tb-phase-sheet .tb-phase-stops-two > span:last-child { transform: translateX(50%); }
+.tb-phase-sheet .tb-phase-stops button {
+  position: absolute; top: 0; transform: translateX(-50%);
+  min-height: 19px; min-width: 19px; border: 0; padding: 0;
+  background: transparent; border-radius: 3px; font: inherit; line-height: 1.45; color: var(--color-text);
+}
+.tb-phase-sheet .tb-phase-stops button[aria-pressed="true"] {
+  color: var(--tb-selection); background: transparent; text-decoration: underline;
+}
+.tb-phase-sheet .tb-phase-formula {
+  margin-top: 8px; text-align: center; font-size: clamp(.75rem, 2.6cqi, 1rem);
+}
+.tb-phase-sheet .tb-phase-real-body {
+  padding-top: 11px; border-bottom: 1px solid var(--tb-rule);
+}
+.tb-phase-sheet .tb-phase-toolbar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px;
+}
+.tb-phase-sheet .tb-phase-component {
+  display: flex; align-items: baseline; gap: 8px; white-space: nowrap;
+}
+.tb-phase-sheet .tb-phase-color-key { display: flex; align-items: center; gap: 5px; font-size: var(--panel-tick-size); }
+.tb-phase-sheet .tb-phase-color-key i {
+  width: clamp(34px, 8cqi, 69px); height: 9px; border: 1px solid var(--tb-rule); border-radius: 3px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--tb-phase-1) 49%, var(--color-bg)), var(--color-bg), color-mix(in srgb, var(--tb-phase-2) 54%, var(--color-bg)));
+}
+.tb-phase-sheet .tb-phase-switch { display: flex; border: 1px solid var(--tb-rule); border-radius: 7px; overflow: hidden; }
+.tb-phase-sheet .tb-phase-switch button {
+  border: 0; border-radius: 6px; color: var(--color-text); background: transparent; font-weight: 700;
+  padding: 3px 9px; min-height: 26px;
+}
+.tb-phase-sheet .tb-phase-switch button[aria-pressed="true"] { color: var(--color-bg); background: #885b37; }
+.tb-phase-sheet .tb-phase-switch button:focus-visible { outline-offset: -2px; }
+.tb-phase-sheet .tb-phase-real-plot {
+  display: block; width: 100%; height: clamp(186px, 49cqi, 315px); margin-top: 7px;
+}
+.tb-phase-sheet .tb-phase-notes, .tb-phase-sheet .tb-phase-caption {
+  padding-top: 7px; color: var(--ink-2); text-align: center; font-size: var(--panel-tick-size);
+}
+.tb-phase-sheet .tb-phase-notes p:first-child { font-weight: 700; }
+.tb-phase-sheet .tb-phase-complex-body {
+  display: grid; grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr); gap: 10px;
+  padding: 11px 0 7px; border-bottom: 1px solid var(--tb-rule);
+}
+.tb-phase-sheet .tb-phase-complex-title { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+.tb-phase-sheet .tb-phase-complex-title > span { font-size: clamp(.75rem, 2.4cqi, .9rem); }
+.tb-phase-sheet .tb-phase-complex-plot { display: block; width: 100%; height: clamp(156px, 36cqi, 234px); }
+.tb-phase-sheet .tb-phase-readout {
+  padding-left: 10px; border-left: 1px solid var(--tb-rule);
+  display: grid; align-content: start; gap: clamp(4px, 1.2cqi, 9px);
+  text-align: center;
+}
+.tb-phase-sheet .tb-phase-readout strong { font-size: var(--panel-tick-size); }
+.tb-phase-sheet .tb-phase-angle, .tb-phase-sheet .tb-phase-end output,
+.tb-phase-sheet .tb-phase-magnitude output {
+  white-space: nowrap; font-family: var(--panel-math-font); font-variant-numeric: lining-nums tabular-nums;
+}
+.tb-phase-sheet .tb-phase-angle { font-size: clamp(.75rem, 3cqi, 1.05rem); }
+.tb-phase-sheet .tb-phase-term-1 { color: var(--tb-phase-1); }
+.tb-phase-sheet .tb-phase-term-2 { color: var(--tb-phase-2); }
+.tb-phase-sheet .tb-phase-term-3 { color: var(--tb-phase-3); }
+.tb-phase-sheet .tb-phase-end {
+  margin-top: 2px; padding-top: 7px; border-top: 1px solid var(--tb-rule);
+  color: var(--tb-selection); display: grid; justify-items: center; gap: 3px;
+}
+.tb-phase-sheet .tb-phase-end > span { font-size: var(--panel-tick-size); }
+.tb-phase-sheet .tb-phase-end i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 4px; }
+.tb-phase-sheet .tb-phase-end output { color: inherit; font-size: clamp(.76rem, 3.1cqi, 1.16rem); white-space: normal; }
+.tb-phase-sheet .tb-phase-end output > span { white-space: nowrap; }
+.tb-phase-sheet .tb-phase-magnitude {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-areas: "label meter value";
+  align-items: start;
+  gap: 4px 8px;
+  padding-top: 10px;
+}
+.tb-phase-sheet .tb-phase-magnitude strong { grid-area: label; font-size: var(--panel-tick-size); }
+.tb-phase-sheet .tb-phase-meter { grid-area: meter; min-inline-size: 0; }
+.tb-phase-sheet .tb-phase-magnitude-value {
+  grid-area: value;
+  display: flex;
+  align-items: baseline;
+  justify-self: end;
+  gap: 3px;
+  white-space: nowrap;
+}
+.tb-phase-sheet .tb-phase-magnitude-value > output {
+  /* Reserve room for the complete 0–3 readout with two decimal places. */
+  flex: none;
+  inline-size: 2.4em;
+}
+.tb-phase-sheet .tb-phase-meter meter {
+  display: block; appearance: none; min-width: 0; width: 100%; height: 5px; margin-top: 6px;
+  background: var(--tb-rule); border: 0; border-radius: 999px;
+}
+.tb-phase-sheet .tb-phase-meter meter::-webkit-meter-bar { background: var(--tb-rule); border-radius: 999px; border: 0; }
+.tb-phase-sheet .tb-phase-meter meter::-webkit-meter-optimum-value { background: var(--color-text); border-radius: 999px; }
+.tb-phase-sheet .tb-phase-meter meter::-moz-meter-bar { background: var(--color-text); border-radius: 999px; }
+.tb-phase-sheet .tb-phase-meter > div { display: flex; justify-content: space-between; margin-top: 3px; font-size: var(--panel-tick-size); }
+@container (max-width: 480px) {
+  #tb-phase .tb-phase-position-line { grid-template-columns: minmax(0, 1fr); }
+  #tb-phase .tb-phase-position-line output { text-align: start; }
+}
+@container (max-width: 340px) {
+  .tb-phase-sheet .tb-phase-readout { padding-left: 6px; }
+  .tb-phase-sheet .tb-phase-complex-body { gap: 6px; }
+  .tb-phase-sheet .tb-phase-complex-title { align-content: start; }
+  .tb-phase-sheet .tb-phase-slider { margin-top: 5px; }
+  .tb-phase-sheet .tb-phase-toolbar { gap: 5px 8px; }
+  .tb-phase-sheet .tb-phase-switch button { padding-inline: 6px; }
+  .tb-phase-sheet .tb-phase-magnitude {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "label value" "meter meter";
+  }
+}

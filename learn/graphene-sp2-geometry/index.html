@@ -56,7 +56,8 @@
   <link rel="stylesheet" href="/assets/css/eq-hover.css">
   <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
   <link rel="stylesheet" href="/assets/css/learn-panel.css">
-  <link rel="stylesheet" href="/assets/css/graphene-bz-distance-panel.css">
+  <link rel="stylesheet" href="/assets/learn-v2/css/graphene-sp2-panels.css?v=20261219-panel01-reference-2d-r1">
+  <link rel="stylesheet" href="/assets/learn-v2/css/graphene-bz-distance-panel.css?v=20261219-point-drag-r1">
 </head>
 <body class="new-curriculum-bridge learn-article-standard" data-learn-slug="graphene-sp2-geometry">
   <script src="/assets/js/lang-toggle.js"></script>
@@ -86,143 +87,476 @@
 
   <section class="demo" id="bonding">
     <div class="demo-head"><span class="demo-num">01</span><h2><span class="i18n-en">sp² bonding forms bonds in three directions</span><span class="i18n-ja">sp²結合が三方向の結合をつくる</span></h2></div>
-    <div class="demo-stage"><div class="derivation">
-       <p><span class="i18n-en">With graphene in the $xy$ plane, each carbon atom's $2s$ orbital and in-plane $2p_x, 2p_y$ orbitals combine to form three $sp^2$ hybrid orbitals. They lie 120° apart in the same plane and overlap along the internuclear axes with hybrid orbitals on neighboring atoms to form strong $\sigma$ bonds. We consider an ideal flat monolayer in which all bond lengths are equal ($a_0\approx1.42\text{ \AA}$).</span><span class="i18n-ja">グラフェン面を $xy$ 面に取ると、各炭素原子の $2s$ 軌道と面内の $2p_x, 2p_y$ 軌道を組み合わせて、三つの $sp^2$ 混成軌道が作られる。三つの混成軌道は同一平面内で120°ずつ開き、隣接原子の混成軌道と軸上で重なって強固な $\sigma$ 結合を形成する。ここでは、結合長がすべて等しい（$a_0 \approx 1.42\text{ \AA}$）、平らな単層の理想的な配置を考える。</span></p>
-       <p><span class="i18n-en">The remaining $p_z$ orbital is perpendicular to the plane and overlaps sideways with $p_z$ orbitals on neighboring atoms. This overlap forms the extended π electronic system and provides the starting point for constructing the π bands.</span><span class="i18n-ja">混成に使われずに残る $p_z$ 軌道は面に垂直で、隣接原子の $p_z$ 軌道と側面で重なり合う。この重なりが結晶全体に広がる $\pi$ 電子系を作り、後で $\pi$ バンドを組み立てる出発点になる。</span></p>
-      <figure class="gfig sp2-figure learn-panel g01-native">
-        <figcaption class="cc-panel-head" id="sp2-model-caption"><span class="cc-panel-title"><span class="i18n-ja">sp²軌道とグラフェンの結合</span><span class="i18n-en">sp² orbitals and graphene bonding</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-<div class="learn-panel-comparison">
-<div class="learn-panel-card learn-panel-stack g01-heading-card sp2-atom-view">
-        <h4><span class="i18n-ja">炭素原子</span><span class="i18n-en">Carbon atom</span></h4>
-<div class="gfig-stage sp2-model-stage learn-panel-plot learn-panel-unframed">
-          <canvas id="sp2-orbital-model" role="img" aria-describedby="sp2-model-caption" aria-label="Three planar sp² hybrid orbitals and perpendicular p_z orbital of a carbon atom; xy is the graphene plane."></canvas>
-          <div class="sp2-plane-label"><span class="rp-notation rp-variable">xy</span> <span class="i18n-ja">グラフェン面</span><span class="i18n-en">graphene plane</span></div><span id="sp2-axis-x" class="sp2-coordinate-label rp-notation rp-variable">x</span><span id="sp2-axis-y" class="sp2-coordinate-label rp-notation rp-variable">y</span><span id="sp2-axis-z" class="sp2-coordinate-label rp-notation rp-variable">z</span>
-          <p class="sp2-model-fallback" hidden><span class="i18n-en">The 3D model could not be displayed in this browser.</span><span class="i18n-ja">このブラウザでは3Dモデルを表示できません。</span></p>
+    <div class="demo-stage i18n-en"><div class="derivation">
+       <p><span class="i18n-en">With graphene in the $xy$ plane, each carbon atom's $2s$ orbital and in-plane $2p_x, 2p_y$ orbitals combine to form three $sp^2$ hybrid orbitals. They lie 120° apart in the same plane and overlap along the internuclear axes with hybrid orbitals on neighboring atoms to form strong $\sigma$ bonds. We consider an ideal flat monolayer in which all bond lengths are equal ($a_0\approx1.42\text{ \AA}$).</span></p>
+       <p><span class="i18n-en">The remaining $p_z$ orbital is perpendicular to the plane and overlaps sideways with $p_z$ orbitals on neighboring atoms. This overlap forms the extended π electronic system and provides the starting point for constructing the π bands.</span></p>
+      <figure class="gfig sp2-figure learn-panel g01-sheet g01-panel-01" id="g01-orbital-panel" data-g01-orbitals-revised>
+  <figcaption class="g01-sheet-title" id="sp2-model-caption"><span class="g01-sheet-number">01</span><span>sp² hybrid orbitals and σ and π bonds</span></figcaption>
+  <p class="g01-sheet-intro">Which orbitals form the in-plane σ bonds and the π electron system above and below the plane?</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-orbital-toolbar">
+      <div class="g01-segments" role="group" aria-label="Orbitals to show">
+        <button type="button" data-g01-orbitals="atom" aria-pressed="false">One carbon atom</button>
+        <button type="button" data-g01-orbitals="pair" aria-pressed="true">Two neighboring atoms</button>
+        <button type="button" data-g01-orbitals="lattice" aria-pressed="false">Whole lattice</button>
+      </div>
+    </div>
+    <div class="g01-orbital-view g01-atom-v3" data-g01-orbital-view="atom" hidden>
+      <div class="g01-atom-views g01-atom-v3-views">
+        <div class="g01-atom-card">
+          <h4>Three $sp^2$ hybrid orbitals</h4>
+          <p class="g01-atom-deck">Hybridization of $2s$, $2p_x$, and $2p_y$</p>
+          <div class="g01-atom-art">
+            <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-hybrids.svg" width="398" height="295" alt="The large lobes of the three in-plane hybrid orbitals are 120 degrees apart.">
+            <span class="g01-atom-angle-view">Top view</span>
+          </div>
+          <p class="g01-atom-caption">One hybrid orbital has a large lobe and a smaller lobe pointing in the opposite direction.</p>
         </div>
-</div>
-<div class="learn-panel-card learn-panel-stack g01-heading-card sp2-lattice-view">
-        <h4><span class="i18n-ja">グラフェン構造</span><span class="i18n-en">Graphene lattice</span></h4><div class="gfig-stage sp2-model-stage sp2-structure-stage learn-panel-plot learn-panel-unframed"><canvas id="sp2-structure-model" role="img"></canvas><span id="sp2-label-hybrid" class="sp2-coordinate-label rp-notation rp-identifier">sp²</span><span id="sp2-label-sigma" class="sp2-coordinate-label rp-notation rp-identifier">σ</span><span id="sp2-label-pz" class="sp2-coordinate-label"><span class="rp-notation rp-variable">p<span class="rp-sub rp-variable">z</span></span></span><span id="sp2-label-pi" class="sp2-coordinate-label rp-notation rp-identifier">π</span><p class="sp2-model-fallback" hidden><span class="i18n-ja">立体図を表示できません。</span><span class="i18n-en">The 3D view could not be displayed.</span></p></div>
-</div>
-</div>
-<div class="sp2-bonding-controls">
-        <div class="learn-panel-buttons" aria-label="3D model controls">
-          <div class="learn-panel-button-row" role="group" aria-label="Orbital emphasis">
-            <button class="gfig-btn active" data-sp2-mode="all" type="button" aria-pressed="true"><span class="i18n-en">All orbitals</span><span class="i18n-ja">すべての軌道</span></button>
-            <button class="gfig-btn" data-sp2-mode="sp2" type="button" aria-pressed="false"><span class="rp-notation rp-identifier">sp²</span></button>
-            <button class="gfig-btn" data-sp2-mode="pz" type="button" aria-pressed="false"><span class="rp-notation rp-variable">p<span class="rp-sub rp-variable">z</span></span></button>
+        <div class="g01-atom-card">
+          <h4>Perpendicular $2p_z$ orbital</h4>
+          <p class="g01-atom-deck">The orbital left out of hybridization</p>
+          <div class="g01-atom-art">
+            <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-pz.svg" width="398" height="295" alt="The positive lobe of the 2p_z orbital is above the graphene plane and the negative lobe is below.">
+            <span class="g01-atom-angle-view">Side view</span>
+            <span class="g01-atom-plane-name">Graphene plane</span>
+          </div>
+          <p class="g01-atom-caption">The upper and lower lobes belong to one orbital. Its wavefunction vanishes in the plane.</p>
+        </div>
+      </div>
+      <div class="g01-generic-orbital-key g01-atom-key"><span><i class="g01-atom-key-dot" aria-hidden="true"></i>Carbon atom</span><div class="g01-legend g01-orbital-sign" aria-label="Wavefunction sign"><strong>Wavefunction sign</strong><span><i class="g01-orbital-plus" aria-hidden="true"></i><span class="rp-notation rp-roman">+</span></span><span><i class="g01-orbital-minus" aria-hidden="true"></i><span class="rp-notation rp-roman">−</span></span></div></div>
+      <div class="g01-atom-combined">
+        <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-four-orbitals.svg" width="246" height="173" alt="Schematic of the three in-plane sp² hybrid orbitals and one perpendicular 2p_z orbital on a single carbon.">
+        <div class="g01-atom-summary"><strong>Four valence orbitals on the same carbon atom</strong><p>Three of carbon’s four valence electrons contribute to σ bonds. The fourth contributes to the π electron system.</p></div>
+      </div>
+    </div>
+    <div class="g01-orbital-view g01-pair-v3" data-g01-orbital-view="pair">
+      <div class="g01-pair-v3-headings"><strong>Orbitals on each carbon</strong><strong>Bonding combination</strong></div>
+      <section class="g01-pair-v3-row g01-pair-v3-row--sigma">
+        <div class="g01-pair-v3-deck"><h4>σ bond</h4><p>Two $sp^2$ hybrid orbitals overlap head-on along the bond axis.</p></div>
+        <div class="g01-pair-v3-diagrams">
+          <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/pair-sigma.svg" width="816" height="117" alt="Left, sp² hybrid orbitals on neighboring carbon atoms. Right, the bonding σ combination obtained by adding them in phase. Dashed contours show the original orbitals.">
+          <p class="g01-pair-v3-caption">The dashed horizontal line marks the bond axis</p>
+          <p class="g01-pair-v3-caption">Constructive overlap between the atoms</p>
+        </div>
+      </section>
+      <section class="g01-pair-v3-row g01-pair-v3-row--pi">
+        <div class="g01-pair-v3-deck"><h4>π bond</h4><p>Lobes of the same sign overlap above and below the plane in the two $2p_z$ orbitals.</p></div>
+        <div class="g01-pair-v3-diagrams">
+          <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/pair-pi.svg" width="816" height="247" alt="Left, 2p_z orbitals on neighboring carbon atoms. Right, the bonding π combination obtained by adding them in phase. Positive and negative lobes extend above and below the plane. Dashed contours show the original orbitals.">
+          <p class="g01-pair-v3-caption">The dashed horizontal line marks the nodal plane</p>
+          <p class="g01-pair-v3-caption"><strong>One bonding π orbital above and below the plane</strong></p>
+        </div>
+      </section>
+      <div class="g01-generic-orbital-key g01-pair-key"><div class="g01-legend g01-orbital-sign" aria-label="Wavefunction sign"><strong>Wavefunction sign</strong><span><i class="g01-orbital-plus" aria-hidden="true"></i><span class="rp-notation rp-roman">+</span></span><span><i class="g01-orbital-minus" aria-hidden="true"></i><span class="rp-notation rp-roman">−</span></span></div><span><i class="g01-lattice-mark g01-lattice-mark--outline" aria-hidden="true"></i>Contours of the original orbitals</span></div>
+      <p class="g01-pair-v3-note">In the lattice, each $2p_z$ orbital overlaps the orbitals of three neighboring carbons.</p>
+    </div>
+    <div class="g01-orbital-view g01-lattice-v3" data-g01-orbital-view="lattice" hidden>
+      <div class="g01-segments g01-lattice-tabs" role="group" aria-label="Lattice view">
+        <button type="button" data-g01-lattice-mode="sigma" aria-pressed="true">σ-bond framework</button>
+        <button type="button" data-g01-lattice-mode="pz" aria-pressed="false">$2p_z$ orbital overlap</button>
+        <button type="button" data-g01-lattice-mode="pi" aria-pressed="false">π electron system</button>
+      </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="sigma">
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>Honeycomb lattice from above</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-1-sigma-top.svg" width="446" height="384" alt="Carbon atoms sit at the vertices of the honeycomb lattice. Brown rings mark the central pair.">
+            </div>
+            <p class="g01-lattice-caption">Carbon atoms at the hexagon vertices</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>Close-up around two atoms</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-1-sigma-pair.svg" width="348" height="384" alt="The three darker σ bonds extending from the left carbon are 120 degrees apart. The two central atoms are separated by a₀.">
+            </div>
+            <p class="g01-lattice-caption">Compare the bond directions on each atom</p>
           </div>
         </div>
-        <div class="sp2-model-legend learn-panel-note" aria-label="Wavefunction sign"><span><span class="i18n-ja">波動関数の符号</span><span class="i18n-en">Wavefunction sign</span></span><span><i class="sp2-swatch phase-positive" aria-hidden="true"></i><span class="rp-notation rp-roman">+</span></span><span><i class="sp2-swatch phase-negative" aria-hidden="true"></i><span class="rp-notation rp-roman">−</span></span></div>
-</div>
+        <div class="g01-lattice-key"><span><i class="g01-lattice-mark g01-lattice-mark--ring" aria-hidden="true"></i>Two atoms of interest</span><span><i class="g01-lattice-mark g01-lattice-mark--edge" aria-hidden="true"></i>Three σ bonds of the left carbon</span><span><i class="g01-lattice-mark g01-lattice-mark--edge-light" aria-hidden="true"></i>Surrounding σ bonds</span></div>
+        <div class="g01-lattice-note"><strong>The three σ bonds at each carbon atom are 120° apart.</strong><p>The distance between neighboring carbons is the bond length $a_0approx1.42,	ext{Å}$.</p><p class="g01-lattice-next">Do the three bonds extend in the same directions from both carbon atoms?</p></div>
       </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="pz" hidden>
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>Slice parallel to the graphene plane</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-2-orbitals-top.svg" width="446" height="384" alt="Slice above the plane. Darker red shows the upper lobes of the central left carbon and its three neighbors." data-g01-overlap-art="off">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-3-overlap-top.svg" width="446" height="384" alt="The slice above the plane highlights where the left central lobe overlaps the lobes of its three neighbors." data-g01-overlap-art="on" hidden>
+            </div>
+            <p class="g01-lattice-caption">Carbon positions and bond axes overlaid</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>Vertical slice through two atoms</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-2-orbitals-pair.svg" width="348" height="384" alt="Positive upper lobes and negative lower lobes overlap between adjacent atoms. The brown dashed line marks the height of the left slice." data-g01-overlap-art="off">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-3-overlap-pair.svg" width="348" height="384" alt="The overlapping parts of the same two orbitals are highlighted above and below the plane." data-g01-overlap-art="on" hidden>
+              <span class="g01-lattice-slice-label">Slice at left</span>
+            </div>
+            <p class="g01-lattice-caption">The gray dashed line marks the graphene plane</p>
+          </div>
+        </div>
+        <div class="g01-lattice-key"><span><strong>Wavefunction sign</strong> <span><i class="g01-lattice-mark g01-lattice-mark--plus" aria-hidden="true"></i>+</span> <span><i class="g01-lattice-mark g01-lattice-mark--minus" aria-hidden="true"></i>−</span></span><label class="g01-lattice-overlap"><input type="checkbox" data-g01-overlap>Highlight overlap</label></div>
+        <div class="g01-lattice-note"><strong>Each $2p_z$ orbital overlaps the orbitals of its three neighbors.</strong><p>In the right view, the positive lobes overlap above the plane and the negative lobes overlap below it.</p><p>The upper and lower lobes on each carbon are two parts of one orbital.</p></div>
+      </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="pi" hidden>
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>Slice parallel to the graphene plane</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-4-pi-top.svg" width="446" height="384" alt="In the slice above the plane, higher π electron density is shown as connected purple regions along the lattice.">
+            </div>
+            <p class="g01-lattice-caption">Carbon positions and bond axes overlaid</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>Vertical slice through two atoms</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-4-pi-pair.svg" width="348" height="384" alt="Purple regions of higher π electron density extend above and below the plane. Red and teal dashed contours show the original orbitals. The purple dashed line marks the height of the left slice.">
+              <span class="g01-lattice-slice-label">Slice at left</span>
+            </div>
+            <p class="g01-lattice-caption">The gray dashed line marks the graphene plane</p>
+          </div>
+        </div>
+        <div class="g01-lattice-key"><span><i class="g01-lattice-mark g01-lattice-mark--density" aria-hidden="true"></i>Region of higher π electron density</span><span><i class="g01-lattice-mark g01-lattice-mark--outline" aria-hidden="true"></i>$2p_z$ orbital contours</span></div>
+        <div class="g01-lattice-note"><strong>The $2p_z$ orbitals form a π electron system that extends across the lattice.</strong><p>The π electron density extends above and below the graphene plane and vanishes in the plane.</p><small>Tight-binding calculation. Purple marks densities at or above 25% of the maximum across both slices.</small></div>
+      </div>
+    </div>
+  </div>
 </figure>
-       <p><span class="i18n-en">Now slide the entire lattice so that one carbon atom overlaps a neighboring atom. Do the three bonds extending from it also line up exactly with the bonds of the atom it overlaps?</span><span class="i18n-ja">では、格子全体をずらして、一つの炭素原子を隣の原子に重ねてみる。そのとき、そこから伸びる3本の結合も、重ねた先の原子の結合とぴったり重なるだろうか。</span></p>
+       <p><span class="i18n-en">Now slide the entire lattice so that one carbon atom overlaps a neighboring atom. Do the three bonds extending from it also line up exactly with the bonds of the atom it overlaps?</span></p>
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+       <p><span class="i18n-ja">グラフェン面を $xy$ 面に取ると、各炭素原子の $2s$ 軌道と面内の $2p_x, 2p_y$ 軌道を組み合わせて、三つの $sp^2$ 混成軌道が作られる。三つの混成軌道は同一平面内で120°ずつ開き、隣接原子の混成軌道と軸上で重なって強固な $\sigma$ 結合を形成する。ここでは、結合長がすべて等しい（$a_0 \approx 1.42\text{ \AA}$）、平らな単層の理想的な配置を考える。</span></p>
+       <p><span class="i18n-ja">混成に使われずに残る $p_z$ 軌道は面に垂直で、隣接原子の $p_z$ 軌道と側面で重なり合う。この重なりが結晶全体に広がる $\pi$ 電子系を作り、後で $\pi$ バンドを組み立てる出発点になる。</span></p>
+      <figure class="gfig sp2-figure learn-panel g01-sheet g01-panel-01" id="g01-orbital-panel" data-g01-orbitals-revised>
+  <figcaption class="g01-sheet-title" id="sp2-model-caption"><span class="g01-sheet-number">01</span><span>sp²混成軌道とσ・π結合</span></figcaption>
+  <p class="g01-sheet-intro">面内のσ結合と、面の上下に広がるπ電子系は、どの軌道から生まれるか。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-orbital-toolbar">
+      <div class="g01-segments" role="group" aria-label="軌道の表示範囲">
+        <button type="button" data-g01-orbitals="atom" aria-pressed="false">炭素原子1個</button>
+        <button type="button" data-g01-orbitals="pair" aria-pressed="true">隣り合う2原子</button>
+        <button type="button" data-g01-orbitals="lattice" aria-pressed="false">格子全体</button>
+      </div>
+    </div>
+    <div class="g01-orbital-view g01-atom-v3" data-g01-orbital-view="atom" hidden>
+      <div class="g01-atom-views g01-atom-v3-views">
+        <div class="g01-atom-card">
+          <h4>3つの $sp^2$ 混成軌道</h4>
+          <p class="g01-atom-deck">$2s$、$2p_x$、$2p_y$ を混成</p>
+          <div class="g01-atom-art">
+            <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-hybrids.svg" width="398" height="295" alt="面内にある三つの混成軌道の大きなローブは、互いに120度ずつ開く。">
+            <span class="g01-atom-angle-view">上から</span>
+          </div>
+          <p class="g01-atom-caption">大きなローブと、反対側にある小さなローブで一つの軌道を表す。</p>
+        </div>
+        <div class="g01-atom-card">
+          <h4>面に垂直な $2p_z$ 軌道</h4>
+          <p class="g01-atom-deck">混成に加わらずに残る軌道</p>
+          <div class="g01-atom-art">
+            <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-pz.svg" width="398" height="295" alt="グラフェン面を挟んで、2p_z軌道の正のローブが上に、負のローブが下にある。">
+            <span class="g01-atom-angle-view">横から</span>
+            <span class="g01-atom-plane-name">グラフェン面</span>
+          </div>
+          <p class="g01-atom-caption">上下のローブで一つの軌道を表す。面上では波動関数がゼロになる。</p>
+        </div>
+      </div>
+      <div class="g01-generic-orbital-key g01-atom-key"><span><i class="g01-atom-key-dot" aria-hidden="true"></i>炭素原子</span><div class="g01-legend g01-orbital-sign" aria-label="波動関数の符号"><strong>波動関数の符号</strong><span><i class="g01-orbital-plus" aria-hidden="true"></i><span class="rp-notation rp-roman">+</span></span><span><i class="g01-orbital-minus" aria-hidden="true"></i><span class="rp-notation rp-roman">−</span></span></div></div>
+      <div class="g01-atom-combined">
+        <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/atom-four-orbitals.svg" width="246" height="173" alt="炭素原子一個の面内の三つのsp²混成軌道と、面に垂直な2p_z軌道をまとめた模式図。">
+        <div class="g01-atom-summary"><strong>同じ炭素原子に、4つの価電子軌道</strong><p>炭素の価電子4個のうち、3個がσ結合に、残る1個がπ電子系に寄与する。</p></div>
+      </div>
+    </div>
+    <div class="g01-orbital-view g01-pair-v3" data-g01-orbital-view="pair">
+      <div class="g01-pair-v3-headings"><strong>各炭素の軌道</strong><strong>結合性の組み合わせ</strong></div>
+      <section class="g01-pair-v3-row g01-pair-v3-row--sigma">
+        <div class="g01-pair-v3-deck"><h4>σ結合</h4><p>二つの $sp^2$ 混成軌道が、結合軸に沿って正面から重なる。</p></div>
+        <div class="g01-pair-v3-diagrams">
+          <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/pair-sigma.svg" width="816" height="117" alt="左は、隣り合う炭素のsp²混成軌道。右は、同じ位相で足し合わせた結合性σ軌道。細い破線は元の軌道の輪郭を表す。">
+          <p class="g01-pair-v3-caption">水平な破線が結合軸</p>
+          <p class="g01-pair-v3-caption">2原子の間で強め合う</p>
+        </div>
+      </section>
+      <section class="g01-pair-v3-row g01-pair-v3-row--pi">
+        <div class="g01-pair-v3-deck"><h4>π結合</h4><p>面の上下それぞれで、左右の $2p_z$ 軌道の同じ符号の部分が重なる。</p></div>
+        <div class="g01-pair-v3-diagrams">
+          <img class="g01-reference-art" src="/assets/learn-v2/img/sp2-panel01-v3/pair-pi.svg" width="816" height="247" alt="左は、隣り合う炭素の2p_z軌道。右は、同じ位相で足し合わせた結合性π軌道。面の上下に正と負のローブが広がる。破線は元の軌道の輪郭を表す。">
+          <p class="g01-pair-v3-caption">水平な破線がグラフェン面（節面）</p>
+          <p class="g01-pair-v3-caption"><strong>面の上下で一つの結合性π軌道</strong></p>
+        </div>
+      </section>
+      <div class="g01-generic-orbital-key g01-pair-key"><div class="g01-legend g01-orbital-sign" aria-label="波動関数の符号"><strong>波動関数の符号</strong><span><i class="g01-orbital-plus" aria-hidden="true"></i><span class="rp-notation rp-roman">+</span></span><span><i class="g01-orbital-minus" aria-hidden="true"></i><span class="rp-notation rp-roman">−</span></span></div><span><i class="g01-lattice-mark g01-lattice-mark--outline" aria-hidden="true"></i>各原子の軌道の輪郭</span></div>
+      <p class="g01-pair-v3-note">格子では、一つの $2p_z$ 軌道が隣の3原子の軌道と重なる。</p>
+    </div>
+    <div class="g01-orbital-view g01-lattice-v3" data-g01-orbital-view="lattice" hidden>
+      <div class="g01-segments g01-lattice-tabs" role="group" aria-label="格子全体で表示する内容">
+        <button type="button" data-g01-lattice-mode="sigma" aria-pressed="true">σ結合の骨格</button>
+        <button type="button" data-g01-lattice-mode="pz" aria-pressed="false">$2p_z$ 軌道の重なり</button>
+        <button type="button" data-g01-lattice-mode="pi" aria-pressed="false">π電子系</button>
+      </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="sigma">
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>真上から見た蜂の巣格子</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-1-sigma-top.svg" width="446" height="384" alt="蜂の巣格子の各頂点に炭素があり、中央の2原子を茶色の輪で示す。">
+            </div>
+            <p class="g01-lattice-caption">六角形の各頂点に炭素がある</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>2原子のまわりを拡大</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-1-sigma-pair.svg" width="348" height="384" alt="左の炭素の3本のσ結合が濃い色で示され、互いに120°ずつ開く。中央の2原子の距離はa₀。">
+            </div>
+            <p class="g01-lattice-caption">左右で3本の向きを比べる</p>
+          </div>
+        </div>
+        <div class="g01-lattice-key"><span><i class="g01-lattice-mark g01-lattice-mark--ring" aria-hidden="true"></i>注目する2原子</span><span><i class="g01-lattice-mark g01-lattice-mark--edge" aria-hidden="true"></i>左の炭素の3本のσ結合</span><span><i class="g01-lattice-mark g01-lattice-mark--edge-light" aria-hidden="true"></i>周囲のσ結合</span></div>
+        <div class="g01-lattice-note"><strong>各炭素がつくる3本のσ結合は、互いに120°ずつ開く。</strong><p>隣り合う炭素の間隔は等しく、結合長は $a_0approx1.42,	ext{Å}$ である。</p><p class="g01-lattice-next">左右の炭素から伸びる3本の結合は、同じ向きを向いているだろうか。</p></div>
+      </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="pz" hidden>
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>面に平行な断面を真上から</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-2-orbitals-top.svg" width="446" height="384" alt="面の上を切った断面。中央左の炭素と、隣接する3原子の上側のローブを濃い赤で示す。" data-g01-overlap-art="off">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-3-overlap-top.svg" width="446" height="384" alt="面の上を切った断面で、中央左のローブと隣接する3原子のローブが重なる部分を強調。" data-g01-overlap-art="on" hidden>
+            </div>
+            <p class="g01-lattice-caption">炭素の位置と結合軸を重ねて表示</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>2原子を通る断面を横から</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-2-orbitals-pair.svg" width="348" height="384" alt="2原子の上の正のローブと、下の負のローブが、それぞれ隣の軌道と重なる。茶色の破線は左図の断面の高さ。" data-g01-overlap-art="off">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-3-overlap-pair.svg" width="348" height="384" alt="同じ2原子の軌道が重なる部分を、面の上側と下側それぞれで強調。" data-g01-overlap-art="on" hidden>
+              <span class="g01-lattice-slice-label">左図の断面</span>
+            </div>
+            <p class="g01-lattice-caption">灰色の破線がグラフェン面</p>
+          </div>
+        </div>
+        <div class="g01-lattice-key"><span><strong>波動関数の符号</strong> <span><i class="g01-lattice-mark g01-lattice-mark--plus" aria-hidden="true"></i>+</span> <span><i class="g01-lattice-mark g01-lattice-mark--minus" aria-hidden="true"></i>−</span></span><label class="g01-lattice-overlap"><input type="checkbox" data-g01-overlap>重なりを強調</label></div>
+        <div class="g01-lattice-note"><strong>一つの $2p_z$ 軌道は、隣の3原子の軌道と重なる。</strong><p>右図では、上側は正どうし、下側は負どうしが重なる。</p><p>同じ炭素の上下のローブは、二つで一つの軌道を表す。</p></div>
+      </div>
+      <div class="g01-lattice-pane" data-g01-lattice-pane="pi" hidden>
+        <div class="g01-lattice-diagrams">
+          <div class="g01-lattice-diagram">
+            <h4>面に平行な断面を真上から</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-4-pi-top.svg" width="446" height="384" alt="面の上を切った断面で、π電子密度が高い紫の領域が格子に沿ってつながる。">
+            </div>
+            <p class="g01-lattice-caption">炭素の位置と結合軸を重ねて表示</p>
+          </div>
+          <div class="g01-lattice-diagram">
+            <h4>2原子を通る断面を横から</h4>
+            <div class="g01-lattice-art">
+              <img src="/assets/learn-v2/img/sp2-panel01-v3/3-4-pi-pair.svg" width="348" height="384" alt="π電子密度が高い紫の領域が面の上下に広がる。赤と青緑の破線は元の軌道の輪郭。紫の破線は左図の断面の高さ。">
+              <span class="g01-lattice-slice-label">左図の断面</span>
+            </div>
+            <p class="g01-lattice-caption">灰色の破線がグラフェン面</p>
+          </div>
+        </div>
+        <div class="g01-lattice-key"><span><i class="g01-lattice-mark g01-lattice-mark--density" aria-hidden="true"></i>π電子密度が高い領域</span><span><i class="g01-lattice-mark g01-lattice-mark--outline" aria-hidden="true"></i>$2p_z$ 軌道の輪郭</span></div>
+        <div class="g01-lattice-note"><strong>各炭素の $2p_z$ 軌道が、格子全体に広がるπ電子系をつくる。</strong><p>π電子密度は面の上下に広がり、グラフェン面上でゼロになる。</p><small>強結合模型による計算例。紫は、両断面での最大密度の25%以上を示す。</small></div>
+      </div>
+    </div>
+  </div>
+</figure>
+       <p><span class="i18n-ja">では、格子全体をずらして、一つの炭素原子を隣の原子に重ねてみる。そのとき、そこから伸びる3本の結合も、重ねた先の原子の結合とぴったり重なるだろうか。</span></p>
     </div></div>
   </section>
 
   <section class="demo" id="lattice-translation">
     <div class="demo-head"><span class="demo-num">02</span><h2><span class="i18n-en">A/B sublattices and the two-atom basis</span><span class="i18n-ja">A/B副格子と二原子基底</span></h2></div>
-    <div class="demo-stage"><div class="derivation">
-        <p><span class="i18n-en">Label one carbon atom A and its three nearest neighbors B. Label the neighbors of the B atoms A, dividing the lattice into two groups so that every bond connects an A atom to a B atom. Both groups consist of carbon atoms. A and B label the group each atom belongs to, and each group is called a sublattice.</span><span class="i18n-ja">一つの炭素原子をAとし、その最近接の三原子をBとする。さらに、Bに隣接する原子をAとして、すべての結合がAとBを結ぶように格子全体を二分する。どちらの組も炭素原子からなる。AとBは、原子がどちらの組に属するかを示すラベルである。それぞれの組を副格子と呼ぶ。</span></p>
-        <p><span class="i18n-en">Slide the entire lattice so that an A atom overlaps a neighboring B atom. The two atomic positions coincide, while the three bonds extending from those positions do not. The single bond vector from A to B therefore does not represent a lattice translation.</span><span class="i18n-ja">格子全体をずらしてAを隣のBに重ねると、原子の位置は重なるが、そこから伸びる3本の結合は重ならない。つまり、AとBを結ぶ1本の結合ベクトルは、格子全体の周期性を表す並進ベクトルにはならない。</span></p>
-        <p><span class="i18n-en">When the whole lattice is shifted from an A site to the nearest other A site, every atom, including those on both sublattices, overlaps an atom in the original arrangement.</span><span class="i18n-ja">一方、Aから最も近い別のAまで格子全体を平行移動すると、AとBを含むすべての原子を元の配置へ重ねられる。</span></p>
-        <figure class="gfig learn-panel g01-native">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Bond step and lattice translation</span><span class="i18n-ja">結合一本の移動と、格子並進を比べる</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-          <div class="gfig-stage"><canvas class="learn-panel-plot" id="fig-lattice" role="img" aria-label="Honeycomb lattice showing translations from A to B and from A to A / ハニカム格子全体をAからBへ移す場合と、AからAへ移す場合を比較する図。"></canvas></div>
-          <div class="learn-panel-buttons">
-            <div class="learn-panel-button-row">
-              <button class="gfig-btn" id="lat-ab" aria-pressed="false" type="button"><span class="i18n-en">To a neighbouring atom (A→B)</span><span class="i18n-ja">隣の原子へ（A→B）</span></button>
-              <button class="gfig-btn" id="lat-aa" aria-pressed="false" type="button"><span class="i18n-en">To an atom with the same orientation (A→A)</span><span class="i18n-ja">次のAサイトへ（A→A）</span></button>
-              <button class="gfig-btn" id="lat-reset" type="button"><span class="i18n-en">Reset</span><span class="i18n-ja">リセット</span></button>
-            </div>
-            <span class="learn-panel-note" id="lat-status" aria-live="polite" aria-atomic="true" hidden><span class="i18n-en">&nbsp;</span><span class="i18n-ja">&nbsp;</span></span>
-          </div>
-        </div>
+    <div class="demo-stage i18n-en"><div class="derivation">
+        <p><span class="i18n-en">Label one carbon atom A and its three nearest neighbors B. Label the neighbors of the B atoms A, dividing the lattice into two groups so that every bond connects an A atom to a B atom. Both groups consist of carbon atoms. A and B label the group each atom belongs to, and each group is called a sublattice.</span></p>
+        <p><span class="i18n-en">Slide the entire lattice so that an A atom overlaps a neighboring B atom. The two atomic positions coincide, while the three bonds extending from those positions do not. The single bond vector from A to B therefore does not represent a lattice translation.</span></p>
+        <p><span class="i18n-en">When the whole lattice is shifted from an A site to the nearest other A site, every atom, including those on both sublattices, overlaps an atom in the original arrangement.</span></p>
+        <figure class="gfig learn-panel g01-sheet g01-panel-02" id="g01-translation-panel" data-shift="ab" data-color-mode="colored">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">02</span><span>Translation by one bond and lattice translation</span></figcaption>
+  <p class="g01-sheet-intro">Translate the whole lattice and compare where the marked A and the B directly above it land.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-translation-toolbar">
+      <div class="g01-segments" role="group" aria-label="Translation vectors">
+        <button type="button" data-g01-shift="ab" aria-pressed="true">Adjacent B (A → B)</button>
+        <button type="button" data-g01-shift="aa" aria-pressed="false">Next A (A → A)</button>
+      </div>
+      <div class="g01-segments" role="group" aria-label="Sublattice colors">
+        <button type="button" data-g01-lattice-color="colored" aria-pressed="true">A/B colors</button>
+        <button type="button" data-g01-lattice-color="single" aria-pressed="false">Same color</button>
+      </div>
+    </div>
+    <div class="g01-legend g01-translation-legend">
+      <span><i class="g01-translation-before" aria-hidden="true"></i>Before</span><span><i class="g01-translation-after" aria-hidden="true"></i>After</span><span><i class="g01-translation-arrow" aria-hidden="true"></i>Translation</span>
+      <span data-g01-legend-colored><i class="g01-translation-a" aria-hidden="true"></i>A</span><span data-g01-legend-colored><i class="g01-translation-b" aria-hidden="true"></i>B</span>
+      <span data-g01-legend-single><i class="g01-translation-a" aria-hidden="true"></i>Carbon atom</span>
+    </div>
+    <svg class="g01-translation-map" viewBox="0 0 620 330" role="img" aria-label="Translate the whole lattice and compare where the marked A and the B directly above it land."></svg>
+    <dl class="g01-readouts g01-translation-readouts" aria-live="polite">
+      <div><dt>A ends at</dt><dd data-g01-translation-value="a">B site</dd></div>
+      <div><dt>B ends at</dt><dd data-g01-translation-value="b">An empty site</dd></div>
+      <div><dt>Whole lattice</dt><dd data-g01-translation-value="lattice">Mismatch</dd></div>
+    </dl>
+    <p class="g01-sheet-note" data-g01-translation-note>A lands on the original B. B moves to a hexagon center, so the lattice does not line up.</p>
+  </div>
 </figure>
         <p class="i18n-en"><span class="i18n-en">The A sites alone form a triangular lattice. The B sites form the same triangular lattice, offset from the A sites by one bond length. Placing an A atom at each triangular-lattice point and one neighboring B atom in the same direction from each A builds the entire honeycomb lattice. This A/B pair is the <strong>two-atom basis</strong>.</span></p>
+
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+        <p><span class="i18n-ja">一つの炭素原子をAとし、その最近接の三原子をBとする。さらに、Bに隣接する原子をAとして、すべての結合がAとBを結ぶように格子全体を二分する。どちらの組も炭素原子からなる。AとBは、原子がどちらの組に属するかを示すラベルである。それぞれの組を副格子と呼ぶ。</span></p>
+        <p><span class="i18n-ja">格子全体をずらしてAを隣のBに重ねると、原子の位置は重なるが、そこから伸びる3本の結合は重ならない。つまり、AとBを結ぶ1本の結合ベクトルは、格子全体の周期性を表す並進ベクトルにはならない。</span></p>
+        <p><span class="i18n-ja">一方、Aから最も近い別のAまで格子全体を平行移動すると、AとBを含むすべての原子を元の配置へ重ねられる。</span></p>
+        <figure class="gfig learn-panel g01-sheet g01-panel-02" id="g01-translation-panel" data-shift="ab" data-color-mode="colored">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">02</span><span>結合1本分の移動と格子並進</span></figcaption>
+  <p class="g01-sheet-intro">格子全体を平行移動する。目印のAと、その真上にあるBの行き先を比べる。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-translation-toolbar">
+      <div class="g01-segments" role="group" aria-label="移動方向">
+        <button type="button" data-g01-shift="ab" aria-pressed="true">隣のBへ（A→B）</button>
+        <button type="button" data-g01-shift="aa" aria-pressed="false">次のAへ（A→A）</button>
+      </div>
+      <div class="g01-segments" role="group" aria-label="副格子の色分け">
+        <button type="button" data-g01-lattice-color="colored" aria-pressed="true">A/B色分け</button>
+        <button type="button" data-g01-lattice-color="single" aria-pressed="false">同じ色</button>
+      </div>
+    </div>
+    <div class="g01-legend g01-translation-legend">
+      <span><i class="g01-translation-before" aria-hidden="true"></i>移動前</span><span><i class="g01-translation-after" aria-hidden="true"></i>移動後</span><span><i class="g01-translation-arrow" aria-hidden="true"></i>移動の向き</span>
+      <span data-g01-legend-colored><i class="g01-translation-a" aria-hidden="true"></i>A</span><span data-g01-legend-colored><i class="g01-translation-b" aria-hidden="true"></i>B</span>
+      <span data-g01-legend-single><i class="g01-translation-a" aria-hidden="true"></i>炭素原子</span>
+    </div>
+    <svg class="g01-translation-map" viewBox="0 0 620 330" role="img" aria-label="格子全体を平行移動する。目印のAと、その真上にあるBの行き先を比べる。"></svg>
+    <dl class="g01-readouts g01-translation-readouts" aria-live="polite">
+      <div><dt>Aの行き先</dt><dd data-g01-translation-value="a">Bサイト</dd></div>
+      <div><dt>Bの行き先</dt><dd data-g01-translation-value="b">原子のない位置</dd></div>
+      <div><dt>格子全体</dt><dd data-g01-translation-value="lattice">不一致</dd></div>
+    </dl>
+    <p class="g01-sheet-note" data-g01-translation-note>Aは元のBに重なる。Bは六角形の中心に移るため、格子全体は重ならない。</p>
+  </div>
+</figure>
+
         <p class="i18n-ja"><span class="i18n-ja">Aだけを見てみると、原子は三角格子をつくる。Bも同じ形の三角格子をつくり、Aの並びから結合1本分だけずれている。三角格子の各点にAを置き、それぞれのAから同じ向きに隣のBを一つ置けば、蜂の巣格子全体ができる。このAとBの一組が、<strong>二原子基底</strong>である。</span></p>
     </div></div>
   </section>
 
   <section class="demo" id="basis-unit-cell">
     <div class="demo-head"><span class="demo-num">03</span><h2><span class="i18n-en">Carving Two Points on a Stamp</span><span class="i18n-ja">判子に二点を彫る</span></h2></div>
-    <div class="demo-stage"><div class="derivation">
-        <p><span class="i18n-en">Choose the A atom at the origin and its nearest B atom directly above as the two points on the stamp. When placing copies of the stamp in the same orientation, specify each placement by the position of its A atom.</span><span class="i18n-ja">原点のAと、その真上にある最も近いBを、判子に彫る二点に選ぶ。この判子を同じ向きで並べるとき、置く場所はAの位置で指定できる。</span></p>
-        <p><span class="i18n-en">Choose the two vectors from the A atom at the origin to the nearest A atoms at the upper right and upper left as the primitive translation vectors $\boldsymbol{a}_1,\boldsymbol{a}_2$. The position of the A atom on the stamp is given by</span><span class="i18n-ja">原点のAから、右上と左上にある最も近いAへ向かう二本を、基本並進ベクトル $\boldsymbol{a}_1,\boldsymbol{a}_2$ に選ぶ。判子のAを置く位置は、</span></p>
-        <p class="eq-block" id="eq1"><span class="i18n-en">$$\boldsymbol{R}=m\,\boldsymbol{a}_1+n\,\boldsymbol{a}_2 \tag{1}$$</span><span class="i18n-ja">$$\boldsymbol{R}=m\,\boldsymbol{a}_1+n\,\boldsymbol{a}_2 \tag{1}$$</span></p>
-        <p><span class="i18n-en">The integers $m,n$ count steps along the two primitive vectors; negative values reverse the direction. For example, $m=1,n=-1$ gives $\boldsymbol{R}=\boldsymbol{a}_1-\boldsymbol{a}_2$, the A site immediately to the right of the origin.</span><span class="i18n-ja">整数 $m,n$ は各方向への移動回数で、負なら逆向きに進む。例えば $m=1,n=-1$ なら、$\boldsymbol{R}=\boldsymbol{a}_1-\boldsymbol{a}_2$ は原点の右隣のAを指す。</span></p>
-        <p><span class="i18n-en">The positions $\boldsymbol{R}$ of the A sites form graphene's Bravais lattice. In the figure, the unit cell is a parallelogram with sides $\boldsymbol{a}_1$ and $\boldsymbol{a}_2$, shifted so that the A atom at the origin and the B atom directly above it both lie inside. Repeating this cell by lattice translations builds the honeycomb lattice.</span><span class="i18n-ja"><button type="button" class="eqref" data-eq="1">式(1)</button>で表されるAの位置の集合が、グラフェンのブラベー格子である。図では、$\boldsymbol{a}_1$ と $\boldsymbol{a}_2$ を辺とする平行四辺形をずらし、原点のAとその真上のBが一つずつ内側に入るように単位胞を取る。この単位胞を格子並進で繰り返すと、蜂の巣格子全体ができる。</span></p>
-        <figure class="gfig learn-panel g01-native">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Repeating the A/B basis</span><span class="i18n-ja">A/Bの一組を基本並進で繰り返す</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-          <div class="gfig-stage"><canvas class="learn-panel-plot" id="fig-stamp" role="img" aria-label="A two-dot stamp with sides a1 and a2 is pressed on every point R of a triangular Bravais lattice to build the honeycomb / Aとその真上のBからなる二原子基底を、基本並進ベクトルa_1とa_2の整数倍の位置へ繰り返し置く図。"></canvas></div>
-          <div class="learn-panel-buttons">
-            <div class="learn-panel-button-row">
-              <button class="gfig-btn" id="st-press" type="button"><span class="i18n-en">Press the stamp</span><span class="i18n-ja">判子を押す</span></button>
-              <button class="gfig-btn" id="st-reset" type="button"><span class="i18n-en">Reset</span><span class="i18n-ja">リセット</span></button>
-            </div>
-            <span class="learn-panel-note" id="st-status"><span class="i18n-en">&nbsp;</span><span class="i18n-ja">&nbsp;</span></span>
-          </div>
-        </div>
+    <div class="demo-stage i18n-en"><div class="derivation">
+        <p><span class="i18n-en">Choose the A atom at the origin and its nearest B atom directly above as the two points on the stamp. When placing copies of the stamp in the same orientation, specify each placement by the position of its A atom.</span></p>
+        <p><span class="i18n-en">Choose the two vectors from the A atom at the origin to the nearest A atoms at the upper right and upper left as the primitive translation vectors $\boldsymbol{a}_1,\boldsymbol{a}_2$. The position of the A atom on the stamp is given by</span></p>
+        <p class="eq-block" id="eq1"><span class="i18n-en">$$\boldsymbol{R}=m\,\boldsymbol{a}_1+n\,\boldsymbol{a}_2 \tag{1}$$</span></p>
+        <p><span class="i18n-en">The integers $m,n$ count steps along the two primitive vectors; negative values reverse the direction. For example, $m=1,n=-1$ gives $\boldsymbol{R}=\boldsymbol{a}_1-\boldsymbol{a}_2$, the A site immediately to the right of the origin.</span></p>
+        <p><span class="i18n-en">The positions $\boldsymbol{R}$ of the A sites form graphene's Bravais lattice. In the figure, the unit cell is a parallelogram with sides $\boldsymbol{a}_1$ and $\boldsymbol{a}_2$, shifted so that the A atom at the origin and the B atom directly above it both lie inside. Repeating this cell by lattice translations builds the honeycomb lattice.</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-03" id="geometry-panel-03">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number" aria-hidden="true">03</span><span>Triangular lattice and two-atom basis</span></figcaption>
+  <p class="g01-sheet-intro">Placing an A–B pair at each point of a triangular lattice gives the honeycomb lattice.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-p03-toolbar">
+      <div class="g01-segments" role="group" aria-label="Lattice display"><button type="button" data-p3-mode="0" aria-pressed="true">Lattice points</button><button type="button" data-p3-mode="1" aria-pressed="false">Place the basis</button><button type="button" data-p3-mode="2" aria-pressed="false">Fill the lattice</button></div>
+      <ul class="g01-legend g01-p03-legend"><li><span class="g01-key-dot g01-p03-key-point"></span>Lattice point</li><li data-p3-species hidden><span class="g01-key-dot g01-p03-key-a"></span>A</li><li data-p3-species hidden><span class="g01-key-dot g01-p03-key-b"></span>B</li></ul>
+    </div>
+    <svg class="g01-p03-plot" viewBox="0 0 600 316" role="img" aria-label="Integer combinations of primitive translation vectors place the A and B sites." data-p3-plot data-p3-origin="Origin" data-p3-cell="Primitive cell" data-p3-basis="Two-atom basis"></svg>
+    <div class="g01-readouts g01-p03-controls">
+      <div class="g01-p03-coefficient"><span><i>m</i> = <output data-p3-number="m">1</output></span><button type="button" data-p3-coeff="m" data-p3-increment="-1" aria-label="Decrease m by one">−</button><button type="button" data-p3-coeff="m" data-p3-increment="1" aria-label="Increase m by one">+</button></div>
+      <div class="g01-p03-coefficient"><span><i>n</i> = <output data-p3-number="n">−1</output></span><button type="button" data-p3-coeff="n" data-p3-increment="-1" aria-label="Decrease n by one">−</button><button type="button" data-p3-coeff="n" data-p3-increment="1" aria-label="Increase n by one">+</button></div>
+      <output class="g01-p03-translation" data-p3-translation aria-live="polite"><i class="g01-vect g01-p03-r">R</i> = <i class="g01-vect">a</i><sub>1</sub> − <i class="g01-vect">a</i><sub>2</sub></output>
+    </div>
+    <div class="g01-p03-general">$\boldsymbol{R}=m\boldsymbol{a}_1+n\boldsymbol{a}_2$</div>
+    <p class="g01-p0304-footer" data-p3-note="0">Reach lattice points by taking integer steps along the primitive translations.</p>
+    <p class="g01-p0304-footer" data-p3-note="1" hidden>Place A at the lattice point and B directly above it.</p>
+    <p class="g01-p0304-footer" data-p3-note="2" hidden>Each unit cell contains one A atom and one B atom.</p>
+  </div>
+</figure>
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+        <p><span class="i18n-ja">原点のAと、その真上にある最も近いBを、判子に彫る二点に選ぶ。この判子を同じ向きで並べるとき、置く場所はAの位置で指定できる。</span></p>
+        <p><span class="i18n-ja">原点のAから、右上と左上にある最も近いAへ向かう二本を、基本並進ベクトル $\boldsymbol{a}_1,\boldsymbol{a}_2$ に選ぶ。判子のAを置く位置は、</span></p>
+        <p class="eq-block" id="eq1"><span class="i18n-ja">$$\boldsymbol{R}=m\,\boldsymbol{a}_1+n\,\boldsymbol{a}_2 \tag{1}$$</span></p>
+        <p><span class="i18n-ja">整数 $m,n$ は各方向への移動回数で、負なら逆向きに進む。例えば $m=1,n=-1$ なら、$\boldsymbol{R}=\boldsymbol{a}_1-\boldsymbol{a}_2$ は原点の右隣のAを指す。</span></p>
+        <p><span class="i18n-ja"><button type="button" class="eqref" data-eq="1">式(1)</button>で表されるAの位置の集合が、グラフェンのブラベー格子である。図では、$\boldsymbol{a}_1$ と $\boldsymbol{a}_2$ を辺とする平行四辺形をずらし、原点のAとその真上のBが一つずつ内側に入るように単位胞を取る。この単位胞を格子並進で繰り返すと、蜂の巣格子全体ができる。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-03" id="geometry-panel-03">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number" aria-hidden="true">03</span><span>三角格子と二原子基底</span></figcaption>
+  <p class="g01-sheet-intro">三角格子の各点に A と B を1組ずつ置くと、蜂の巣格子ができる。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar g01-p03-toolbar">
+      <div class="g01-segments" role="group" aria-label="格子の表示"><button type="button" data-p3-mode="0" aria-pressed="true">格子点</button><button type="button" data-p3-mode="1" aria-pressed="false">基底を置く</button><button type="button" data-p3-mode="2" aria-pressed="false">全体に配置</button></div>
+      <ul class="g01-legend g01-p03-legend"><li><span class="g01-key-dot g01-p03-key-point"></span>格子点</li><li data-p3-species hidden><span class="g01-key-dot g01-p03-key-a"></span>A</li><li data-p3-species hidden><span class="g01-key-dot g01-p03-key-b"></span>B</li></ul>
+    </div>
+    <svg class="g01-p03-plot" viewBox="0 0 600 316" role="img" aria-label="基本並進ベクトルの整数の組み合わせで A と B の位置を決める。" data-p3-plot data-p3-origin="原点" data-p3-cell="基本単位胞" data-p3-basis="二原子基底"></svg>
+    <div class="g01-readouts g01-p03-controls">
+      <div class="g01-p03-coefficient"><span><i>m</i> = <output data-p3-number="m">1</output></span><button type="button" data-p3-coeff="m" data-p3-increment="-1" aria-label="m を1減らす">−</button><button type="button" data-p3-coeff="m" data-p3-increment="1" aria-label="m を1増やす">+</button></div>
+      <div class="g01-p03-coefficient"><span><i>n</i> = <output data-p3-number="n">−1</output></span><button type="button" data-p3-coeff="n" data-p3-increment="-1" aria-label="n を1減らす">−</button><button type="button" data-p3-coeff="n" data-p3-increment="1" aria-label="n を1増やす">+</button></div>
+      <output class="g01-p03-translation" data-p3-translation aria-live="polite"><i class="g01-vect g01-p03-r">R</i> = <i class="g01-vect">a</i><sub>1</sub> − <i class="g01-vect">a</i><sub>2</sub></output>
+    </div>
+    <div class="g01-p03-general">$\boldsymbol{R}=m\boldsymbol{a}_1+n\boldsymbol{a}_2$</div>
+    <p class="g01-p0304-footer" data-p3-note="0">基本並進ベクトルの整数の組み合わせで、原点から格子点へ移動する。</p>
+    <p class="g01-p0304-footer" data-p3-note="1" hidden>格子点にAを置き、その真上にBを一つ置く。</p>
+    <p class="g01-p0304-footer" data-p3-note="2" hidden>どの単位胞にも A と B が1個ずつ入る。</p>
+  </div>
 </figure>
     </div></div>
   </section>
 
   <section class="demo" id="bond-vectors">
     <div class="demo-head"><span class="demo-num">04</span><h2><span class="i18n-en">Finding the primitive translation vectors from three bonds</span><span class="i18n-ja">三本の結合から基本並進ベクトルを求める</span></h2></div>
-    <div class="demo-stage"><div class="derivation">
+    <div class="demo-stage i18n-en"><div class="derivation">
         <p class="i18n-en"><span class="i18n-en">Take the nearest-neighbor C–C distance introduced in Section 01 to be $a_0=0.142\,\mathrm{nm}$. Let the $x$-axis point to the right and the $y$-axis point upward. Write the bond vectors from A to its three nearest B sites as $\boldsymbol\delta_1,\boldsymbol\delta_2,\boldsymbol\delta_3$.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">§01で示した最近接C–C距離を $a_0=0.142\,\mathrm{nm}$ とする。$x$ 軸を右向き、$y$ 軸を上向きに取り、Aから三つの最近接Bへ向かう結合ベクトルを $\boldsymbol\delta_1,\boldsymbol\delta_2,\boldsymbol\delta_3$ と書く。</span></p>
+
         <p class="i18n-en"><span class="i18n-en">All three bonds have length $a_0$ and are 120° apart. Let $\boldsymbol\delta_1$ point straight up. Its components are</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">三本の長さはすべて $a_0$ で、互いに120°ずつ開いている。真上に向かう一本を $\boldsymbol\delta_1$ とすると、その成分は次のようになる。</span></p>
-        <p class="eq-block" id="eq2"><span class="i18n-en">$$\boldsymbol{\delta}_1=a_0(0,1) \tag{2}$$</span><span class="i18n-ja">$$\boldsymbol{\delta}_1=a_0(0,1) \tag{2}$$</span></p>
+
+        <p class="eq-block" id="eq2"><span class="i18n-en">$$\boldsymbol{\delta}_1=a_0(0,1) \tag{2}$$</span></p>
         <p class="i18n-en"><span class="i18n-en">The lower-right bond $\boldsymbol\delta_2$ makes an angle of $30^\circ$ with the $x$-axis, so its components are $(a_0\cos30^\circ,-a_0\sin30^\circ)$. The lower-left bond $\boldsymbol\delta_3$ is its mirror image, so only the sign of the $x$ component changes.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">右下の結合 $\boldsymbol\delta_2$ の成分は、$x$ 軸となす角度 $30^\circ$ を使って $(a_0\cos30^\circ, -a_0\sin30^\circ)$ と表せる。左下の $\boldsymbol\delta_3$ は左右対称なので、$x$ 成分の符号だけが逆になる。</span></p>
-        <p class="raman-result-eq eq-block" id="eq3"><span class="i18n-en">$$\begin{aligned} \boldsymbol{\delta}_2&=a_0\left(\frac{\sqrt3}{2},-\frac12\right)\\ \boldsymbol{\delta}_3&=a_0\left(-\frac{\sqrt3}{2},-\frac12\right) \end{aligned} \tag{3}$$</span><span class="i18n-ja">$$
-\begin{aligned}
-\boldsymbol\delta_2 &= a_0\left(\frac{\sqrt3}{2},-\frac12\right),\\
-\boldsymbol\delta_3 &= a_0\left(-\frac{\sqrt3}{2},-\frac12\right)
-\end{aligned}
-\tag{3}
-$$</span></p>
+
+        <p class="raman-result-eq eq-block" id="eq3"><span class="i18n-en">$$\begin{aligned} \boldsymbol{\delta}_2&amp;=a_0\left(\frac{\sqrt3}{2},-\frac12\right)\\ \boldsymbol{\delta}_3&amp;=a_0\left(-\frac{\sqrt3}{2},-\frac12\right) \end{aligned} \tag{3}$$</span></p>
         <p class="i18n-en"><span class="i18n-en">To reach the nearest other A site, take two bond steps via B. The bond vectors point from A to B, so reverse the sign of the corresponding bond vector when going from B to a different A site.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">1本の結合では届かない隣のAへ向かうため、Bを経由して進む。Bから別のAへ進むときは、AからBへ向けて定義した結合ベクトルの符号を反転させる。</span></p>
-        <figure class="gfig learn-panel g01-native">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Nearest-neighbor and primitive vectors</span><span class="i18n-ja">二本の結合をたどって、隣のAへ進む</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-          <div class="gfig-stage"><canvas class="learn-panel-plot" id="fig-nnvec" role="img" aria-label="An A site with the three nearest-neighbour vectors to its B sites, plus the primitive vectors a1 and a2 built as two-step paths / 三本の最近接結合ベクトルと、AからBを経由して隣のAへ進む二つの経路を示す図。"></canvas></div>
-          <div class="learn-panel-buttons">
-            <div class="learn-panel-button-row">
-              <button class="gfig-btn active" id="nn-all" aria-pressed="true" type="button"><span class="i18n-en">all three</span><span class="i18n-ja">三方向</span></button>
-              <button class="gfig-btn" id="nn-d1" aria-pressed="false" type="button"><span class="gv">δ</span><sub>1</sub></button>
-              <button class="gfig-btn" id="nn-d2" aria-pressed="false" type="button"><span class="gv">δ</span><sub>2</sub></button>
-              <button class="gfig-btn" id="nn-d3" aria-pressed="false" type="button"><span class="gv">δ</span><sub>3</sub></button>
-              <button class="gfig-btn" id="nn-a1" aria-pressed="false" type="button"><span class="gv">a</span><sub>1</sub> = <span class="gv">δ</span><sub>1</sub> − <span class="gv">δ</span><sub>3</sub></button>
-              <button class="gfig-btn" id="nn-a2" aria-pressed="false" type="button"><span class="gv">a</span><sub>2</sub> = <span class="gv">δ</span><sub>1</sub> − <span class="gv">δ</span><sub>2</sub></button>
-            </div>
-            <span class="learn-panel-note" id="nn-hint">120° · |<span class="rp-notation rp-variable rp-vector">δ</span>| = <span class="rp-notation rp-variable">a</span><sub class="rp-notation rp-sub rp-roman">0</sub></span>
-          </div>
+
+        <figure class="learn-panel g01-sheet g01-panel-04" id="geometry-panel-04">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number" aria-hidden="true">04</span><span>From bond vectors to primitive translations</span></figcaption>
+  <p class="g01-sheet-intro">Go from A to B, then follow the next bond in reverse to reach a neighboring A site.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar"><div class="g01-segments g01-p04-toggle" role="group" aria-label="Bond and translation display"><button type="button" data-p4-mode="bonds" aria-pressed="true">Three bonds</button><button type="button" data-p4-mode="a1" aria-pressed="false">$\boldsymbol{a}_1=\boldsymbol{\delta}_1-\boldsymbol{\delta}_3$</button><button type="button" data-p4-mode="a2" aria-pressed="false">$\boldsymbol{a}_2=\boldsymbol{\delta}_1-\boldsymbol{\delta}_2$</button><button type="button" data-p4-mode="compare" aria-pressed="false">Compare translations</button></div></div>
+    <div class="g01-p04-content" data-p4-content>
+      <h3 class="g01-p04-compare-title" data-p4-angle-heading hidden>Angle between translations $60^\circ$</h3>
+      <svg class="g01-p04-plot" viewBox="0 0 360 320" role="img" aria-label="Follow two bond vectors from A through B to a neighboring A site and compare with their sum." data-p4-plot></svg>
+      <div class="g01-p04-bond-angle" data-p4-bond-angle hidden>
+        <h3 class="g01-p04-compare-title">Bond angle at B</h3>
+        <svg class="g01-p04-plot" viewBox="0 0 360 320" role="img" aria-label="Triangle ABA prime with a 120 degree bond angle at B." data-p4-triangle></svg>
+      </div>
+      <div class="g01-p04-method" data-p4-method>
+        <h3>Follow the bonds</h3>
+        <div data-p4-steps hidden>
+          <ol class="g01-p04-steps">
+            <li><span class="g01-p04-index">1</span><div><strong>Reverse the direction</strong><p class="g01-p04-formula" data-p4-step="reverse"><i class="g01-vect">δ</i><sub>3</sub> → −<i class="g01-vect">δ</i><sub>3</sub></p></div></li>
+            <li><span class="g01-p04-index">2</span><div><strong>Place the tail at B</strong><p class="g01-p04-formula" data-p4-step="shift">B → A′</p></div></li>
+            <li><span class="g01-p04-index g01-p04-index-last">3</span><div><strong>Add the two vectors</strong><p class="g01-p04-formula" data-p4-step="sum"><i class="g01-vect">δ</i><sub>1</sub> − <i class="g01-vect">δ</i><sub>3</sub> = <i class="g01-vect">a</i><sub>1</sub></p></div></li>
+          </ol>
         </div>
+        <div class="g01-p04-alternative g01-p04-formula" data-p4-all><span class="g01-p04-vec-1">$\boldsymbol{\delta}_1$</span>, <span class="g01-p04-vec-2">$\boldsymbol{\delta}_2$</span>, <span class="g01-p04-vec-3">$\boldsymbol{\delta}_3$</span><p>$|\boldsymbol{\delta}_j|=a_0$</p></div>
+      </div>
+    </div>
+    <details class="g01-p04-derivation" data-p4-derivation hidden>
+      <summary>Derive the lattice constant $a$ <span>Law of cosines</span></summary>
+      <div class="g01-p04-derivation-math">
+        <div>$a^2=a_0^2+a_0^2-2a_0^2\cos 120^\circ$</div>
+        <div>$=2a_0^2-2a_0^2\times(-1/2)=3a_0^2$</div>
+      </div>
+      <p>Apply the law of cosines to triangle ABA′. The two bonds make a $120^\circ$ angle at B, so $a=|\boldsymbol{a}_1|=|\boldsymbol{a}_2|=\sqrt{3}a_0$.</p>
+    </details>
+    <dl class="g01-readouts g01-p04-lengths">
+      <div><dt>C–C bond length</dt><dd>$|\boldsymbol{\delta}_j|=a_0=0.142\,\mathrm{nm}$</dd></div>
+      <div><dt>Lattice constant</dt><dd>$a=\sqrt{3}a_0\approx 0.246\,\mathrm{nm}$</dd></div>
+    </dl>
+    <p class="g01-p0304-footer" data-p4-bond-note>The three bonds all have length $a_0$ and are $120^\circ$ apart.</p>
+    <p class="g01-p0304-footer" data-p4-translation-note hidden>Brown arrows represent lattice translations. A and A′ are not nearest neighbors.</p>
+  </div>
 </figure>
         <p class="i18n-en"><span class="i18n-en">From the A site at the origin, move by $\boldsymbol\delta_1$ to the B site directly above, then by $-\boldsymbol\delta_3$ to the A site at the upper right. This gives the primitive translation vector $\boldsymbol{a}_1$.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">原点のAから真上のBへ $\boldsymbol\delta_1$ だけ進み、そこから右上のAへ $-\boldsymbol\delta_3$ だけ進むと、基本並進ベクトル $\boldsymbol{a}_1$ が得られる。</span></p>
+
         <p class="raman-result-eq eq-block" id="eq4"><span class="i18n-en">$$
 \begin{aligned}
 \boldsymbol{a}_1
-&=\boldsymbol\delta_1-\boldsymbol\delta_3\\
-&=a_0\left(
-\frac{\sqrt3}{2},
-\frac32
-\right)
-\end{aligned}
-\tag{4}
-$$</span><span class="i18n-ja">$$
-\begin{aligned}
-\boldsymbol{a}_1
-&=\boldsymbol\delta_1-\boldsymbol\delta_3\\
-&=a_0\left(
+&amp;=\boldsymbol\delta_1-\boldsymbol\delta_3\\
+&amp;=a_0\left(
 \frac{\sqrt3}{2},
 \frac32
 \right)
@@ -230,22 +564,12 @@ $$</span><span class="i18n-ja">$$
 \tag{4}
 $$</span></p>
         <p class="i18n-en"><span class="i18n-en">Changing the second step to $-\boldsymbol\delta_2$ instead gives $\boldsymbol{a}_2$, which points to the A site at the upper left.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">後半の経路を $-\boldsymbol\delta_2$ に変えれば、左上のAへ向かう $\boldsymbol{a}_2$ になる。</span></p>
+
         <p class="raman-result-eq eq-block"><span class="i18n-en">$$
 \begin{aligned}
 \boldsymbol{a}_2
-&=\boldsymbol\delta_1-\boldsymbol\delta_2\\
-&=a_0\left(
--\frac{\sqrt3}{2},
-\frac32
-\right)
-\end{aligned}
-\tag{5}
-$$</span><span class="i18n-ja">$$
-\begin{aligned}
-\boldsymbol{a}_2
-&=\boldsymbol\delta_1-\boldsymbol\delta_2\\
-&=a_0\left(
+&amp;=\boldsymbol\delta_1-\boldsymbol\delta_2\\
+&amp;=a_0\left(
 -\frac{\sqrt3}{2},
 \frac32
 \right)
@@ -253,7 +577,7 @@ $$</span><span class="i18n-ja">$$
 \tag{5}
 $$</span></p>
         <p class="i18n-en"><span class="i18n-en">Using <button type="button" class="eqref" data-eq="4">Equation (4)</button> and the corresponding expression for the second vector, we can check the lengths of both primitive vectors.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">二本の長さも確かめておこう。</span></p>
+
         <div class="eq-block i18n-en"><span class="i18n-en">$$\vert{}\boldsymbol{a}_1\vert{} =a_0\sqrt{\left(\frac{\sqrt3}{2}\right)^2+\left(\frac32\right)^2} =a_0\sqrt{\frac34+\frac94} =\sqrt3\,a_0$$</span></div>
         <p class="i18n-en"><span class="i18n-en">The two vectors have the same length because their components differ only in the sign of the horizontal component.</span></p>
         <div class="raman-result-eq eq-block"><span class="i18n-en">$$
@@ -264,7 +588,105 @@ $$</span></p>
 \sqrt3\,a_0
 \approx
 0.246\,\mathrm{nm}
-$$</span><span class="i18n-ja">$$
+$$</span></div>
+
+        <p class="i18n-en"><span class="i18n-en">Here, $a_0$ is the A–B bond length and $a=\sqrt3\,a_0$ is the distance between the nearest A sites, the lattice constant. Check how it is defined when comparing equations.</span></p>
+        <p class="i18n-en"><span class="i18n-en">The positions of A and B within a unit cell are given relative to the Bravais-lattice point $\boldsymbol{R}$ as follows.</span></p>
+
+        <div class="eq-block"><span class="i18n-en">$$
+\boldsymbol{r}_{\mathrm{A}}(\boldsymbol{R})=\boldsymbol{R},
+\qquad
+\boldsymbol{r}_{\mathrm{B}}(\boldsymbol{R})=\boldsymbol{R}+\boldsymbol\delta_1
+$$</span></div>
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+
+        <p class="i18n-ja"><span class="i18n-ja">§01で示した最近接C–C距離を $a_0=0.142\,\mathrm{nm}$ とする。$x$ 軸を右向き、$y$ 軸を上向きに取り、Aから三つの最近接Bへ向かう結合ベクトルを $\boldsymbol\delta_1,\boldsymbol\delta_2,\boldsymbol\delta_3$ と書く。</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">三本の長さはすべて $a_0$ で、互いに120°ずつ開いている。真上に向かう一本を $\boldsymbol\delta_1$ とすると、その成分は次のようになる。</span></p>
+        <p class="eq-block" id="eq2"><span class="i18n-ja">$$\boldsymbol{\delta}_1=a_0(0,1) \tag{2}$$</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">右下の結合 $\boldsymbol\delta_2$ の成分は、$x$ 軸となす角度 $30^\circ$ を使って $(a_0\cos30^\circ, -a_0\sin30^\circ)$ と表せる。左下の $\boldsymbol\delta_3$ は左右対称なので、$x$ 成分の符号だけが逆になる。</span></p>
+        <p class="raman-result-eq eq-block" id="eq3"><span class="i18n-ja">$$
+\begin{aligned}
+\boldsymbol\delta_2 &amp;= a_0\left(\frac{\sqrt3}{2},-\frac12\right),\\
+\boldsymbol\delta_3 &amp;= a_0\left(-\frac{\sqrt3}{2},-\frac12\right)
+\end{aligned}
+\tag{3}
+$$</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">1本の結合では届かない隣のAへ向かうため、Bを経由して進む。Bから別のAへ進むときは、AからBへ向けて定義した結合ベクトルの符号を反転させる。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-04" id="geometry-panel-04">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number" aria-hidden="true">04</span><span>結合ベクトルから基本並進ベクトルへ</span></figcaption>
+  <p class="g01-sheet-intro">A から B に進み、次の結合を逆向きにたどると、隣の A に着く。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar"><div class="g01-segments g01-p04-toggle" role="group" aria-label="結合と並進の表示"><button type="button" data-p4-mode="bonds" aria-pressed="true">結合3本</button><button type="button" data-p4-mode="a1" aria-pressed="false">$\boldsymbol{a}_1=\boldsymbol{\delta}_1-\boldsymbol{\delta}_3$</button><button type="button" data-p4-mode="a2" aria-pressed="false">$\boldsymbol{a}_2=\boldsymbol{\delta}_1-\boldsymbol{\delta}_2$</button><button type="button" data-p4-mode="compare" aria-pressed="false">並進を比較</button></div></div>
+    <div class="g01-p04-content" data-p4-content>
+      <h3 class="g01-p04-compare-title" data-p4-angle-heading hidden>二つの並進がなす角 $60^\circ$</h3>
+      <svg class="g01-p04-plot" viewBox="0 0 360 320" role="img" aria-label="原子 A から真上の B を経由して隣の A へ向かう結合ベクトルと、その和を示す。" data-p4-plot></svg>
+      <div class="g01-p04-bond-angle" data-p4-bond-angle hidden>
+        <h3 class="g01-p04-compare-title">Bを頂点とする結合角</h3>
+        <svg class="g01-p04-plot" viewBox="0 0 360 320" role="img" aria-label="三角形ABA′で、Bを頂点とする結合角は120度。" data-p4-triangle></svg>
+      </div>
+      <div class="g01-p04-method" data-p4-method>
+        <h3>結合のたどり方</h3>
+        <div data-p4-steps hidden>
+          <ol class="g01-p04-steps">
+            <li><span class="g01-p04-index">1</span><div><strong>向きを反転</strong><p class="g01-p04-formula" data-p4-step="reverse"><i class="g01-vect">δ</i><sub>3</sub> → −<i class="g01-vect">δ</i><sub>3</sub></p></div></li>
+            <li><span class="g01-p04-index">2</span><div><strong>始点をBに移す</strong><p class="g01-p04-formula" data-p4-step="shift">B → A′</p></div></li>
+            <li><span class="g01-p04-index g01-p04-index-last">3</span><div><strong>2本を合成</strong><p class="g01-p04-formula" data-p4-step="sum"><i class="g01-vect">δ</i><sub>1</sub> − <i class="g01-vect">δ</i><sub>3</sub> = <i class="g01-vect">a</i><sub>1</sub></p></div></li>
+          </ol>
+        </div>
+        <div class="g01-p04-alternative g01-p04-formula" data-p4-all><span class="g01-p04-vec-1">$\boldsymbol{\delta}_1$</span>, <span class="g01-p04-vec-2">$\boldsymbol{\delta}_2$</span>, <span class="g01-p04-vec-3">$\boldsymbol{\delta}_3$</span><p>$|\boldsymbol{\delta}_j|=a_0$</p></div>
+      </div>
+    </div>
+    <details class="g01-p04-derivation" data-p4-derivation hidden>
+      <summary>格子定数 $a$ の求め方 <span>余弦定理</span></summary>
+      <div class="g01-p04-derivation-math">
+        <div>$a^2=a_0^2+a_0^2-2a_0^2\cos 120^\circ$</div>
+        <div>$=2a_0^2-2a_0^2\times(-1/2)=3a_0^2$</div>
+      </div>
+      <p>三角形 ABA′ に余弦定理を使う。二本の結合が B でつくる角は $120^\circ$ で、$a=|\boldsymbol{a}_1|=|\boldsymbol{a}_2|=\sqrt{3}a_0$ となる。</p>
+    </details>
+    <dl class="g01-readouts g01-p04-lengths">
+      <div><dt>C–C 結合長</dt><dd>$|\boldsymbol{\delta}_j|=a_0=0.142\,\mathrm{nm}$</dd></div>
+      <div><dt>格子定数</dt><dd>$a=\sqrt{3}a_0\approx 0.246\,\mathrm{nm}$</dd></div>
+    </dl>
+    <p class="g01-p0304-footer" data-p4-bond-note>3本の結合はすべて長さ $a_0$ で、互いに $120^\circ$ ずつ開いている。</p>
+    <p class="g01-p0304-footer" data-p4-translation-note hidden>茶色の矢印は格子の並進を表す。A と A′ は最近接原子ではない。</p>
+  </div>
+</figure>
+
+        <p class="i18n-ja"><span class="i18n-ja">原点のAから真上のBへ $\boldsymbol\delta_1$ だけ進み、そこから右上のAへ $-\boldsymbol\delta_3$ だけ進むと、基本並進ベクトル $\boldsymbol{a}_1$ が得られる。</span></p>
+        <p class="raman-result-eq eq-block" id="eq4"><span class="i18n-ja">$$
+\begin{aligned}
+\boldsymbol{a}_1
+&amp;=\boldsymbol\delta_1-\boldsymbol\delta_3\\
+&amp;=a_0\left(
+\frac{\sqrt3}{2},
+\frac32
+\right)
+\end{aligned}
+\tag{4}
+$$</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">後半の経路を $-\boldsymbol\delta_2$ に変えれば、左上のAへ向かう $\boldsymbol{a}_2$ になる。</span></p>
+        <p class="raman-result-eq eq-block"><span class="i18n-ja">$$
+\begin{aligned}
+\boldsymbol{a}_2
+&amp;=\boldsymbol\delta_1-\boldsymbol\delta_2\\
+&amp;=a_0\left(
+-\frac{\sqrt3}{2},
+\frac32
+\right)
+\end{aligned}
+\tag{5}
+$$</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">二本の長さも確かめておこう。</span></p>
+
+
+        <div class="raman-result-eq eq-block"><span class="i18n-ja">$$
 |\boldsymbol{a}_1|
 =
 |\boldsymbol{a}_2|
@@ -274,14 +696,10 @@ $$</span><span class="i18n-ja">$$
 0.246\,\mathrm{nm}
 $$</span></div>
         <p class="i18n-ja"><span class="i18n-ja">ここで $a_0$ はAとBの間の結合長、$a=\sqrt3\,a_0$ は最も近いAどうしの距離であり、格子定数を表す。数式を比較する際は定義を確認する。</span></p>
-        <p class="i18n-en"><span class="i18n-en">Here, $a_0$ is the A–B bond length and $a=\sqrt3\,a_0$ is the distance between the nearest A sites, the lattice constant. Check how it is defined when comparing equations.</span></p>
-        <p class="i18n-en"><span class="i18n-en">The positions of A and B within a unit cell are given relative to the Bravais-lattice point $\boldsymbol{R}$ as follows.</span></p>
+
+
         <p class="i18n-ja"><span class="i18n-ja">単位胞内のAとBの位置は、ブラベー格子の点 $\boldsymbol{R}$ を基準にして次のように表される。</span></p>
-        <div class="eq-block"><span class="i18n-en">$$
-\boldsymbol{r}_{\mathrm{A}}(\boldsymbol{R})=\boldsymbol{R},
-\qquad
-\boldsymbol{r}_{\mathrm{B}}(\boldsymbol{R})=\boldsymbol{R}+\boldsymbol\delta_1
-$$</span><span class="i18n-ja">$$
+        <div class="eq-block"><span class="i18n-ja">$$
 \boldsymbol{r}_{\mathrm{A}}(\boldsymbol{R})=\boldsymbol{R},
 \qquad
 \boldsymbol{r}_{\mathrm{B}}(\boldsymbol{R})=\boldsymbol{R}+\boldsymbol\delta_1
@@ -291,24 +709,19 @@ $$</span></div>
 
   <section class="demo" id="reciprocal-lattice">
     <div class="demo-head"><span class="demo-num">05</span><h2><span class="i18n-en">Find the reciprocal lattice from the real-space period</span><span class="i18n-ja">実空間の周期から逆格子を求める</span></h2></div>
-    <div class="demo-stage"><div class="derivation">
-        <p class="i18n-en"><span class="i18n-en">A lattice translation $\boldsymbol{R}$ changes the phase of a plane wave with wavevector $\boldsymbol{k}$ by $\boldsymbol{k}\cdot\boldsymbol{R}$. A reciprocal-lattice vector is a wavevector for which this phase change is an integer multiple of $2\pi$ for every lattice translation.</span></p>
+    <div class="demo-stage i18n-en"><div class="derivation">
+        <p class="i18n-en"><span class="i18n-en">Write a plane wave with wavevector $\boldsymbol{k}$ as $\psi(\boldsymbol{r})=e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$. A lattice translation $\boldsymbol{R}$ takes it to $\psi(\boldsymbol{r}+\boldsymbol{R})=e^{i\boldsymbol{k}\cdot\boldsymbol{R}}\psi(\boldsymbol{r})$. The phase advances by $\boldsymbol{k}\cdot\boldsymbol{R}$ and returns to its original value when this advance is an integer multiple of $2\pi$. A reciprocal-lattice vector is a wavevector that satisfies this condition for every lattice translation.</span></p>
         <p class="i18n-en"><span class="i18n-en">Choose $\boldsymbol{b}_1$ so that translating by $\boldsymbol{a}_1$ advances the phase by $2\pi$, and translating by $\boldsymbol{a}_2$ gives zero phase change. For $\boldsymbol{b}_2$, reverse these roles. Integer combinations of the two vectors can therefore set the phase changes for the two primitive translations independently to integer multiples of $2\pi$. The defining conditions for the primitive vectors can be written as the following dot products.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">平面波の波数ベクトルを $\boldsymbol{k}$ とすると、格子並進 $\boldsymbol{R}$ による位相の変化は $\boldsymbol{k}\cdot\boldsymbol{R}$ である。どの格子並進でも、この変化が $2\pi$ の整数倍になる波数ベクトルが逆格子ベクトルである。</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">$\boldsymbol{b}_1$ は、$\boldsymbol{a}_1$ の並進で位相が $2\pi$ 進み、$\boldsymbol{a}_2$ の並進では位相変化が $0$ になるように選ぶ。$\boldsymbol{b}_2$ では二つの役割を入れ替える。この二本を整数倍して組み合わせれば、二つの基本並進に対する位相変化をそれぞれ独立に $2\pi$ の整数倍にできる。基本ベクトルの条件は、次の内積の関係にまとめられる。</span></p>
+
+
         <div class="eq-block" id="eq6"><span class="i18n-en">$$
-\boldsymbol{a}_i\cdot\boldsymbol{b}_j
-=
-2\pi\delta_{ij}
-\tag{6}
-$$</span><span class="i18n-ja">$$
 \boldsymbol{a}_i\cdot\boldsymbol{b}_j
 =
 2\pi\delta_{ij}
 \tag{6}
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Here $i,j=1,2$, and $\delta_{ij}$ is the Kronecker delta. It is 1 when the indices are equal and 0 when they differ.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">ここで $i,j=1,2$ であり、$\delta_{ij}$ は添字が同じとき1、異なるとき0を表すクロネッカーのデルタである。</span></p>
+
         <p class="i18n-en"><span class="i18n-en">Here we apply this relation to graphene's real-space vectors found in the previous section,</span></p>
         <div class="eq-block i18n-en"><span class="i18n-en">$$
 \boldsymbol{a}_1
@@ -326,42 +739,23 @@ a_0\left(
 \right)
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">to obtain graphene's reciprocal-lattice vectors $\boldsymbol{b}_1,\boldsymbol{b}_2$ explicitly.</span></p>
-        <p><span class="i18n-en">First, write the first primitive reciprocal-lattice vector in components</span><span class="i18n-ja">まず $\boldsymbol{b}_1=(b_{1x},b_{1y})$ と置く。<button type="button" class="eqref" data-eq="6">式(6)</button>で $j=1$ とすると、次の二つの内積が得られる。</span></p>
+        <p><span class="i18n-en">First, write the first primitive reciprocal-lattice vector in components</span></p>
         <div class="eq-block i18n-en"><span class="i18n-en">$$\boldsymbol{b}_1=(b_{1x},b_{1y})$$</span></div>
         <p class="i18n-en"><span class="i18n-en">Setting $j=1$ in <button type="button" class="eqref" data-eq="6">Equation (6)</button> gives the following two dot products.</span></p>
         <div class="eq-block"><span class="i18n-en">$$
 \boldsymbol{a}_1\cdot\boldsymbol{b}_1=2\pi,
 \qquad
 \boldsymbol{a}_2\cdot\boldsymbol{b}_1=0
-$$</span><span class="i18n-ja">$$
-\boldsymbol{a}_1\cdot\boldsymbol{b}_1=2\pi,
-\qquad
-\boldsymbol{a}_2\cdot\boldsymbol{b}_1=0
 $$</span></div>
-        <p><span class="i18n-en">Substituting the components of $(\boldsymbol{a}_1,\boldsymbol{a}_2)$ found in the previous section into these equations gives</span><span class="i18n-ja">ここに $\boldsymbol{a}_1,\boldsymbol{a}_2$ の成分を代入すると、二つの未知成分について次の連立方程式が得られる。</span></p>
+        <p><span class="i18n-en">Substituting the components of $(\boldsymbol{a}_1,\boldsymbol{a}_2)$ found in the previous section into these equations gives</span></p>
         <div class="eq-block" id="eq7"><span class="i18n-en">$$
 \begin{aligned}
-a_0\left(\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&=2\pi,\\
-a_0\left(-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&=0
-\end{aligned}
-\tag{7}
-$$</span><span class="i18n-ja">$$
-\begin{aligned}
-a_0\left(
-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
-\right)
-&=
-2\pi,
-\\
-a_0\left(
--\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
-\right)
-&=
-0
+a_0\left(\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&amp;=2\pi,\\
+a_0\left(-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&amp;=0
 \end{aligned}
 \tag{7}
 $$</span></div>
-        <p><span class="i18n-en">Adding the two equations cancels the $b_{1x}$ terms because they have opposite signs. This gives</span><span class="i18n-ja">二式を足すと符号が逆の $b_{1x}$ の項が消え、縦成分が $b_{1y}=\frac{2\pi}{3a_0}$ と定まる。求めた縦成分を二式目に代入すると横成分が $b_{1x}=\frac{2\pi}{\sqrt3\,a_0}$ と決まり、一つ目の基本逆格子ベクトルが得られる。</span></p>
+        <p><span class="i18n-en">Adding the two equations cancels the $b_{1x}$ terms because they have opposite signs. This gives</span></p>
         <div class="eq-block i18n-en"><span class="i18n-en">$$3a_0b_{1y}=2\pi$$</span></div>
         <p class="i18n-en"><span class="i18n-en">so the vertical component $b_{1y}$ is</span></p>
         <div class="eq-block i18n-en"><span class="i18n-en">$$b_{1y}=\frac{2\pi}{3a_0}$$</span></div>
@@ -376,16 +770,8 @@ $$</span></div>
 \frac{2\pi}{3a_0}
 \right)
 \tag{8}
-$$</span><span class="i18n-ja">$$
-\boldsymbol{b}_1
-=
-\left(
-\frac{2\pi}{\sqrt3a_0},
-\frac{2\pi}{3a_0}
-\right)
-\tag{8}
 $$</span></div>
-        <p><span class="i18n-en">For the second vector $\boldsymbol{b}_2$, solve the corresponding pair of dot-product conditions</span><span class="i18n-ja">二つ目の $\boldsymbol{b}_2$ についても同様に $\boldsymbol{a}_1\cdot\boldsymbol{b}_2=0$、$\boldsymbol{a}_2\cdot\boldsymbol{b}_2=2\pi$ を解くことで、$x$ 成分の符号が反転したベクトルが得られる。</span></p>
+        <p><span class="i18n-en">For the second vector $\boldsymbol{b}_2$, solve the corresponding pair of dot-product conditions</span></p>
         <div class="eq-block i18n-en">$$
 \boldsymbol{a}_1\cdot\boldsymbol{b}_2=0,
 \qquad
@@ -400,7 +786,172 @@ $$</div>
 \frac{2\pi}{3a_0}
 \right)
 \tag{9}
-$$</span><span class="i18n-ja">$$
+$$</span></div>
+        <p class="i18n-en"><span class="i18n-en">An arbitrary reciprocal-lattice vector is written using integers $m',n'$ as</span></p>
+
+        <div class="eq-block" id="eq10"><span class="i18n-en">$$
+\boldsymbol{G}
+=
+m'\boldsymbol{b}_1+n'\boldsymbol{b}_2
+\tag{10}
+$$</span></div>
+        <p><span class="i18n-en">The two primitive vectors both have length $4\pi/(3a_0)$ and meet at $120^\circ$. The points generated by their integer combinations form graphene's triangular reciprocal lattice.</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-05" id="g01-panel-05" lang="en">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">05</span><span>Lattice translations and plane-wave phase</span></figcaption>
+  <p class="g01-sheet-intro" data-p5-intro>Arrows show the phase of the plane wave at lattice points. Vary the wavevector and compare the phase changes under translation.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar">
+      <div class="g01-segments g01-p5-tabs" role="group" aria-label="Phase display">
+        <button type="button" data-phase-mode="basics" aria-pressed="false">Phase basics</button>
+        <button type="button" data-phase-mode="b1" aria-pressed="true"><span class="g01-math"><b>b</b><sub>1</sub></span> direction</button>
+        <button type="button" data-phase-mode="b2" aria-pressed="false"><span class="g01-math"><b>b</b><sub>2</sub></span> direction</button>
+        <button type="button" data-phase-mode="g" aria-pressed="false">Reciprocal point</button>
+        <button type="button" data-phase-mode="equiv" aria-pressed="false">Equivalent wavevectors</button>
+      </div>
+    </div>
+    <div data-p5-view="basics" hidden>
+      <div class="g01-phase-main g01-p5-basic-main">
+        <div class="g01-p5-wave">
+          <div class="g01-phase-real-head"><strong>Real part of the plane wave</strong><span class="g01-math">Re <i>ψ</i>(<i>x</i>) = cos(<i>kx</i>)</span></div>
+          <svg class="g01-diagram g01-reciprocal-svg" data-p5-basic-wave viewBox="0 0 356 228" role="img" aria-label="Real part of a one-dimensional plane wave, with arrows showing the phase at lattice points"></svg>
+        </div>
+        <div class="g01-p5-phasor">
+          <strong class="g01-phase-wave-head">Phase arrows</strong>
+          <svg class="g01-diagram g01-reciprocal-svg" data-p5-phasor viewBox="0 0 184 180" role="img" aria-label="Phase arrows at x=0 and x=a in the complex plane"></svg>
+          <div class="g01-math g01-p5-psi"><span><i>ψ</i>(0) = <b>1</b></span><span><i>ψ</i>(<i>a</i>)<span data-p5-psi-sign> = </span><output data-p5-psi>i</output></span></div>
+        </div>
+      </div>
+      <div class="g01-phase-slider g01-separated">
+        <label for="g01-phase-angle">Phase change per step <span class="g01-math"><i>ka</i></span></label>
+        <div>
+          <input id="g01-phase-angle" type="range" min="0" max="360" step="1" value="90">
+          <div class="g01-phase-stops"><button type="button" data-p5-angle="0" aria-pressed="false">0°</button><button type="button" data-p5-angle="90" aria-pressed="true">90°</button><button type="button" data-p5-angle="180" aria-pressed="false">180°</button><button type="button" data-p5-angle="270" aria-pressed="false">270°</button><button type="button" data-p5-angle="360" aria-pressed="false">360°</button></div>
+        </div>
+      </div>
+      <div class="g01-note g01-separated">
+        <div class="g01-p5-basic-formulas"><span class="g01-math"><i>ψ</i>(<i>x</i>) = <i>e</i><sup><i>ikx</i></sup></span> <span class="g01-math"><i>ψ</i>(<i>x</i> + <i>a</i>) = <i>e</i><sup class="g01-p5-teal"><i>ika</i></sup> <i>ψ</i>(<i>x</i>)</span></div>
+        <strong data-p5-basic-note>The phase advances by 90° per step. After four steps, the arrow points in its original direction.</strong><span>In two dimensions, translation by <span class="g01-math"><b>R</b></span> changes the phase by <span class="g01-math"><b>k</b> · <b>R</b></span>.</span>
+      </div>
+    </div>
+    <div data-p5-view="lattice">
+      <div class="g01-phase-main">
+        <div class="g01-phase-real">
+          <div class="g01-phase-real-head"><strong>Real space</strong><span class="g01-math" data-p5-bravais><i>θ</i> = <b>k</b> · <b>R</b></span>
+            <div class="g01-segments g01-p5-basis-buttons" role="group" aria-label="Sublattice display" data-p5-basis-controls hidden>
+              <button type="button" data-p5-basis="a" aria-pressed="false">Lattice points only</button>
+              <button type="button" data-p5-basis="ab" aria-pressed="true">Show B sites too</button>
+            </div>
+          </div>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-phase-real viewBox="0 0 360 243" role="img" aria-label="Real part of a plane wave and its phase at points of the triangular Bravais lattice"></svg>
+          <div class="g01-legend g01-phase-key" data-p5-key>
+            <span>Background color shows the real part</span><span><i style="background:#cce6ee"></i>−1</span><span><i style="background:#fff"></i>0</span><span><i style="background:#f7e2bb"></i>+1</span>
+            <span class="g01-p5-arrow-key">➝ Arrows show the phase at lattice points</span>
+          </div>
+          <p class="g01-p5-euler" data-p5-euler hidden>At Bravais lattice points <span class="g01-math"><b>R</b></span> <span class="g01-math"><i>e</i><sup><i>i</i><b>G</b>·<b>R</b></sup> = 1</span></p>
+        </div>
+        <div>
+          <strong class="g01-phase-wave-head">Reciprocal space</strong>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-phase-recip viewBox="0 0 206 186" role="img" aria-label="First Brillouin zone and wavevector"></svg>
+          <div class="g01-math g01-phase-projections">
+            <span><b data-p5-symbol>k</b> · <b>a</b><sub>1</sub> = <output data-phase-a="1">π = 180°</output></span>
+            <span><b data-p5-symbol>k</b> · <b>a</b><sub>2</sub> = <output data-phase-a="2">0</output></span>
+          </div>
+          <output class="g01-phase-status" data-phase-status>Between reciprocal-lattice points</output>
+        </div>
+      </div>
+      <div class="g01-phase-slider g01-separated" data-phase-slider>
+        <label for="g01-phase-amount">Wavevector coefficient <span class="g01-math"><i>s</i></span></label>
+        <div>
+          <input id="g01-phase-amount" type="range" min="0" max="1" step="0.01" value="0.5">
+          <div class="g01-phase-stops"><button type="button" data-phase-stop="0" aria-pressed="false">0</button><button type="button" data-phase-stop="0.25" aria-pressed="false">1/4</button><button type="button" data-phase-stop="0.5" aria-pressed="true">1/2</button><button type="button" data-phase-stop="0.75" aria-pressed="false">3/4</button><button type="button" data-phase-stop="1" aria-pressed="false">1</button></div>
+        </div>
+      </div>
+      <div class="g01-rp-integers g01-separated" data-phase-integers hidden>
+        <div class="g01-rp-integer"><span class="g01-math"><i>m</i>′ = <output data-phase-index="m">1</output></span><button type="button" data-phase-integer="m:-1" aria-label="Decrease m′">−</button><button type="button" data-phase-integer="m:1" aria-label="Increase m′">+</button></div>
+        <div class="g01-rp-integer"><span class="g01-math"><i>n</i>′ = <output data-phase-index="n">0</output></span><button type="button" data-phase-integer="n:-1" aria-label="Decrease n′">−</button><button type="button" data-phase-integer="n:1" aria-label="Increase n′">+</button></div>
+        <output class="g01-current-k g01-math"><b>G</b> = <i>m</i>′<b>b</b><sub>1</sub> + <i>n</i>′<b>b</b><sub>2</sub></output>
+      </div>
+      <div class="g01-note g01-separated">
+        <output class="g01-current-k g01-math" data-phase-current><b>k</b> = <i>s</i><b>b</b><sub>1</sub> <span class="g01-coefficient"><i>s</i> = 1/2</span></output>
+        <output class="g01-math g01-p5-ab" data-p5-ab hidden></output>
+        <strong data-phase-note>A step along a₁ reverses the arrow. The other primitive translation preserves it.</strong><span data-p5-angle-note>Measure angles counterclockwise from the right.</span><span data-p5-basis-note hidden>This plane-wave example sets the phase on A to 0°. The A-to-B amplitude ratio of a graphene eigenstate requires additional information.</span>
+      </div>
+    </div>
+    <div class="g01-p5-equivalent" data-p5-view="equiv" hidden>
+      <p class="g01-p5-equiv-title"><strong>Five lattice points along the primitive translation <span class="g01-math"><b>a</b><sub>1</sub></span></strong></p>
+      <div class="g01-p5-equation-line g01-p5-teal"><span class="g01-math"><b>k</b> = <b>b</b><sub>1</sub>/4</span><span><b>90°</b> per step · <b>1 turn</b> in four steps</span></div>
+      <svg class="g01-diagram g01-reciprocal-svg" data-p5-equiv="slow" viewBox="0 0 568 123" role="img" aria-label="A wave advancing by 90° per step and its phase arrows"></svg>
+      <div class="g01-p5-equation-line g01-p5-purple"><span class="g01-math"><b>k</b> + <b>b</b><sub>1</sub> = 5<b>b</b><sub>1</sub>/4</span><span><b>450°</b> per step · <b>5 turns</b> in four steps</span></div>
+      <svg class="g01-diagram g01-reciprocal-svg" data-p5-equiv="fast" viewBox="0 0 568 147" role="img" aria-label="A wave advancing by 450° per step and its phase arrows"></svg>
+      <div class="g01-note g01-separated">
+        <div class="g01-p5-basic-formulas">At Bravais lattice points <span class="g01-math"><b>R</b></span> <span class="g01-math"><span class="g01-p5-purple"><i>e</i><sup><i>i</i>(<b>k</b> + <b>G</b>)·<b>R</b></sup></span> = <span class="g01-p5-teal"><i>e</i><sup><i>i</i><b>k</b>·<b>R</b></sup></span></span> <span class="g01-math">(<b>G</b> = <b>b</b><sub>1</sub>)</span></div>
+        <strong>The waveforms differ between lattice points. At every lattice point, the arrows point in the same direction.</strong><span>Which wavevector should represent a set of wavevectors that give the same phase changes?</span>
+      </div>
+    </div>
+  </div>
+</figure>
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+
+
+        <p class="i18n-ja"><span class="i18n-ja">波数ベクトル $\boldsymbol{k}$ の平面波を $\psi(\boldsymbol{r})=e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$ と書く。格子並進 $\boldsymbol{R}$ で位置を $\boldsymbol{r}+\boldsymbol{R}$ に移すと、$\psi(\boldsymbol{r}+\boldsymbol{R})=e^{i\boldsymbol{k}\cdot\boldsymbol{R}}\psi(\boldsymbol{r})$ となる。つまり位相は $\boldsymbol{k}\cdot\boldsymbol{R}$ だけ進み、$2\pi$ の整数倍だけ進むと元に戻る。どの格子並進に対してもこの条件を満たす波数ベクトルが逆格子ベクトルである。</span></p>
+        <p class="i18n-ja"><span class="i18n-ja">$\boldsymbol{b}_1$ は、$\boldsymbol{a}_1$ の並進で位相が $2\pi$ 進み、$\boldsymbol{a}_2$ の並進では位相変化が $0$ になるように選ぶ。$\boldsymbol{b}_2$ では二つの役割を入れ替える。この二本を整数倍して組み合わせれば、二つの基本並進に対する位相変化をそれぞれ独立に $2\pi$ の整数倍にできる。基本ベクトルの条件は、次の内積の関係にまとめられる。</span></p>
+        <div class="eq-block" id="eq6"><span class="i18n-ja">$$
+\boldsymbol{a}_i\cdot\boldsymbol{b}_j
+=
+2\pi\delta_{ij}
+\tag{6}
+$$</span></div>
+
+        <p class="i18n-ja"><span class="i18n-ja">ここで $i,j=1,2$ であり、$\delta_{ij}$ は添字が同じとき1、異なるとき0を表すクロネッカーのデルタである。</span></p>
+
+
+
+        <p><span class="i18n-ja">まず $\boldsymbol{b}_1=(b_{1x},b_{1y})$ と置く。<button type="button" class="eqref" data-eq="6">式(6)</button>で $j=1$ とすると、次の二つの内積が得られる。</span></p>
+
+
+        <div class="eq-block"><span class="i18n-ja">$$
+\boldsymbol{a}_1\cdot\boldsymbol{b}_1=2\pi,
+\qquad
+\boldsymbol{a}_2\cdot\boldsymbol{b}_1=0
+$$</span></div>
+        <p><span class="i18n-ja">ここに $\boldsymbol{a}_1,\boldsymbol{a}_2$ の成分を代入すると、二つの未知成分について次の連立方程式が得られる。</span></p>
+        <div class="eq-block" id="eq7"><span class="i18n-ja">$$
+\begin{aligned}
+a_0\left(
+\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
+\right)
+&amp;=
+2\pi,
+\\
+a_0\left(
+-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
+\right)
+&amp;=
+0
+\end{aligned}
+\tag{7}
+$$</span></div>
+        <p><span class="i18n-ja">二式を足すと符号が逆の $b_{1x}$ の項が消え、縦成分が $b_{1y}=\frac{2\pi}{3a_0}$ と定まる。求めた縦成分を二式目に代入すると横成分が $b_{1x}=\frac{2\pi}{\sqrt3\,a_0}$ と決まり、一つ目の基本逆格子ベクトルが得られる。</span></p>
+
+
+
+
+
+
+        <div class="raman-result-eq eq-block" id="eq8"><span class="i18n-ja">$$
+\boldsymbol{b}_1
+=
+\left(
+\frac{2\pi}{\sqrt3a_0},
+\frac{2\pi}{3a_0}
+\right)
+\tag{8}
+$$</span></div>
+        <p><span class="i18n-ja">二つ目の $\boldsymbol{b}_2$ についても同様に $\boldsymbol{a}_1\cdot\boldsymbol{b}_2=0$、$\boldsymbol{a}_2\cdot\boldsymbol{b}_2=2\pi$ を解くことで、$x$ 成分の符号が反転したベクトルが得られる。</span></p>
+
+
+        <div class="raman-result-eq eq-block" id="eq9"><span class="i18n-ja">$$
 \boldsymbol{b}_2
 =
 \left(
@@ -409,84 +960,189 @@ $$</span><span class="i18n-ja">$$
 \right)
 \tag{9}
 $$</span></div>
-        <p class="i18n-en"><span class="i18n-en">An arbitrary reciprocal-lattice vector is written using integers $m',n'$ as</span></p>
+
         <p class="i18n-ja"><span class="i18n-ja">これらを整数 $m',n'$ を用いて組み合わせると、任意の逆格子ベクトルを表せる。</span></p>
-        <div class="eq-block" id="eq10"><span class="i18n-en">$$
-\boldsymbol{G}
-=
-m'\boldsymbol{b}_1+n'\boldsymbol{b}_2
-\tag{10}
-$$</span><span class="i18n-ja">$$
+        <div class="eq-block" id="eq10"><span class="i18n-ja">$$
 \boldsymbol{G}
 =
 m'\boldsymbol{b}_1+n'\boldsymbol{b}_2
 \tag{10}
 $$</span></div>
-        <p><span class="i18n-en">The two primitive vectors both have length $4\pi/(3a_0)$ and meet at $120^\circ$. The points generated by their integer combinations form graphene's triangular reciprocal lattice.</span><span class="i18n-ja">二本の基本逆格子ベクトルの長さはともに $4\pi/(3a_0)$ で、なす角は120°である。したがって、<button type="button" class="eqref" data-eq="10">式(10)</button>で得られる逆格子点は三角格子をなす。</span></p>
-        <figure class="gfig learn-panel g01-native">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Reciprocal lattice from <span class="rp-notation rp-variable rp-vector">b</span><span class="rp-notation rp-sub rp-roman">1</span> and <span class="rp-notation rp-variable rp-vector">b</span><span class="rp-notation rp-sub rp-roman">2</span></span><span class="i18n-ja">求めた<span class="rp-notation rp-variable rp-vector">b</span><span class="rp-notation rp-sub rp-roman">1</span>と<span class="rp-notation rp-variable rp-vector">b</span><span class="rp-notation rp-sub rp-roman">2</span>から逆格子点を作る</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-          <div class="gfig-stage"><canvas class="learn-panel-plot" id="fig-recip" role="img" aria-label="Graphene reciprocal-lattice map generated from b1 and b2 / 基本逆格子ベクトルb_1、b_2と、その整数結合で得られる逆格子点を示すグラフェンの逆格子地図。"></canvas></div>
-          <div class="learn-panel-buttons">
-            <div class="learn-panel-button-row">
-              <button class="gfig-btn active" id="rc-b1" aria-pressed="true" type="button"><span class="gv">b</span><sub>1</sub></button>
-              <button class="gfig-btn" id="rc-b2" aria-pressed="false" type="button"><span class="gv">b</span><sub>2</sub></button>
-              <button class="gfig-btn" id="rc-double" aria-pressed="false" type="button">2<span class="gv">b</span><sub>1</sub></button>
-              <button class="gfig-btn" id="rc-b12" aria-pressed="false" type="button"><span class="gv">b</span><sub>1</sub> + <span class="gv">b</span><sub>2</sub></button>
-            </div>
-            <span class="learn-panel-note" id="rc-status" aria-live="polite"></span>
-          </div>
+        <p><span class="i18n-ja">二本の基本逆格子ベクトルの長さはともに $4\pi/(3a_0)$ で、なす角は120°である。したがって、<button type="button" class="eqref" data-eq="10">式(10)</button>で得られる逆格子点は三角格子をなす。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-05" id="g01-panel-05" lang="ja">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">05</span><span>格子並進と平面波の位相</span></figcaption>
+  <p class="g01-sheet-intro" data-p5-intro>格子点の矢印は平面波の位相を表す。波数を変え、並進で位相がどう変わるかを比べる。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar">
+      <div class="g01-segments g01-p5-tabs" role="group" aria-label="位相の表示">
+        <button type="button" data-phase-mode="basics" aria-pressed="false">位相の基礎</button>
+        <button type="button" data-phase-mode="b1" aria-pressed="true"><span class="g01-math"><b>b</b><sub>1</sub></span>方向</button>
+        <button type="button" data-phase-mode="b2" aria-pressed="false"><span class="g01-math"><b>b</b><sub>2</sub></span>方向</button>
+        <button type="button" data-phase-mode="g" aria-pressed="false">逆格子点</button>
+        <button type="button" data-phase-mode="equiv" aria-pressed="false">等価な波数</button>
+      </div>
+    </div>
+    <div data-p5-view="basics" hidden>
+      <div class="g01-phase-main g01-p5-basic-main">
+        <div class="g01-p5-wave">
+          <div class="g01-phase-real-head"><strong>平面波の実部</strong><span class="g01-math">Re <i>ψ</i>(<i>x</i>) = cos(<i>kx</i>)</span></div>
+          <svg class="g01-diagram g01-reciprocal-svg" data-p5-basic-wave viewBox="0 0 356 228" role="img" aria-label="一次元の平面波の実部と、格子点での位相を表す矢印"></svg>
         </div>
+        <div class="g01-p5-phasor">
+          <strong class="g01-phase-wave-head">位相の矢印</strong>
+          <svg class="g01-diagram g01-reciprocal-svg" data-p5-phasor viewBox="0 0 184 180" role="img" aria-label="複素平面上で、x=0とx=aにおける位相の矢印を比較する"></svg>
+          <div class="g01-math g01-p5-psi"><span><i>ψ</i>(0) = <b>1</b></span><span><i>ψ</i>(<i>a</i>)<span data-p5-psi-sign> = </span><output data-p5-psi>i</output></span></div>
+        </div>
+      </div>
+      <div class="g01-phase-slider g01-separated">
+        <label for="g01-phase-angle">1区間の位相差 <span class="g01-math"><i>ka</i></span></label>
+        <div>
+          <input id="g01-phase-angle" type="range" min="0" max="360" step="1" value="90">
+          <div class="g01-phase-stops"><button type="button" data-p5-angle="0" aria-pressed="false">0°</button><button type="button" data-p5-angle="90" aria-pressed="true">90°</button><button type="button" data-p5-angle="180" aria-pressed="false">180°</button><button type="button" data-p5-angle="270" aria-pressed="false">270°</button><button type="button" data-p5-angle="360" aria-pressed="false">360°</button></div>
+        </div>
+      </div>
+      <div class="g01-note g01-separated">
+        <div class="g01-p5-basic-formulas"><span class="g01-math"><i>ψ</i>(<i>x</i>) = <i>e</i><sup><i>ikx</i></sup></span> <span class="g01-math"><i>ψ</i>(<i>x</i> + <i>a</i>) = <i>e</i><sup class="g01-p5-teal"><i>ika</i></sup> <i>ψ</i>(<i>x</i>)</span></div>
+        <strong data-p5-basic-note>1区間で90°進み、4区間で矢印が元の向きに戻る。</strong><span>二次元では並進 <span class="g01-math"><b>R</b></span> による位相の変化を <span class="g01-math"><b>k</b> · <b>R</b></span> で表す。</span>
+      </div>
+    </div>
+    <div data-p5-view="lattice">
+      <div class="g01-phase-main">
+        <div class="g01-phase-real">
+          <div class="g01-phase-real-head"><strong>実空間</strong><span class="g01-math" data-p5-bravais><i>θ</i> = <b>k</b> · <b>R</b></span>
+            <div class="g01-segments g01-p5-basis-buttons" role="group" aria-label="副格子の表示" data-p5-basis-controls hidden>
+              <button type="button" data-p5-basis="a" aria-pressed="false">格子点のみ</button>
+              <button type="button" data-p5-basis="ab" aria-pressed="true">Bも表示</button>
+            </div>
+          </div>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-phase-real viewBox="0 0 360 243" role="img" aria-label="三角ブラベー格子上の平面波の実部と、格子点での位相"></svg>
+          <div class="g01-legend g01-phase-key" data-p5-key>
+            <span>背景色は平面波の実部</span><span><i style="background:#cce6ee"></i>−1</span><span><i style="background:#fff"></i>0</span><span><i style="background:#f7e2bb"></i>+1</span>
+            <span class="g01-p5-arrow-key">➝ 矢印は格子点での位相</span>
+          </div>
+          <p class="g01-p5-euler" data-p5-euler hidden>ブラベー格子点 <span class="g01-math"><b>R</b></span>で <span class="g01-math"><i>e</i><sup><i>i</i><b>G</b>·<b>R</b></sup> = 1</span></p>
+        </div>
+        <div>
+          <strong class="g01-phase-wave-head">波数空間</strong>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-phase-recip viewBox="0 0 206 186" role="img" aria-label="第一ブリルアンゾーンと波数ベクトル"></svg>
+          <div class="g01-math g01-phase-projections">
+            <span><b data-p5-symbol>k</b> · <b>a</b><sub>1</sub> = <output data-phase-a="1">π = 180°</output></span>
+            <span><b data-p5-symbol>k</b> · <b>a</b><sub>2</sub> = <output data-phase-a="2">0</output></span>
+          </div>
+          <output class="g01-phase-status" data-phase-status>逆格子点の間</output>
+        </div>
+      </div>
+      <div class="g01-phase-slider g01-separated" data-phase-slider>
+        <label for="g01-phase-amount">波数の係数 <span class="g01-math"><i>s</i></span></label>
+        <div>
+          <input id="g01-phase-amount" type="range" min="0" max="1" step="0.01" value="0.5">
+          <div class="g01-phase-stops"><button type="button" data-phase-stop="0" aria-pressed="false">0</button><button type="button" data-phase-stop="0.25" aria-pressed="false">1/4</button><button type="button" data-phase-stop="0.5" aria-pressed="true">1/2</button><button type="button" data-phase-stop="0.75" aria-pressed="false">3/4</button><button type="button" data-phase-stop="1" aria-pressed="false">1</button></div>
+        </div>
+      </div>
+      <div class="g01-rp-integers g01-separated" data-phase-integers hidden>
+        <div class="g01-rp-integer"><span class="g01-math"><i>m</i>′ = <output data-phase-index="m">1</output></span><button type="button" data-phase-integer="m:-1" aria-label="m′ を減らす">−</button><button type="button" data-phase-integer="m:1" aria-label="m′ を増やす">+</button></div>
+        <div class="g01-rp-integer"><span class="g01-math"><i>n</i>′ = <output data-phase-index="n">0</output></span><button type="button" data-phase-integer="n:-1" aria-label="n′ を減らす">−</button><button type="button" data-phase-integer="n:1" aria-label="n′ を増やす">+</button></div>
+        <output class="g01-current-k g01-math"><b>G</b> = <i>m</i>′<b>b</b><sub>1</sub> + <i>n</i>′<b>b</b><sub>2</sub></output>
+      </div>
+      <div class="g01-note g01-separated">
+        <output class="g01-current-k g01-math" data-phase-current><b>k</b> = <i>s</i><b>b</b><sub>1</sub> <span class="g01-coefficient"><i>s</i> = 1/2</span></output>
+        <output class="g01-math g01-p5-ab" data-p5-ab hidden></output>
+        <strong data-phase-note>a₁だけ進むと矢印は反転し、もう一方の基本並進では同じ向きになる。</strong><span data-p5-angle-note>右向きを0°として反時計回りに角度を測る。</span><span data-p5-basis-note hidden>Aの位相を0°にとった平面波の例である。グラフェンの固有状態のA・B振幅比はこの図からは決まらない。</span>
+      </div>
+    </div>
+    <div class="g01-p5-equivalent" data-p5-view="equiv" hidden>
+      <p class="g01-p5-equiv-title"><strong>基本並進 <span class="g01-math"><b>a</b><sub>1</sub></span> の方向に並ぶ5個の格子点</strong></p>
+      <div class="g01-p5-equation-line g01-p5-teal"><span class="g01-math"><b>k</b> = <b>b</b><sub>1</sub>/4</span><span>1区間で <b>90°</b>　4区間で <b>1周</b></span></div>
+      <svg class="g01-diagram g01-reciprocal-svg" data-p5-equiv="slow" viewBox="0 0 568 123" role="img" aria-label="1区間で90°進む波と、格子点ごとの位相の矢印"></svg>
+      <div class="g01-p5-equation-line g01-p5-purple"><span class="g01-math"><b>k</b> + <b>b</b><sub>1</sub> = 5<b>b</b><sub>1</sub>/4</span><span>1区間で <b>450°</b>　4区間で <b>5周</b></span></div>
+      <svg class="g01-diagram g01-reciprocal-svg" data-p5-equiv="fast" viewBox="0 0 568 147" role="img" aria-label="1区間で450°進む波と、格子点ごとの位相の矢印"></svg>
+      <div class="g01-note g01-separated">
+        <div class="g01-p5-basic-formulas">ブラベー格子点 <span class="g01-math"><b>R</b></span>で <span class="g01-math"><span class="g01-p5-purple"><i>e</i><sup><i>i</i>(<b>k</b> + <b>G</b>)·<b>R</b></sup></span> = <span class="g01-p5-teal"><i>e</i><sup><i>i</i><b>k</b>·<b>R</b></sup></span></span> <span class="g01-math">(<b>G</b> = <b>b</b><sub>1</sub>)</span></div>
+        <strong>格子点の間で波形が違っても、各格子点で矢印の向きは一致する。</strong><span>同じ位相変化を与える波数から、どれを代表に選べばよいだろうか。</span>
+      </div>
+    </div>
+  </div>
 </figure>
     </div></div>
   </section>
 
   <section class="demo" id="brillouin-zone">
     <div class="demo-head"><span class="demo-num">06</span><h2><span class="i18n-en">The first Brillouin zone and <span class="rp-point">K</span>, <span class="rp-point">K′</span></span><span class="i18n-ja">第一ブリルアンゾーンと<span class="rp-point">K</span>・<span class="rp-point">K′</span></span></h2></div>
-    <div class="demo-stage"><div class="derivation">
-        <p class="i18n-en"><span class="i18n-en">Adding a reciprocal-lattice vector to a wavevector changes the phase shift under a lattice translation only by an integer multiple of $2\pi$, so the phase is the same. To group equivalent wavevectors, we take the region where the origin <span class="rp-point">Γ</span> is the closest reciprocal-lattice point. The region includes the boundary, where another reciprocal-lattice point is equally close.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">波数ベクトルに逆格子ベクトルを足しても、格子並進による平面波の位相変化には $2\pi$ の整数倍が加わるだけなので、位相は同じになる。こうして等価な波数をまとめるため、逆格子点のうち、原点 <span class="rp-point">Γ</span> が最も近い範囲を代表領域として取る。原点と別の逆格子点が同じ近さになる境界も、この領域に含める。</span></p>
+    <div class="demo-stage i18n-en"><div class="derivation">
+        <p class="i18n-en"><span class="i18n-en">Adding a reciprocal-lattice vector $\boldsymbol{G}$ to $\boldsymbol{k}$ adds $\boldsymbol{G}\cdot\boldsymbol{R}$ to the phase advance under a lattice translation $\boldsymbol{R}$. This is an integer multiple of $2\pi$, so the phase factor $e^{i\boldsymbol{k}\cdot\boldsymbol{R}}$ stays the same for every Bravais-lattice translation $\boldsymbol{R}$. To group equivalent wavevectors, we take the region where the origin <span class="rp-point">Γ</span> is the closest reciprocal-lattice point. The region includes the boundary, where another reciprocal-lattice point is equally close.</span></p>
+
         <p class="i18n-en"><span class="i18n-en">The six reciprocal-lattice points nearest to <span class="rp-point">Γ</span> are $\pm\boldsymbol{b}_1$, $\pm\boldsymbol{b}_2$, and $\pm(\boldsymbol{b}_1+\boldsymbol{b}_2)$.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">今回の逆格子で、<span class="rp-point">Γ</span> に最も近い六つの逆格子点は、</span></p>
-        <div class="eq-block i18n-ja">$$
-\pm\boldsymbol{b}_1,\qquad
-\pm\boldsymbol{b}_2,\qquad
-\pm(\boldsymbol{b}_1+\boldsymbol{b}_2)
-$$</div>
+
+
         <p class="i18n-en"><span class="i18n-en">Drawing the perpendicular bisectors between <span class="rp-point">Γ</span> and the surrounding reciprocal-lattice points encloses the region containing the wavevectors nearest to <span class="rp-point">Γ</span>. This is the first Brillouin zone. Because graphene's reciprocal lattice is triangular, the first Brillouin zone is a regular hexagon.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja"><span class="rp-point">Γ</span> と各点を結ぶ線分の垂直二等分線を引くと、原点を囲む正六角形ができる。これがグラフェンの第一ブリルアンゾーンである。</span></p>
+
         <p class="i18n-en"><span class="i18n-en">The center of this hexagon is <span class="rp-point">Γ</span>, its edge midpoints are called <span class="rp-point">M</span> points, and its vertices are called <span class="rp-point">K</span> and <span class="rp-point">K′</span> points. All of these points represent wavevectors in reciprocal space.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">この六角形の中心が <span class="rp-point">Γ</span>、辺の中点が <span class="rp-point">M</span>、頂点が <span class="rp-point">K</span>, <span class="rp-point">K′</span> と呼ばれる点である。これらはいずれも、逆空間で波数を表す点である。</span></p>
-        <figure class="gfig learn-panel g01-native">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Real-space translations and the first Brillouin zone</span><span class="i18n-ja">実空間の基本並進と第一ブリルアンゾーン</span></span></figcaption>
-          <div class="cc-panel-body learn-panel-stack">
-            <div class="learn-panel-comparison">
-              <div class="learn-panel-card learn-panel-stack g01-heading-card">
-                <h4><span class="i18n-en">Real space</span><span class="i18n-ja">実空間</span></h4>
-                <div class="gfig-stage"><canvas class="learn-panel-plot learn-panel-unframed" id="fig-bz-real" role="img" aria-label="Real-space graphene honeycomb, with an A site at the origin and the two primitive translations"></canvas></div>
-              </div>
-              <div class="learn-panel-card learn-panel-stack g01-heading-card">
-                <h4><span class="i18n-en">Reciprocal space</span><span class="i18n-ja">逆空間</span></h4>
-                <div class="gfig-stage"><canvas class="learn-panel-plot learn-panel-unframed" id="fig-bz" role="img" aria-label="Six nearest reciprocal-lattice points and their perpendicular bisectors enclosing graphene's first Brillouin zone"></canvas></div>
-              </div>
-            </div>
+
+        <figure class="learn-panel g01-sheet g01-panel-06" id="g01-panel-06" lang="en">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">06</span><span>Reciprocal lattice and the first Brillouin zone</span></figcaption>
+  <p class="g01-sheet-intro">The reciprocal-lattice points around Γ determine edge midpoint M and corner K.</p>
+  <div class="g01-sheet-field">
+    <span data-zone-intro="points" hidden>The reciprocal-lattice points around Γ determine edge midpoint M and corner K.</span>
+    <span data-zone-intro="real" hidden>Align the coordinate axes and compare the directions of the six nearest points in real and reciprocal space.</span>
+    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="Brillouin-zone construction"><button type="button" data-zone-mode="nearest" aria-pressed="true">Six nearest points</button><button type="button" data-zone-mode="bisectors" aria-pressed="false">Bisectors</button><button type="button" data-zone-mode="zone" aria-pressed="false">First zone</button><button type="button" data-zone-mode="points" aria-pressed="false">K and M</button><button type="button" data-zone-mode="real" aria-pressed="false">Compare real space</button></div></div>
+    <div class="g01-zone-main" data-zone-construction>
+      <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-diagram viewBox="0 0 400 378" role="img" aria-label="Construction of the first Brillouin zone from Γ and neighboring reciprocal-lattice points"></svg>
+      <div class="g01-zone-facts">
+        <div data-zone-fact="nearest">
+          <strong>Nearest reciprocal-lattice points</strong>
+          <span class="g01-math">±<b>b</b><sub>1</sub>, ±<b>b</b><sub>2</sub>, ±(<b>b</b><sub>1</sub> + <b>b</b><sub>2</sub>)</span>
+        </div>
+        <div data-zone-fact="bisectors" hidden>
+          <strong>Perpendicular bisectors</strong>
+          <small>Each line is equidistant from Γ and the corresponding nearest point.</small>
+          <div class="g01-zone-steps">
+            <button type="button" data-bisector-step="-1" aria-label="Previous line">‹</button>
+            <output data-bisector-count aria-live="polite">1 / 6</output>
+            <button type="button" data-bisector-step="1" aria-label="Next line">›</button>
           </div>
-        </figure>
+          <output class="g01-math" data-bisector-name></output>
+        </div>
+        <div data-zone-fact="zone" hidden>
+          <strong>First zone</strong>
+          <small>Γ is a nearest reciprocal-lattice point throughout this region. A neighbor is equally close along each edge.</small>
+        </div>
+        <div data-zone-fact="points" hidden>
+          <strong><span>◇</span>Edge midpoint M</strong><span class="g01-math"><b>M</b> = <b>b</b><sub>1</sub>/2</span><small>Halfway from Γ to b₁</small>
+        </div>
+        <div data-zone-fact="points" hidden>
+          <strong><span class="g01-solid">●</span>Corner K</strong><span class="g01-math g01-zone-k"><b>K</b> = <span>(<b>b</b><sub>1</sub> − <b>b</b><sub>2</sub>)/3</span></span><small>Centroid of the equilateral triangle</small>
+        </div>
+      </div>
+    </div>
+    <div class="g01-zone-compare" data-zone-comparison hidden>
+      <div class="g01-zone-overlay">
+        <h4>Overlay of the two sets of directions</h4>
+        <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-directions viewBox="0 0 396 365" role="img" aria-label="Brown solid and teal dashed arrows show the two sets of six directions separated by 30 degrees."></svg>
+        <p class="g01-note">Arrows have the same length for comparison.</p>
+      </div>
+      <div class="g01-zone-miniatures">
+        <div>
+          <h4>The A sublattice in real space</h4>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-real-neighbours viewBox="0 0 205 175" role="img" aria-label="Directions to the six nearest A sites"></svg>
+        </div>
+        <div>
+          <h4>Reciprocal lattice</h4>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-q-neighbours viewBox="0 0 205 175" role="img" aria-label="Directions from Γ to the six nearest reciprocal-lattice points"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="g01-zone-arrow-keys g01-separated" data-zone-comparison hidden>
+      <span><i aria-hidden="true"></i>From A to a nearest A site</span>
+      <span><i aria-hidden="true"></i>From Γ to a nearest reciprocal-lattice point</span>
+    </div>
+    <div class="g01-note g01-separated g01-zone-note"><strong data-zone-note></strong><span data-zone-detail hidden></span></div>
+  </div>
+</figure>
         <p class="i18n-en"><span class="i18n-en">In the reciprocal-space diagram, the six directions from the origin to the nearest reciprocal-lattice points are rotated by 30° relative to the six directions from an A site to the nearest other A sites in the real-space diagram. These reciprocal-space directions lie along the C–C bond axes.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">逆空間の図で、原点から最も近い六つの逆格子点へ向かう方向は、実空間の図でAから最も近い別のAへ向かう六方向に対して30°ずれており、C–C結合の軸に沿う。</span></p>
+
         <p class="i18n-en"><span class="i18n-en">The midpoint <span class="rp-point">M</span> of the edge on the $\boldsymbol{b}_1$ side is also the midpoint of the segment joining <span class="rp-point">Γ</span> and $\boldsymbol{b}_1$. Its coordinates are</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">$\boldsymbol{b}_1$ 側の辺の中点 <span class="rp-point">M</span> は、<span class="rp-point">Γ</span> と $\boldsymbol{b}_1$ を結ぶ線分の中点でもある。そのため、その座標は次のようになる。</span></p>
+
         <div class="eq-block" id="eq11"><span class="i18n-en">$$
-\boldsymbol{M}
-=
-\frac12\boldsymbol{b}_1
-=
-\left(
-\frac{\pi}{\sqrt3a_0},
-\frac{\pi}{3a_0}
-\right)
-\tag{11}
-$$</span><span class="i18n-ja">$$
 \boldsymbol{M}
 =
 \frac12\boldsymbol{b}_1
@@ -498,7 +1154,7 @@ $$</span><span class="i18n-ja">$$
 \tag{11}
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Let <span class="rp-point">K</span> be the rightmost vertex. It lies at the intersection of the perpendicular bisectors of the segments from the origin to $\boldsymbol{b}_1$ and to $-\boldsymbol{b}_2$. It is therefore equidistant from the three reciprocal-lattice points $\boldsymbol{0}, \boldsymbol{b}_1, -\boldsymbol{b}_2$. These points form an equilateral triangle, so its circumcenter <span class="rp-point">K</span> coincides with its centroid and is given by the average of the three position vectors.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">右端の頂点を <span class="rp-point">K</span> とする。この点は、原点から $\boldsymbol{b}_1$ と $-\boldsymbol{b}_2$ へ引いた二本の線分の垂直二等分線が交わる位置にある。したがって、三つの逆格子点 $\boldsymbol{0}, \boldsymbol{b}_1, -\boldsymbol{b}_2$ から等距離にある。これら三点は正三角形を作るため、外心である頂点 <span class="rp-point">K</span> は三角形の重心と一致し、三つの位置ベクトルの平均で求められる。</span></p>
+
         <div class="raman-result-eq eq-block" id="eq12"><span class="i18n-en">$$
 \boldsymbol{K}
 =
@@ -509,25 +1165,9 @@ $$</span></div>
 0
 \right)
 \tag{12}
-$$</span><span class="i18n-ja">$$
-\begin{aligned}
-\boldsymbol{K}
-&=
-\frac{\mathbf0+\boldsymbol{b}_1-\boldsymbol{b}_2}{3}\\
-&=
-\frac13
-\left(
-\frac{4\pi}{\sqrt3\,a_0},0
-\right)\\
-&=
-\left(
-\frac{4\pi}{3\sqrt3\,a_0},0
-\right)
-\end{aligned}
-\tag{12}
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Let <span class="rp-point">K′</span> be the leftmost vertex. Its coordinates are the negatives of those of the rightmost vertex.</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">反対側にある左端の頂点を <span class="rp-point">K′</span> とすると、その座標は右端の頂点の符号を反転したものになる。</span></p>
+
         <div class="eq-block" id="eq13"><span class="i18n-en">$$
 \boldsymbol{K}'
 =
@@ -538,7 +1178,198 @@ $$</span></div>
 0
 \right)
 \tag{13}
-$$</span><span class="i18n-ja">$$
+$$</span></div>
+        <p class="i18n-en"><span class="i18n-en">How are the other four vertices related to these two?</span></p>
+
+        <figure class="learn-panel g01-sheet g01-panel-07" id="g01-panel-07" lang="en">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">07</span><span>Six corners and two valleys</span></figcaption>
+  <p class="g01-sheet-intro">Wavevectors related by a reciprocal-lattice vector have the same phase factor under each lattice translation.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="Corners to compare"><button type="button" data-valley-mode="k" aria-pressed="true">Equivalent to K</button><button type="button" data-valley-mode="kp" aria-pressed="false">Equivalent to K′</button><button type="button" data-valley-mode="compare" aria-pressed="false">From K to K′</button></div><div class="g01-legend"><span><i class="g01-k-key"></i>K</span><span><i class="g01-kprime-key"></i>K′</span></div></div>
+    <div class="g01-valley-main">
+      <div>
+        <h4 data-valley-comparison hidden>Difference of the two corners</h4>
+        <svg class="g01-diagram g01-reciprocal-svg" data-g01-valley-diagram viewBox="0 0 574 339" role="img" aria-label="Six corners alternating between K and K′"></svg>
+      </div>
+      <div class="g01-valley-phases" data-valley-comparison hidden>
+        <h4>Phase advance under translation</h4>
+        <table>
+          <thead><tr><th scope="col">Translation</th><th scope="col" class="g01-math">● K</th><th scope="col" class="g01-math">○ K′</th></tr></thead>
+          <tbody><tr><th scope="row" class="g01-math"><b>a</b><sub>1</sub></th><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="120"></svg><span class="g01-math">+120°</span></td><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="-120"></svg><span class="g01-math">−120°</span></td></tr><tr><th scope="row" class="g01-math"><b>a</b><sub>2</sub></th><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="-120"></svg><span class="g01-math">−120°</span></td><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="120"></svg><span class="g01-math">+120°</span></td></tr></tbody>
+        </table>
+        <p class="g01-note">Rightward is 0°. Counterclockwise is positive.</p>
+      </div>
+    </div>
+    <div class="g01-readouts g01-valley-facts g01-separated" data-valley-equivalent>
+      <div><strong data-valley-readout-label="upper">To the upper left</strong><span class="g01-math" data-valley-readout="upper"><b>K</b> + <b>b</b><sub>2</sub></span></div>
+      <div><strong data-valley-readout-label="lower">To the lower left</strong><span class="g01-math" data-valley-readout="lower"><b>K</b> − <b>b</b><sub>1</sub></span></div>
+    </div>
+    <div class="g01-valley-difference g01-separated" data-valley-comparison hidden>
+      <span class="g01-math"><span class="g01-difference-symbol"><b>K′</b> − <b>K</b></span> = <span>−(2/3)<b>b</b><sub>1</sub> + (2/3)<b>b</b><sub>2</sub></span></span>
+      <p class="g01-note">The coefficients −2/3 and 2/3 are nonintegers, so the difference is not a reciprocal-lattice vector.</p>
+    </div>
+    <div class="g01-note g01-separated g01-valley-note"><strong data-valley-note></strong><span data-valley-comparison hidden>The regions near K and K′ form two distinct valleys.</span></div>
+  </div>
+</figure>
+        <p class="i18n-en"><span class="i18n-en">Adding $\boldsymbol{b}_2$ to $\boldsymbol{K}$ moves to the upper-left vertex, while subtracting $\boldsymbol{b}_1$ moves to the lower-left vertex. Reciprocal-lattice translations connect these three vertices.</span></p>
+
+        <p class="i18n-en"><span class="i18n-en">Likewise, adding $\boldsymbol{b}_1$ to $\boldsymbol{K}'$ moves to the upper-right vertex, while subtracting $\boldsymbol{b}_2$ moves to the lower-right vertex. Reciprocal-lattice translations also connect these three vertices.</span></p>
+
+        <p class="i18n-en"><span class="i18n-en">Can <span class="rp-point">K</span> and <span class="rp-point">K′</span> themselves be related by a reciprocal-lattice translation? Computing their difference gives</span></p>
+
+        <div class="raman-result-eq eq-block" id="eq14"><span class="i18n-en">$$
+\boldsymbol{K}'-\boldsymbol{K}
+=
+-2\boldsymbol{K}
+=
+-\frac23\boldsymbol{b}_1
++\frac23\boldsymbol{b}_2
+\tag{14}
+$$</span></div>
+        <p><span class="i18n-en">Since $\boldsymbol{b}_1$ and $\boldsymbol{b}_2$ are linearly independent, the coefficients in this basis are unique. The coefficients $-2/3$ and $2/3$ are not integers, so the difference vector in <button type="button" class="eqref" data-eq="14">Equation (14)</button> is not a reciprocal-lattice vector.</span></p>
+        <p><span class="i18n-en">Therefore, <span class="rp-point">K</span> and <span class="rp-point">K′</span> are not related by a reciprocal-lattice translation. The six vertices split into two inequivalent groups of three, one containing <span class="rp-point">K</span> and the other <span class="rp-point">K′</span>. Low-energy electronic states can also be distinguished by whether their wavevector is near <span class="rp-point">K</span> or <span class="rp-point">K′</span>. This distinction is called the valley degree of freedom.</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-08 g01-bz-distance" id="g01-bz-distance">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">08</span><span>Wavevector folding and distance</span></figcaption>
+  <p class="g01-sheet-intro">Measure the distance between two points. A reciprocal-lattice translation brings a point outside the first Brillouin zone back into it.</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar p08-toolbar">
+      <div class="g01-segments" role="group" aria-label="Map display">
+        <button type="button" data-p08-mode="distance" aria-pressed="true">Measure distance</button>
+        <button type="button" data-p08-mode="fold" aria-pressed="false">Show folding</button>
+      </div>
+    </div>
+    <p class="p08-interaction">Drag between points to measure. Drag the P or Q handle to move that point alone.</p>
+    <div class="g01-bz-distance-plot">
+      <canvas id="g01-bz-distance-map" class="learn-panel-plot learn-panel-unframed" tabindex="0" role="img" aria-label="Wavevector folding and distance. Drag between points to take a new measurement. Drag a P or Q handle to move it alone. Use arrow keys to move Q, or Shift plus an arrow key to move P." data-label-ja="波数の折り返しと2点間の距離。点から点へドラッグして新しく測る。P・Qの記号を直接ドラッグして片方だけ動かす。矢印キーでQ、Shiftと矢印キーでPを動かす。" data-label-en="Wavevector folding and distance. Drag between points to take a new measurement. Drag a P or Q handle to move it alone. Use arrow keys to move Q, or Shift plus an arrow key to move P."></canvas>
+    </div>
+    <div class="g01-legend p08-legend">
+      <span><i class="p08-solid" aria-hidden="true"></i>Selected points</span>
+      <span data-p08-folded hidden><i class="p08-dashed" aria-hidden="true"></i>Folding</span>
+      <span class="p08-scale"><i>a</i><sub>0</sub> = 0.142 nm</span>
+    </div>
+    <dl class="g01-readouts g01-bz-distance-readout" aria-live="polite">
+      <div><dt>Start P</dt><dd id="g01-bz-distance-start"></dd></div>
+      <div><dt>End Q</dt><dd id="g01-bz-distance-end"></dd></div>
+      <div class="p08-direct"><dt>Straight-line distance</dt><dd id="g01-bz-distance-distance"></dd></div>
+      <div data-p08-folded hidden><dt>Folded P′</dt><dd id="g01-bz-distance-fold-start"></dd></div>
+      <div data-p08-folded hidden><dt>Folded Q′</dt><dd id="g01-bz-distance-fold-end"></dd></div>
+      <div class="p08-shortest" data-p08-folded hidden><dt>Shortest wavevector difference</dt><dd id="g01-bz-distance-shortest"></dd></div>
+    </dl>
+    <p class="p08-note" data-p08-folded hidden>The shortest wavevector difference is the distance from P to the nearest point equivalent to Q.</p>
+  </div>
+</figure>
+    </div></div>
+    <div class="demo-stage i18n-ja"><div class="derivation">
+
+        <p class="i18n-ja"><span class="i18n-ja">波数ベクトル $\boldsymbol{k}$ に逆格子ベクトル $\boldsymbol{G}$ を足すと、格子並進 $\boldsymbol{R}$ による位相の進みに $\boldsymbol{G}\cdot\boldsymbol{R}$ が加わる。これは $2\pi$ の整数倍なので、どのブラベー格子の並進 $\boldsymbol{R}$ に対しても、並進に伴う位相因子 $e^{i\boldsymbol{k}\cdot\boldsymbol{R}}$ は変わらない。こうして等価な波数をまとめるため、逆格子点のうち、原点 <span class="rp-point">Γ</span> が最も近い範囲を代表領域として取る。原点と別の逆格子点が同じ近さになる境界も、この領域に含める。</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">今回の逆格子で、<span class="rp-point">Γ</span> に最も近い六つの逆格子点は、</span></p>
+        <div class="eq-block i18n-ja">$$
+\pm\boldsymbol{b}_1,\qquad
+\pm\boldsymbol{b}_2,\qquad
+\pm(\boldsymbol{b}_1+\boldsymbol{b}_2)
+$$</div>
+
+        <p class="i18n-ja"><span class="i18n-ja"><span class="rp-point">Γ</span> と各点を結ぶ線分の垂直二等分線を引くと、原点を囲む正六角形ができる。これがグラフェンの第一ブリルアンゾーンである。</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">この六角形の中心が <span class="rp-point">Γ</span>、辺の中点が <span class="rp-point">M</span>、頂点が <span class="rp-point">K</span>, <span class="rp-point">K′</span> と呼ばれる点である。これらはいずれも、逆空間で波数を表す点である。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-06" id="g01-panel-06" lang="ja">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">06</span><span>逆格子と第一ブリルアンゾーン</span></figcaption>
+  <p class="g01-sheet-intro">辺の中点Mと頂点Kは、Γに近い逆格子点から決まる。</p>
+  <div class="g01-sheet-field">
+    <span data-zone-intro="points" hidden>辺の中点Mと頂点Kは、Γに近い逆格子点から決まる。</span>
+    <span data-zone-intro="real" hidden>座標軸の向きをそろえ、実空間と逆空間でそれぞれ最も近い6点の方位を比べる。</span>
+    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="第一ブリルアンゾーンの作図"><button type="button" data-zone-mode="nearest" aria-pressed="true">最近接6点</button><button type="button" data-zone-mode="bisectors" aria-pressed="false">垂直二等分線</button><button type="button" data-zone-mode="zone" aria-pressed="false">第一ゾーン</button><button type="button" data-zone-mode="points" aria-pressed="false">KとM</button><button type="button" data-zone-mode="real" aria-pressed="false">実空間と比較</button></div></div>
+    <div class="g01-zone-main" data-zone-construction>
+      <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-diagram viewBox="0 0 400 378" role="img" aria-label="Γと周囲の逆格子点から作る第一ブリルアンゾーン"></svg>
+      <div class="g01-zone-facts">
+        <div data-zone-fact="nearest">
+          <strong>最近接の逆格子点</strong>
+          <span class="g01-math">±<b>b</b><sub>1</sub>, ±<b>b</b><sub>2</sub>, ±(<b>b</b><sub>1</sub> + <b>b</b><sub>2</sub>)</span>
+        </div>
+        <div data-zone-fact="bisectors" hidden>
+          <strong>垂直二等分線</strong>
+          <small>各線上の点は、Γと対応する最近接点から等距離にある。</small>
+          <div class="g01-zone-steps">
+            <button type="button" data-bisector-step="-1" aria-label="前の線">‹</button>
+            <output data-bisector-count aria-live="polite">1 / 6</output>
+            <button type="button" data-bisector-step="1" aria-label="次の線">›</button>
+          </div>
+          <output class="g01-math" data-bisector-name></output>
+        </div>
+        <div data-zone-fact="zone" hidden>
+          <strong>第一ゾーン</strong>
+          <small>Γが最も近い逆格子点となる領域。境界では別の点も等距離にある。</small>
+        </div>
+        <div data-zone-fact="points" hidden>
+          <strong><span>◇</span>辺の中点 M</strong><span class="g01-math"><b>M</b> = <b>b</b><sub>1</sub>/2</span><small>Γとb₁のちょうど中間</small>
+        </div>
+        <div data-zone-fact="points" hidden>
+          <strong><span class="g01-solid">●</span>頂点 K</strong><span class="g01-math g01-zone-k"><b>K</b> = <span>(<b>b</b><sub>1</sub> − <b>b</b><sub>2</sub>)/3</span></span><small>正三角形の重心</small>
+        </div>
+      </div>
+    </div>
+    <div class="g01-zone-compare" data-zone-comparison hidden>
+      <div class="g01-zone-overlay">
+        <h4>二つの図の向きを重ねる</h4>
+        <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-directions viewBox="0 0 396 365" role="img" aria-label="茶色の実線と青緑の破線は、30°外れた二組の六方向を表す。"></svg>
+        <p class="g01-note">矢印は比較のため同じ長さにそろえてある。</p>
+      </div>
+      <div class="g01-zone-miniatures">
+        <div>
+          <h4>実空間のA副格子</h4>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-real-neighbours viewBox="0 0 205 175" role="img" aria-label="Aから六つの最近接Aへの方向"></svg>
+        </div>
+        <div>
+          <h4>逆格子</h4>
+          <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-q-neighbours viewBox="0 0 205 175" role="img" aria-label="Γから最近接の六つの逆格子点への方向"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="g01-zone-arrow-keys g01-separated" data-zone-comparison hidden>
+      <span><i aria-hidden="true"></i>Aから最も近い別のAへ</span>
+      <span><i aria-hidden="true"></i>Γから最も近い逆格子点へ</span>
+    </div>
+    <div class="g01-note g01-separated g01-zone-note"><strong data-zone-note></strong><span data-zone-detail hidden></span></div>
+  </div>
+</figure>
+
+        <p class="i18n-ja"><span class="i18n-ja">逆空間の図で、原点から最も近い六つの逆格子点へ向かう方向は、実空間の図でAから最も近い別のAへ向かう六方向に対して30°ずれており、C–C結合の軸に沿う。</span></p>
+
+        <p class="i18n-ja"><span class="i18n-ja">$\boldsymbol{b}_1$ 側の辺の中点 <span class="rp-point">M</span> は、<span class="rp-point">Γ</span> と $\boldsymbol{b}_1$ を結ぶ線分の中点でもある。そのため、その座標は次のようになる。</span></p>
+        <div class="eq-block" id="eq11"><span class="i18n-ja">$$
+\boldsymbol{M}
+=
+\frac12\boldsymbol{b}_1
+=
+\left(
+\frac{\pi}{\sqrt3a_0},
+\frac{\pi}{3a_0}
+\right)
+\tag{11}
+$$</span></div>
+
+        <p class="i18n-ja"><span class="i18n-ja">右端の頂点を <span class="rp-point">K</span> とする。この点は、原点から $\boldsymbol{b}_1$ と $-\boldsymbol{b}_2$ へ引いた二本の線分の垂直二等分線が交わる位置にある。したがって、三つの逆格子点 $\boldsymbol{0}, \boldsymbol{b}_1, -\boldsymbol{b}_2$ から等距離にある。これら三点は正三角形を作るため、外心である頂点 <span class="rp-point">K</span> は三角形の重心と一致し、三つの位置ベクトルの平均で求められる。</span></p>
+        <div class="raman-result-eq eq-block" id="eq12"><span class="i18n-ja">$$
+\begin{aligned}
+\boldsymbol{K}
+&amp;=
+\frac{\mathbf0+\boldsymbol{b}_1-\boldsymbol{b}_2}{3}\\
+&amp;=
+\frac13
+\left(
+\frac{4\pi}{\sqrt3\,a_0},0
+\right)\\
+&amp;=
+\left(
+\frac{4\pi}{3\sqrt3\,a_0},0
+\right)
+\end{aligned}
+\tag{12}
+$$</span></div>
+
+        <p class="i18n-ja"><span class="i18n-ja">反対側にある左端の頂点を <span class="rp-point">K′</span> とすると、その座標は右端の頂点の符号を反転したものになる。</span></p>
+        <div class="eq-block" id="eq13"><span class="i18n-ja">$$
 \boldsymbol{K}'
 =
 -\boldsymbol{K}
@@ -548,56 +1379,88 @@ $$</span><span class="i18n-ja">$$
 \right)
 \tag{13}
 $$</span></div>
-        <p class="i18n-en"><span class="i18n-en">How are the other four vertices related to these two?</span></p>
-        <p class="i18n-ja"><span class="i18n-ja">残る四つの頂点は、この二点とどう関係するのだろうか。</span></p>
-        <figure class="gfig learn-panel g01-native g01-bz-corners-compact">
-          <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-en">Two corner groups: <span class="rp-notation rp-point">K</span> and <span class="rp-notation rp-point">K′</span></span><span class="i18n-ja">六つの頂点を、<span class="rp-notation rp-point">K</span>と<span class="rp-notation rp-point">K′</span>の二組に分ける</span></span></figcaption>
-<div class="cc-panel-body learn-panel-stack">
-          <div class="gfig-stage"><canvas class="learn-panel-plot" id="fig-bz-corners" role="img" aria-label="Reciprocal lattice translations connect alternating corners in two separate groups, starting from K and K′"></canvas></div>
 
-        </div>
+        <p class="i18n-ja"><span class="i18n-ja">残る四つの頂点は、この二点とどう関係するのだろうか。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-07" id="g01-panel-07" lang="ja">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">07</span><span>六つの頂点と2種類のバレー</span></figcaption>
+  <p class="g01-sheet-intro">逆格子ベクトルで移り合う波数では、同じ格子並進に対する位相の変化も一致する。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="比較する頂点"><button type="button" data-valley-mode="k" aria-pressed="true">Kと等価な点</button><button type="button" data-valley-mode="kp" aria-pressed="false">K′と等価な点</button><button type="button" data-valley-mode="compare" aria-pressed="false">KからK′へ</button></div><div class="g01-legend"><span><i class="g01-k-key"></i>K</span><span><i class="g01-kprime-key"></i>K′</span></div></div>
+    <div class="g01-valley-main">
+      <div>
+        <h4 data-valley-comparison hidden>二つの頂点の差</h4>
+        <svg class="g01-diagram g01-reciprocal-svg" data-g01-valley-diagram viewBox="0 0 574 339" role="img" aria-label="KとK′が交互に並ぶ六つの頂点"></svg>
+      </div>
+      <div class="g01-valley-phases" data-valley-comparison hidden>
+        <h4>並進による位相の変化</h4>
+        <table>
+          <thead><tr><th scope="col">並進</th><th scope="col" class="g01-math">● K</th><th scope="col" class="g01-math">○ K′</th></tr></thead>
+          <tbody><tr><th scope="row" class="g01-math"><b>a</b><sub>1</sub></th><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="120"></svg><span class="g01-math">+120°</span></td><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="-120"></svg><span class="g01-math">−120°</span></td></tr><tr><th scope="row" class="g01-math"><b>a</b><sub>2</sub></th><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="-120"></svg><span class="g01-math">−120°</span></td><td><svg class="g01-phase-dial" viewBox="0 0 72 72" aria-hidden="true" data-valley-phase="120"></svg><span class="g01-math">+120°</span></td></tr></tbody>
+        </table>
+        <p class="g01-note">右向きが0°で、反時計回りが正。</p>
+      </div>
+    </div>
+    <div class="g01-readouts g01-valley-facts g01-separated" data-valley-equivalent>
+      <div><strong data-valley-readout-label="upper">左上へ</strong><span class="g01-math" data-valley-readout="upper"><b>K</b> + <b>b</b><sub>2</sub></span></div>
+      <div><strong data-valley-readout-label="lower">左下へ</strong><span class="g01-math" data-valley-readout="lower"><b>K</b> − <b>b</b><sub>1</sub></span></div>
+    </div>
+    <div class="g01-valley-difference g01-separated" data-valley-comparison hidden>
+      <span class="g01-math"><span class="g01-difference-symbol"><b>K′</b> − <b>K</b></span> = <span>−(2/3)<b>b</b><sub>1</sub> + (2/3)<b>b</b><sub>2</sub></span></span>
+      <p class="g01-note">係数の−2/3と2/3は整数でないため、この差は逆格子ベクトルにならない。</p>
+    </div>
+    <div class="g01-note g01-separated g01-valley-note"><strong data-valley-note></strong><span data-valley-comparison hidden>KとK′の近傍は、互いに異なるバレーに属する。</span></div>
+  </div>
 </figure>
-        <p class="i18n-en"><span class="i18n-en">Adding $\boldsymbol{b}_2$ to $\boldsymbol{K}$ moves to the upper-left vertex, while subtracting $\boldsymbol{b}_1$ moves to the lower-left vertex. Reciprocal-lattice translations connect these three vertices.</span></p>
+
         <p class="i18n-ja"><span class="i18n-ja">$\boldsymbol{K}$ に $\boldsymbol{b}_2$ を加えると左上の頂点へ、$\boldsymbol{b}_1$ を引くと左下の頂点へ移る。この三点は、逆格子並進で互いに移り合う。</span></p>
-        <p class="i18n-en"><span class="i18n-en">Likewise, adding $\boldsymbol{b}_1$ to $\boldsymbol{K}'$ moves to the upper-right vertex, while subtracting $\boldsymbol{b}_2$ moves to the lower-right vertex. Reciprocal-lattice translations also connect these three vertices.</span></p>
+
         <p class="i18n-ja"><span class="i18n-ja">同じように、$\boldsymbol{K}'$ に $\boldsymbol{b}_1$ を加えると右上へ、$\boldsymbol{b}_2$ を引くと右下へ移る。こちらの三点も互いに移り合う。</span></p>
-        <p class="i18n-en"><span class="i18n-en">Can <span class="rp-point">K</span> and <span class="rp-point">K′</span> themselves be related by a reciprocal-lattice translation? Computing their difference gives</span></p>
+
         <p class="i18n-ja"><span class="i18n-ja">残るのは、<span class="rp-point">K</span> と <span class="rp-point">K′</span> 自身も逆格子並進でつながるか、という点である。二つの差を計算すると、</span></p>
-        <div class="raman-result-eq eq-block" id="eq14"><span class="i18n-en">$$
-\boldsymbol{K}'-\boldsymbol{K}
-=
--2\boldsymbol{K}
-=
--\frac23\boldsymbol{b}_1
-+\frac23\boldsymbol{b}_2
-\tag{14}
-$$</span><span class="i18n-ja">$$
+        <div class="raman-result-eq eq-block" id="eq14"><span class="i18n-ja">$$
 \begin{aligned}
 \boldsymbol{K}'-\boldsymbol{K}
-&=
+&amp;=
 -2\boldsymbol{K}\\
-&=
+&amp;=
 -\frac23(\boldsymbol{b}_1-\boldsymbol{b}_2)\\
-&=
+&amp;=
 -\frac23\boldsymbol{b}_1+\frac23\boldsymbol{b}_2
 \end{aligned}
 \tag{14}
 $$</span></div>
-        <p><span class="i18n-en">Since $\boldsymbol{b}_1$ and $\boldsymbol{b}_2$ are linearly independent, the coefficients in this basis are unique. The coefficients $-2/3$ and $2/3$ are not integers, so the difference vector in <button type="button" class="eqref" data-eq="14">Equation (14)</button> is not a reciprocal-lattice vector.</span><span class="i18n-ja">$\boldsymbol{b}_1,\boldsymbol{b}_2$ は独立な基本ベクトルなので、この二本で表した係数は一意に決まる。<button type="button" class="eqref" data-eq="14">式(14)</button>で得た $-2/3$ と $2/3$ は整数ではないため、この差は逆格子ベクトルではない。</span></p>
-        <p><span class="i18n-en">Therefore, <span class="rp-point">K</span> and <span class="rp-point">K′</span> are not related by a reciprocal-lattice translation. The six vertices split into two inequivalent groups of three, one containing <span class="rp-point">K</span> and the other <span class="rp-point">K′</span>. Low-energy electronic states can also be distinguished by whether their wavevector is near <span class="rp-point">K</span> or <span class="rp-point">K′</span>. This distinction is called the valley degree of freedom.</span><span class="i18n-ja">したがって、<span class="rp-point">K</span> と <span class="rp-point">K′</span> は逆格子並進では移り合わない。六つの頂点は、<span class="rp-point">K</span>を含む三点と<span class="rp-point">K′</span>を含む三点という、二つの非等価な組に分かれる。低エネルギーの電子状態は、波数が<span class="rp-point">K</span>と<span class="rp-point">K′</span>のどちらの近傍にあるかでも区別できる。この区別をバレー自由度と呼ぶ。</span></p>
-        <figure class="learn-panel g01-bz-distance" id="g01-bz-distance">
-        <figcaption class="cc-panel-head"><span class="cc-panel-title"><span class="i18n-ja">逆空間の座標と距離</span><span class="i18n-en">Coordinates and distances in reciprocal space</span></span></figcaption>
-        <div class="cc-panel-body">
-          <div class="g01-bz-distance-plot learn-panel-field">
-            <canvas id="g01-bz-distance-map" class="learn-panel-plot learn-panel-unframed" tabindex="0" role="img" aria-label="Coordinates and distances in reciprocal space. Press to set the start, then drag to the end. With a keyboard, use the arrow keys to move and Enter to set the start." data-label-ja="逆空間の座標と距離。押した位置が始点、ドラッグ先が終点。キーボードでは矢印キーで移動し、Enterで始点を設定。" data-label-en="Coordinates and distances in reciprocal space. Press to set the start, then drag to the end. With a keyboard, use the arrow keys to move and Enter to set the start."></canvas>
-          </div>
-          <dl class="g01-bz-distance-readout" aria-live="polite">
-            <div><dt><i class="g01-bz-distance-point g01-bz-distance-start-mark"></i><span><span class="i18n-ja">始点</span><span class="i18n-en">Start</span></span></dt><dd id="g01-bz-distance-start"></dd></div>
-            <div><dt><i class="g01-bz-distance-point g01-bz-distance-end-mark"></i><span><span class="i18n-ja">終点</span><span class="i18n-en">End</span></span></dt><dd id="g01-bz-distance-end"></dd></div>
-            <div class="g01-bz-distance-length"><dt><span class="i18n-ja">距離</span><span class="i18n-en">Distance</span></dt><dd id="g01-bz-distance-distance"></dd></div>
-          </dl>
-        </div>
-      </figure>
+        <p><span class="i18n-ja">$\boldsymbol{b}_1,\boldsymbol{b}_2$ は独立な基本ベクトルなので、この二本で表した係数は一意に決まる。<button type="button" class="eqref" data-eq="14">式(14)</button>で得た $-2/3$ と $2/3$ は整数ではないため、この差は逆格子ベクトルではない。</span></p>
+        <p><span class="i18n-ja">したがって、<span class="rp-point">K</span> と <span class="rp-point">K′</span> は逆格子並進では移り合わない。六つの頂点は、<span class="rp-point">K</span>を含む三点と<span class="rp-point">K′</span>を含む三点という、二つの非等価な組に分かれる。低エネルギーの電子状態は、波数が<span class="rp-point">K</span>と<span class="rp-point">K′</span>のどちらの近傍にあるかでも区別できる。この区別をバレー自由度と呼ぶ。</span></p>
+        <figure class="learn-panel g01-sheet g01-panel-08 g01-bz-distance" id="g01-bz-distance">
+  <figcaption class="g01-sheet-title"><span class="g01-sheet-number">08</span><span>波数の折り返しと2点間の距離</span></figcaption>
+  <p class="g01-sheet-intro">選んだ2点の距離を測る。ゾーン外の点は、逆格子ベクトルを引いて第一ブリルアンゾーンに移せる。</p>
+  <div class="g01-sheet-field">
+    <div class="g01-toolbar p08-toolbar">
+      <div class="g01-segments" role="group" aria-label="表示する内容">
+        <button type="button" data-p08-mode="distance" aria-pressed="true">距離を測る</button>
+        <button type="button" data-p08-mode="fold" aria-pressed="false">折り返しも表示</button>
+      </div>
+    </div>
+    <p class="p08-interaction">点から点へドラッグして測る。P・Qの記号をドラッグすると片方だけ動く。</p>
+    <div class="g01-bz-distance-plot">
+      <canvas id="g01-bz-distance-map" class="learn-panel-plot learn-panel-unframed" tabindex="0" role="img" aria-label="波数の折り返しと2点間の距離。点から点へドラッグして新しく測る。P・Qの記号を直接ドラッグして片方だけ動かす。矢印キーでQ、Shiftと矢印キーでPを動かす。" data-label-ja="波数の折り返しと2点間の距離。点から点へドラッグして新しく測る。P・Qの記号を直接ドラッグして片方だけ動かす。矢印キーでQ、Shiftと矢印キーでPを動かす。" data-label-en="Wavevector folding and distance. Drag between points to take a new measurement. Drag a P or Q handle to move it alone. Use arrow keys to move Q, or Shift plus an arrow key to move P."></canvas>
+    </div>
+    <div class="g01-legend p08-legend">
+      <span><i class="p08-solid" aria-hidden="true"></i>選択した2点</span>
+      <span data-p08-folded hidden><i class="p08-dashed" aria-hidden="true"></i>折り返し</span>
+      <span class="p08-scale"><i>a</i><sub>0</sub> = 0.142 nm</span>
+    </div>
+    <dl class="g01-readouts g01-bz-distance-readout" aria-live="polite">
+      <div><dt>始点 P</dt><dd id="g01-bz-distance-start"></dd></div>
+      <div><dt>終点 Q</dt><dd id="g01-bz-distance-end"></dd></div>
+      <div class="p08-direct"><dt>2点間の直線距離</dt><dd id="g01-bz-distance-distance"></dd></div>
+      <div data-p08-folded hidden><dt>折り返し後の P′</dt><dd id="g01-bz-distance-fold-start"></dd></div>
+      <div data-p08-folded hidden><dt>折り返し後の Q′</dt><dd id="g01-bz-distance-fold-end"></dd></div>
+      <div class="p08-shortest" data-p08-folded hidden><dt>最短の波数差</dt><dd id="g01-bz-distance-shortest"></dd></div>
+    </dl>
+    <p class="p08-note" data-p08-folded hidden>Q と等価な点のうち、P に最も近い点までの距離が最短の波数差である。</p>
+  </div>
+</figure>
     </div></div>
   </section>
 
@@ -618,12 +1481,11 @@ $$</span></div>
   </footer>
 
   <script src="/assets/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-  <script src="/assets/js/graphene-sp2-orbitals.js?v=schematic-1"></script>
-  <script src="/assets/js/graphene-bz-geometry.js"></script>
-  <script src="/assets/js/learn-panel-canvas.js"></script>
-  <script src="/assets/js/graphene-sp2-geometry-figures.js"></script>
-  <script src="/assets/js/graphene-bz-distance-panel.js"></script>
+  <script src="/assets/learn-v2/js/graphene-sp2-orbitals.js?v=20261219-panel01-reference-2d-r1"></script>
+  <script src="/assets/learn-v2/js/graphene-bz-geometry.js"></script>
+  <script src="/assets/learn-v2/js/learn-panel-canvas.js"></script>
+  <script src="/assets/learn-v2/js/graphene-sp2-panel-controls.js?v=20261219-defaults-r1"></script>
+  <script src="/assets/learn-v2/js/graphene-bz-distance-panel.js?v=20261219-point-drag-r1"></script>
 <script src="/assets/js/eq-hover.js"></script>
 </body>
 </html>
