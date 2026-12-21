@@ -188,6 +188,7 @@
     const colA=new THREE.Color(0x454545),colB=colA.clone(),colBond=colA.clone(),colPlate=new THREE.Color(pal.plate);
     const colA2=colA.clone().lerp(colPlate,0.30),colB2=colB.clone().lerp(colPlate,0.30),
       colBond2=colBond.clone().lerp(colPlate,0.30),black=new THREE.Color(0,0,0);
+    const contextColor=positions.some(p=>p.context)?colBond.clone().lerp(colPlate,.71):null;
     function mat(color){
       const key=color.getHexString();
       let m=st.matCache.get(key);
@@ -229,7 +230,7 @@
       const p=positions[i],P3=dp[i];
       mesh.position.set(P3[0]-c0[0],P3[1]-c0[1],P3[2]-c0[2]);
       const base=p.s===0?colA:colB,shaded=p.layer===1?(p.s===0?colA2:colB2):base;
-      mesh.material=mat(shaded);
+      mesh.material=mat(p.context?contextColor:shaded);
     }
     for(let i=n;i<st.atomPool.length;i++)st.atomPool[i].visible=false;
 
@@ -248,13 +249,19 @@
       mesh.position.set((Pi[0]+Pj[0])/2-c0[0],(Pi[1]+Pj[1])/2-c0[1],(Pi[2]+Pj[2])/2-c0[2]);
       mesh.scale.set(1,len,1);
       mesh.quaternion.setFromUnitVectors(up,new THREE.Vector3(vx,vy,vz).normalize());
-      mesh.material=mat(positions[i].layer===1?colBond2:colBond);
+      mesh.material=mat(positions[i].context||positions[j].context?contextColor:positions[i].layer===1?colBond2:colBond);
       bi++;
     }
     for(let i=bi;i<st.bondPool.length;i++)st.bondPool[i].visible=false;
 
+    const polar=(opts.rotX||0)*Math.PI/180,az=(opts.rotZ||0)*Math.PI/180;
+    const lift=(opts.arrowLift||0)*a;
+    // A small offset toward the camera keeps a displacement arrow visible
+    // when it points along a bond. Its direction and scale are unchanged.
+    const arrowOffset=new THREE.Vector3(Math.sin(polar)*Math.cos(az),Math.sin(polar)*Math.sin(az),Math.cos(polar)).multiplyScalar(lift);
     let ai=0;
     for(let i=0;i<n;i++){
+      if(opts.arrowAtoms&&!opts.arrowAtoms.has(i))continue;
       const dv=disp[i],mag=Math.hypot(dv[0],dv[1],dv[2]);
       if(mag<0.006)continue;
       let grp=st.arrowPool[ai];
@@ -264,6 +271,7 @@
         scene.add(grp);st.arrowPool.push(grp);
       }
       grp.visible=true;
+      grp.position.copy(arrowOffset);
       // Origin sits just outside the displaced atom's own surface (radius
       // 0.30a + a small gap), pointing along the displacement, so the arrow
       // is never swallowed by the sphere; its length scales with |disp|.
@@ -272,13 +280,20 @@
       const originOffset=0.30*a+0.005;
       const p0x=atomX+dir.x*originOffset,p0y=atomY+dir.y*originOffset,p0z=atomZ+dir.z*originOffset;
       const len=Math.max(1e-6,4*mag);
-      const headLen=Math.min(len*0.5,0.22*a),shaftLen=Math.max(1e-6,len-headLen);
+      const controlled=opts.balancedArrowHeads;
+      const headLen=controlled?Math.min(len*.37,.24*a):Math.min(len*.5,.22*a);
+      const shaftLen=Math.max(1e-6,len-headLen);
+      // Limit both dimensions of a head on short vectors so the shaft stays
+      // visible. Longer vectors retain the same recognizable head width.
+      const headRadius=controlled?Math.min(.105*a,headLen*.53):.055*a;
+      const shaftRadius=controlled?Math.min(.038*a,headRadius*.48):.045*a;
       const shaft=grp.userData.shaft,cone=grp.userData.cone;
       shaft.geometry=shaftGeom;cone.geometry=coneGeom;
       shaft.position.set(p0x+dir.x*shaftLen/2,p0y+dir.y*shaftLen/2,p0z+dir.z*shaftLen/2);
-      shaft.scale.set(1,shaftLen,1);shaft.quaternion.copy(q);
+      shaft.scale.set(shaftRadius/(.045*a),shaftLen,shaftRadius/(.045*a));shaft.quaternion.copy(q);
       cone.position.set(p0x+dir.x*(shaftLen+headLen/2),p0y+dir.y*(shaftLen+headLen/2),p0z+dir.z*(shaftLen+headLen/2));
       cone.quaternion.copy(q);
+      if(controlled||lift)cone.scale.set(headRadius/(.055*a),headLen/(.22*a),headRadius/(.055*a));
       const atomColor=positions[i].s===0?arrowBaseA:arrowBaseB,arrowColor=atomColor.clone().lerp(black,0.35);
       shaft.material=mat(arrowColor);cone.material=mat(arrowColor);
       ai++;
@@ -316,15 +331,23 @@
     const unitCells=opts.unitCells||[];
     if(!st.boundaryPool)st.boundaryPool=[];
     if(unitCells.length&&!geoms.cellGeom)geoms.cellGeom=new THREE.CylinderGeometry(0.012*a,0.012*a,1,8);
+    const hasAccentCell=Boolean(pal.cellEdge&&unitCells.length);
+    if(hasAccentCell){
+      st.accentCellMaterial ||= new THREE.MeshBasicMaterial();
+      st.accentCellMaterial.color.set(pal.cellEdge).lerp(colPlate,.55);
+    }
+    const cellMaterial=hasAccentCell?st.accentCellMaterial:unitCells.length?mat(new THREE.Color(pal.axis)):null;
+    const edgeWidth=hasAccentCell?1.65:1;
     let boundaryIndex=0;
     for(const cell of unitCells)for(let edge=0;edge<4;edge++){
       const p=cell.points[edge],q=cell.points[(edge+1)%4];
       let mesh=st.boundaryPool[boundaryIndex];
-      if(!mesh){mesh=new THREE.Mesh(geoms.cellGeom,mat(new THREE.Color(pal.axis)));scene.add(mesh);st.boundaryPool.push(mesh);}
+      if(!mesh){mesh=new THREE.Mesh(geoms.cellGeom,cellMaterial);scene.add(mesh);st.boundaryPool.push(mesh);}
+      mesh.material=cellMaterial;
       mesh.visible=true;
       const v=new THREE.Vector3(q[0]-p[0],q[1]-p[1],q[2]-p[2]);
       mesh.position.set((p[0]+q[0])/2-c0[0],(p[1]+q[1])/2-c0[1],(p[2]+q[2])/2-c0[2]);
-      mesh.scale.set(1,v.length(),1);
+      mesh.scale.set(edgeWidth,v.length(),edgeWidth);
       mesh.quaternion.setFromUnitVectors(up,v.normalize());
       mesh.userData.cell=cell.cell.slice();mesh.userData.edge=edge;
       boundaryIndex++;
@@ -334,7 +357,6 @@
     const fov=camera.fov*Math.PI/180;
     const d0=Rb/Math.sin(fov/2)*Math.max(1,height/width)*1.05;
     const d=d0/(opts.zoom||1);
-    const polar=(opts.rotX||0)*Math.PI/180,az=(opts.rotZ||0)*Math.PI/180;
     camera.position.set(d*Math.sin(polar)*Math.cos(az),d*Math.sin(polar)*Math.sin(az),d*Math.cos(polar));
     camera.lookAt(0,0,0);
     renderer.render(scene,camera);
@@ -615,6 +637,7 @@
       const st=sceneCache.get(canvas);if(!st)return;
       st.geomCache.forEach(geoms=>Object.values(geoms).forEach(geometry=>geometry.dispose()));
       st.matCache.forEach(material=>material.dispose());
+      st.accentCellMaterial?.dispose();
       st.renderer.dispose();st.renderer.forceContextLoss();sceneCache.delete(canvas);
     }
   };

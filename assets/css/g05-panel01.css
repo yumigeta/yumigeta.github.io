@@ -1,0 +1,289 @@
+/* G05 figure 01. The matrix and the Γ-level labels use the article's text fonts. */
+.g05-mode-overview {
+  --g05-mode-a: var(--color-accent-suo);
+  --g05-mode-b: var(--color-jade);
+  --g05-mode-blue: var(--color-indigo);
+  --g05-mode-brown: color-mix(in srgb, var(--color-terracotta) 70%, var(--ink-2));
+  --g05-mode-grid: var(--panel-field-border, var(--rule));
+  --g05-cell-stroke: color-mix(in srgb, var(--color-terracotta) 43%, var(--color-plate));
+  --g05-mode-copy: clamp(.65rem, 2.55cqi, .91rem);
+  --g05-mode-small: clamp(.58rem, 2.12cqi, .77rem);
+  container-type: inline-size;
+  font-family: var(--gothic);
+}
+.g05-mode-overview .g05-v2-field {
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: var(--g05-mode-copy);
+  line-height: 1.4;
+}
+.g05-mode-overview .g05-mode-readable {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.g05-mode-overview .g05-mode-defs { position: absolute; overflow: hidden; }
+.g05-mode-overview .g05-mode-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35em .8em;
+  border-bottom: 1px solid var(--g05-mode-grid);
+  padding-bottom: .85em;
+}
+.g05-mode-overview .g05-mode-key strong { font-size: 1.05em; }
+.g05-mode-overview :is(.g05-mode-direction, .g05-mode-displacements) {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+}
+.g05-mode-overview .g05-mode-direction { color: var(--g05-mode-blue); }
+.g05-mode-overview .g05-mode-direction > b { font-size: 1.3em; }
+.g05-mode-overview .g05-mode-displacements { font-size: .91em; font-weight: 700; }
+.g05-mode-overview :is(.g05-mode-displacement-a, .g05-mode-displacement-b) { white-space: nowrap; }
+.g05-mode-overview .g05-mode-displacement-a { color: var(--g05-mode-a); }
+.g05-mode-overview .g05-mode-displacement-b { color: var(--g05-mode-b); }
+.g05-mode-overview .g05-mode-arrow {
+  position: relative;
+  display: inline-block;
+  inline-size: 1.65em;
+  block-size: max(2px, .13em);
+  border-radius: 1em;
+  background: currentColor;
+  margin-inline-end: .42em;
+  vertical-align: .26em;
+}
+.g05-mode-overview .g05-mode-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 50% -.03em auto auto;
+  transform: translateY(-50%);
+  border-block: .28em solid transparent;
+  border-inline-start: .54em solid currentColor;
+}
+.g05-mode-overview .g05-mode-direction .g05-mode-arrow { inline-size: 3.1em; }
+
+.g05-mode-overview :is(.g05-mode-matrix, .g05-mode-level-table) {
+  inline-size: 100%;
+  table-layout: fixed;
+  border: 0;
+  border-collapse: collapse;
+  margin: 0;
+  text-align: center;
+  font: inherit;
+}
+.g05-mode-overview .g05-mode-matrix { margin-block-start: .75em; }
+.g05-mode-overview :is(.g05-mode-matrix, .g05-mode-level-table) :is(th, td) {
+  border: 0;
+  background: transparent;
+  padding: .4em .16em;
+  text-align: center;
+  vertical-align: middle;
+}
+.g05-mode-overview .g05-mode-matrix tr + tr > *,
+.g05-mode-overview .g05-mode-matrix tbody tr:first-child > * { border-top: 1px solid var(--g05-mode-grid); }
+.g05-mode-overview .g05-mode-matrix tr > :not(:first-child) { border-inline-start: 1px solid var(--g05-mode-grid); }
+.g05-mode-overview .g05-mode-matrix tr > :first-child { inline-size: 13.25%; }
+.g05-mode-overview .g05-mode-matrix thead th > strong { font-size: 1.11em; }
+.g05-mode-overview .g05-mode-matrix small {
+  display: block;
+  margin-block-start: .52em;
+  color: var(--ink-2);
+  font-size: var(--g05-mode-small);
+  font-weight: 400;
+}
+.g05-mode-overview .g05-mode-column-guide :is(.i18n-ja,.i18n-en) > span { color: var(--g05-mode-blue); }
+.g05-mode-overview .g05-mode-direction-heading {
+  display: block;
+  border-radius: .36em;
+  padding-block: .85em;
+  background: var(--color-plate);
+  color: var(--ink-2);
+  font-size: var(--g05-mode-small);
+}
+.g05-mode-overview .g05-mode-matrix tbody th > strong { color: var(--g05-mode-brown); font-size: 1.14em; }
+.g05-mode-overview .g05-mode-matrix .g05-mode-cell { padding-block: .4em; }
+.g05-mode-overview .g05-mode-cell svg {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 10.5rem;
+  block-size: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.g05-mode-overview .g05-mode-cell strong { font-size: 1.18em; }
+.g05-mode-overview .g05-mode-a { fill: var(--g05-mode-a); }
+.g05-mode-overview .g05-mode-b { fill: var(--g05-mode-b); }
+.g05-mode-overview .g05-primitive-cell-outline {
+  fill: none;
+  stroke: var(--g05-cell-stroke);
+  stroke-width: .85px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.g05-mode-overview .g05-cell-equilibrium-bond {
+  stroke: var(--g05-cell-stroke);
+  stroke-width: .8px;
+  opacity: .66;
+}
+.g05-mode-overview :is(.g05-mode-main-bond, .g05-mode-bond-light) { fill: none; }
+.g05-mode-overview .g05-mode-main-bond { stroke: var(--ink-2); stroke-width: 5; }
+.g05-mode-overview .g05-mode-bond-light { stroke: var(--color-neutral); stroke-width: 1.5; }
+.g05-mode-overview .g05-mode-carbon-ring {
+  stroke: var(--color-bg);
+  stroke-width: .55;
+}
+.g05-mode-overview .g05-mode-carbon {
+  fill: url(#g05-mode-carbon);
+  stroke: var(--color-bg);
+  stroke-width: .8;
+}
+
+.g05-mode-overview .g05-mode-levels {
+  position: relative;
+  padding-block: .85em .1em;
+  border-block: 1px solid var(--g05-mode-grid);
+  margin-block-start: .72em;
+}
+.g05-mode-overview .g05-mode-level-heading { margin-block-end: .55em; }
+.g05-mode-overview .g05-mode-level-heading strong { font-size: 1.12em; }
+.g05-mode-overview .g05-mode-level-table thead tr > :first-child { inline-size: 37%; }
+.g05-mode-overview .g05-mode-level-table thead tr > :nth-child(2) { inline-size: 21%; }
+.g05-mode-overview .g05-mode-level-table thead tr > :nth-child(3) { inline-size: 5%; }
+.g05-mode-overview .g05-mode-level-table thead th {
+  color: var(--ink-2);
+  font-size: var(--g05-mode-small);
+}
+.g05-mode-overview .g05-mode-level-table thead tr > :not(:first-child) { border-bottom: 1px solid var(--g05-mode-grid); }
+.g05-mode-overview .g05-mode-level-table tbody :is(th,td) { block-size: 3.15em; }
+.g05-mode-overview .g05-mode-level-table tbody th { font-size: .94em; font-weight: 750; }
+.g05-mode-overview .g05-mode-level-table tbody tr > :first-child {
+  position: relative;
+  padding-inline: 19% 2%;
+  text-align: end;
+}
+.g05-mode-overview .g05-mode-level-table tbody tr > :first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 17.5%;
+  inline-size: 1px;
+  background: var(--ink-2);
+}
+.g05-mode-overview .g05-mode-level-highest > :first-child::before { inset-block-start: 15%; }
+.g05-mode-overview .g05-mode-level-zero > :first-child::before { inset-block-end: 43%; }
+.g05-mode-overview .g05-mode-level-highest > :first-child::after {
+  content: "";
+  position: absolute;
+  inset: 10% auto auto 17.5%;
+  transform: translateX(calc(-50% + .5px));
+  border-inline: .28em solid transparent;
+  border-block-end: .52em solid var(--ink-2);
+}
+.g05-mode-overview .g05-mode-axis-label {
+  position: absolute;
+  bottom: 19.5%;
+  inset-inline-start: .47em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: var(--ink-2);
+  font-size: var(--g05-mode-small);
+  font-weight: 700;
+}
+.g05-mode-overview .g05-mode-energy-level {
+  position: absolute;
+  inset: 50% 34% auto 17.5%;
+  transform: translateY(-50%);
+}
+.g05-mode-overview .g05-mode-energy-line {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .13em;
+  color: var(--g05-mode-blue);
+}
+.g05-mode-overview .g05-mode-energy-line::before {
+  content: "";
+  position: absolute;
+  inset: auto 0;
+  block-size: max(2px, .13em);
+  background: currentColor;
+  border-radius: 1em;
+}
+.g05-mode-overview .g05-mode-energy-line i {
+  position: relative;
+  inline-size: .82em;
+  block-size: .82em;
+  border: .07em solid var(--color-bg);
+  border-radius: 50%;
+  background: currentColor;
+}
+.g05-mode-overview .g05-mode-energy-zero {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + .4em);
+  transform: translateY(-50%);
+  color: var(--ink-2);
+}
+.g05-mode-overview .g05-mode-energy-count {
+  position: absolute;
+  inset: 50% auto auto 73%;
+  transform: translateY(-50%);
+  color: var(--g05-mode-blue);
+  white-space: nowrap;
+}
+.g05-mode-overview .g05-mode-level-arrow { color: var(--g05-mode-brown); }
+.g05-mode-overview .g05-mode-level-arrow .g05-mode-arrow { inline-size: 86%; margin: 0; }
+
+.g05-mode-overview p.g05-mode-takeaway {
+  margin: 0;
+  padding-block-start: .85em;
+  text-align: center;
+  font-weight: 700;
+}
+@container (max-width: 370px) {
+  .g05-mode-overview .g05-mode-key strong { max-inline-size: 74%; }
+  .g05-mode-overview .g05-mode-displacements { inline-size: 100%; justify-content: flex-end; }
+  .g05-mode-overview .g05-mode-matrix tr > :first-child { inline-size: 18%; }
+  .g05-mode-overview .g05-mode-matrix thead th > strong { font-size: 1.02em; }
+  .g05-mode-overview .g05-mode-direction-heading { overflow-wrap: anywhere; }
+  .g05-mode-overview .g05-mode-matrix tbody th > strong .i18n-en { font-size: .84em; }
+  .g05-mode-overview .g05-mode-level-table thead tr > :first-child { inline-size: 35%; }
+  .g05-mode-overview .g05-mode-axis-label { inset-inline-start: 0; }
+}
+
+
+
+
+/* Keep each drag target within its own column, with the diagram still usable without WebGL. */
+.g05-mode-overview .g05-mode-orbit {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 10.5rem;
+  aspect-ratio: 7 / 5;
+  margin-inline: auto;
+}
+.g05-mode-overview .g05-mode-orbit > svg[hidden] { display: none; }
+.g05-mode-overview .g05-mode-orbit :is(.g05-3d-view, canvas) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.g05-mode-overview .g05-mode-orbit canvas:focus-visible {
+  outline: 2px solid var(--g05-mode-blue);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.g05-mode-overview .g05-mode-direction { gap: .45em; }
+.g05-mode-overview .g05-mode-direction .g05-mode-arrow { margin-inline-end: 0; }
+@container (max-width: 370px) {
+  .g05-mode-overview .g05-mode-orbit { aspect-ratio: 6 / 5; }
+  .g05-mode-overview .g05-mode-direction-heading .i18n-en { font-size: .86em; }
+  .g05-mode-overview .g05-mode-level-table thead tr > :nth-child(2) { inline-size: 23%; }
+}

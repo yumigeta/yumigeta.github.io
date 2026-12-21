@@ -1,0 +1,30 @@
+/* Only diagram geometry and scientific encodings. learn-panel.css owns the
+   complete panel surface, typography, controls, fields and responsive ranges. */
+.g05-formula { max-width: 100%; overflow-x: auto; padding-block: var(--panel-related-gap); }
+.g05-formula .katex { font-size: var(--panel-symbol-size); }
+.g05-panel svg { display: block; width: 100%; height: auto; }
+.g05-panel .g05-model { display: block; width: 100%; height: auto; aspect-ratio: 220 / 180; }
+.g05-panel :is(#g05-motion, #g05-motion-side) { aspect-ratio: 360 / 280; }
+.g05-panel #g05-coordinates { aspect-ratio: 220 / 210; }
+.g05-3d-view { position: relative; width: 100%; min-width: 0; }
+.g05-3d-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.g05-3d-label {
+  position: absolute; transform: translate(-50%,-50%); white-space: nowrap;
+  -webkit-text-stroke: 3px var(--color-bg); paint-order: stroke fill;
+}
+.g05-panel #g05-bz { width: min(100%, 200px); margin-inline: auto; }
+.g05-panel .g05-selection { display: block; overflow-wrap: anywhere; }
+.g05-panel .g05-accessible-note { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.g05-panel[data-state="error"] #g05-data-status { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+.g05-panel #g05-gamma-comparison { padding-top: var(--panel-gap); border-top: 1px solid var(--rule); }
+.g05-panel .g05-frequency { display: block; }
+.g05-panel #g05-dispersion { display: block; width: 100%; height: var(--g05-legacy-plot-height, 326px); aspect-ratio: auto; touch-action: pan-y; cursor: crosshair; }
+.g05-panel :is(.g05-bz-boundary,.g05-bz-path) { vector-effect: non-scaling-stroke; fill: none; }
+.g05-panel .g05-bz-dot { fill: var(--color-terracotta); stroke: var(--color-bg); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.g05-panel .g05-bz-boundary { stroke: var(--color-neutral); stroke-width: 1; }
+.g05-panel .g05-bz-path { stroke: var(--color-teal); stroke-width: 2; }
+.g05-classification { width: 100%; border-collapse: collapse; }
+.g05-classification th, .g05-classification td { border-bottom: 1px solid var(--rule); padding: var(--panel-related-gap); text-align: left; }
+@media (prefers-reduced-motion: reduce) {
+  .g05-panel *, .g05-panel *::before, .g05-panel *::after { animation: none !important; transition: none !important; }
+}

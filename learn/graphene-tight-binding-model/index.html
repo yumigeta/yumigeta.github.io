@@ -92,7 +92,7 @@
       <div class="ptop">
         <h1><span class="i18n-en">Tight-Binding Model of Graphene</span><span class="i18n-ja">グラフェンの強結合近似</span></h1>
       </div>
-        <p class="pintro"><span class="i18n-en">In graphene, one $\mathrm{p}_{\mathrm{z}}$ orbital remains on each carbon atom, and each atom is connected to its three nearest neighbors. How does this local bonding determine the wavevector-dependent electronic energy? Using a nearest-neighbor tight-binding model, we will derive the $\text{π}$-band dispersion $E(\boldsymbol{k})$ from the $\mathrm{p}_{\mathrm{z}}$ orbitals.</span><span class="i18n-ja">グラフェンでは、各炭素原子に一つずつ残る $\mathrm{p}_{\mathrm{z}}$ 軌道が、三方向に並ぶ隣り合う炭素原子の $\mathrm{p}_{\mathrm{z}}$ 軌道と重なり合っている。一見すると単純なこの幾何学配置から、普通の金属とも半導体とも異なるグラフェン特有の電子状態はどのように生まれるのだろうか。隣り合う原子間を電子が飛び移る効果を取り入れた強結合近似から、二つのエネルギーバンドが生まれ、特定の波数で接する仕組みを調べていこう。</span></p>
+        <p class="pintro"><span class="i18n-en">In graphene, each carbon atom has a remaining $\mathrm{p}_{\mathrm{z}}$ orbital that overlaps with the $\mathrm{p}_{\mathrm{z}}$ orbitals of its three neighbors. How does this seemingly simple arrangement give graphene electronic states unlike those of an ordinary metal or semiconductor? We will use the tight-binding approximation, which accounts for electrons hopping between neighboring atoms, to see how two energy bands form and why they touch at particular wavevectors.</span><span class="i18n-ja">グラフェンでは、各炭素原子に一つずつ残る $\mathrm{p}_{\mathrm{z}}$ 軌道が、三方向に並ぶ隣り合う炭素原子の $\mathrm{p}_{\mathrm{z}}$ 軌道と重なり合っている。一見すると単純なこの幾何学配置から、普通の金属とも半導体とも異なるグラフェン特有の電子状態はどのように生まれるのだろうか。隣り合う原子間を電子が飛び移る効果を取り入れた強結合近似から、二つのエネルギーバンドが生まれ、特定の波数で接する仕組みを調べていこう。</span></p>
     </div>
   </div>
 
@@ -100,25 +100,14 @@
     <div class="demo-head"><span class="demo-num">01</span><h2><span class="i18n-en">From one bond to three nearest neighbors</span><span class="i18n-ja">1本の結合から、3つの隣接原子へ</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>Each carbon atom in graphene has one $\mathrm{p}_{\mathrm{z}}$ orbital perpendicular to the sheet. Here we use only these $\mathrm{p}_{\mathrm{z}}$ orbitals to derive the graphene $\text{π}$ and $\text{π}^\ast$ bands.</p>
-<p>Because neighboring carbon $\mathrm{p}_{\mathrm{z}}$ orbitals overlap in space, electronic states on different sites are coupled. We begin with the nearest-neighbor approximation, retaining only the coupling between the closest carbon atoms.</p>
-<h3>Local A–B block of the graphene Hamiltonian</h3>
-<p>Start from the nearest-neighbor graphene Hamiltonian and isolate the local A–B block corresponding to a single bond. Use localized $\mathrm{p}_{\mathrm{z}}$ orbitals $\varphi_{\mathrm{A}},\varphi_{\mathrm{B}}$ as the basis and take their common orbital energy before coupling as zero. In the calculation, orbitals on different sites are approximated as orthogonal basis states, so their overlap is set to zero, while the Hamiltonian matrix element that couples nearest-neighbor sites—the hopping—is retained.</p>
-<p>The localized A and B orbitals are coupled by hopping. Write a state of this local block as the linear combination</p>
-<div class="eq-block">$$\psi=c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_{\mathrm{B}}\varphi_{\mathrm{B}}.$$</div>
-<p>The coefficient</p>
-<div class="eq-block">$$c_j=|c_j|e^{i\theta_j}$$</div>
-<p>is a complex probability amplitude. Its magnitude is $|c_j|$, its phase is $\theta_j$, and the probability associated with orbital $j$ is proportional to $|c_j|^2$. A state with definite energy satisfies the eigenvalue equation</p>
-<div class="eq-block">$$H\psi=E\psi.$$</div>
-<p>Apply this condition to the two A–B orbitals.</p>
-<p>Denote this local block by $H_2$, and write the graphene hopping matrix element as $-t$, with $t>0$. Then</p>
-<div class="eq-block">$$\begin{aligned}H_2\varphi_{\mathrm{A}}&=0\varphi_{\mathrm{A}}-t\varphi_{\mathrm{B}},\\H_2\varphi_{\mathrm{B}}&=0\varphi_{\mathrm{B}}-t\varphi_{\mathrm{A}}.\end{aligned}$$</div>
-<p>The onsite energy of both A and B has been chosen as the zero of energy, so the diagonal terms vanish. The off-diagonal quantity $-t$ is the hopping matrix element coupling the localized A and B orbitals and has dimensions of energy.</p>
-<p>Neither orbital alone is an energy eigenstate because applying $H_2$ produces a term on the other site. An energy eigenstate has a definite energy, and its probability distribution stays constant in time. Add the two equations to obtain the in-phase combination, or subtract them to obtain the out-of-phase combination. Normalizing both states gives</p>
-<p class="eq-block raman-result-eq">$$\begin{aligned}H_2\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=-t\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right),\\H_2\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=+t\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right).\end{aligned}$$</p>
-<p>The in-phase state has energy $-t$ and the out-of-phase state has energy $+t$. In either state, the probability of finding the electron on A or on B is $1/2$, and the two energies are separated by $2t$.</p>
-<h3>Restore the other two neighbors</h3>
-<p>In graphene’s honeycomb lattice, each A site has three neighboring B sites. Restore the other two bonds and label the neighboring sites $\mathrm{B}_1,\mathrm{B}_2,\mathrm{B}_3$. In an ideal sheet the three bonds are equivalent, so the same hopping $t$ is used for all three.</p>
+        <p>Each carbon atom in graphene has one $\mathrm{p}_{\mathrm{z}}$ orbital perpendicular to the sheet. The $\mathrm{p}_{\mathrm{z}}$ orbitals of neighboring carbon atoms overlap, so an electron can occupy a state extending across more than one atom. Let us first find the energy eigenstates of the nearest-neighbor model, which retains only the coupling between the closest carbon atoms.</p>
+        <p>Consider a two-atom model containing only two neighboring atoms, A and B, and write its Hamiltonian as $H_2$. Let $\varphi_{\mathrm{A}}, \varphi_{\mathrm{B}}$ be the $\mathrm{p}_{\mathrm{z}}$ orbitals localized on the two sites, and take their common on-site energy as $0$. We approximate the inner product between orbitals on different atoms as $0$ and retain the hopping matrix element $-t$ ($t>0$) between neighboring orbitals.</p>
+        <p>Applying $H_2$ to a state localized on A alone (or on B alone) produces a component on the other site, so neither orbital by itself is an eigenstate.</p>
+        <p class="eq-block">$$\begin{aligned}H_2\varphi_{\mathrm{A}}&=-t\varphi_{\mathrm{B}},\\H_2\varphi_{\mathrm{B}}&=-t\varphi_{\mathrm{A}}.\end{aligned}$$</p>
+        <p>A stationary state extends across both A and B and has a probability distribution that stays constant in time. Such an energy eigenstate is a superposition whose entire wavefunction is multiplied by the same factor $E$ when $H_2$ acts on it. Adding the two equations above gives the in-phase combination, and subtracting them gives the opposite-phase combination. Normalizing each so that its total probability is $1$ gives</p>
+        <p class="eq-block raman-result-eq">$$\begin{aligned}H_2\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=-t\left(\frac{\varphi_{\mathrm{A}}+\varphi_{\mathrm{B}}}{\sqrt{2}}\right),\\H_2\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right)&=+t\left(\frac{\varphi_{\mathrm{A}}-\varphi_{\mathrm{B}}}{\sqrt{2}}\right).\end{aligned}$$</p>
+        <p>The eigenenergies are therefore $-t$ and $+t$. In either state, the probability of finding the electron on A or on B stays at $1/2$, and the two energies are separated by $2t$.</p>
+        <p>The two-atom model had one neighbor per site and an energy separation of $2t$. What happens in a honeycomb lattice, where each site has three neighbors? Every A site has three B neighbors, and every B site has three A neighbors. Keeping the on-site energy at $0$ and the hopping at $-t$ along each bond, let us find the conditions for the eigenvalue equation $H\psi=E\psi$ of the whole crystal.</p>
       </div>
       <div class="i18n-ja">
         <p>グラフェンの各炭素原子には、面に垂直な $\mathrm{p}_{\mathrm{z}}$ 軌道が一つずつ残っている。隣り合う炭素原子の $\mathrm{p}_{\mathrm{z}}$ 軌道が重なり合うため、電子は複数の原子にまたがる状態をとりうる。まずは最も近い炭素原子どうしの結びつきだけを残す最近接近似で、この模型が与えるエネルギー固有状態を調べよう。</p>
@@ -165,20 +154,9 @@
   </div>
 </figure>
       <div class="i18n-en">
-<p>Let the coefficients of the three orbitals $\varphi_{\mathrm{B}1},\varphi_{\mathrm{B}2},\varphi_{\mathrm{B}3}$ be $c_1,c_2,c_3$. The electronic wavefunction extending through the crystal can be written as</p>
-<div class="eq-block">$$\begin{aligned}\psi={}&c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_1\varphi_{\mathrm{B}_1}\\&+c_2\varphi_{\mathrm{B}_2}+c_3\varphi_{\mathrm{B}_3}+\cdots.\end{aligned}$$</div>
-<p>The ellipsis includes the orbitals on all remaining atoms. Let $H$ be the Hamiltonian of the entire crystal and substitute this $\psi$ into the left side of $H\psi=E\psi$. Applying $H$ to each orbital term gives</p>
-<div class="eq-block">$$\begin{aligned}H\psi&=H\bigl(c_{\mathrm{A}}\varphi_{\mathrm{A}}+c_1\varphi_{\mathrm{B}_1}+c_2\varphi_{\mathrm{B}_2}+c_3\varphi_{\mathrm{B}_3}+\cdots\bigr)\\&=H(c_{\mathrm{A}}\varphi_{\mathrm{A}})+H(c_1\varphi_{\mathrm{B}_1})\\&\quad+H(c_2\varphi_{\mathrm{B}_2})+H(c_3\varphi_{\mathrm{B}_3})+\cdots.\end{aligned}$$</div>
-<p>First collect the terms multiplying the orbital $\varphi_{\mathrm{A}}$ on the central A site. In the nearest-neighbor approximation, only $\mathrm{B}_1,\mathrm{B}_2,\mathrm{B}_3$ couple directly to this A site.</p>
-<p>The $\mathrm{B}_1\rightarrow \mathrm{A}$ bond produces a term $-t\varphi_{\mathrm{A}}$ in $H\varphi_{\mathrm{B}1}$. For the term $c_1\varphi_{\mathrm{B}1}$ in $\psi$,</p>
-<div class="eq-block">$$\begin{aligned}H(c_1\varphi_{\mathrm{B}_1})&=c_1H\varphi_{\mathrm{B}_1}\\&=-tc_1\varphi_{\mathrm{A}}+\cdots.\end{aligned}$$</div>
-<p>The $\mathrm{B}_2$ and $\mathrm{B}_3$ terms similarly contribute $-tc_2\varphi_{\mathrm{A}}$ and $-tc_3\varphi_{\mathrm{A}}$. Collecting the coefficients of the same orbital $\varphi_{\mathrm{A}}$ gives a sum of the three contributions. The onsite contribution at A is $0\times c_{\mathrm{A}}$, so</p>
-<div class="eq-block">$$H\psi=-t(c_1+c_2+c_3)\varphi_{\mathrm{A}}+\cdots.$$</div>
-<p>On the right side $E\psi$, every coefficient is multiplied by $E$. The eigenvalue equation requires the coefficient of each atomic orbital to match on the two sides. The coefficient of $\varphi_{\mathrm{A}}$ on the right is $Ec_{\mathrm{A}}$, so</p>
-<div class="eq-block">$$-t(c_1+c_2+c_3)=Ec_{\mathrm{A}}.$$</div>
-<p>Now compare the coefficient of $\varphi_{\mathrm{B}1}$ in the same equation $H\psi=E\psi$. Site $\mathrm{B}_1$ has three neighboring A sites: the central A site and two additional sites, call them $\mathrm{A}_2$ and $\mathrm{A}_3$, with coefficients $c_{\mathrm{A}2},c_{\mathrm{A}3}$. Then</p>
-<div class="eq-block">$$-t(c_{\mathrm{A}}+c_{\mathrm{A}_2}+c_{\mathrm{A}_3})=Ec_1.$$</div>
-<p>The equations for $\mathrm{B}_2$ and $\mathrm{B}_3$ have the same form, using their own three neighboring A sites. The energy $E$ is common to the entire electronic state extending through the crystal. We now use the crystal periodicity to find a coefficient pattern satisfying all of these equations at once.</p>
+        <p>Let $c_{\mathrm{A}}$ be the amplitude coefficient at the A site of interest, and let $c_1, c_2, c_3$ be those at the three neighboring B sites. The hopping contributions from these three sites add in the $\varphi_{\mathrm{A}}$ component of $H\psi$, so the eigenvalue equation $H\psi=E\psi$ gives</p>
+        <p class="eq-block" id="eqlocal-a-en">$$-t(c_1+c_2+c_3)=Ec_{\mathrm{A}}$$</p>
+        <p>The same reasoning applies at every B site. The sum of the hopping contributions from its three A neighbors equals $E$ times the amplitude on that B site. This relation must hold at all A and B sites at once. Solving each equation separately on an infinite lattice would be difficult. The repeating lattice, or translational symmetry, lets us organize the problem by wavevector.</p>
       </div>
       <div class="i18n-ja">
         <p>注目するAサイトの振幅係数を $c_{\mathrm{A}}$、その周囲の三つのBサイトの振幅係数を $c_1, c_2, c_3$ とすると、$H\psi$ の $\varphi_{\mathrm{A}}$ 成分には三つの隣接Bサイトからのホッピング寄与が集まり、固有方程式 $H\psi=E\psi$ から次の関係が導かれる。</p>
@@ -193,21 +171,22 @@
     <div class="demo-head"><span class="demo-num">02</span><h2><span class="i18n-en">The sum of the three contributions changes with wavevector</span><span class="i18n-ja">3つの寄与の足し算は、波数によって変化する</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>In the nearest-neighbor model, we assigned a coefficient to every atom and wrote the equations those coefficients must satisfy. Instead of solving separately for infinitely many atomic coefficients, use the periodic repetition of the crystal.</p>
-<p>For a Bloch state, coefficients on equivalent sites separated by a lattice translation differ by a wavevector-dependent phase. For a site of sublattice $\alpha=\mathrm{A},\mathrm{B}$ at position $\boldsymbol{r}$, write</p>
-<div class="eq-block">$$c_\alpha(\boldsymbol{r})=u_\alpha e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$$</div>
-<p>All A-site coefficients are therefore generated from one coefficient $u_{\mathrm{A}}$, and all B-site coefficients from one coefficient $u_{\mathrm{B}}$.</p>
-<p>Place the central A site at the origin and let $a_0$ be the C–C bond length. Take $+y$ along the bond to B₁ directly above A and $+x$ to the right. The three neighboring B sites lie at</p>
-<div class="eq-block">$$\begin{aligned}
-\boldsymbol{\delta}_1 &= a_0(0,1),\\
-\boldsymbol{\delta}_2 &= a_0(\sqrt3/2,-1/2),\\
-\boldsymbol{\delta}_3 &= a_0(-\sqrt3/2,-1/2).
-\end{aligned}$$</div>
-<p>Writing the common B-sublattice part as $u_{\mathrm{B}}$ gives</p>
-<div class="eq-block">$$\begin{aligned}c_1&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1},\\c_2&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_2},\\c_3&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_3}.\end{aligned} \tag{1}$$</div>
-<p>The coefficient $u_{\mathrm{B}}$ is complex and contains both magnitude and phase. Each exponential factor has magnitude one, so the magnitudes of the three coefficients are all $|u_{\mathrm{B}}|$. The A sublattice has an analogous common coefficient $u_{\mathrm{A}}$, and because the central A site is at the origin, $c_{\mathrm{A}}=u_{\mathrm{A}}$.</p>
-<p>Along the path from $\Gamma$ to $\mathrm{K}$, $k_y=0$. The three phase factors at the neighboring B sites have angles $0,+\theta,-\theta$, with</p>
-<div class="eq-block">$$\theta\equiv\frac{\sqrt3\,a_0}{2}k_x$$</div>
+        <p>The honeycomb lattice has translational symmetry because identical unit cells repeat regularly. Electronic eigenstates extending through the crystal are Bloch states characterized by a wavevector $\boldsymbol{k}$. For a site in sublattice $\alpha=\mathrm{A},\mathrm{B}$ at position $\boldsymbol{r}$, the amplitude coefficient can be written using the phase factor associated with lattice translations.</p>
+        <div class="eq-block">$$c_\alpha(\boldsymbol{r})=u_\alpha e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$$</div>
+        <p>Here $u_{\mathrm{A}},u_{\mathrm{B}}$ are the complex amplitudes for the two sublattices, and $e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$ gives the position-dependent phase.</p>
+        <p>Let $a_0$ be the C–C bond length and take the A site of interest as the origin $\boldsymbol{0}$. Call the B neighbor above it in the $+y$ direction $\mathrm{B}_1$, the lower-right neighbor $\mathrm{B}_2$, and the lower-left neighbor $\mathrm{B}_3$. The bond vectors point from the origin to these three B sites.</p>
+        <div class="eq-block">$$\begin{aligned}
+        \boldsymbol{\delta}_1&=a_0(0,1),\\
+        \boldsymbol{\delta}_2&=a_0(\sqrt3/2,-1/2),\\
+        \boldsymbol{\delta}_3&=a_0(-\sqrt3/2,-1/2)
+        \end{aligned}$$</div>
+        <p>The coefficient at the A site at the origin is $u_{\mathrm{A}}$. Each of the three neighboring B sites has the phase factor for its position $\boldsymbol{\delta}_1,\boldsymbol{\delta}_2,\boldsymbol{\delta}_3$. All three coefficients have the same magnitude, $|u_{\mathrm{B}}|$.</p>
+        <p class="eq-block" id="eq1-en">$$\begin{aligned}
+        c_1&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1},\\
+        c_2&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_2},\\
+        c_3&=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_3}
+        \end{aligned}\tag{1}$$</p>
+        <p>Along the path from $\Gamma$ to $K$, $k_y=0$, so the three phase factors have angles $0,+\theta,-\theta$, where $\theta=\sqrt{3}\,a_0 k_x/2$.</p>
       </div>
       <div class="i18n-ja">
         <p>蜂の巣格子には同じ単位胞が規則正しく繰り返す並進対称性があり、結晶全体にわたる電子の固有状態は波数ベクトル $\boldsymbol{k}$ で特徴づけられるブロッホ状態をとる。副格子 $\alpha=\mathrm{A},\mathrm{B}$ に属する位置 $\boldsymbol{r}$ のサイトの振幅係数は、格子並進に伴う位相因子を用いて次のように表せる。</p>
@@ -269,12 +248,14 @@
   </div>
 </figure>
       <div class="i18n-en">
-<p>Represent the three phase factors as unit-length arrows in the complex plane. Their vector sum represents the complex sum of the three hopping-path contributions.</p>
-<p>The three neighboring B-site coefficients enter the A-site equation through their sum. Factoring out the common amplitude $u_{\mathrm{B}}$ gives</p>
-<div class="eq-block">$$\begin{gathered}c_1+c_2+c_3\\=u_{\mathrm{B}}\bigl(e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}+e^{i\boldsymbol{k}\cdot\boldsymbol\delta_2}+e^{i\boldsymbol{k}\cdot\boldsymbol\delta_3}\bigr).\end{gathered} \tag{2}$$</div>
-<p>Call the remaining sum of the three directional phase factors the structure factor $f(\boldsymbol{k})$:</p>
-<div class="eq-block">$$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol\delta_j}. \tag{3}$$</div>
-<p>Varying $\boldsymbol{k}$ changes the directions of the three phase factors and the magnitude of their sum. At $\Gamma$ all three point in the same direction, giving $f(\Gamma)=3$. At $\mathrm{K}$ they cancel, giving $f(\boldsymbol{K})=0$.</p>
+        <p>Add the coefficients of the three B sites and factor out their common amplitude $u_{\mathrm{B}}$.</p>
+        <p class="eq-block" id="eq2-en">$$\begin{gathered}
+        c_1+c_2+c_3\\
+        =u_{\mathrm{B}}\bigl(e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}+e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_2}+e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_3}\bigr)
+        \end{gathered}\tag{2}$$</p>
+        <p>We call the sum of the three phase factors left in parentheses the structure factor $f(\boldsymbol{k})$.</p>
+        <p class="eq-block" id="eq3-en">$$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}\tag{3}$$</p>
+        <p>Changing the wavevector $\boldsymbol{k}$ changes the directions of the three phase factors and the magnitude of $f(\boldsymbol{k})$. At $\Gamma$, the three phase factors align, so $f(\boldsymbol{k})=3$. At $K$, the three contributions cancel, giving $f(\boldsymbol{k})=0$.</p>
       </div>
       <div class="i18n-ja">
         <p>三つのBサイトの係数を足し合わせ、共通の振幅 $u_{\mathrm{B}}$ をくくり出す。</p>
@@ -347,12 +328,16 @@
   </div>
 </figure>
       <div class="i18n-en">
-<p>Thus $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{k})$. Substitute this relation and $c_{\mathrm{A}}=u_{\mathrm{A}}$ into the A-site equation.</p>
-<p>Now construct the equation for $\mathrm{B}_1$. The position of $\mathrm{B}_1$ is $\boldsymbol\delta_1$. From that site, the vectors to its three neighboring A sites are $-\boldsymbol\delta_j$ for $j=1,2,3$. Adding the displacement vector to the starting position gives the A-site positions $\boldsymbol\delta_1-\boldsymbol\delta_j$. For $j=1$, the position is zero and we return to the central A site.</p>
-<p>Substituting these positions into the Bloch phases gives the A-site coefficients $u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol\delta_1-\boldsymbol\delta_j)}$. The coefficient on $\mathrm{B}_1$ itself is $c_1=u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$. Substituting these coefficients into the equation for $\mathrm{B}_1$ gives</p>
-<div class="eq-block">$$\begin{gathered}E u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}\\=-t\sum_{j=1}^3u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol\delta_1-\boldsymbol\delta_j)}\\=-t u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}\sum_{j=1}^3e^{-i\boldsymbol{k}\cdot\boldsymbol\delta_j}.\end{gathered}$$</div>
-<p>In the final line, factor out the common term $u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$. Reversing the sign of each phase in the structure factor $f(\boldsymbol{k})$ gives the remaining sum, its complex conjugate $f^\ast(\boldsymbol{k})$. Removing the common factor $e^{i\boldsymbol{k}\cdot\boldsymbol\delta_1}$ from both sides and placing the A and B equations together gives</p>
-<div class="eq-block">$$\begin{aligned}Eu_{\mathrm{A}}&=-tf(\boldsymbol{k})u_{\mathrm{B}},\\Eu_{\mathrm{B}}&=-tf^*(\boldsymbol{k})u_{\mathrm{A}}.\end{aligned} \tag{4}$$</div>
+        <p>Substitute the sum of the three B-site coefficients $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{k})$ and the coefficient at the origin $c_{\mathrm{A}}=u_{\mathrm{A}}$ into the <button type="button" class="eqref" data-eq="local-a-en">A-site equation</button> to obtain the first relation between the A and B amplitudes.</p>
+        <p>The bond vectors point in the opposite direction in the B-site equation. From $\mathrm{B}_1$ at $\boldsymbol{\delta}_1$, the neighboring A sites are displaced by $-\boldsymbol{\delta}_j$, so their positions measured from the origin are $\boldsymbol{\delta}_1-\boldsymbol{\delta}_j$ ($j=1,2,3$). Substitute the coefficients at these A sites and the coefficient $c_1$ given by the <button type="button" class="eqref" data-eq="1-en">Bloch-state equation</button> into the <button type="button" class="eqref" data-eq="local-b1">$\mathrm{B}_1$-site equation</button>.</p>
+        <p class="eq-block" id="eqbloch-b1-en">$$\begin{gathered}
+        E u_{\mathrm{B}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}\\
+        =-t\sum_{j=1}^3u_{\mathrm{A}}e^{i\boldsymbol{k}\cdot(\boldsymbol{\delta}_1-\boldsymbol{\delta}_j)}\\
+        =-tu_{\mathrm{A}}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}\sum_{j=1}^3e^{-i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}
+        \end{gathered}$$</p>
+        <p>The remaining sum of three terms in the <button type="button" class="eqref" data-eq="bloch-b1-en">last line on the right</button> reverses the sign of every phase in the <button type="button" class="eqref" data-eq="3-en">structure factor</button>, giving its complex conjugate $f^*(\boldsymbol{k})$. The coefficient on $\mathrm{B}_1$ itself also contains the phase factor $e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_1}$, so that factor cancels from both sides of the B-site equation. Together with the A-site equation, this gives the following two relations.</p>
+        <p class="eq-block raman-result-eq" id="eq4-en">$$\begin{aligned}Eu_{\mathrm{A}}&=-tf(\boldsymbol{k})u_{\mathrm{B}},\\Eu_{\mathrm{B}}&=-tf^*(\boldsymbol{k})u_{\mathrm{A}}.\end{aligned} \tag{4}$$</p>
+        <p>For each wavevector $\boldsymbol{k}$, the sum $f(\boldsymbol{k})$ of the contributions from the three neighboring sites determines how the sublattice amplitudes $u_{\mathrm{A}},u_{\mathrm{B}}$ are coupled.</p>
       </div>
       <div class="i18n-ja">
         <p>三つのBサイトの係数の和 $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{k})$ と、原点の係数 $c_{\mathrm{A}}=u_{\mathrm{A}}$ を、<button type="button" class="eqref" data-eq="local-a">Aサイトの式</button>に代入すると、AとBの振幅を結ぶ一つ目の関係が得られる。</p>
@@ -373,10 +358,14 @@
     <div class="demo-head"><span class="demo-num">03</span><h2><span class="i18n-en">The A–B superposition produces two bands</span><span class="i18n-ja">AとBの重ね合わせ方が、二つのエネルギー分散を生む</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>The A and B amplitudes are coupled by $-tf(\boldsymbol{k})$ in the A equation and its complex conjugate $-tf^*(\boldsymbol{k})$ in the B equation.</p>
-<p>Multiply the A-side equation by $E$, then replace the resulting $Eu_{\mathrm{B}}$ using the B equation:</p>
-<div class="eq-block">$$\begin{aligned}E^2u_{\mathrm{A}}&=-tf(Eu_{\mathrm{B}})\\&=t^2ff^*u_{\mathrm{A}}=t^2|f|^2u_{\mathrm{A}}.\end{aligned}$$</div>
-<p>Starting from B gives the same relation for $u_{\mathrm{B}}$. A physical electronic state requires at least one of $u_{\mathrm{A}},u_{\mathrm{B}}$ to be nonzero, so</p>
+        <p>The A and B sublattice amplitudes are coupled by $-t f(\boldsymbol{k})$ on the A side and its complex conjugate $-t f^*(\boldsymbol{k})$ on the B side.</p>
+        <p>Multiply both sides of the <button type="button" class="eqref" data-eq="4-en">A-site equation</button> by $E$ and use the <button type="button" class="eqref" data-eq="4-en">B-site equation</button> to substitute for $Eu_{\mathrm{B}}$ on the right.</p>
+        <p class="eq-block">$$\begin{aligned}
+        E^2u_{\mathrm{A}}&=-tf(\boldsymbol{k})(Eu_{\mathrm{B}})\\
+        &=t^2f(\boldsymbol{k})f^*(\boldsymbol{k})u_{\mathrm{A}}
+          =t^2|f(\boldsymbol{k})|^2u_{\mathrm{A}}.
+        \end{aligned}$$</p>
+        <p>The same relation holds for $u_{\mathrm{B}}$. At least one of $u_{\mathrm{A}},u_{\mathrm{B}}$ must be nonzero to describe an electronic state, so the allowed energies are</p>
       </div>
       <div class="i18n-ja">
         <p>隣り合うAとBの副格子振幅を結びつけるのは、A側では $-t f(\boldsymbol{k})$、B側では複素共役の $-t f^*(\boldsymbol{k})$ である。</p>
@@ -390,11 +379,8 @@
       </div>
       <p class="eq-block raman-result-eq" id="eq5">$$E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|. \tag{5}$$</p>
       <div class="i18n-en">
-<p>The positive and negative energies correspond to different superpositions of the A and B components. At $\Gamma$, for example, all three directional phases are aligned and $f=3$. The equations coupling the A and B amplitudes then give</p>
-<div class="eq-block">$$\begin{aligned}E=-3t&:\quad u_{\mathrm{B}}=u_{\mathrm{A}},\\E=+3t&:\quad u_{\mathrm{B}}=-u_{\mathrm{A}}.\end{aligned}$$</div>
-<p>At $\Gamma$, the lower state has A and B components of equal magnitude and the same phase, while the upper state has equal magnitude and opposite phase. The sum and difference first seen in the two-orbital model have become extended crystal states.</p>
-<p>Connecting the eigenenergies as the wavevector changes produces two bands. The lower one is the $\text{π}$ band and the upper one is the $\text{π}^\ast$ band.</p>
-<p>The separation between the two bands is $2t|f(\boldsymbol{k})|$. The hopping $t$ along each individual bond is unchanged, but the energy splitting changes with the sum of the three directional phase factors. At $\Gamma$, where the sum has maximum magnitude, the separation is $6t$. At wavevectors where the sum vanishes, the two bands touch.</p>
+        <p>Following the eigenenergies as the wavevector $\boldsymbol{k}$ changes traces two dispersion curves. The lower curve is the $\pi$ band, and the upper curve is the $\pi^*$ band. The separation is $2t|f(\boldsymbol{k})|$. Even at fixed hopping strength $t$, the separation depends on how the waves from the three directions combine at each $\boldsymbol{k}$. At $\Gamma$, the three contributions add most strongly ($f(\boldsymbol{k})=3$), giving the maximum separation of $6t$. Where the contributions cancel and $f(\boldsymbol{k})=0$, the two bands touch at $E=0$.</p>
+        <p>The two bands reflect the relative phase with which the waves on sublattices A and B are superposed. For example, at $\Gamma$, $f(\boldsymbol{k})=3$ and the energies are $-3t$ and $+3t$. The <button type="button" class="eqref" data-eq="4-en">equations coupling the A and B amplitudes</button> show that A and B are in phase in the lower state ($-3t$) and out of phase in the upper state ($+3t$).</p>
       </div>
       <div class="i18n-ja">
         <p>波数 $\boldsymbol{k}$ を動かしながら固有エネルギーをつなぐと上下二本の分散曲線が描かれ、下側を $\pi$ バンド、上側を $\pi^*$ バンドと呼ぶ。二本の隔たりは $2t|f(\boldsymbol{k})|$ で与えられ、ホッピングの強さ $t$ が同じでも、波数 $\boldsymbol{k}$ に応じた三方向からの波の重なり方によって隔たりが変化する。三方向の寄与が最も強く重なる $\Gamma$ 点（$f(\boldsymbol{k})=3$）では隔たりが最大の $6t$ に達し、三方向の寄与が打ち消し合って $f(\boldsymbol{k})=0$ となる波数では二本が $E=0$ で接する。</p>
@@ -408,18 +394,18 @@
     <div class="demo-head"><span class="demo-num">04</span><h2><span class="i18n-en">At <span class="rp-point">K</span>, the three contributions cancel</span><span class="i18n-ja"><span class="rp-point">K</span>点では、3つの寄与が打ち消し合う</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>The two bands touch where $f(\boldsymbol{k})=0$. Comparing the phase-factor sum throughout the hexagonal Brillouin zone shows where this occurs.</p>
+        <p>The upper and lower bands touch at the wavevectors where the structure factor satisfies $f(\boldsymbol{k})=0$.</p>
       </div>
       <div class="i18n-ja">
         <p>上下二本の分散が接するのは、構造因子 $f(\boldsymbol{k})=0$ となる波数である。</p>
       </div>
 
       <div class="i18n-en">
-<p>At the right-hand corner $\boldsymbol{K}=\bigl(4\pi/(3\sqrt{3}a_0),\,0\bigr)$, the three phases $\boldsymbol{K}\cdot\boldsymbol{\delta}_j$ are $0,\,2\pi/3,\,-2\pi/3$. The three unit-length arrows point 120° apart in the complex plane. Joining them tip to tail forms a closed equilateral triangle.</p>
-<div class="eq-block">$$\begin{aligned}f(\boldsymbol{K})&=1+e^{i2\pi/3}+e^{-i2\pi/3}\\&=1+2\cos\frac{2\pi}{3}=0.\end{aligned} \tag{6}$$</div>
-<p>The sum of the three neighboring B-site coefficients is $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{K})=0$. Multiplying the sum by $-t$ gives the hopping term in the A-site equation, which therefore vanishes. In the B-site equation, $f^*(\boldsymbol{K})=0$ makes the hopping term vanish as well. The two bands meet at $E=0$.</p>
-<p>At the opposite corner $\boldsymbol{K}^{\prime}=-\boldsymbol{K}$, all three phases change sign, giving $f(\boldsymbol{K}^{\prime})=f^*(\boldsymbol{K})=0$. The bands touch at all six corners. Grouping corners related by reciprocal-lattice vectors gives two inequivalent sets, represented by $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$. In graphene, these band-touching points are called Dirac points.</p>
-<p>How does the separation between the two bands change as the wavevector moves away from a touching point?</p>
+        <p>At the rightmost corner of the hexagonal Brillouin zone, $\boldsymbol{K}=\bigl(4\pi/(3\sqrt{3}a_0),\,0\bigr)$, the phases $\boldsymbol{K}\cdot\boldsymbol{\delta}_j$ for the three bond vectors are $0,\,2\pi/3,\,-2\pi/3$. In the complex plane, the three unit-length phase factors point $120^\circ$ apart. Joining their arrows tip to tail traces an equilateral triangle and returns to the starting point.</p>
+        <p class="eq-block raman-result-eq" id="eq6-en">$$\begin{aligned}f(\boldsymbol{K})&=1+e^{i2\pi/3}+e^{-i2\pi/3}\\&=1+2\cos\frac{2\pi}{3}=0.\end{aligned} \tag{6}$$</p>
+        <p>The sum of the coefficients at the three neighboring B sites is $c_1+c_2+c_3=u_{\mathrm{B}}f(\boldsymbol{K})=0$. The hopping term in the <button type="button" class="eqref" data-eq="local-a-en">A-site equation</button> is $-t$ times this sum and therefore vanishes. In the B-site equation, the hopping term also vanishes because $f^*(\boldsymbol{K})=0$. The two bands touch at $E=0$.</p>
+        <p>At the opposite corner $\boldsymbol{K}^{\prime}=-\boldsymbol{K}$, all three phases reverse sign, so $f(\boldsymbol{K}^{\prime})=f^*(\boldsymbol{K})=0$. The two bands also touch there at $E=0$. They touch at all six corners of the hexagon. Grouping equivalent corners separated by reciprocal-lattice vectors gives two types of touching points, represented by $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$. In graphene, these are called Dirac points.</p>
+        <p>How does the separation between the two bands change with wavevector as we move away from a touching point?</p>
       </div>
       <div class="i18n-ja">
         <p>六角形のブリルアンゾーンの右端の角 $\boldsymbol{K}=\bigl(4\pi/(3\sqrt{3}a_0),\,0\bigr)$ では、三つの結合ベクトルに対応する位相 $\boldsymbol{K}\cdot\boldsymbol{\delta}_j$ は $0,\,2\pi/3,\,-2\pi/3$ になる。複素平面上で長さ $1$ の三つの位相因子が $120^\circ$ ずつ異なる方向を向くため、矢印を順につなぐと正三角形を描いて元の位置に戻る。</p>
@@ -435,86 +421,21 @@
     <div class="demo-head"><span class="demo-num">05</span><h2><span class="i18n-en">Build the full π-band dispersion from the three bonds</span><span class="i18n-ja">三本の結合からπバンド全体を描く</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>At $\mathrm{K}$, the three hopping-path phases cancel and the two bands meet. What happens to the two energies throughout the entire first Brillouin zone?</p>
-<p>Substitute the three nearest-neighbor bond vectors into the structure factor</p>
-<p>$f(\boldsymbol{k})=\sum_{j=1}^3e^{i\boldsymbol{k}\cdot\boldsymbol\delta_j}$</p>
-<div class="eq-block">$$
-\boldsymbol{\delta}_1
-=
-a_0(0,1),
-$$
-
-$$
-\boldsymbol{\delta}_2
-=
-a_0\left(
-\frac{\sqrt3}{2},
--\frac12
-\right),
-\qquad
-\boldsymbol{\delta}_3
-=
-a_0\left(
--\frac{\sqrt3}{2},
--\frac12
-\right)
-$$</div>
-<p>The intermediate expression is</p>
-<div class="eq-block">$$
-\begin{aligned}
-f(\boldsymbol{k})
-&=
-e^{ia_0k_y}
-+
-e^{i(\sqrt3a_0k_x/2-a_0k_y/2)}
-+
-e^{i(-\sqrt3a_0k_x/2-a_0k_y/2)}
-\\
-&=
-e^{ia_0k_y}
-+
-e^{-ia_0k_y/2}
-\left(
-e^{i\sqrt3a_0k_x/2}
-+
-e^{-i\sqrt3a_0k_x/2}
-\right)
-\\
-&=
-e^{ia_0k_y}
-+
-2e^{-ia_0k_y/2}
-\cos\left(
-\frac{\sqrt3a_0k_x}{2}
-\right).
-\end{aligned}
-$$</div>
-<p>The band energy depends on $|f(\boldsymbol{k})|$, so multiply by the complex conjugate:</p>
-<div class="eq-block">$$
-\begin{aligned}
-|f(\boldsymbol{k})|^2
-&=
-f(\boldsymbol{k})f^*(\boldsymbol{k})
-\\
-&=
-1
-+
-4\cos^2\left(
-\frac{\sqrt3a_0k_x}{2}
-\right)
-+
-4\cos\left(
-\frac{\sqrt3a_0k_x}{2}
-\right)
-\cos\left(
-\frac{3a_0k_y}{2}
-\right).
-\end{aligned}
-$$</div>
-<p>Substituting this result into</p>
-<div class="eq-block">$$E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$$</div>
-<p>gives the two band energies for any wavevector in the first Brillouin zone.</p>
-<p>First follow the energy along the path from the zone center $\Gamma$ to the corner $\mathrm{K}$, then to the edge midpoint $\mathrm{M}$, and back to $\Gamma$.</p>
+        <p>To trace the two bands away from $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$, vary the wavevector $\boldsymbol{k}$ throughout the first Brillouin zone. Substituting the nearest-neighbor bond vectors $\boldsymbol{\delta}_1=a_0(0,1)$, $\boldsymbol{\delta}_2=a_0(\sqrt{3}/2,-1/2)$, and $\boldsymbol{\delta}_3=a_0(-\sqrt{3}/2,-1/2)$ into the <button type="button" class="eqref" data-eq="3-en">structure factor</button> $f(\boldsymbol{k})=\sum_{j=1}^{3}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}$ gives, for $\boldsymbol{k}=(k_x,k_y)$,</p>
+        <p class="eq-block">$$\begin{aligned}
+        f(\boldsymbol{k})
+        &=e^{ia_0k_y}+e^{i(\sqrt{3}a_0k_x/2-a_0k_y/2)}
+          +e^{i(-\sqrt{3}a_0k_x/2-a_0k_y/2)}\\
+        &=e^{ia_0k_y}+2e^{-ia_0k_y/2}\cos\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+        \end{aligned}$$</p>
+        <p>Multiplying by the complex conjugate gives $|f(\boldsymbol{k})|^2$ as shown below. The <button type="button" class="eqref" data-eq="5">equation for the eigenenergies</button> $E_\pm(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$ then gives the dispersion throughout the first Brillouin zone.</p>
+        <p class="eq-block">$$\begin{aligned}
+        |f(\boldsymbol{k})|^2&=f(\boldsymbol{k})f^*(\boldsymbol{k})\\
+        &=1+4\cos^2\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+          +4\cos\!\left(\frac{\sqrt{3}a_0k_x}{2}\right)
+             \cos\!\left(\frac{3a_0k_y}{2}\right).
+        \end{aligned}$$</p>
+        <p>First let us follow the two bands from the center $\Gamma$ to the corner $\boldsymbol{K}$, then to the edge midpoint $\boldsymbol{M}$, and back to $\Gamma$.</p>
       </div>
       <div class="i18n-ja">
         <p>$\boldsymbol{K}$ 点と $\boldsymbol{K}^{\prime}$ 点から離れ、第一ブリルアンゾーン全体で波数ベクトル $\boldsymbol{k}$ を変えると、二本のバンドの分散を描ける。最近接結合ベクトル $\boldsymbol{\delta}_1=a_0(0,1)$、$\boldsymbol{\delta}_2=a_0(\sqrt{3}/2,-1/2)$、$\boldsymbol{\delta}_3=a_0(-\sqrt{3}/2,-1/2)$ を<button type="button" class="eqref" data-eq="3">構造因子</button> $f(\boldsymbol{k})=\sum_{j=1}^{3}e^{i\boldsymbol{k}\cdot\boldsymbol{\delta}_j}$ に代入すると、$\boldsymbol{k}=(k_x,k_y)$ に対して</p>
@@ -576,10 +497,10 @@ $$</div>
   </div>
 </figure>
       <div class="i18n-en">
-<p>At $\Gamma$, $E_\pm=\pm3t$; at $\mathrm{K}$, $E_+=E_-=0$; at $\mathrm{M}$, $E_\pm=\pm t$; and the final $\Gamma$ returns to the starting energies.</p>
-<p>At the upper-right edge midpoint $\boldsymbol{M}=\bigl(\pi/(\sqrt{3}a_0),\,\pi/(3a_0)\bigr)$, both cosine arguments are $\pi/2$, giving</p>
-<p class="eq-block">$$|f(\boldsymbol{M})|^2=1+4\cos^2(\pi/2)+4\cos(\pi/2)\cos(\pi/2)=1.$$</p>
-<p>Take $k_x,k_y$ as the horizontal coordinates and energy as the vertical coordinate. Then $E_-(\boldsymbol{k})$ and $E_+(\boldsymbol{k})$ each form an energy surface.</p>
+        <p>The energies are $E_\pm=\pm3t$ at $\Gamma$, $E_\pm=0$ at $\boldsymbol{K}$, and $E_\pm=\pm t$ at $\boldsymbol{M}$ before the path returns to $\Gamma$. At the midpoint of the upper-right edge, $\boldsymbol{M}=\bigl(\pi/(\sqrt{3}a_0),\,\pi/(3a_0)\bigr)$, both cosine arguments are $\pi/2$, giving</p>
+        <p class="eq-block">$$|f(\boldsymbol{M})|^2
+        =1+4\cos^2(\pi/2)+4\cos(\pi/2)\cos(\pi/2)=1$$</p>
+        <p>Evaluating the same expression throughout the first Brillouin zone and taking $k_x,k_y$ as the horizontal coordinates and energy as the height gives two energy surfaces.</p>
       </div>
       <div class="i18n-ja">
         <p>エネルギーは $\Gamma$ で $E_\pm=\pm3t$、$\boldsymbol{K}$ で $E_\pm=0$、$\boldsymbol{M}$ で $E_\pm=\pm t$ となり、再び $\Gamma$ へ戻る。右上の辺の中点 $\boldsymbol{M}=\bigl(\pi/(\sqrt{3}a_0),\,\pi/(3a_0)\bigr)$ を代入すると、二つの余弦の角度はどちらも $\pi/2$ なので、</p>
@@ -619,8 +540,8 @@ $$</div>
   </div>
 </figure>
       <div class="i18n-en">
-<p>The lower $\pi$ band and upper $\pi^*$ band form two energy surfaces that meet at all six corners. Corners related by reciprocal-lattice vectors fall into two inequivalent sets, represented by $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
-<p>Starting only from nearest-neighbor hopping along the three bond directions and the Bloch phases associated with those paths, we have obtained the $\text{π}$- and $\text{π}^\ast$-band dispersion of the nearest-neighbor $\mathrm{p}_{\mathrm{z}}$ model throughout the first Brillouin zone.</p>
+        <p>The lower $\pi$ band and upper $\pi^*$ band each form an energy surface. The surfaces touch at all six corners of the hexagon. Grouping equivalent corners separated by reciprocal-lattice vectors gives two types of touching points, $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
+        <p>From nearest-neighbor hopping in three directions and the Bloch phases, we have obtained the dispersion of the $\pi$ and $\pi^*$ bands of the nearest-neighbor $p_z$-orbital model throughout the first Brillouin zone.</p>
       </div>
       <div class="i18n-ja">
         <p>下側の $\pi$ バンドと上側の $\pi^*$ バンドはそれぞれ一枚のエネルギー曲面をなし、六角形の六つの角すべてで接する。逆格子ベクトルだけ離れた等価な角をまとめると、接点は $\boldsymbol{K}$ と $\boldsymbol{K}^{\prime}$ の二種類に分かれる。</p>
@@ -633,9 +554,9 @@ $$</div>
     <div class="demo-head"><span class="demo-num">06</span><h2><span class="i18n-en">At charge neutrality, the Fermi level lies at the band-touching point</span><span class="i18n-ja">電荷中性ではフェルミ準位が接点に位置する</span></h2></div>
     <div class="demo-stage"><div class="derivation">
       <div class="i18n-en">
-<p>Consider graphene with $N$ unit cells and periodic boundary conditions. Each band contains $N$ allowed wavevectors in the first Brillouin zone, and two electrons of opposite spin can occupy each wavevector state. One band therefore holds $2N$ electrons, or two per unit cell. At charge neutrality, each carbon atom contributes one $p_z$ electron, giving exactly $2N$ electrons for the two carbon atoms per cell. At absolute zero, these electrons fill the lower $\pi$ band, leaving the upper $\pi^*$ band empty.</p>
-<p>In the dispersion $E_{\pm}(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$, the top of the lower band and bottom of the upper band both occur at $E=0$, where the structure factor vanishes. The Fermi level therefore lies at $E=0$, the energy of the band-touching points at $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
-<p>To understand excitations that require very little energy, we need to see how the energy changes near these points.</p>
+        <p>Consider graphene with $N$ unit cells and periodic boundary conditions in the nearest-neighbor $p_z$-orbital model. Each band has $N$ wavevectors $\boldsymbol{k}$ in the first Brillouin zone. Two electrons of opposite spin can occupy each wavevector state, so each band can hold $2N$ electrons, or two per unit cell. In charge-neutral graphene, each carbon atom has one $p_z$ electron, and each unit cell contains two carbon atoms. There are therefore exactly $2N$ such electrons. At absolute zero, the lower $\pi$ band is filled and the upper $\pi^*$ band remains empty.</p>
+        <p>In the dispersion $E_{\pm}(\boldsymbol{k})=\pm t|f(\boldsymbol{k})|$, the highest energy of the lower band and the lowest energy of the upper band both occur at $E=0$, where the structure factor vanishes and the bands touch. The Fermi level separates the top of the filled band from the bottom of the empty band, so it lies at $E=0$. The corresponding wavevectors are $\boldsymbol{K}$ and $\boldsymbol{K}^{\prime}$.</p>
+        <p>To understand excitations that require very little energy, it matters how the energy changes near the touching points.</p>
       </div>
       <div class="i18n-ja">
         <p>最近接 $p_z$ 軌道模型で、周期境界条件を用いて $N$ 個の単位胞からなるグラフェンを考える。各バンドには第一ブリルアンゾーン内に $N$ 個の波数 $\boldsymbol{k}$ があり、それぞれの波数状態にスピンの異なる二電子が入れるため、ひとつのバンドが収容できる電子数は $2N$ 個（単位胞あたり二個）となる。一方、電荷中性のグラフェンでは炭素原子一個につき $p_z$ 電子が一個あり、単位胞に炭素原子が二個含まれるため、$p_z$ 電子の総数もちょうど $2N$ 個となる。したがって絶対零度では下側の $\pi$ バンドが満たされ、上側の $\pi^*$ バンドは空のまま残る。</p>

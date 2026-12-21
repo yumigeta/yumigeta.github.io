@@ -2782,7 +2782,7 @@
         "#G01"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-22",
       "seo_description_ja": "炭素のsp²結合からグラフェンの蜂の巣格子と逆格子を組み立て、第一ブリルアンゾーンのΓ・M・K・K′点を求める。"
     },
     {
@@ -2829,9 +2829,108 @@
         "#G02"
       ],
       "isVariantOf": "",
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-22",
       "seo_description_en": "Derive graphene’s π and π* bands from three nearest-neighbor hopping terms and see why they touch at K and K′.",
       "seo_description_ja": "三方向の最近接ホッピングから、グラフェンのπ・π*バンドがK点とK′点で接する仕組みを導く。"
+    },
+    {
+      "slug": "graphene-phonon-dispersion",
+      "category": "materials-phenomena-devices-v2",
+      "layoutType": "theme",
+      "color": "material",
+      "published": true,
+      "title_en": "Phonon Dispersion of Graphene",
+      "title_ja": "グラフェンのフォノン分散",
+      "summary_en": "Read the six phonon branches of monolayer graphene by comparing atomic displacements and phase differences between unit cells.",
+      "summary_ja": "グラフェンの六本のフォノン分枝を、単位胞内の二原子の動きと単位胞間の位相差から読み解く。",
+      "nav_en": "Graphene phonon dispersion",
+      "nav_ja": "グラフェンのフォノン分散",
+      "level_en": "Standard",
+      "level_ja": "標準",
+      "readingTime_en": "12 min",
+      "readingTime_ja": "12分",
+      "theme": [
+        "graphene",
+        "raman"
+      ],
+      "prerequisites": [
+        "crystal-lattice-vibrations-phonons",
+        "graphene-sp2-geometry"
+      ],
+      "basicsUsed": [],
+      "referenceLinks": [],
+      "nextLinks": {
+        "theory": [
+          "graphene-raman-spectrum-map",
+          "graphene-symmetry-selection-rules",
+          "graphene-kohn-anomaly"
+        ],
+        "application": [],
+        "experiment": [],
+        "frontier": []
+      },
+      "usedBy": [
+        "graphene-raman-spectrum-map",
+        "graphene-raman-g",
+        "graphene-raman-double-resonance",
+        "graphene-kohn-anomaly",
+        "graphene-symmetry-selection-rules"
+      ],
+      "tags": [
+        "#Theme",
+        "#Graphene",
+        "#G05"
+      ],
+      "isVariantOf": "",
+      "lastmod": "2026-12-22"
+    },
+    {
+      "slug": "graphene-raman-spectrum-map",
+      "category": "materials-phenomena-devices-v2",
+      "layoutType": "theme",
+      "color": "material",
+      "published": true,
+      "title_en": "The Raman Spectrum of Graphene",
+      "title_ja": "グラフェンのラマンスペクトル",
+      "nav_en": "Graphene Raman spectrum",
+      "nav_ja": "グラフェンのラマンスペクトル",
+      "level_en": "Standard",
+      "level_ja": "標準",
+      "readingTime_en": "12 min",
+      "readingTime_ja": "12分",
+      "summary_en": "Connect the G, D, D′, and 2D bands of model Raman spectra with phonon dispersion, wavevector conditions, and the role of defects.",
+      "summary_ja": "モデルスペクトルのG・D・D′・2Dを、フォノン分散、波数条件、欠陥の役割に結び付ける。",
+      "theme": [
+        "graphene",
+        "raman"
+      ],
+      "prerequisites": [
+        "reading-raman-spectra",
+        "crystal-raman-momentum-higher-order",
+        "graphene-phonon-dispersion"
+      ],
+      "basicsUsed": [],
+      "referenceLinks": [],
+      "nextLinks": {
+        "theory": [
+          "graphene-symmetry-selection-rules",
+          "graphene-raman-g"
+        ],
+        "application": [],
+        "experiment": [],
+        "frontier": []
+      },
+      "usedBy": [
+        "reading-graphene-raman-spectrum"
+      ],
+      "tags": [
+        "#Theme",
+        "#Graphene",
+        "#Raman",
+        "#G06"
+      ],
+      "isVariantOf": "",
+      "lastmod": "2026-12-22"
     },
     {
       "slug": "crystal-raman-momentum-higher-order",
@@ -2887,7 +2986,7 @@
     },
     {
       "slug": "cdw-wavevector",
-      "category": "materials-phenomena-devices-v2",
+      "category": "matter-mechanisms-v2",
       "layoutType": "theme",
       "color": "material",
       "published": true,
@@ -2901,14 +3000,14 @@
       "tags": [
         "#電荷密度波"
       ],
-      "lastmod": "2026-12-19",
+      "lastmod": "2026-12-22",
       "title_en": "Electron Density Response and the Lindhard Function",
       "nav_en": "Electron Density Response and the Lindhard Function",
       "summary_en": "Derive the response to a weak periodic potential in one dimension, then compare how the static Lindhard function changes in two and three dimensions.",
       "level_en": "Advanced"
     }
   ],
-  "index_lastmod": "2026-12-15",
+  "index_lastmod": "2026-12-22",
   "category_architectures": [
     {
       "id": "matter-mechanisms-v2",
@@ -2917,6 +3016,14 @@
       "name_ja": "物質のしくみ",
       "color": "foundation",
       "groups": [
+        {
+          "id": "electronic-states",
+          "name_en": "Electronic States and Response",
+          "name_ja": "電子状態と電子応答",
+          "pages": [
+            "cdw-wavevector"
+          ]
+        },
         {
           "id": "optical-response",
           "name_en": "Optical Response",
@@ -2956,6 +3063,22 @@
                 "graphene-sp2-geometry",
                 "graphene-tight-binding-model"
               ]
+            },
+            {
+              "id": "graphene-lattice-vibrations",
+              "name_en": "Lattice Vibrations",
+              "name_ja": "格子振動",
+              "pages": [
+                "graphene-phonon-dispersion"
+              ]
+            },
+            {
+              "id": "graphene-raman-spectroscopy",
+              "name_en": "Raman Spectroscopy",
+              "name_ja": "ラマン分光",
+              "pages": [
+                "graphene-raman-spectrum-map"
+              ]
             }
           ]
         },
@@ -2964,8 +3087,7 @@
           "name_en": "Charge Density Waves",
           "name_ja": "電荷密度波",
           "pages": [
-            "charge-density-waves",
-            "cdw-wavevector"
+            "charge-density-waves"
           ]
         }
       ]
@@ -3037,6 +3159,29 @@
       "next": {
         "page": "graphene-dirac-cones"
       }
+    },
+    "graphene-phonon-dispersion": {
+      "prerequisite": [
+        "crystal-lattice-vibrations-phonons",
+        "graphene-sp2-geometry"
+      ],
+      "helpful": [],
+      "related": [],
+      "next": {
+        "page": "graphene-raman-spectrum-map"
+      }
+    },
+    "graphene-raman-spectrum-map": {
+      "prerequisite": [
+        "reading-raman-spectra",
+        "crystal-raman-momentum-higher-order",
+        "graphene-phonon-dispersion"
+      ],
+      "helpful": [],
+      "related": [],
+      "next": {
+        "page": "electron-phonon-interaction"
+      }
     }
   },
   "learning_order": [
@@ -3045,6 +3190,8 @@
     "crystal-raman-momentum-higher-order",
     "graphene-sp2-geometry",
     "graphene-tight-binding-model",
+    "graphene-phonon-dispersion",
+    "graphene-raman-spectrum-map",
     "charge-density-waves",
     "cdw-wavevector"
   ]

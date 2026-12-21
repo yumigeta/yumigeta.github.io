@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Raman Spectrum of Graphene</title>
+  <meta name="description" content="Use model Raman spectra to connect the G, D, D′, and 2D bands of graphene with phonon dispersion and the role of defects.">
+  <link rel="canonical" href="https://yumigeta.github.io/learn/graphene-raman-spectrum-map/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Raman Spectrum of Graphene">
+  <meta property="og:description" content="Use model Raman spectra to connect the G, D, D′, and 2D bands of graphene with phonon dispersion and the role of defects.">
+  <meta property="og:url" content="https://yumigeta.github.io/learn/graphene-raman-spectrum-map/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "The Raman Spectrum of Graphene",
+  "description": "Use model Raman spectra to connect the G, D, D′, and 2D bands of graphene with phonon dispersion and the role of defects.",
+  "url": "https://yumigeta.github.io/learn/graphene-raman-spectrum-map/",
+  "author": {
+    "@type": "Person",
+    "name": "Kentaro Yumigeta",
+    "url": "https://yumigeta.github.io",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Arizona"
+    }
+  },
+  "educationalLevel": "Undergraduate",
+  "learningResourceType": "Interactive explainer",
+  "inLanguage": [
+    "en",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "interactivityType": "mixed"
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/curriculum-core.css">
+
+  <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
+
+
+  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/js/analytics.js"></script><script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
+  <link rel="stylesheet" href="/assets/css/g06-complete.css">
+</head>
+<body class="curriculum-page new-curriculum-bridge learn-article-standard" data-learn-slug="graphene-raman-spectrum-map">
+  <script src="/assets/js/lang-toggle.js"></script>
+  <header class="site-nav"><div class="nav"><a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a><nav class="links"><a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a><a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a><a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a><a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><a href="/#cv">CV</a></nav><a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a></div></header>
+  <div class="phead"><div class="container"><div class="phead-top"><div class="crumb"><a href="/">Home</a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span><span><span class="i18n-en">Graphene Raman spectrum</span><span class="i18n-ja">グラフェンのラマンスペクトル</span></span></div><button class="lang-btn" aria-label="Switch language / 言語切替"><span class="l-en">EN</span><span class="l-sep">/</span><span class="l-ja">日本語</span></button></div><div class="ptop"><h1><span class="i18n-en">The Raman Spectrum of Graphene</span><span class="i18n-ja">グラフェンのラマンスペクトル</span></h1></div><div class="pintro">
+<p><span class="i18n-en">Suppose you have prepared a graphene sample. You want to know whether its carbon atoms form a regular honeycomb lattice or whether some atoms are missing or out of place. Under an optical microscope, you can see the shape and size of the sheet. The individual carbon atoms are too small to resolve this way.</span><span class="i18n-ja">グラフェンを作製したとしよう。炭素原子がきれいな蜂の巣格子をつくっているか、それともところどころで原子が抜け落ちたり、配列が乱れたりしているかを確かめたい。ところが、光学顕微鏡でシートの形や大きさは分かっても、炭素原子一つひとつまでは見分けられない。</span></p>
+
+<p><span class="i18n-en">Shine a laser on the graphene and examine the scattered light. Some of the light transfers energy to vibrations of the carbon atoms as it scatters. Plotting the scattered-light intensity against the energy lost by the light gives a Raman spectrum with peaks associated with these vibrations.</span><span class="i18n-ja">そこで、グラフェンにレーザーを当て、散乱される光を調べてみよう。光の一部は炭素原子の振動にエネルギーを渡して散乱される。光が失ったエネルギーに応じて散乱光の強さを調べると、ラマンスペクトルには炭素原子の振動に対応するピークが現れる。</span></p>
+
+<p><span class="i18n-en">Deliberately introduce defects into a graphene sample that initially has few, and compare its Raman spectra before and after. A peak that was barely visible before now stands out.</span><span class="i18n-ja">欠陥の少ないグラフェンに意図的に欠陥をつくり、その前後でラマンスペクトルを比べてみる。すると、それまでほとんど見えなかったピークがはっきりと現れる。</span></p>
+
+<p><span class="i18n-en"><strong>Why can studying the vibrations of carbon atoms reveal irregularities in their arrangement?</strong></span><span class="i18n-ja"><strong>炭素原子の振動を調べることで、なぜ原子の並びの乱れまで分かるのだろうか。</strong></span></p>
+</div></div></div>
+
+<p class="demo" role="status" data-g06-load><span class="i18n-en">Loading the figure data…</span><span class="i18n-ja">図のデータを読み込み中…</span></p>
+
+<section class="demo" id="section-01">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">01</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Peaks that appear after introducing defects</span><span class="i18n-ja">欠陥をつくると現れるピーク</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">The Raman spectrum of monolayer graphene with few defects has two prominent peaks, G and 2D, in that order from left to right. After defects are introduced, the D peak, which was barely visible before, stands out to the left of G. In the close-up around G, a small peak called D′ is also visible just to its right.</span><span class="i18n-ja">欠陥の少ない単層グラフェンのラマンスペクトルには、二つの大きなピークがある。左から順にG、2Dと呼ばれるピークである。グラフェンに欠陥を導入すると、Gの左側に、それまでほとんど見えなかったDというピークがはっきりと現れる。G付近を拡大すると、そのすぐ右にD′という小さなピークも見える。</span></p>
+</div>
+
+<figure class="panel g06-complete-panel" id="p1" aria-labelledby="g06-title-1">
+  <figcaption class="cap" id="g06-title-1"><span aria-hidden="true">01</span><strong><span class="i18n-ja">欠陥の導入前後のラマンスペクトル</span><span class="i18n-en">Raman spectra before and after defects are introduced</span></strong></figcaption>
+  <p class="intro"><span class="i18n-ja">上下のスペクトルで、DとD′の見え方を比べよう。</span><span class="i18n-en">Compare how D and D′ appear in the upper and lower spectra.</span></p>
+  <div class="sheet">
+    <div class="twin">
+      <div class="specbox full"><div class="item-name"><span class="i18n-ja">ラマンスペクトル</span><span class="i18n-en">Raman spectrum</span></div></div>
+      <div class="specbox zoom"><div class="item-name"><span class="zone" aria-hidden="true"></span><span class="i18n-ja">G付近を拡大</span><span class="i18n-en">Close-up around G</span></div></div>
+    </div>
+    <div class="inCharts">
+      <div class="specbox full"><div id="spFew" class="chart"></div></div>
+      <div class="specbox zoom"><div class="item-name mob"><span class="zone" aria-hidden="true"></span><span class="i18n-ja">G付近を拡大</span><span class="i18n-en">Close-up around G</span></div><div id="zFew" class="chart"></div></div>
+    </div>
+    <div class="inCharts">
+      <div class="specbox full"><div id="spIntroduced" class="chart"></div></div>
+      <div class="specbox zoom"><div class="item-name mob"><span class="zone" aria-hidden="true"></span><span class="i18n-ja">G付近を拡大</span><span class="i18n-en">Close-up around G</span></div><div id="zIntroduced" class="chart"></div></div>
+    </div>
+    <div class="slabels" aria-hidden="true">
+      <div><span class="i18n-ja">ラマンシフト</span><span class="i18n-en">Raman shift</span> (cm⁻¹)</div>
+      <div><span class="i18n-ja">ラマンシフト</span><span class="i18n-en">Raman shift</span> (cm⁻¹)</div>
+    </div>
+  </div>
+  <p class="measnote"><span class="i18n-ja">532 nm励起を想定した単層グラフェンのモデルスペクトル。上下ともGピークの高さを1にそろえている。</span><span class="i18n-en">Model spectra for monolayer graphene with 532 nm excitation. The height of the G peak is set to 1 in both spectra.</span></p>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">Why does the D peak grow stronger when the atomic arrangement is disrupted? First, let us find how much energy the carbon-atom vibration associated with D carries. The <strong>Raman shift</strong> $\Delta\tilde{\nu}$ on the horizontal axis is proportional to the energy a photon transfers to vibrations in graphene. A peak farther to the right therefore corresponds to more energy transferred to those vibrations.</span><span class="i18n-ja">原子の並びが乱れると、なぜDピークが強くなるのだろうか。まずは、Dピークに関わる炭素原子の振動がどれほどのエネルギーをもつのかを調べてみよう。ラマンスペクトルの横軸にとる<strong>ラマンシフト</strong> $\Delta\tilde{\nu}$ は、光子一個がグラフェンの振動に渡したエネルギーに比例する。したがって、ピークが右にあるほど、グラフェンに残された振動のエネルギーは大きい。</span></p>
+
+<p><span class="i18n-en">In the spectra shown here, the D peak is at $1345\,\mathrm{cm^{-1}}$. At almost twice that shift, $2680\,\mathrm{cm^{-1}}$, lies the 2D peak, which already stood out before defects were introduced. In 2D scattering, a photon therefore transfers almost twice as much energy to graphene as in D scattering.</span><span class="i18n-ja">ここに示したスペクトルでは、Dピークは $1345\,\mathrm{cm^{-1}}$ にある。そのほぼ二倍にあたる $2680\,\mathrm{cm^{-1}}$ にあるのが、欠陥をつくる前からひときわ強く現れていた2Dピークである。つまり、2Dでは、光子一個がDの場合のほぼ二倍のエネルギーをグラフェンに渡している。</span></p>
+</div>
+  </div>
+</section>
+
+<section class="demo" id="section-02">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">02</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Finding the vibrations behind the 2D peak</span><span class="i18n-ja">2Dの位置に対応する振動を探す</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">A photon loses almost twice as much energy in 2D scattering as in D scattering. Do the carbon atoms in the two cases also vibrate at frequencies that differ by about a factor of two? Let us use the phonon dispersion plot to see what vibrations graphene can support.</span><span class="i18n-ja">Dと2Dで光子が失うエネルギーにほぼ二倍の差があるのは、炭素原子の振動数にもそれだけの違いがあるからだろうか。グラフェンにどのような振動があるかを、フォノン分散図で調べてみよう。</span></p>
+
+<p><span class="i18n-en">The horizontal axis of the Raman spectrum corresponds to the energy lost by a photon, and the vertical axis of the phonon dispersion plot corresponds to the energy of one phonon. Both are given in $\mathrm{cm^{-1}}$, so if a scattering event creates one phonon, we can look for the value read on the spectrum’s horizontal axis directly on the vertical axis of the dispersion plot.</span><span class="i18n-ja">ラマンスペクトルの横軸は光子が失ったエネルギーに、フォノン分散図の縦軸はフォノン一個のエネルギーに対応している。どちらも $\mathrm{cm^{-1}}$ で表されているため、一回の散乱でフォノンが一個生成される場合には、スペクトルの横軸で読み取った値を、そのまま分散図の縦軸で探すことができる。</span></p>
+</div>
+
+<figure class="panel g06-complete-panel" id="p2" aria-labelledby="g06-title-2">
+  <figcaption class="cap" id="g06-title-2"><span aria-hidden="true">02</span><strong><span class="i18n-ja">ラマンピークとフォノン分散</span><span class="i18n-en">Raman peaks and phonon dispersion</span></strong></figcaption>
+  <p class="intro"><span class="i18n-ja">D、G、2Dを順に選び、ピークの位置と分散曲線の高さを比べよう。</span><span class="i18n-en">Select D, G, and 2D in turn and compare the peak positions with the heights of the dispersion curves.</span></p>
+  <div class="sheet">
+    <div class="controls">
+      <div class="item-name" id="g06-peak-label"><span class="i18n-ja">ピークを選ぶ</span><span class="i18n-en">Select a peak</span></div>
+      <div class="group" role="group" aria-labelledby="g06-peak-label" id="peaks">
+        <button type="button" data-band="D" aria-pressed="false">D</button>
+        <button type="button" data-band="G" aria-pressed="false">G</button>
+        <button type="button" data-band="P" aria-pressed="false">D′</button>
+        <button type="button" data-band="T" aria-pressed="true">2D</button>
+      </div>
+    </div>
+    <div class="row spectop">
+      <span class="minor"><span class="i18n-ja">モデルスペクトル（欠陥導入後）</span><span class="i18n-en">Model spectrum with introduced defects</span></span>
+      <span id="readPeak" class="read"></span>
+    </div>
+    <div id="oneSpec" class="chart"></div>
+    <div class="linked">
+      <div>
+        <div class="item-name center"><span class="i18n-ja">フォノン分散 <small>（計算例）</small></span><span class="i18n-en">Phonon dispersion <small>(calculated)</small></span></div>
+        <div id="disp" class="chart"></div>
+        <div id="dispkey"></div>
+      </div>
+      <div class="bzcol">
+        <div class="item-name"><span class="i18n-ja">ブリルアンゾーン</span><span class="i18n-en">Brillouin zone</span></div>
+        <div id="bz" class="chart"></div>
+        <div id="where"></div>
+      </div>
+    </div>
+    <div class="assignment" aria-live="polite" aria-atomic="true"><div class="letter" id="letter" aria-hidden="true"></div><div id="bandStory"></div></div>
+  </div>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">Both D and G produce one phonon in each scattering event. Start with the D peak at $1345\,\mathrm{cm^{-1}}$, which involves the in-plane transverse optical (TO) branch near <span class="rp-point">K</span>. At <span class="rp-point">K</span>, a ring of six carbon atoms expands and contracts in the plane of the sheet in a breathing motion.</span><span class="i18n-ja">DとGでは、どちらも一回の散乱でフォノンが一個生成される。まず、$1345\,\mathrm{cm^{-1}}$ にあるDピークに関わるのは、<span class="rp-point">K</span>点付近の面内の横光学分枝（TO）である。<span class="rp-point">K</span>点では、六つの炭素原子がつくる環が、シートの面内で呼吸をするように広がったり縮んだりする。</span></p>
+
+<p><span class="i18n-en">Look higher in frequency. The in-plane optical modes at <span class="rp-point">Γ</span> lie close to the G peak position of $1582\,\mathrm{cm^{-1}}$. In these vibrations, neighboring carbon atoms move in opposite directions within the plane, and the same motion repeats in every unit cell.</span><span class="i18n-ja">さらに振動数の高いところに目を移すと、Gピークの位置である $1582\,\mathrm{cm^{-1}}$ 付近に、<span class="rp-point">Γ</span>点の面内光学モードがある。この振動では、隣り合う炭素原子が面内で互いに逆向きに動き、どの単位胞でも同じ動きを繰り返す。</span></p>
+
+<p><span class="i18n-en">Notice that the vibrations corresponding to G are already near the top of the dispersion plot. Even at the highest point of the six branches, the frequency is only slightly above $1600\,\mathrm{cm^{-1}}$. Yet the 2D peak lies farther to the right in the spectrum, at $2680\,\mathrm{cm^{-1}}$. One phonon cannot account for the energy lost by the photon.</span><span class="i18n-ja">ここで、Gに対応する振動が、すでに分散図のほぼ最上部にあることに注目しよう。六本の分枝をどこまでたどっても、振動数は $1600\,\mathrm{cm^{-1}}$ を少し超える程度である。ところが、スペクトルにはさらに右の $2680\,\mathrm{cm^{-1}}$ に2Dピークがある。フォノン一個では、光子が失ったエネルギーを説明できない。</span></p>
+
+<p><span class="i18n-en">Use the ratio of the D and 2D peak positions as a clue, and consider a scattering event that creates two phonons with nearly the same frequency. The energy lost by the photon is the sum of their energies, so the spectroscopic wavenumber per phonon inferred from the 2D peak is</span><span class="i18n-ja">そこで、Dと2Dのピーク位置の比を手がかりに、一回の散乱で振動数のほぼ等しいフォノンが二個生成される場合を考えてみよう。光子が失うエネルギーは二個分の和になるので、2Dの位置から求めた一個あたりの分光波数は</span></p>
+
+<div class="cc-equation">$$
+\frac{2680}{2}=1340\,\mathrm{cm^{-1}}
+$$</div>
+
+<p><span class="i18n-en">This is very close to the D peak position of $1345\,\mathrm{cm^{-1}}$.</span><span class="i18n-ja">となる。これは、先ほどのDピークの位置である $1345\,\mathrm{cm^{-1}}$ に非常に近い。</span></p>
+
+<p><span class="i18n-en">In fact, 2D creates two phonons of nearly equal frequency from the same TO branch involved in D. <strong>The Raman shifts of D and 2D differ by almost a factor of two because the two scattering processes create different numbers of phonons per event.</strong></span><span class="i18n-ja">実際、2DではDと同じTO分枝に属する、振動数のほぼ等しいフォノンが二個生成される。<strong>Dと2Dのラマンシフトにほぼ二倍の差が生じるのは、一回の散乱で生成されるフォノンの個数が異なるためである。</strong></span></p>
+
+<p><span class="i18n-en">The 2D peak was strong even in graphene with few defects. This means that light excites the kind of vibration involved in D even in graphene with few defects. Why, then, does the D peak become prominent when defects are introduced?</span><span class="i18n-ja">欠陥の少ないグラフェンでも、2Dは強く現れていた。つまり、Dに関わる種類の振動は、欠陥の少ないグラフェンでも光によって励起されている。それにもかかわらず、欠陥をつくるとDがはっきりと見えてくるのはなぜだろうか。</span></p>
+</div>
+  </div>
+</section>
+
+<section class="demo" id="section-03">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">03</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Why defects play different roles in D and 2D</span><span class="i18n-ja">Dと2Dで欠陥の役割が違う理由</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">Like D, G creates one phonon, yet G was clearly visible even in graphene with few defects. Both processes create one phonon per scattering event. What makes them different?</span><span class="i18n-ja">Dと同じように、フォノンが一個生成されるGは、欠陥の少ないグラフェンでもはっきりと現れていた。どちらも一個のフォノンをつくる散乱でありながら、何が違うのだろうか。</span></p>
+
+<p><span class="i18n-en">Now compare the horizontal positions of the two vibrations in the phonon dispersion plot. The vibration involved in G lies very close to <span class="rp-point">Γ</span>, so its wavevector is nearly zero. The vibration involved in D lies near <span class="rp-point">K</span>, far from <span class="rp-point">Γ</span>, and has a large wavevector.</span><span class="i18n-ja">フォノン分散図で、今度は二つの振動の横位置を比べてみよう。Gに関わる振動は<span class="rp-point">Γ</span>点のごく近くにあり、波数はほぼゼロである。一方、Dに関わる振動は<span class="rp-point">Γ</span>点から遠く離れた<span class="rp-point">K</span>点付近にあり、大きな波数をもつ。</span></p>
+
+<p><span class="i18n-en">In Raman scattering, we must consider energy as well as <a href="/learn/crystal-raman-momentum-higher-order/">wavevector balance</a>. The wavevector transferred from the light to the crystal is set by the difference between the incident and scattered light wavevectors. Visible light has a much longer wavelength than the spacing between atoms, so both wavevectors are small. Even when they point in opposite directions and their difference is greatest, it is far smaller than the distance from <span class="rp-point">Γ</span> to <span class="rp-point">K</span>.</span><span class="i18n-ja">ラマン散乱では、エネルギーとともに<a href="/learn/crystal-raman-momentum-higher-order/">波数のつり合い</a>も考える必要がある。光が結晶に渡す波数は、入射光と散乱光の波数ベクトルの差で決まる。可視光は原子間隔に比べて波長がはるかに長いため、二つの波数ベクトルはどちらも短い。互いに逆向きになり、その差が最大になる場合でさえ、<span class="rp-point">Γ</span>点から<span class="rp-point">K</span>点までの距離には遠く及ばない。</span></p>
+
+<p><span class="i18n-en">For G, a single phonon near <span class="rp-point">Γ</span> can balance the wavevector. Creating the phonon near <span class="rp-point">K</span> involved in D and 2D requires a wavevector of nearly the same magnitude pointing in the opposite direction to cancel its large wavevector.</span><span class="i18n-ja">このため、Gでは<span class="rp-point">Γ</span>点近くのフォノン一個で波数のつり合いがとれる。ところが、Dと2Dに関わる<span class="rp-point">K</span>点付近のフォノンをつくるには、その大きな波数を打ち消す、ほぼ同じ大きさで逆向きの波数が必要になる。</span></p>
+</div>
+
+<figure class="panel g06-complete-panel" id="p3" aria-labelledby="label-3">
+  <figcaption id="label-3" class="cap"><span aria-hidden="true">03</span><strong class="g06-cap-title"><span class="i18n-ja">Dと2Dの波数のつり合い</span><span class="i18n-en">How wavevectors balance in D and 2D</span></strong></figcaption>
+  <p class="intro"><span class="i18n-ja">シートの端から離れた場所を考える。欠陥を「なし」にすると、どの矢印が消えるだろうか。</span><span class="i18n-en">Consider a region away from the sheet’s edges. Which arrow disappears when you set defects to “Absent”?</span></p>
+  <div class="sheet">
+    <div class="row topsc"><div class="item-name"><span class="i18n-ja">光が試料に渡せる面内波数の上限</span><span class="i18n-en">Maximum in-plane wavevector transfer from light</span></div><span class="minor"><span class="i18n-ja">励起波長 532 nm</span><span class="i18n-en">Excitation wavelength 532 nm</span></span></div>
+    <div class="chart" id="scale"></div>
+    <p class="scaleNote"><span class="i18n-ja">光が渡せる面内波数は、最大でも <b><span class="g06-point">Γ</span> から <span class="g06-point">K</span> までの距離の約 <span class="nobr">1/720</span></b> である。</span><span class="i18n-en">Light can transfer at most <b>about <span class="nobr">1/720</span> of the distance from <span class="g06-point">Γ</span> to <span class="g06-point">K</span></b>.</span></p>
+    <div class="rule mechanisms">
+      <div class="switchrow"><b id="g06-defect-label"><span class="i18n-ja">試料内部の欠陥</span><span class="i18n-en">Defects in the sample interior</span></b><div class="group" role="group" aria-labelledby="g06-defect-label" id="switch3"><button type="button" data-def="0" aria-pressed="false"><span class="i18n-ja">なし</span><span class="i18n-en">Absent</span></button><button type="button" data-def="1" aria-pressed="true"><span class="i18n-ja">あり</span><span class="i18n-en">Present</span></button></div></div>
+      <div class="dual">
+        <div>
+          <div class="item-name dtitle red">D <em><span class="i18n-ja">フォノン 1 個</span><span class="i18n-en">One phonon</span></em></div>
+          <div class="vec" id="vecD"></div>
+          <div id="sumD" class="sumeq"></div>
+          <div id="balanceD" class="balance"></div>
+        </div>
+        <div>
+          <div class="item-name dtitle teal">2D <em><span class="i18n-ja">フォノン 2 個</span><span class="i18n-en">Two phonons</span></em></div>
+          <div class="vec" id="vecT"></div>
+          <div class="sumeq"><span class="g06-vector rp-variable rp-vector red">q</span><sub class="rp-sub">1</sub> + <span class="g06-vector rp-variable rp-vector teal">q</span><sub class="rp-sub">2</sub> ≈ <b>0</b></div>
+          <div class="balance"><span class="i18n-ja">二つのフォノンの波数ベクトルがほぼ打ち消し合う。</span><span class="i18n-en">The two phonon wavevectors nearly cancel.</span><div class="energy teal"><span class="i18n-ja">光が失うエネルギーは<span class="nobr">フォノン2個分</span></span><span class="i18n-en">Light loses the energy of two phonons</span></div></div>
+        </div>
+      </div>
+      <div class="end" aria-live="polite" aria-atomic="true" id="out3"></div>
+    </div>
+  </div>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">In 2D, a second phonon plays this role. Suppose the first phonon’s wavevector points from <span class="rp-point">Γ</span> to a point near <span class="rp-point">K</span>. Draw an equally long arrow from <span class="rp-point">Γ</span> in the opposite direction. It ends near $\mathrm{K}^{\prime}$, the corner opposite <span class="rp-point">K</span> in the hexagonal Brillouin zone.</span><span class="i18n-ja">2Dでは、もう一個のフォノンがこの役割を果たす。一個目のフォノンの波数ベクトルが<span class="rp-point">Γ</span>点から<span class="rp-point">K</span>点付近に向かっているとしよう。これと同じ長さの矢印を<span class="rp-point">Γ</span>点から反対向きに伸ばすと、その先は六角形のブリルアンゾーンで<span class="rp-point">K</span>点と向かい合う$\mathrm{K}^{\prime}$点付近にくる。</span></p>
+
+<p><span class="i18n-en">When one phonon is created near <span class="rp-point">K</span> and the other near $\mathrm{K}^{\prime}$, <strong>the wavevectors of the two phonons cancel and their energies add.</strong> That is why, even in defect-free graphene, the 2D peak appears at the position corresponding to two phonons’ worth of energy.</span><span class="i18n-ja">こうして<span class="rp-point">K</span>点と$\mathrm{K}^{\prime}$点の近くに一個ずつフォノンが生成されると、<strong>二個のフォノンの波数ベクトルは互いに打ち消し合い、エネルギーは足し合わされる。</strong> 欠陥のないグラフェンでも、フォノン二個分の位置に2Dピークが現れるのはこのためである。</span></p>
+
+<p><span class="i18n-en">When graphene has a defect, another way to balance the wavevector becomes possible. The regular arrangement of atoms breaks down around the defect, and this disorder can balance the wavevector of a phonon near <span class="rp-point">K</span>.</span><span class="i18n-ja">ところが、グラフェンに欠陥があると、波数のつり合いをとる方法がもう一つ生まれる。欠陥の周辺では原子の規則的な並びが崩れており、この乱れが<span class="rp-point">K</span>点付近のフォノンの波数を補うことができる。</span></p>
+
+<p><span class="i18n-en">The disorder in the atomic arrangement caused by defects varies from place to place but stays constant in time. It can therefore balance the wavevector without transferring energy, so the light loses only the energy of one phonon.</span><span class="i18n-ja">欠陥による原子配列の乱れは、場所によって異なっても、時間とともに変化しない。そのため、波数を補ってもエネルギーの受け渡しは生じず、光が失うエネルギーはフォノン一個分にとどまる。</span></p>
+
+<p><span class="i18n-en">A peak arising from the same kind of vibration as 2D thus also appears at about half its Raman shift. This is <strong>defect activation of the D peak</strong>.</span><span class="i18n-ja">こうして、2Dと同じ種類の振動に由来するピークが、そのほぼ半分のラマンシフトにも現れる。これが<strong>欠陥によるDピークの活性化</strong>である。</span></p>
+</div>
+  </div>
+</section>
+
+<section class="demo" id="section-04">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">04</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Three optical modes at <span class="rp-point">Γ</span> and one G peak</span><span class="i18n-ja"><span class="rp-point">Γ</span>点の三つの光学モードと一本のGピーク</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">Like D′, G involves a phonon near <span class="rp-point">Γ</span>. For G, the phonon wavevector is nearly zero, so the light and the phonon alone can balance their wavevectors even in the absence of a defect.</span><span class="i18n-ja">D′と同じく、Gに関わるのも<span class="rp-point">Γ</span>点付近のフォノンである。Gの場合は波数がほぼゼロであるため、欠陥がなくても光とフォノンだけで波数のつり合いがとれる。</span></p>
+
+<p><span class="i18n-en">Yet the phonon dispersion has two in-plane optical modes and one out-of-plane optical mode at <span class="rp-point">Γ</span>. If all three optical modes satisfy the wavevector condition, why does the first-order Raman spectrum of ideal monolayer graphene show only one G peak?</span><span class="i18n-ja">ところが、フォノン分散図の<span class="rp-point">Γ</span>点には、面内に二つ、面外に一つの光学モードがある。波数の条件を満たす光学モードが三つもあるのに、理想的な単層グラフェンの一次ラマンスペクトルには、なぜGピークが一本しか現れないのだろうか。</span></p>
+</div>
+
+<figure class="panel g06-complete-panel" id="p4" aria-labelledby="label-4">
+  <figcaption id="label-4" class="cap"><span aria-hidden="true">04</span><strong class="g06-cap-title"><span class="i18n-ja"><span class="rp-point">Γ</span>点の光学モードとGバンド</span><span class="i18n-en">Optical modes at <span class="rp-point">Γ</span> and the G band</span></strong></figcaption>
+  <p class="intro"><span class="i18n-ja">半周期後、A と B の位置はどう変わるだろうか。</span><span class="i18n-en">How do the positions of A and B change after half a cycle?</span></p>
+  <div class="sheet">
+    <div class="row">
+      <div class="item-name"><span class="i18n-ja">ひずみのない理想的な単層</span><span class="i18n-en">Ideal, unstrained monolayer</span></div>
+      <div class="atlegend minor"><span class="key red"><span class="arrow" aria-hidden="true"></span><span class="i18n-ja">A の変位</span><span class="i18n-en">Displacement of A</span></span><span class="key teal"><span class="arrow" aria-hidden="true"></span><span class="i18n-ja">B の変位</span><span class="i18n-en">Displacement of B</span></span></div>
+    </div>
+    <div class="modes">
+      <div id="modesLeft">
+        <div class="modename"><span class="i18n-ja">面内振動</span><span class="i18n-en">In-plane modes</span> <span class="g06-representation rp-identifier">E<sub class="rp-sub">2g</sub></span></div>
+        <div class="modehint"><span class="i18n-ja">上から見た二つの振動の例</span><span class="i18n-en">Two modes viewed from above</span></div>
+        <div class="duo">
+          <div><div class="modeview" id="mx"></div></div>
+          <div><div class="modeview" id="my"></div></div>
+        </div>
+        <div class="brace" aria-hidden="true"></div>
+        <div class="freq"><span class="i18n-ja">共通の分光波数　約 1585 cm⁻¹</span><span class="i18n-en">Same wavenumber, about 1585 cm⁻¹</span></div>
+        <div class="result toned"><span class="i18n-ja">1 本の G バンドが現れる</span><span class="i18n-en">One G band appears</span></div>
+      </div>
+      <div id="modesRight">
+        <div class="modename"><span class="i18n-ja">面外振動</span><span class="i18n-en">Out-of-plane mode</span> ZO</div>
+        <div class="modehint"><span class="i18n-ja">斜め上から見た振動</span><span class="i18n-en">Oblique view</span></div>
+        <div class="modeview" id="mz"></div>
+        <div class="brace" aria-hidden="true"></div>
+        <div class="freq"><span class="i18n-ja">約 874 cm⁻¹</span><span class="i18n-en">About 874 cm⁻¹</span></div>
+        <div class="result"><span class="i18n-ja">一次ラマンに現れない</span><span class="i18n-en">Absent in first-order Raman scattering</span></div>
+      </div>
+    </div>
+    <div class="pha">
+      <button id="play" class="primary" type="button" aria-pressed="false"><span class="i18n-ja">▶ 1 周期を再生</span><span class="i18n-en">▶ Play one cycle</span></button>
+      <label for="phase"><span class="i18n-ja">表示位相</span><span class="i18n-en">Phase</span></label>
+      <input type="range" min="0" max="360" step="1" id="phase" value="0"><output id="phaseOut" for="phase">0°</output>
+    </div>
+    <div class="compare" role="group" aria-labelledby="g06-phase-compare"><span class="compare-note" id="g06-phase-compare"><span class="i18n-ja">半周期後と比べる</span><span class="i18n-en">Compare with half a cycle later</span></span><button type="button" data-at="0" aria-pressed="true">0°</button><button type="button" data-at="180" aria-pressed="false">180°</button></div>
+    <div class="end"><strong><span class="i18n-ja">面内の二つの振動は、同じ位置にピークをつくる。</span><span class="i18n-en">The two in-plane modes contribute at the same peak position.</span></strong>
+      <p><span class="i18n-ja">ZO では表裏の対称性により、面内の分極率に変位に比例する変化が生じない。</span><span class="i18n-en">For ZO, reflection symmetry forbids any change in the in-plane polarizability that is proportional to the displacement.</span></p></div>
+  </div>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">In the optical modes at <span class="rp-point">Γ</span>, the two carbon atoms, A and B, move in opposite directions in every unit cell. First, displace A and B slightly in opposite directions within the plane. In unstrained graphene, the symmetry of the honeycomb lattice gives a restoring force of the same magnitude for the same displacement in any in-plane direction. The two in-plane optical modes therefore have the same frequency.</span><span class="i18n-ja"><span class="rp-point">Γ</span>点の光学モードでは、どの単位胞でも二つの炭素原子AとBが互いに逆向きに動く。まず、AとBを面内で互いに逆向きにわずかにずらしてみよう。ひずみのないグラフェンでは、蜂の巣格子の対称性により、ずらす距離が同じなら、面内のどの方向にずらしても復元力の強さは等しい。そのため、面内の二つの光学モードは同じ振動数をもつ。</span></p>
+
+<p><span class="i18n-en">This equality of frequencies for independent vibrational modes is called <strong>degeneracy</strong>. The photon loses the same amount of energy whichever phonon is created, so the two modes appear as a single G peak in the Raman spectrum.</span><span class="i18n-ja">このように、独立な振動モードの振動数が一致することを<strong>縮退</strong>という。どちらのフォノンが生成されても光が失うエネルギーは同じであるため、ラマンスペクトルには一本のGピークとして現れる。</span></p>
+
+<p><span class="i18n-en">Together, these two vibrations are called the <strong>$\mathrm{E}_{2\mathrm{g}}$ mode</strong>. The group-theory label $\mathrm{E}_{2\mathrm{g}}$ describes the symmetry of the vibrations and denotes one of the irreducible representations of graphene’s point group $\mathrm{D}_{6\mathrm{h}}$.</span><span class="i18n-ja">この二つの振動を合わせて<strong>$\mathrm{E}_{2\mathrm{g}}$ モード</strong>と呼ぶ。$\mathrm{E}_{2\mathrm{g}}$ は、振動の対称性を表す群論の記号であり、グラフェンの点群 $\mathrm{D}_{6\mathrm{h}}$ の既約表現の一つである。</span></p>
+
+<p><span class="i18n-en">What about the remaining out-of-plane optical mode, ZO? In the calculation shown here, the spectroscopic wavenumber of ZO is about $874\,\mathrm{cm^{-1}}$. If scattering created a single ZO phonon, we would see another peak well away from G. Yet this peak does not appear in the first-order Raman spectrum of ideal monolayer graphene.</span><span class="i18n-ja">では、残る面外の光学モードZOはどうだろうか。計算例では、ZOの分光波数は約 $874\,\mathrm{cm^{-1}}$ である。このフォノンが一個生成される散乱が起これば、Gとは十分に離れた位置にもう一本のピークが見えるはずである。ところが、理想的な単層グラフェンの一次ラマンスペクトルには、このピークは現れない。</span></p>
+
+<p><span class="i18n-en">The reason lies in how the polarizability changes as the atoms move. As discussed in <a href="/learn/classical-raman-scattering/">Classical Raman Scattering</a>, first-order Raman scattering involves the part of the change in polarizability that is proportional to displacement from equilibrium. If the change is proportional to the displacement, reversing the displacement must reverse the sign of the change in polarizability.</span><span class="i18n-ja">その理由は、原子の動きに伴う分極率の変化の仕方にある。<a href="https://yumigeta.com/ja/learn/classical-raman-scattering/?utm_source=chatgpt.com">ラマン散乱の古典論</a>で見たように、一次ラマン散乱に関わるのは、分極率の変化のうち、平衡位置からの変位に比例する部分である。変位に比例するなら、原子をずらす向きを逆にすると、分極率の増減も逆になるはずである。</span></p>
+
+<p><span class="i18n-en">Consider a bond that stretches and contracts in the in-plane $\mathrm{E}_{2\mathrm{g}}$ mode. As A and B move toward each other, the bond shortens. When they reverse direction, the bond lengthens. As bonds stretch and contract, the polarizability changes in proportion to the atomic displacement.</span><span class="i18n-ja">面内の $\mathrm{E}_{2\mathrm{g}}$ モードで伸び縮みする一本の結合に注目してみよう。AとBが互いに近づくと結合は縮み、逆向きに動くと結合は伸びる。こうした結合の伸び縮みに伴って、分極率には原子の変位に比例する変化が生じる。</span></p>
+
+<p><span class="i18n-en">In ZO, when A moves up and B moves down, the atoms end up at different heights and the bond lengthens. When A moves down and B moves up, the bond lengthens by the same amount. Reflecting one arrangement across the plane of the sheet makes it coincide with the other.</span><span class="i18n-ja">ところが、ZOではAが上、Bが下にずれると、二原子の間に高低差が生じて結合が伸びる。Aが下、Bが上にずれたときにも、結合は同じだけ伸びる。この二つの配置は、シートの表と裏を入れ替えるとぴったり重なる。</span></p>
+
+<p><span class="i18n-en">In ideal monolayer graphene, symmetry between the two faces and in-plane rotational symmetry make the electron distribution equally easy to distort with the electric field of light in both arrangements. If the polarizability increases from its equilibrium value in one arrangement, it increases by the same amount in the other.</span><span class="i18n-ja">理想的な単層グラフェンでは、表裏の対称性と面内の回転対称性により、光の電場に対する電子分布の偏りやすさも両者で等しい。一方の配置で分極率が平衡時より大きくなれば、もう一方でも同じだけ大きくなる。</span></p>
+
+<p><span class="i18n-en">Even if the polarizability changes in ZO, it therefore has no contribution proportional to the atomic displacement. This is why ZO is forbidden in first-order Raman scattering even though it satisfies the wavevector condition.</span><span class="i18n-ja">したがって、ZOでは分極率が変化しても、原子の変位に比例する成分は生じない。このため、波数の条件を満たしていても、ZOは一次ラマン散乱では禁制となる。</span></p>
+
+<hr>
+
+<p><span class="i18n-en">In the phonon dispersion of defect-free graphene, the LO and TO branches extend from the two in-plane optical modes that produce the G peak. When defect scattering contributes to the wavevector balance, an LO vibration slightly away from <span class="rp-point">Γ</span> appears as D′ and a TO vibration near <span class="rp-point">K</span> appears as D, on opposite sides of G.</span><span class="i18n-ja">欠陥のないグラフェンのフォノン分散図では、Gピークを生む二つの面内光学モードから、LOとTOの二本の分枝が延びている。欠陥による散乱が波数のつり合いに加わると、<span class="rp-point">Γ</span>点から少し離れたLOの振動がD′として、<span class="rp-point">K</span>点付近のTOの振動がDとして、Gの両側に現れる。</span></p>
+
+<p><span class="i18n-en">In 2D, two TO phonons are created, one near <span class="rp-point">K</span> and one near $\mathrm{K}^{\prime}$. Their energies add, so the Raman shift is nearly twice that of D. Their wavevectors nearly cancel.</span><span class="i18n-ja">2Dでは、<span class="rp-point">K</span>点と$\mathrm{K}^{\prime}$点の近くにTOフォノンが一個ずつ生成される。二個のフォノンのエネルギーは足し合わされるため、ラマンシフトはDのほぼ二倍になる。一方、波数ベクトルは互いにほぼ打ち消し合う。</span></p>
+
+<p><span class="i18n-en"><strong>In 2D, the second phonon plays the role that the defect plays in D.</strong> That is why 2D appears even in graphene with so few defects that D is barely visible.</span><span class="i18n-ja"><strong>Dでは欠陥が担っていた役割を、2Dではもう一個のフォノンが担っている。</strong> だからこそ、欠陥が少なくDがほとんど見えないグラフェンでも、2Dは現れるのである。</span></p>
+</div>
+  </div>
+</section>
+
+  <div class="backrow"><div class="container"><a class="back-home" href="/learn/"><span class="i18n-en">&larr; Back to Notes</span><span class="i18n-ja">&larr; 学習ページ一覧に戻る</span></a></div></div>
+  <footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
+  <script src="/assets/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
+  <script src="/assets/js/curriculum-core.js"></script>
+
+
+  <script type="module" src="/assets/js/g06-complete.mjs"></script>
+</body>
+</html>
