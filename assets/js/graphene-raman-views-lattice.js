@@ -414,25 +414,28 @@
     const compact=w<260,L=compact?54:66,R=compact?10:16,T=18,H=h-T-(compact?52:60);
     const style=typeof document!=='undefined'?getComputedStyle(document.documentElement):null;
     const surface=style?style.getPropertyValue('--color-bg').trim():pal.plate;
+    const fontFamily=style?.getPropertyValue('--gothic').trim()||'sans-serif';
     const xmax=curves[0].points.at(-1)[0];
     const X=x=>L+x/xmax*(w-L-R),Y=y=>T+H-y/1700*H;
     const map={L,R,T,H,w,X,Y,invX:x=>(x-L)/(w-L-R)*xmax};
-    function text(x,y,str,role,align,color){
-      ctx.fillStyle=color||pal.ink;ctx.textAlign=align;ctx.textBaseline="alphabetic";
-      LearnPanelCanvas.paint(ctx,[{text:str,role:role}],x,y,role==="number"?"tick":"label");
-    }
+    const text=(x,y,str,size=13,align='left',color=pal.ink,bold=false,family=fontFamily)=>{
+      const fontSize=compact?Math.max(9,Math.round(size*.8)):size;
+      ctx.font=(bold?'700 ':'500 ')+fontSize+'px '+family;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(str,x,y);
+    };
+    const button=typeof document!=='undefined'?document.querySelector('#phonon-map .gfig-btn'):null;
+    const controlSize=opts.controlSize===undefined?(button?parseFloat(getComputedStyle(button).fontSize):13):Number(opts.controlSize);
     ctx.save();ctx.translate(compact?21:25,T+H/2);ctx.rotate(-Math.PI/2);
-    ctx.font=LearnPanelCanvas.font(ctx,'label');ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.font='500 '+controlSize+'px '+fontFamily;ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
     ctx.fillText(t('振動数（cm⁻¹）','Frequency (cm⁻¹)'),0,0);ctx.restore();
     for(const y of[0,500,1000,1500]){
-      ctx.globalAlpha=.19;g.line(L,Y(y),w-R,Y(y),pal.grid,.8);ctx.globalAlpha=1;text(L-7,Y(y)+4,String(y),'number','right');
+      ctx.globalAlpha=.19;g.line(L,Y(y),w-R,Y(y),pal.grid,.8);ctx.globalAlpha=1;text(L-7,Y(y)+4,String(y),11,'right');
     }
     for(const[x,label]of opts.xticks){
       ctx.globalAlpha=.55;g.line(X(x),T,X(x),T+H,pal.axis,1);ctx.globalAlpha=1;
-      text(X(x),T+H+(compact?14:18),label,'point','center',pal.ink);
+      text(X(x),T+H+(compact?14:18),label,12,'center',pal.ink,false,opts.pointFontFamily||fontFamily);
     }
-    ctx.font=LearnPanelCanvas.font(ctx,'label');ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
-    LearnPanelCanvas.paint(ctx,LearnPanelCanvas.labelRuns(opts.xlabel||t('波数ベクトル Q','Wavevector Q'),{Q:'vector'},'label'),(L+w-R)/2,h-(compact?12:14));
+    ctx.font='500 '+controlSize+'px '+fontFamily;ctx.fillStyle=pal.ink;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    ctx.fillText(opts.xlabel||t('波数ベクトル Q','Wavevector Q'),(L+w-R)/2,h-(compact?12:14));
     ctx.save();ctx.beginPath();ctx.rect(L,T,w-L-R,H);ctx.clip();
     const stroke=(curve,color,width,alpha=1)=>{
       ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineJoin='round';ctx.beginPath();curve.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();ctx.globalAlpha=1;
@@ -473,8 +476,8 @@
     // Keep each label in its requested quadrant without covering a branch.
     const annotationBoxes=[];
     (opts.markers||[]).forEach((m,i)=>{
-      const x=X(m[0]),y=Y(m[1]),label=m[2].replaceAll(' ',''),color=pal.colors[m[3]],size=LearnPanelCanvas.size(ctx,"label"),gap=4;
-      ctx.font=LearnPanelCanvas.font(ctx,'identifier');
+      const x=X(m[0]),y=Y(m[1]),label=m[2].replaceAll(' ',''),color=pal.colors[m[3]],size=compact?9:11,gap=4;
+      ctx.font='700 '+size+'px '+fontFamily;
       const bw=ctx.measureText(label).width+2,bh=size+2;
       let box;
       for(let offset=0;offset<=140&&!box;offset+=2){
@@ -494,8 +497,8 @@
     });
     if(highlight){
       const curve=curves[highlight.curveIndex],center=(highlight.x0+highlight.x1)/2;
-      const freq=helpers.interpolate(curve.points,center),x=X(center),y=Y(freq),size=LearnPanelCanvas.size(ctx,"label");
-      ctx.font=LearnPanelCanvas.font(ctx,'identifier');const label=highlight.label,bw=ctx.measureText(label).width+4,bh=size+3;
+      const freq=helpers.interpolate(curve.points,center),x=X(center),y=Y(freq),size=compact?9:11;
+      ctx.font='700 '+size+'px '+fontFamily;const label=highlight.label,bw=ctx.measureText(label).width+4,bh=size+3;
       const gap=compact?10:14;
       const candidates=[
         {x:x-bw/2,y:y-bh-gap},
