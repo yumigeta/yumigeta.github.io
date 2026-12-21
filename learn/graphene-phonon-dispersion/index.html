@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phonon Dispersion of Graphene</title>
+  <meta name="description" content="Read the six phonon branches of monolayer graphene by comparing atomic displacements and phase differences between unit cells.">
+  <link rel="canonical" href="https://yumigeta.com/learn/graphene-phonon-dispersion/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Phonon Dispersion of Graphene">
+  <meta property="og:description" content="Read the six phonon branches of monolayer graphene by comparing atomic displacements and phase differences between unit cells.">
+  <meta property="og:url" content="https://yumigeta.com/learn/graphene-phonon-dispersion/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Phonon Dispersion of Graphene",
+  "description": "Read the six phonon branches of monolayer graphene by comparing atomic displacements and phase differences between unit cells.",
+  "url": "https://yumigeta.com/learn/graphene-phonon-dispersion/",
+  "author": {
+    "@type": "Person",
+    "name": "Kentaro Yumigeta",
+    "url": "https://yumigeta.com",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Arizona"
+    }
+  },
+  "educationalLevel": "Undergraduate",
+  "learningResourceType": "Interactive explainer",
+  "inLanguage": [
+    "en",
+    "ja"
+  ],
+  "isAccessibleForFree": true,
+  "interactivityType": "mixed"
+}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/curriculum-core.css">
+  <link rel="stylesheet" href="/assets/css/graphene-phonon-dispersion.css">
+
+  <link rel="stylesheet" href="/assets/css/article-shell.css?v=topic-spacing-20260915-r3">
+
+
+  <link rel="stylesheet" href="/assets/vendor/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/js/analytics.js"></script><script defer src="/assets/js/site-nav.js"></script>
+  <link rel="stylesheet" href="/assets/css/curriculum-route-bridge.css">
+  <link rel="stylesheet" href="/assets/css/learn-panel.css">
+  <link rel="stylesheet" href="/assets/css/g05-revision.css">
+  <link rel="stylesheet" href="/assets/css/g05-panel01.css">
+  <link rel="stylesheet" href="/assets/css/g05-panel02.css">
+  <link rel="stylesheet" href="/assets/css/g05-panel03.css">
+</head>
+<body class="curriculum-page new-curriculum-bridge learn-article-standard" data-learn-slug="graphene-phonon-dispersion">
+  <script src="/assets/js/lang-toggle.js"></script>
+  <header class="site-nav"><div class="nav"><a class="brand" href="/" aria-label="Kentaro Yumigeta — home"><img class="seal-img" src="/assets/img/hanko-seal.png" alt="Kentaro Yumigeta"></a><nav class="links"><a href="/#news"><span class="i18n-en">News</span><span class="i18n-ja">ニュース</span></a><a href="/#research"><span class="i18n-en">Research</span><span class="i18n-ja">研究</span></a><a href="/#publications"><span class="i18n-en">Publications</span><span class="i18n-ja">論文</span></a><a href="/#learn" aria-current="page"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><a href="/#cv">CV</a></nav><a class="end" href="/#contact"><span class="i18n-en">Contact</span><span class="i18n-ja">連絡先</span></a></div></header>
+  <div class="phead g05-v2-header"><div class="container"><div class="phead-top"><div class="crumb"><a href="/">Home</a><span class="sep">/</span><a href="/learn/"><span class="i18n-en">Notes</span><span class="i18n-ja">ノート</span></a><span class="sep">/</span><span><span class="i18n-en">Phonon Dispersion of Graphene</span><span class="i18n-ja">グラフェンのフォノン分散</span></span></div><button class="lang-btn" aria-label="Switch language / 言語切替"><span class="l-en">EN</span><span class="l-sep">/</span><span class="l-ja">日本語</span></button></div><div class="ptop"><h1><span class="i18n-en">Phonon Dispersion of Graphene</span><span class="i18n-ja">グラフェンのフォノン分散</span></h1></div><p class="pintro"><span class="i18n-en">A square of graphene just $1\,\text{µm}$ on a side contains about 38 million carbon atoms. Even with that many atoms, the crystal structure is simple to describe. Repeating a primitive unit cell containing two carbon atoms in two directions in the plane gives the entire honeycomb lattice.</span><span class="i18n-ja">グラフェンには、わずか $1\,\text{µm}$ 四方に約3800万個の炭素原子が並んでいる。これだけの数があっても、結晶構造は極めて簡潔に記述できる。炭素原子を二つ含む原始単位胞を、面内の二方向に繰り返し並べれば蜂の巣格子全体が得られるからだ。</span></p>
+<p class="pintro"><span class="i18n-en">Can we use this periodicity in the same way when the lattice vibrates?</span><span class="i18n-ja">では、この格子が振動しているときにも、周期性を同じように使えるだろうか。</span></p>
+<p class="pintro"><span class="i18n-en">Picture a graphene sheet rippling. At a crest the carbon atoms sit above their equilibrium positions, and at a trough they sit below. Repeating a unit cell works for drawing the crystal structure, but repeating the same unit-cell motion everywhere at the same time cannot describe this wave.</span><span class="i18n-ja">グラフェンのシートが波打つ様子を思い浮かべてみよう。山では炭素原子が平衡位置より上に、谷では下にずれている。結晶構造を描くときのように、単位胞の動きをそのまま同じタイミングで繰り返すだけでは、この波は表せない。</span></p>
+<p class="pintro"><span class="i18n-en">Besides knowing how the atoms move within a unit cell, what else do we need to know to describe the vibration across the whole sheet?</span><span class="i18n-ja">単位胞の中で原子がどう動くかに加えて、何が分かればシート全体に広がる振動を記述できるのだろうか。</span></p></div></div>
+
+<section class="demo" id="section-01">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">01</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Two carbon atoms give rise to six vibrational modes</span><span class="i18n-ja">二つの炭素原子から六つの振動モードが生まれる</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">Zoom in on a rippling graphene sheet until you can see the individual carbon atoms. Divide the honeycomb lattice into two sublattices, A and B, so that neighboring atoms always belong to different sublattices. One primitive unit cell then contains one A atom and one B atom.</span><span class="i18n-ja">波打つグラフェンのシートを、炭素原子が一つひとつ見えるまで拡大してみよう。蜂の巣格子を、隣り合う炭素原子が必ず別の組に属するようにAとBの二つの副格子に分けると、一つの原始単位胞にはA原子とB原子が一つずつ入る。</span></p>
+
+<p><span class="i18n-en">When the wavelength is much longer than the spacing between carbon atoms, A and B at a crest are displaced upward by nearly the same amount from their equilibrium positions. As the wave travels, the two atoms in the next unit cell repeat the same up-and-down motion a little later.</span><span class="i18n-ja">波長が炭素原子の間隔より十分長いとき、波の山にあるAとBはどちらも平衡位置より上にほぼ同じだけずれる。波が伝わると、その先の単位胞でも少し遅れて同じように二原子が上下する。</span></p>
+
+<p><span class="i18n-en">This difference in timing, expressed as an angle with $360^\circ$ for one full cycle, is the <strong>phase difference</strong>. The <strong>wavevector</strong> $\boldsymbol{q}$ sets the phase shift with which the vibration of one unit cell repeats in its neighbor. The longer the wavelength, the smaller the wavevector magnitude, and the closer the wavevector is to <span class="rp-point">Γ</span>, where $\boldsymbol{q}=\mathbf{0}$.</span><span class="i18n-ja">この振動のタイミングのずれを、一周期を $360^\circ$ とする角度で表したものを<strong>位相差</strong>という。ある単位胞の振動が隣の単位胞でどれだけ位相をずらして繰り返されるかを決めるのが、<strong>波数ベクトル</strong> $\boldsymbol{q}$ である。波長が長いほど波数の大きさは小さくなり、波数空間では $\boldsymbol{q}=\mathbf{0}$ を表す<span class="rp-point">Γ</span>点に近づく。</span></p>
+
+<p><span class="i18n-en">Keep the wave direction and wavelength fixed and look at how A and B move within a unit cell. When A and B move up and down nearly in step, the whole sheet ripples. At the same wavevector, there is also a vibration in which A moves up as B moves down. The first is the out-of-plane acoustic mode (ZA), and the second is the out-of-plane optical mode (ZO).</span><span class="i18n-ja">ここで、波の向きと波長はそのままに、単位胞内のAとBの動きに注目しよう。AとBがほぼそろって上下する振動では、シート全体が波打つようにたわむ。同じ波数でも、Aが上にずれるときにBが下にずれるような振動もある。前者を面外の音響モード（ZA）、後者を面外の光学モード（ZO）と呼ぶ。</span></p>
+
+<p><span class="i18n-en">In-plane vibrations also have acoustic modes, in which A and B move in nearly the same direction, and optical modes, in which they move in nearly opposite directions. Take $\boldsymbol{q}$ along the in-plane $x$ direction. Near <span class="rp-point">Γ</span>, LA and LO vibrate along $x$, parallel to the wavevector, and TA and TO along $y$, perpendicular to it. In the branch names, L, T and Z stand for longitudinal, transverse and out of plane. The final A or O stands for acoustic or optical.</span><span class="i18n-ja">面内の振動にも、AとBがほぼ同じ向きに動く音響モードと、ほぼ逆向きに動く光学モードがある。$\boldsymbol{q}$ を面内の $x$ 方向に取ると、<span class="rp-point">Γ</span>点の近くでは、波数ベクトルに平行な $x$ 方向に振動するのがLAとLO、垂直な $y$ 方向に振動するのがTAとTOである。分枝名の先頭のL・T・Zはそれぞれ縦・横・面外を、末尾のA・Oは音響と光学を表す。</span></p>
+
+<p><span class="i18n-en">At a given wavevector $\boldsymbol{q}$, the displacement of each of A and B has three components, $x,y,z$. These $2\times3=6$ displacement components give six independent vibrational modes.</span><span class="i18n-ja">一つの波数ベクトル $\boldsymbol{q}$ に対して、AとBそれぞれの変位には $x,y,z$ の三成分がある。合わせて $2\times3=6$ 個の変位成分から、六つの独立な振動モードが生まれる。</span></p>
+</div>
+
+<figure class="g05-v2-panel g05-mode-overview" id="g05-panel01" aria-labelledby="g05-mode-title">
+  <figcaption class="g05-v2-head">
+    <span class="g05-v2-number" aria-hidden="true">01</span>
+    <span class="g05-v2-title" id="g05-mode-title"><span class="i18n-ja"><span class="rp-point">Γ</span>近傍の六つの振動モード</span><span class="i18n-en">Six vibrational modes near <span class="rp-point">Γ</span></span></span>
+  </figcaption>
+  <p class="g05-v2-intro"><span class="i18n-ja">同じ波数で A と B はどの向きに動くか。上下の段を見比べる。</span><span class="i18n-en">At the same wavevector, how do A and B move? Compare the two rows.</span></p>
+  <div class="g05-v2-field">
+    <svg class="g05-mode-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <radialGradient id="g05-mode-carbon" cx="30%" cy="28%" r="74%">
+          <stop offset="0" stop-color="var(--color-neutral)"/>
+          <stop offset="32%" stop-color="var(--ink-2)"/>
+          <stop offset="100%" stop-color="var(--ink)"/>
+        </radialGradient>
+      </defs>
+    </svg>
+    <div class="g05-mode-key">
+      <strong><span class="i18n-ja"><span class="rp-point">Γ</span> から <span class="rp-point">K</span> に向かう小さな波数</span><span class="i18n-en">Small wavevector toward <span class="rp-point">K</span> from <span class="rp-point">Γ</span></span></strong>
+      <span class="g05-mode-direction"><b class="rp-notation rp-vector rp-variable">q</b><span class="g05-mode-arrow" aria-hidden="true"></span></span>
+      <div class="g05-mode-displacements">
+        <span class="g05-mode-displacement-a"><span class="g05-mode-arrow" aria-hidden="true"></span><span class="i18n-ja">A の変位</span><span class="i18n-en">A displacement</span></span>
+        <span class="g05-mode-displacement-b"><span class="g05-mode-arrow" aria-hidden="true"></span><span class="i18n-ja">B の変位</span><span class="i18n-en">B displacement</span></span>
+      </div>
+    </div>
+
+    <table class="g05-mode-matrix">
+      <thead>
+        <tr>
+          <th scope="col"><span class="g05-mode-direction-heading"><span class="i18n-ja">変位方向</span><span class="i18n-en">Direction</span></span></th>
+          <th scope="col"><strong><span class="i18n-ja">面内・縦</span><span class="i18n-en">In-plane longitudinal</span></strong><small class="g05-mode-column-guide"><span class="i18n-ja">上面 <span><b class="rp-notation rp-vector rp-variable">q</b> に平行</span></span><span class="i18n-en">Top view <span>parallel to <b class="rp-notation rp-vector rp-variable">q</b></span></span></small></th>
+          <th scope="col"><strong><span class="i18n-ja">面内・横</span><span class="i18n-en">In-plane transverse</span></strong><small class="g05-mode-column-guide"><span class="i18n-ja">上面 <span><b class="rp-notation rp-vector rp-variable">q</b> に垂直</span></span><span class="i18n-en">Top view <span>perpendicular to <b class="rp-notation rp-vector rp-variable">q</b></span></span></small></th>
+          <th scope="col"><strong><span class="i18n-ja">面外</span><span class="i18n-en">Out of plane</span></strong><small class="g05-mode-column-guide"><span class="i18n-ja">斜め側面 <span><i class="rp-notation rp-variable">z</i> 方向</span></span><span class="i18n-en">Oblique view <span><i class="rp-notation rp-variable">z</i> direction</span></span></small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><strong><span class="i18n-ja">音響</span><span class="i18n-en">Acoustic</span></strong><small><span class="i18n-ja">ほぼ同方向</span><span class="i18n-en">Nearly the same way</span></small></th>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="LA">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="70,5 96,50 70,95 44,50"/>
+              <path class="g05-mode-main-bond" d="M70,35 V65"/>
+              <path class="g05-mode-bond-light" d="M69,35 V65"/>
+              <path class="g05-mode-a" transform="translate(70 65) rotate(0)" d="M 0,-1.55 H 31.5 V -4.3 L 39,0 L 31.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(70 35) rotate(0)" d="M 0,-1.55 H 31.5 V -4.3 L 39,0 L 31.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="70" cy="35" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="70" cy="65" r="11"/>
+              <circle class="g05-mode-carbon" cx="70" cy="35" r="9"/>
+              <circle class="g05-mode-carbon" cx="70" cy="65" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-LA">LA</strong>
+          </td>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="TA">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="70,5 96,50 70,95 44,50"/>
+              <path class="g05-mode-main-bond" d="M70,35 V65"/>
+              <path class="g05-mode-bond-light" d="M69,35 V65"/>
+              <path class="g05-mode-a" transform="translate(70 65) rotate(90)" d="M 0,-1.55 H 15.5 V -4.3 L 23,0 L 15.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(70 35) rotate(90)" d="M 0,-1.55 H 15.5 V -4.3 L 23,0 L 15.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="70" cy="35" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="70" cy="65" r="11"/>
+              <circle class="g05-mode-carbon" cx="70" cy="35" r="9"/>
+              <circle class="g05-mode-carbon" cx="70" cy="65" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-TA">TA</strong>
+          </td>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="ZA">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="12,59 79,70 128,41 61,30"/>
+              <path class="g05-mode-main-bond" d="M51,53 L89,47"/>
+              <path class="g05-mode-bond-light" d="M51,52 L89,46"/>
+              <path class="g05-mode-a" transform="translate(51 53) rotate(-90)" d="M 0,-1.55 H 27.5 V -4.3 L 35,0 L 27.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(89 47) rotate(-90)" d="M 0,-1.55 H 27.5 V -4.3 L 35,0 L 27.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="51" cy="53" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="89" cy="47" r="11"/>
+              <circle class="g05-mode-carbon" cx="51" cy="53" r="9"/>
+              <circle class="g05-mode-carbon" cx="89" cy="47" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-ZA">ZA</strong>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><strong><span class="i18n-ja">光学</span><span class="i18n-en">Optical</span></strong><small><span class="i18n-ja">ほぼ逆方向</span><span class="i18n-en">Nearly opposite ways</span></small></th>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="LO">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="70,5 96,50 70,95 44,50"/>
+              <path class="g05-mode-main-bond" d="M70,35 V65"/>
+              <path class="g05-mode-bond-light" d="M69,35 V65"/>
+              <path class="g05-mode-a" transform="translate(70 65) rotate(0)" d="M 0,-1.55 H 31.5 V -4.3 L 39,0 L 31.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(70 35) rotate(180)" d="M 0,-1.55 H 31.5 V -4.3 L 39,0 L 31.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="70" cy="35" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="70" cy="65" r="11"/>
+              <circle class="g05-mode-carbon" cx="70" cy="35" r="9"/>
+              <circle class="g05-mode-carbon" cx="70" cy="65" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-LO">LO</strong>
+          </td>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="TO">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="70,5 96,50 70,95 44,50"/>
+              <path class="g05-mode-main-bond" d="M70,35 V65"/>
+              <path class="g05-mode-bond-light" d="M69,35 V65"/>
+              <path class="g05-mode-a" transform="translate(70 65) rotate(90)" d="M 0,-1.55 H 15.5 V -4.3 L 23,0 L 15.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(70 35) rotate(-90)" d="M 0,-1.55 H 15.5 V -4.3 L 23,0 L 15.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="70" cy="35" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="70" cy="65" r="11"/>
+              <circle class="g05-mode-carbon" cx="70" cy="35" r="9"/>
+              <circle class="g05-mode-carbon" cx="70" cy="65" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-TO">TO</strong>
+          </td>
+          <td class="g05-mode-cell">
+            <div class="g05-mode-orbit" data-mode-orbit="ZO">
+            <svg viewBox="0 0 140 100" aria-hidden="true">
+              <polygon class="g05-primitive-cell-outline" points="12,59 79,70 128,41 61,30"/>
+              <path class="g05-mode-main-bond" d="M51,53 L89,47"/>
+              <path class="g05-mode-bond-light" d="M51,52 L89,46"/>
+              <path class="g05-mode-a" transform="translate(51 53) rotate(-90)" d="M 0,-1.55 H 27.5 V -4.3 L 35,0 L 27.5,4.3 V 1.55 H 0 Z"/>
+              <path class="g05-mode-b" transform="translate(89 47) rotate(90)" d="M 0,-1.55 H 27.5 V -4.3 L 35,0 L 27.5,4.3 V 1.55 H 0 Z"/>
+              <circle class="g05-mode-carbon-ring g05-mode-a" cx="51" cy="53" r="11"/>
+              <circle class="g05-mode-carbon-ring g05-mode-b" cx="89" cy="47" r="11"/>
+              <circle class="g05-mode-carbon" cx="51" cy="53" r="9"/>
+              <circle class="g05-mode-carbon" cx="89" cy="47" r="9"/>
+            </svg>
+            </div>
+            <strong id="g05-mode-label-ZO">ZO</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="g05-mode-levels">
+      <div class="g05-mode-level-heading">
+        <strong><span class="i18n-ja"><span class="rp-point">Γ</span> 点では、六つのモードが三つの高さに重なる</span><span class="i18n-en">At <span class="rp-point">Γ</span>, six modes share three frequencies</span></strong>
+      </div>
+      <table class="g05-mode-level-table">
+        <thead>
+          <tr>
+            <th scope="col"><span class="g05-mode-readable"><span class="i18n-ja">振動数の模式図。上から高い順。数はモードの個数。</span><span class="i18n-en">Schematic frequencies, highest first. Each number is a mode count.</span></span></th>
+            <th scope="col"><span class="i18n-ja"><span class="rp-point">Γ</span> 近傍の分枝</span><span class="i18n-en">Branches near <span class="rp-point">Γ</span></span></th>
+            <td></td>
+            <th scope="col"><span class="i18n-ja"><span class="rp-point">Γ</span> 点での動き</span><span class="i18n-en">Motion at <span class="rp-point">Γ</span></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="g05-mode-level-highest">
+          <td><span class="g05-mode-energy-level" aria-hidden="true"><span class="g05-mode-energy-line"><i></i><i></i></span></span><b class="g05-mode-energy-count"><span class="i18n-ja">2 個</span><span class="i18n-en">2</span></b></td>
+          <th scope="row">LO · TO</th>
+          <td class="g05-mode-level-arrow"><span class="g05-mode-arrow" aria-hidden="true"></span></td>
+          <td><span class="i18n-ja">面内で逆向き</span><span class="i18n-en">Opposite in plane</span></td>
+        </tr>
+          <tr class="g05-mode-level-middle">
+          <td><span class="g05-mode-energy-level" aria-hidden="true"><span class="g05-mode-energy-line"><i></i></span></span><b class="g05-mode-energy-count"><span class="i18n-ja">1 個</span><span class="i18n-en">1</span></b></td>
+          <th scope="row">ZO</th>
+          <td class="g05-mode-level-arrow"><span class="g05-mode-arrow" aria-hidden="true"></span></td>
+          <td><span class="i18n-ja">面外で逆向き</span><span class="i18n-en">Opposite out of plane</span></td>
+        </tr>
+          <tr class="g05-mode-level-zero">
+          <td><span class="g05-mode-energy-level" aria-hidden="true"><span class="g05-mode-energy-line"><i></i><i></i><i></i></span><span class="g05-mode-energy-zero">0</span></span><b class="g05-mode-energy-count"><span class="i18n-ja">3 個</span><span class="i18n-en">3</span></b></td>
+          <th scope="row">LA · TA · ZA</th>
+          <td class="g05-mode-level-arrow"><span class="g05-mode-arrow" aria-hidden="true"></span></td>
+          <td><span class="i18n-ja">結晶全体の一様な並進</span><span class="i18n-en">Uniform translation</span></td>
+        </tr>
+        </tbody>
+      </table>
+      <div class="g05-mode-axis-label" aria-hidden="true"><span class="i18n-ja">振動数</span><span class="i18n-en">Frequency</span></div>
+    </div>
+    <p class="g05-mode-takeaway"><span class="i18n-ja">振動数が同じでも、独立な動きは一つずつ数える。</span><span class="i18n-en">Count each independent motion, even when frequencies coincide.</span></p>
+  </div>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">As the wavelength grows further, neighboring unit cells vibrate more nearly in step. At <span class="rp-point">Γ</span>, the same displacement pattern repeats in every cell. The wavevector has no direction at <span class="rp-point">Γ</span> itself, so the direction from which we approach <span class="rp-point">Γ</span> defines what is longitudinal and what is transverse.</span><span class="i18n-ja">波長をさらに長くしていくと、隣り合う単位胞の振動のタイミングは次第にそろい、<span class="rp-point">Γ</span>点ではすべての単位胞で同じ変位パターンが繰り返される。<span class="rp-point">Γ</span>点そのものでは波数ベクトルの向きが定まらないため、縦と横は<span class="rp-point">Γ</span>点に近づく方向を基準に区別する。</span></p>
+
+<p><span class="i18n-en">In an acoustic mode at this point, A and B also move by the same amount in the same direction. A displacement in any direction translates the whole sheet and leaves the distances and bond angles between atoms unchanged. There is no restoring force to pull the atoms back to their original positions, so all three acoustic modes have zero frequency and the atoms do not oscillate back and forth.</span><span class="i18n-ja">このとき音響モードではAとBも同じ向きに同じだけずれるため、どの方向へ動かしてもシート全体が平行移動するだけで、原子間距離や結合角は変わらない。元の位置に引き戻そうとする力（復元力）が働かないので、三つの音響モードの振動数はすべてゼロになり、原子が周期的に往復することはない。</span></p>
+
+<p><span class="i18n-en">In an optical mode, every unit cell moves in the same way, while A and B within a cell move in opposite directions. The two atoms change position relative to each other, producing a restoring force, so these modes have a nonzero frequency even at <span class="rp-point">Γ</span>.</span><span class="i18n-ja">一方、光学モードではすべての単位胞が同じ動きをしても、単位胞内のAとBは互いに逆向きに動く。二原子の相対位置が変わって復元力が働くため、<span class="rp-point">Γ</span>点でも有限の振動数をもつ。</span></p>
+
+<p><span class="i18n-en">The two in-plane optical modes have different directions of motion and share a frequency because of crystal symmetry. This coincidence of frequencies for independent modes is called <strong>degeneracy</strong>. The out-of-plane ZO mode has a different frequency. Thus the six independent modes at <span class="rp-point">Γ</span> have three distinct frequencies.</span><span class="i18n-ja">面内の二つの光学モードは振動方向が異なるものの、結晶の対称性によって同じ振動数になる。このように独立なモードの振動数が一致することを<strong>縮退</strong>という。面外のZOはこれらとは異なる振動数をもつ。そのため、<span class="rp-point">Γ</span>点には六つの独立なモードがあるにもかかわらず、振動数は三つの値しかとらない。</span></p>
+</div>
+  </div>
+</section>
+
+<section class="demo" id="section-02">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">02</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Reading the position and height on the dispersion plot</span><span class="i18n-ja">分散図の横位置と高さを読む</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">Moving away from <span class="rp-point">Γ</span>, the motions of neighboring unit cells gradually fall out of phase. The acoustic modes, which translate the entire sheet at <span class="rp-point">Γ</span>, now make the sheet stretch, compress or bend. At the same wavelength, which has the higher frequency: a vibration that stretches and compresses the sheet in its plane, or one that bends it out of plane?</span><span class="i18n-ja"><span class="rp-point">Γ</span>点を離れると、隣り合う単位胞の動きに少しずつ位相差が生じる。<span class="rp-point">Γ</span>点ではシート全体の平行移動だった音響モードでも、シートが伸び縮みしたり、たわんだりするようになる。では、同じ波長で比べたとき、シートが面内で伸び縮みする振動と、面外にたわむ振動とでは、どちらの振動数が高いだろうか。</span></p>
+
+<p><span class="i18n-en">Changing the direction or wavelength of the wave gives another set of six vibrational modes at the new wavevector. Vary $\boldsymbol{q}$ gradually and follow the frequency of one mode to trace a curve. This curve is called a <strong>branch</strong>. The <strong>phonon dispersion plot</strong> of graphene has six branches.</span><span class="i18n-ja">波の向きや波長を変えれば、その波数ベクトルに対して、また六つの振動モードが得られる。$\boldsymbol{q}$ を少しずつ変えながら一つのモードの振動数をたどると、一本の曲線が描かれる。この曲線を<strong>分枝</strong>と呼ぶ。グラフェンの<strong>フォノン分散図</strong>には六本の分枝が現れる。</span></p>
+
+<p><span class="i18n-en">The horizontal axis gives the distance along the path <span class="rp-point">Γ</span>–<span class="rp-point">K</span>–<span class="rp-point">M</span>–<span class="rp-point">Γ</span> in wavevector space. The inset hexagon is the first Brillouin zone. <span class="rp-point">Γ</span> is its center, <span class="rp-point">K</span> a corner and <span class="rp-point">M</span> the midpoint of an edge. The wavelength shortens as you move from <span class="rp-point">Γ</span> on the left toward <span class="rp-point">K</span>. At any one horizontal position, compare the heights of the curves to compare their frequencies.</span><span class="i18n-ja">横軸は、波数空間で<span class="rp-point">Γ</span>–<span class="rp-point">K</span>–<span class="rp-point">M</span>–<span class="rp-point">Γ</span>と進んだ経路に沿った距離を表す。小図の六角形は第一ブリルアンゾーンで、<span class="rp-point">Γ</span>は中心、<span class="rp-point">K</span>は頂点、<span class="rp-point">M</span>は辺の中点にある。左端の<span class="rp-point">Γ</span>から<span class="rp-point">K</span>に向かうにつれて波長は短くなり、同じ横位置では曲線の高さから振動数を比較できる。</span></p>
+
+<p><span class="i18n-en">The calculation gives an <strong>eigenvector</strong> along with each frequency. It tells us how the atoms move for each curve. In graphene, the eigenvector has six components, one for each $x,y,z$ displacement of A and B. These give the directions of the two atoms’ displacements, their amplitude ratios and their phase differences.</span><span class="i18n-ja">それぞれの曲線がどのような原子の動きに対応するかは、振動数とともに計算から得られる<strong>固有ベクトル</strong>から分かる。グラフェンの固有ベクトルは、AとBそれぞれの $x,y,z$ 方向の変位に対応する六つの成分をもち、そこから二原子の変位の向き、振幅の比、位相の差を読み取れる。</span></p>
+</div>
+
+<figure class="g05-v2-panel g05p2" id="g05-panel02" aria-labelledby="g05p2-title">
+  <figcaption class="g05-v2-head"><span class="g05-v2-number">02</span><strong id="g05p2-title"><span class="i18n-ja">分散図の一点と原子の動き</span><span class="i18n-en">A point on the dispersion and the atomic motion</span></strong></figcaption>
+  <p class="g05-v2-intro"><span class="i18n-ja">波数を変えずにLAとLOを切り替える。<span class="rp-atom">A</span>と<span class="rp-atom">B</span>の動きはどう変わるだろうか。</span><span class="i18n-en">Switch between LA and LO at the same wavevector. How does the relative motion of <span class="rp-atom">A</span> and <span class="rp-atom">B</span> change?</span></p>
+  <div class="g05-v2-field">
+    <div class="g05p2-top-grid">
+      <div class="g05p2-chart"><div class="g05p2-chart-title"><h4><span class="i18n-ja">フォノン分散</span><span class="i18n-en">Phonon dispersion</span></h4><output data-p2="chart-mode"></output></div><svg data-p2="dispersion" role="img"></svg></div>
+      <div class="g05p2-reciprocal"><h4><span class="i18n-ja">ブリルアンゾーン</span><span class="i18n-en">Brillouin zone</span></h4><svg data-p2="bz" viewBox="0 0 220 180" role="img"></svg><output data-p2="q-location"></output><output data-p2="q-magnitude"></output></div>
+    </div>
+    <div class="g05p2-path-controls"><label for="g05p2-q"><span class="i18n-ja">波数</span><span class="i18n-en">Wavevector</span></label><button type="button" data-p2="previous" aria-label="前の計算点">−</button><input id="g05p2-q" data-p2="q" type="range" step="any"><button type="button" data-p2="next" aria-label="次の計算点">＋</button></div>
+    <div class="g05p2-anchors" data-p2="anchors"></div>
+    <div class="g05p2-branches"><div><h4><span class="i18n-ja">音響</span><span class="i18n-en">Acoustic</span></h4><div data-p2="acoustic" class="g05p2-branch-group"></div></div><div><h4><span class="i18n-ja">光学</span><span class="i18n-en">Optical</span></h4><div data-p2="optical" class="g05p2-branch-group"></div></div></div>
+    <div class="g05p2-motion-head"><h4><span class="i18n-ja">原子の変位</span><span class="i18n-en">Atomic displacement</span></h4><div class="g05p2-legend"><span class="g05p2-legend-a"><span class="i18n-ja"><span class="rp-atom">A</span>の変位</span><span class="i18n-en"><span class="rp-atom">A</span> displacement</span></span><span class="g05p2-legend-b"><span class="i18n-ja"><span class="rp-atom">B</span>の変位</span><span class="i18n-en"><span class="rp-atom">B</span> displacement</span></span></div><button type="button" data-p2="play"></button></div>
+    <div class="g05p2-bottom-grid"><div class="g05p2-orbit-wrap"><div class="g05p2-orbit-host" data-p2="orbit-host"><svg data-p2="motion" role="img"></svg></div></div><div class="g05p2-comparison"><h4 data-p2="comparison-title"></h4><svg data-p2="comparison" role="img"></svg></div></div>
+    <p class="g05p2-note" data-p2="phase-note"></p>
+    <p class="g05p2-note" data-p2="basis-note"></p>
+  </div>
+  <div class="g05p2-phase-controls"><label for="g05p2-phase"><span class="i18n-ja">表示位相</span><span class="i18n-en">Display phase</span></label><input id="g05p2-phase" data-p2="phase" type="range" min="0" max="360" step="1" value="0"><output data-p2="phase-output" for="g05p2-phase">0°</output><button type="button" data-p2="reset"><span class="i18n-ja">最初の表示に戻す</span><span class="i18n-en">Reset view</span></button></div>
+</figure>
+
+<div class="curriculum-prose">
+<p id="g05-away-from-gamma"><span class="i18n-en">Trace the three acoustic branches from <span class="rp-point">Γ</span> on the left of the plot. Near <span class="rp-point">Γ</span>, at the same wavelength, the in-plane stretching and compression mode LA has the highest frequency, followed by TA and then ZA. In a typical three-dimensional crystal, all three acoustic branches rise almost linearly from <span class="rp-point">Γ</span>. Graphene’s LA and TA branches behave similarly, while ZA curves upward more gradually.</span><span class="i18n-ja">分散図の左端にある<span class="rp-point">Γ</span>点から、三本の音響分枝をたどってみよう。<span class="rp-point">Γ</span>点の近くで同じ波長の振動を比べると、面内で伸び縮みするLAの振動数が最も高く、TA、ZAの順に低くなる。通常の三次元結晶では、三本の音響分枝はいずれも<span class="rp-point">Γ</span>点からほぼ直線的に立ち上がる。グラフェンでもLAとTAは同様に立ち上がるが、ZAだけは緩やかな曲線を描いている。</span></p>
+
+<p><span class="i18n-en">This difference reflects the two-dimensional nature of graphene. In LA, atomic spacings increase and decrease along the direction of travel, stretching and compressing the sheet. In TA, neighboring rows of atoms slide sideways relative to each other in the plane, producing shear. Stretching, compression and shear also occur in sound waves traveling through a three-dimensional crystal.</span><span class="i18n-ja">この違いには、グラフェンが二次元結晶であることが表れている。LAでは、波の進む方向に原子の間隔が広がったり狭まったりして、シートに伸び縮みが生じる。TAでは、隣り合う原子の列が面内で互いに横にずれ、せん断変形が生じる。こうした伸縮やせん断は、三次元結晶の内部を伝わる音波にも見られる。</span></p>
+
+<p><span class="i18n-en">In ZA, as in TA, the atoms vibrate perpendicular to the direction the wave travels. In ZA, the atoms move out of plane and the single atomic layer itself bends. Imagine tilting the entire flat sheet slightly. Neighboring rows of atoms are now at different heights, but the interatomic distances and bond angles stay the same, so there is no restoring force to turn the sheet back to its original orientation.</span><span class="i18n-ja">ZAもTAと同じく、波の進む方向に垂直に原子が振動する。ただし、ZAでは原子が面外方向に動き、原子一層からなるシートそのものがたわむ。ここで、平らなシート全体を少し傾けてみよう。隣り合う原子の列には高さの違いが生じるが、原子どうしの距離や結合角は変わらず、元の向きに戻そうとする力は働かない。</span></p>
+
+<p><span class="i18n-en">When the sheet ripples, its orientation varies from place to place, and a restoring force tends to flatten it. If the crests stay at the same height as the wavelength increases, the slope from crest to trough becomes gentler, and the sheet changes orientation over a longer distance. As the wavelength grows, the restoring force for bending therefore weakens faster than the restoring forces for in-plane stretching or shear.</span><span class="i18n-ja">シートが波打つと、場所によって面の向きが変わり、その曲がりを元に戻そうとする力が働く。山の高さをそろえて波長を長くしていくと、山から谷にかけての斜面は緩やかになり、面の向きもより長い距離をかけて変わるようになる。そのため、波長が長くなるにつれて、曲げに対する復元力は面内の伸縮やせん断に対する復元力よりも急速に弱くなる。</span></p>
+
+<p><span class="i18n-en">These differences in deformation also appear in the dispersion. In the harmonic approximation for a freely suspended graphene monolayer without tension, near <span class="rp-point">Γ</span> the angular frequencies $\omega$ of LA and TA are proportional to the wavevector magnitude, and the angular frequency of ZA is proportional to its square.</span><span class="i18n-ja">こうした変形の違いが、分散関係にも表れる。張力のない自由な単層グラフェンを調和近似で扱うと、<span class="rp-point">Γ</span>点の近くではLAとTAの角振動数 $\omega$ は波数の大きさに比例し、ZAの角振動数はその二乗に比例する。</span></p>
+
+<div class="cc-equation g05-v2-equation" id="g05-acoustic-dispersion">
+  <div class="g05-acoustic-lines">
+    <span class="g05-acoustic-branch">LA, TA</span><span>$\omega\propto|\boldsymbol{q}|,$</span>
+    <span class="g05-acoustic-branch">ZA</span><span>$\omega\propto|\boldsymbol{q}|^2.$</span>
+  </div>
+</div>
+
+<p><span class="i18n-en">On the vertical axis, the dispersion plot expresses this angular frequency as a <strong>spectroscopic wavenumber</strong> $\tilde{\nu}$. Dividing the angular frequency $\omega$ by $2\pi$ gives the frequency $\nu$ in cycles per second. Dividing again by the speed of light in vacuum $c$, expressed in $\mathrm{cm\,s^{-1}}$, gives the spectroscopic wavenumber in $\mathrm{cm^{-1}}$.</span><span class="i18n-ja">分散図では、この角振動数を<strong>分光波数</strong> $\tilde{\nu}$ に換算して縦軸に取っている。角振動数 $\omega$ を $2\pi$ で割ると、1秒間の振動回数 $\nu$ が得られる。さらに真空中の光速 $c$ を $\mathrm{cm\,s^{-1}}$ で表して割ると、単位は $\mathrm{cm^{-1}}$ になる。</span></p>
+
+<div class="cc-equation g05-v2-equation">$$
+\tilde{\nu}=\frac{\nu}{c}=\frac{\omega}{2\pi c}
+$$</div>
+
+<p><span class="i18n-en">The wavevector $\boldsymbol{q}$ selected on the horizontal axis sets how the vibration repeats in space. The spectroscopic wavenumber $\tilde{\nu}$ on the vertical axis indicates how fast it oscillates. The height of the curve is also related to the energy of the lattice vibration. A mode with angular frequency $\omega$ gains or loses energy in steps of $\hbar\omega$. One such quantum is a <strong>phonon</strong>. The higher a mode lies on the plot, the greater the energy of one phonon in that mode.</span><span class="i18n-ja">横軸で指定する波数ベクトル $\boldsymbol{q}$ は振動の空間的な繰り返し方を、縦軸の分光波数 $\tilde{\nu}$ は時間的な振動の速さを表す。曲線の高さは、格子振動のエネルギーにも関係している。角振動数 $\omega$ の格子振動のエネルギーは $\hbar\omega$ ずつ増減する。この一量子を<strong>フォノン</strong>と呼ぶ。分散曲線の高い位置にあるモードほど、フォノン一個がもつエネルギーも大きい。</span></p>
+
+<p><span class="i18n-en">Follow the LA branch farther from <span class="rp-point">Γ</span> toward <span class="rp-point">K</span>, to the midpoint of <span class="rp-point">Γ</span>–<span class="rp-point">K</span>. Its spectroscopic wavenumber is about $836\,\mathrm{cm^{-1}}$. Look straight up from that point on the dispersion plot, and you find the LO branch at about $1549\,\mathrm{cm^{-1}}$. LO completes almost two cycles in the time LA completes one. How does their shared wavevector show up in the atomic motion, given their different frequencies?</span><span class="i18n-ja">LAの分枝を<span class="rp-point">Γ</span>点から<span class="rp-point">K</span>点に向かってさらにたどり、<span class="rp-point">Γ</span>–<span class="rp-point">K</span>の中点まで進んでみよう。LAの分光波数は約 $836\,\mathrm{cm^{-1}}$ である。そこから分散図の真上に目を移すと、約 $1549\,\mathrm{cm^{-1}}$ の高さにLOの分枝がある。LAが1回振動する間に、LOは2回近く振動する。これほど振動数が異なる二つのモードで、波数が同じということは、原子の動きのどこに表れているのだろうか。</span></p>
+
+<p><span class="i18n-en">Switch between LA and LO and first compare the motion of <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">B<sub class="rp-sub">0</sub></span> within the same unit cell. When <span class="rp-atom">A<sub class="rp-sub">0</sub></span> is farthest to the right, <span class="rp-atom">B<sub class="rp-sub">0</sub></span> is displaced to the right in LA and to the left in LO. The two atoms move differently within the unit cell even at the same wavevector.</span><span class="i18n-ja">LAとLOを切り替えながら、まず同じ単位胞にある <span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">B<sub class="rp-sub">0</sub></span> の動きを見比べてみよう。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> が最も右にずれた瞬間、<span class="rp-atom">B<sub class="rp-sub">0</sub></span> はLAでは右に、LOでは左にずれている。同じ波数でも、単位胞内の二原子の動き方は異なる。</span></p>
+
+<p><span class="i18n-en">Now shift your attention from <span class="rp-atom">B<sub class="rp-sub">0</sub></span> to <span class="rp-atom">A<sub class="rp-sub">1</sub></span> in the neighboring unit cell. The phase difference between the $x$ displacements of <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">A<sub class="rp-sub">1</sub></span> is $60^\circ$ for both LA and LO. Switching branches leaves the phase shift from one unit cell to the next the same.</span><span class="i18n-ja">今度は、<span class="rp-atom">B<sub class="rp-sub">0</sub></span> から隣の単位胞にある <span class="rp-atom">A<sub class="rp-sub">1</sub></span> へ視線を移してみよう。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">A<sub class="rp-sub">1</sub></span> の $x$ 方向の変位の位相差は、LAでもLOでも $60^\circ$ である。分枝を替えても、その動きが隣の単位胞で繰り返されるときの位相のずれは変わらない。</span></p>
+</div>
+  </div>
+</section>
+
+<section class="demo" id="section-03">
+  <div class="demo-head"><div class="demo-head-rule"><span class="demo-num">03</span><span class="demo-rule" aria-hidden="true"></span></div><h2><span class="i18n-en">Wavevector and phase between unit cells</span><span class="i18n-ja">波数と単位胞間の位相差</span></h2></div>
+  <div class="demo-stage">
+<div class="curriculum-prose">
+<p><span class="i18n-en">Select the LO branch at the midpoint of <span class="rp-point">Γ</span>–<span class="rp-point">K</span> and look beyond <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">A<sub class="rp-sub">1</sub></span> to the atoms from <span class="rp-atom">A<sub class="rp-sub">2</sub></span> to <span class="rp-atom">A<sub class="rp-sub">6</sub></span>. In the diagram, the direction from <span class="rp-point">Γ</span> to <span class="rp-point">K</span> defines positive $x$. The red arrows show the $x$ component of each atom’s displacement.</span><span class="i18n-ja"><span class="rp-point">Γ</span>–<span class="rp-point">K</span>の中点でLO分枝を選び、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">A<sub class="rp-sub">1</sub></span> のさらに先に並ぶ <span class="rp-atom">A<sub class="rp-sub">2</sub></span> から <span class="rp-atom">A<sub class="rp-sub">6</sub></span> までの原子にも目を向けてみよう。図では<span class="rp-point">Γ</span>から<span class="rp-point">K</span>へ向かう方向を $x$ 軸の正方向に取り、赤い矢印で各原子の変位の $x$ 成分を表している。</span></p>
+</div>
+
+<figure class="learn-panel g05-v2-panel g05-phase-panel" id="g05-panel03" aria-labelledby="g05-title03">
+  <figcaption class="g05-v2-head">
+    <span class="g05-v2-number" aria-hidden="true">03</span>
+    <strong id="g05-title03"><span class="i18n-ja">波数と単位胞間の位相差</span><span class="i18n-en">Wavevector and phase between unit cells</span></strong>
+  </figcaption>
+  <p class="g05-v2-intro"><span class="i18n-ja"><span class="rp-point">Γ</span>点から<span class="rp-point">K</span>点までLO分枝をたどると、どの原子が <span class="g05-atom-id">A<sub>0</sub></span> と同じ位相で振動するか。</span><span class="i18n-en">Follow the LO branch from <span class="rp-point">Γ</span> to <span class="rp-point">K</span>. Which atoms vibrate in phase with <span class="g05-atom-id">A<sub>0</sub></span>?</span></p>
+  <div class="g05-v2-field sheet">
+    <div class="choose">
+      <div class="selector">
+        <div class="values">
+          <label for="g05p3-q" id="g05p3-pos"><span class="i18n-ja">波数の選択</span><span class="i18n-en">Wavevector</span></label>
+          <output for="g05p3-q" aria-live="off"><span class="math">|<b class="rp-variable rp-vector">q</b>|</span> = <span id="g05p3-qval">8.51</span> <span class="rp-unit">nm<sup>−1</sup></span></output>
+        </div>
+        <div class="rail"><input id="g05p3-q" type="range" min="0" max="100" value="50" step="1"></div>
+        <div class="selects" role="group" aria-labelledby="g05p3-pos">
+          <button type="button" data-q="0" aria-pressed="false"><span class="rp-point">Γ</span></button>
+          <button type="button" data-q="50" aria-pressed="true"><span class="i18n-ja">中点</span><span class="i18n-en">Midpoint</span></button>
+          <button type="button" data-q="100" aria-pressed="false"><span class="rp-point">K</span></button>
+        </div>
+      </div>
+      <div class="difference">
+        <strong><span class="i18n-ja"><span class="g05-atom-id">A<sub>0</sub></span> と <span class="g05-atom-id">A<sub>1</sub></span> の位相差</span><span class="i18n-en">Phase difference from <span class="g05-atom-id">A<sub>0</sub></span> to <span class="g05-atom-id">A<sub>1</sub></span></span></strong>
+        <div><span class="math"><span class="rp-identifier">Δ</span><i class="rp-variable">φ</i> = <b class="rp-variable rp-vector">q</b> · <b class="rp-variable rp-vector">a</b> = </span><em id="g05p3-angle">60°</em></div>
+        <span id="g05p3-lag"></span>
+      </div>
+    </div>
+    <div class="captions">
+      <div>
+        <h3><span class="i18n-ja">原子の面内振動</span><span class="i18n-en">In-plane atomic motion</span></h3>
+        <div class="key"><span class="origin" aria-hidden="true"></span><span class="i18n-ja">平衡位置</span><span class="i18n-en">Equilibrium</span><span class="arrow" aria-hidden="true"></span><span><i class="rp-variable">x</i> <span class="i18n-ja"><span class="long">方向の変位（5倍）</span><span class="short">成分 ×5</span></span><span class="i18n-en"><span class="long">displacement (×5)</span><span class="short">motion ×5</span></span></span></div>
+      </div>
+      <div>
+        <h3><i class="rp-variable">x</i><span class="i18n-ja"> 方向の変位<span class="long">の時間変化</span></span><span class="i18n-en"> displacement<span class="long"> over time</span></span></h3>
+        <div class="key"><span class="peak" aria-hidden="true"></span><span class="i18n-ja"><span class="long">右向きの変位が最大になる時刻</span><span class="short">右向き変位の最大</span></span><span class="i18n-en"><span class="long">Maximum rightward displacement</span><span class="short">Rightward peak</span></span><span class="tick" aria-hidden="true"></span><span class="i18n-ja"><span class="long">表示中の時刻</span><span class="short">現在</span></span><span class="i18n-en">Current time</span></div>
+      </div>
+    </div>
+    <div class="figure">
+      <svg id="g05p3-plot" role="img" aria-labelledby="g05-title03" aria-describedby="g05p3-description"></svg>
+      <div id="g05p3-description" class="sr"></div>
+    </div>
+    <div class="under">
+      <span><span class="tr" aria-hidden="true"></span><span class="i18n-ja"><span class="long"><span class="g05-atom-id">A<sub>0</sub></span> から <span class="g05-atom-id">A<sub>1</sub></span> への</span>基本並進 <b class="rp-variable rp-vector">a</b></span><span class="i18n-en">Lattice step <b class="rp-variable rp-vector">a</b></span></span>
+      <span><span class="same" aria-hidden="true"></span><span class="i18n-ja"><span class="g05-atom-id">A<sub>0</sub></span> と同位相<span class="long">の原子</span></span><span class="i18n-en">In phase with <span class="g05-atom-id">A<sub>0</sub></span></span></span>
+      <span><span class="i18n-ja">周期</span><span class="i18n-en">Period</span> <i class="rp-variable">T</i></span>
+    </div>
+    <div class="timeline">
+      <button type="button" id="g05p3-play" aria-pressed="false">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path id="g05p3-symbol" fill="currentColor" d="M4 1L18 10L4 19Z"/></svg>
+        <span data-play-label><span class="i18n-ja">1周期分を再生</span><span class="i18n-en">Play one period</span></span>
+      </button>
+      <button type="button" class="reset" id="g05p3-zero"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11a8.6 8.6 0 1 1 2 7M4 4v7h7"/></svg></button>
+      <label for="g05p3-time"><span class="i18n-ja">時刻</span><span class="i18n-en">Time</span> <i class="rp-variable">t</i></label>
+      <input id="g05p3-time" type="range" min="0" max="360" step="1" value="0">
+      <output for="g05p3-time" id="g05p3-tval" aria-live="off">0</output>
+      <button id="g05p3-quarter" type="button"><i class="rp-variable">T</i>/4<span class="long"><span class="i18n-ja"> の状態を表示</span><span class="i18n-en"> snapshot</span></span></button>
+    </div>
+    <div class="result" role="status" aria-atomic="true">
+      <div id="g05p3-out"></div>
+      <div id="g05p3-why"></div>
+    </div>
+    <noscript><span class="i18n-ja">図を操作するにはJavaScriptを有効にする。</span><span class="i18n-en">Enable JavaScript to use the figure.</span></noscript>
+  </div>
+</figure>
+
+<div class="curriculum-prose">
+<p><span class="i18n-en">When <span class="rp-atom">A<sub class="rp-sub">0</sub></span> is farthest to the right, its neighbor <span class="rp-atom">A<sub class="rp-sub">1</sub></span> is still moving to the right. Six cells away, <span class="rp-atom">A<sub class="rp-sub">6</sub></span> moves exactly in step with <span class="rp-atom">A<sub class="rp-sub">0</sub></span>.</span><span class="i18n-ja"><span class="rp-atom">A<sub class="rp-sub">0</sub></span> が最も右にずれた瞬間、隣の <span class="rp-atom">A<sub class="rp-sub">1</sub></span> はまだ右へ動いている。ところが、六つ先の <span class="rp-atom">A<sub class="rp-sub">6</sub></span> は <span class="rp-atom">A<sub class="rp-sub">0</sub></span> とぴったりそろって動いている。</span></p>
+
+<p><span class="i18n-en">On the time plot, a trace peaks when its atom reaches its rightmost position. Starting at <span class="rp-atom">A<sub class="rp-sub">0</sub></span>, follow the peaks in order. Each step to the next unit cell delays the peak a little, and by <span class="rp-atom">A<sub class="rp-sub">6</sub></span> the accumulated delay is exactly one period. The peaks and troughs of <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">A<sub class="rp-sub">6</sub></span> therefore occur at the same times.</span><span class="i18n-ja">時間変化のグラフでは、原子が最も右にずれたときに波形の山が現れる。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> から順に山の位置をたどると、隣の単位胞へ移るごとに少しずつ遅れていき、<span class="rp-atom">A<sub class="rp-sub">6</sub></span> まで進むとちょうど一周期分のずれになる。そのため、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">A<sub class="rp-sub">6</sub></span> では山も谷も同じ時刻に現れる。</span></p>
+
+<p><span class="i18n-en">The wavelength $\lambda$ is the distance the wave travels in one period. So <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">A<sub class="rp-sub">6</sub></span> should be exactly one wavelength apart along the direction the wave travels. Let us find that distance on the graphene lattice.</span><span class="i18n-ja">波が一周期の間に進む距離が波長 $\lambda$ である。すると、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">A<sub class="rp-sub">6</sub></span> は、波の進む方向にちょうど一波長だけ離れているはずである。実際に、グラフェンの格子の上でこの距離を求めてみよう。</span></p>
+
+<p><span class="i18n-en">The A atoms in the diagram lie along a diagonal, while the wave travels in the $x$ direction. The primitive translation $\boldsymbol{a}$ from the equilibrium position of <span class="rp-atom">A<sub class="rp-sub">0</sub></span> to that of <span class="rp-atom">A<sub class="rp-sub">1</sub></span> has length $a$, the lattice constant, and makes an angle of $60^\circ$ with the $x$ axis. The spacing of adjacent A atoms along $x$ is therefore $a\cos60^\circ=a/2$. There are six such intervals from <span class="rp-atom">A<sub class="rp-sub">0</sub></span> to <span class="rp-atom">A<sub class="rp-sub">6</sub></span>, giving a distance of $6\times a/2=3a$ along the direction of travel.</span><span class="i18n-ja">図では、A原子が斜めに並んでいるのに対し、波は $x$ 方向に進んでいる。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> の平衡位置から <span class="rp-atom">A<sub class="rp-sub">1</sub></span> の平衡位置へ向かう基本並進ベクトルを $\boldsymbol{a}$ とすると、その長さは格子定数 $a$ であり、$x$ 軸から $60^\circ$ 傾いている。したがって、隣り合うA原子の $x$ 方向の間隔は $a\cos60^\circ=a/2$ となる。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> から <span class="rp-atom">A<sub class="rp-sub">6</sub></span> までにはこの間隔が六つあるので、波の進む方向に測った距離は $6\times a/2=3a$ である。</span></p>
+
+<p><span class="i18n-en">The distance from <span class="rp-point">Γ</span> to <span class="rp-point">K</span> in wavevector space is $4\pi/(3a)$, so at the midpoint the wavevector magnitude is $2\pi/(3a)$. Using $|\boldsymbol{q}|=2\pi/\lambda$, we get</span><span class="i18n-ja">一方、波数空間での<span class="rp-point">Γ</span>点から<span class="rp-point">K</span>点までの距離は $4\pi/(3a)$ なので、その中点での波数の大きさは $2\pi/(3a)$ である。波数と波長の関係 $|\boldsymbol{q}|=2\pi/\lambda$ を使って波長を求めると、</span></p>
+
+<div class="cc-equation g05-v2-equation">$$
+\lambda=\frac{2\pi}{|\boldsymbol{q}|}=\frac{2\pi}{2\pi/(3a)}=3a.
+$$</div>
+
+<p><span class="i18n-en">The distance from <span class="rp-atom">A<sub class="rp-sub">0</sub></span> to <span class="rp-atom">A<sub class="rp-sub">6</sub></span> along $x$ is indeed one wavelength. The distance to <span class="rp-atom">A<sub class="rp-sub">1</sub></span> along $x$ is one sixth as large, so the wave takes one sixth of a period to travel that far. This is why the vibrations of <span class="rp-atom">A<sub class="rp-sub">0</sub></span> and <span class="rp-atom">A<sub class="rp-sub">1</sub></span> differ in phase by $360^\circ/6=60^\circ$.</span><span class="i18n-ja">確かに、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> から <span class="rp-atom">A<sub class="rp-sub">6</sub></span> までの距離は、$x$ 方向に測るとちょうど一波長になっている。隣の <span class="rp-atom">A<sub class="rp-sub">1</sub></span> までの距離はその $1/6$ なので、波がそこまで進むのにかかる時間も一周期の $1/6$ である。これが、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> と <span class="rp-atom">A<sub class="rp-sub">1</sub></span> の振動に $360^\circ/6=60^\circ$ の位相差が生じる理由である。</span></p>
+
+<p><span class="i18n-en">In general, if $\theta$ is the angle between the wavevector $\boldsymbol{q}$ and the primitive translation $\boldsymbol{a}$, the separation between unit cells measured along the direction of travel is $a\cos\theta$. The phase changes by $2\pi$ over one wavelength, so the phase difference between neighboring cells is</span><span class="i18n-ja">一般に、波数ベクトル $\boldsymbol{q}$ と基本並進ベクトル $\boldsymbol{a}$ のなす角を $\theta$ とすると、波の進む方向に測った単位胞間の距離は $a\cos\theta$ となる。一波長につき位相は $2\pi$ だけ変わるので、隣の単位胞との位相差は、</span></p>
+
+<div class="cc-equation g05-v2-equation">$$
+\Delta\phi=2\pi\frac{a\cos\theta}{\lambda}=|\boldsymbol{q}|a\cos\theta=\boldsymbol{q}\cdot\boldsymbol{a}
+$$</div>
+
+<p><span class="i18n-en">When we switch from LA to LO, both the wavevector and the primitive translation stay the same. This is why the two modes have the same phase difference even though they have different frequencies and different atomic motion within the unit cell.</span><span class="i18n-ja">と表せる。LAからLOへ分枝を替えても、波数ベクトルと基本並進ベクトルは変わらない。振動数も単位胞内の原子の動き方も異なる二つのモードで、同じ位相差が現れたのはこのためである。</span></p>
+
+<p><span class="i18n-en">Now move from the midpoint of <span class="rp-point">Γ</span>–<span class="rp-point">K</span> to <span class="rp-point">K</span>. How many cells away is the next atom that moves in step with <span class="rp-atom">A<sub class="rp-sub">0</sub></span>?</span><span class="i18n-ja">では、<span class="rp-point">Γ</span>–<span class="rp-point">K</span>の中点から<span class="rp-point">K</span>点へ移ると、<span class="rp-atom">A<sub class="rp-sub">0</sub></span> の動きと次にそろうのは、いくつ先の原子だろうか。</span></p>
+
+<p><span class="i18n-en">At <span class="rp-point">K</span> the wavevector magnitude is twice its value at the midpoint, so the wavelength is half as long. Measured along the direction of wave travel, one wavelength now spans three intervals instead of six. As the wavevector approaches <span class="rp-point">K</span>, the peak of the <span class="rp-atom">A<sub class="rp-sub">3</sub></span> trace moves toward the next peak of the <span class="rp-atom">A<sub class="rp-sub">0</sub></span> trace. At <span class="rp-point">K</span>, neighboring unit cells along the row shown differ in phase by $120^\circ$, and <span class="rp-atom">A<sub class="rp-sub">0</sub></span>, <span class="rp-atom">A<sub class="rp-sub">3</sub></span> and <span class="rp-atom">A<sub class="rp-sub">6</sub></span> vibrate in phase.</span><span class="i18n-ja"><span class="rp-point">K</span>点では波数の大きさが中点の二倍になり、波長は半分になる。波の進む方向に測ると、これまで六つ先の原子までが一波長だったものが、今度は三つ先までで一波長になる。波数を徐々に<span class="rp-point">K</span>点へ近づけていくと、<span class="rp-atom">A<sub class="rp-sub">3</sub></span> の波形の山が <span class="rp-atom">A<sub class="rp-sub">0</sub></span> の次の山に近づいていく。<span class="rp-point">K</span>点に達すると、図の列に沿って隣り合う単位胞の位相差は $120^\circ$ となり、<span class="rp-atom">A<sub class="rp-sub">0</sub></span>、<span class="rp-atom">A<sub class="rp-sub">3</sub></span>、<span class="rp-atom">A<sub class="rp-sub">6</sub></span> が同位相で振動する。</span></p>
+
+<p><span class="i18n-en">Now look at how these three atoms move along $y$. Advance one quarter of a period from the moment when <span class="rp-atom">A<sub class="rp-sub">0</sub></span> is farthest to the right. All three red arrows vanish at the same time. The atoms are still displaced by the same amount along $y$ in the plane, relative to their own equilibrium positions. Their motion is in step in both the horizontal and perpendicular directions.</span><span class="i18n-ja">この三つの原子の $y$ 方向の動きにも注目してみよう。<span class="rp-atom">A<sub class="rp-sub">0</sub></span> が最も右にずれた瞬間から四分の一周期だけ進めると、三つの赤い矢印は同時に消える。それでも原子はそれぞれの平衡位置から面内の $y$ 方向に同じだけずれている。左右の動きも、これに垂直な方向の動きもそろっている。</span></p>
+
+<p><span class="i18n-en">In these three unit cells, the B atoms also vibrate in phase with one another. Even when A and B move differently within a unit cell, both undergo the same phase shift from one cell to the next. Along the other primitive translation direction, we can likewise find the phase difference by taking the dot product of the wavevector and the primitive translation vector in that direction.</span><span class="i18n-ja">この三つの単位胞では、B原子どうしも同位相で振動している。単位胞内でAとBの動き方が異なっていても、隣の単位胞へ移るときの位相のずれは二原子に共通している。もう一方の基本並進方向についても、波数ベクトルとその方向の基本並進ベクトルの内積から位相差を求められる。</span></p>
+
+<hr id="g05-closing">
+
+<p><span class="i18n-en">When a graphene sheet ripples gently, the carbon atoms sit above their equilibrium positions at a crest and below them at a trough. Looking at individual unit cells, we see that A and B move up and down nearly in step at both the crest and the trough. A crest and its neighboring trough are half a wavelength apart, so the same up-and-down motion is shifted by half a period between them.</span><span class="i18n-ja">グラフェンのシートが緩やかに波打つとき、山では炭素原子が平衡位置より上に、谷では下にずれている。一つひとつの単位胞に目を向けると、山でも谷でもAとBはほぼそろって上下している。山と隣の谷は半波長だけ離れているため、同じ上下運動が半周期ずれて現れているのである。</span></p>
+
+<p><span class="i18n-en">Whether we draw the crystal structure of graphene or its vibrations, we start with a primitive unit cell containing two carbon atoms. To draw the crystal structure, we repeat the arrangement of the two atoms in two directions in the plane. To draw a vibration, we repeat their motion with the phase shift set by the wavevector.</span><span class="i18n-ja">グラフェンの結晶構造を描くときも、その振動を描くときも、出発点は二つの炭素原子を含む原始単位胞である。結晶構造を描くときには二原子の配置を面内の二方向に繰り返し、振動を描くときには二原子の動きを、波数ベクトルが決める位相だけずらしながら繰り返す。</span></p>
+
+<p><span class="i18n-en"><strong>Even though a square of graphene just $1\,\text{µm}$ on a side contains about 38 million carbon atoms, the motion in one unit cell and the wavevector are enough to describe a single collective vibration across the sheet.</strong></span><span class="i18n-ja"><strong>わずか $1\,\text{µm}$ 四方に約3800万個の炭素原子が並んでいても、一つの単位胞の動きと波数ベクトルが分かれば、シート全体に広がる一つの集団振動を記述できる。</strong></span></p>
+</div>
+  </div>
+</section>
+
+  <div class="backrow"><div class="container"><a class="back-home" href="/learn/"><span class="i18n-en">&larr; Back to Notes</span><span class="i18n-ja">&larr; ノート一覧に戻る</span></a></div></div>
+  <footer class="site-footer"><div class="foot"><span class="foot-l">&copy; 2026 Kentaro Yumigeta</span><img class="hanko" src="/assets/img/hanko-seal.png" alt="" aria-hidden="true"></div></footer>
+  <script src="/assets/js/article-shell.js?v=topic-spacing-20260915-r3"></script>
+  <script src="/assets/vendor/three.min.js"></script>
+  <script src="/assets/js/graphene-raman-core.js"></script>
+  <script src="/assets/js/graphene-raman-views.js"></script>
+  <script src="/assets/js/graphene-raman-views-lattice.js"></script>
+  <script src="/assets/js/graphene-phonon-model.js"></script>
+  <script src="/assets/js/graphene-phonon-3d.js"></script>
+  <script type="module" src="/assets/js/g05-revision.mjs"></script>
+</body>
+</html>

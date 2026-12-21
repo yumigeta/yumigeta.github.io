@@ -507,7 +507,13 @@
         <p class="eq-block" id="eq2"><span class="i18n-en">$$\boldsymbol{\delta}_1=a_0(0,1) \tag{2}$$</span></p>
         <p class="i18n-en"><span class="i18n-en">The lower-right bond $\boldsymbol\delta_2$ makes an angle of $30^\circ$ with the $x$-axis, so its components are $(a_0\cos30^\circ,-a_0\sin30^\circ)$. The lower-left bond $\boldsymbol\delta_3$ is its mirror image, so only the sign of the $x$ component changes.</span></p>
 
-        <p class="raman-result-eq eq-block" id="eq3"><span class="i18n-en">$$\begin{aligned} \boldsymbol{\delta}_2&amp;=a_0\left(\frac{\sqrt3}{2},-\frac12\right)\\ \boldsymbol{\delta}_3&amp;=a_0\left(-\frac{\sqrt3}{2},-\frac12\right) \end{aligned} \tag{3}$$</span></p>
+        <p class="raman-result-eq eq-block" id="eq3"><span class="i18n-en">$$
+\begin{aligned}
+\boldsymbol\delta_2 &amp;= a_0\left(\frac{\sqrt3}{2},-\frac12\right),\\
+\boldsymbol\delta_3 &amp;= a_0\left(-\frac{\sqrt3}{2},-\frac12\right)
+\end{aligned}
+\tag{3}
+$$</span></p>
         <p class="i18n-en"><span class="i18n-en">To reach the nearest other A site, take two bond steps via B. The bond vectors point from A to B, so reverse the sign of the corresponding bond vector when going from B to a different A site.</span></p>
 
         <figure class="learn-panel g01-sheet g01-panel-04" id="geometry-panel-04">
@@ -576,10 +582,8 @@ $$</span></p>
 \end{aligned}
 \tag{5}
 $$</span></p>
-        <p class="i18n-en"><span class="i18n-en">Using <button type="button" class="eqref" data-eq="4">Equation (4)</button> and the corresponding expression for the second vector, we can check the lengths of both primitive vectors.</span></p>
+        <p class="i18n-en"><span class="i18n-en">Let us also check the lengths of the two vectors.</span></p>
 
-        <div class="eq-block i18n-en"><span class="i18n-en">$$\vert{}\boldsymbol{a}_1\vert{} =a_0\sqrt{\left(\frac{\sqrt3}{2}\right)^2+\left(\frac32\right)^2} =a_0\sqrt{\frac34+\frac94} =\sqrt3\,a_0$$</span></div>
-        <p class="i18n-en"><span class="i18n-en">The two vectors have the same length because their components differ only in the sign of the horizontal component.</span></p>
         <div class="raman-result-eq eq-block"><span class="i18n-en">$$
 |\boldsymbol{a}_1|
 =
@@ -722,46 +726,30 @@ $$</span></div>
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Here $i,j=1,2$, and $\delta_{ij}$ is the Kronecker delta. It is 1 when the indices are equal and 0 when they differ.</span></p>
 
-        <p class="i18n-en"><span class="i18n-en">Here we apply this relation to graphene's real-space vectors found in the previous section,</span></p>
-        <div class="eq-block i18n-en"><span class="i18n-en">$$
-\boldsymbol{a}_1
-=
-a_0\left(
-\frac{\sqrt3}{2},
-\frac32
-\right),
-\qquad
-\boldsymbol{a}_2
-=
-a_0\left(
--\frac{\sqrt3}{2},
-\frac32
-\right)
-$$</span></div>
-        <p class="i18n-en"><span class="i18n-en">to obtain graphene's reciprocal-lattice vectors $\boldsymbol{b}_1,\boldsymbol{b}_2$ explicitly.</span></p>
-        <p><span class="i18n-en">First, write the first primitive reciprocal-lattice vector in components</span></p>
-        <div class="eq-block i18n-en"><span class="i18n-en">$$\boldsymbol{b}_1=(b_{1x},b_{1y})$$</span></div>
-        <p class="i18n-en"><span class="i18n-en">Setting $j=1$ in <button type="button" class="eqref" data-eq="6">Equation (6)</button> gives the following two dot products.</span></p>
+        <p class="i18n-en"><span class="i18n-en">First set $\boldsymbol{b}_1=(b_{1x},b_{1y})$. With $j=1$, <button type="button" class="eqref" data-eq="6">Equation (6)</button> gives the following two dot products.</span></p>
         <div class="eq-block"><span class="i18n-en">$$
 \boldsymbol{a}_1\cdot\boldsymbol{b}_1=2\pi,
 \qquad
 \boldsymbol{a}_2\cdot\boldsymbol{b}_1=0
 $$</span></div>
-        <p><span class="i18n-en">Substituting the components of $(\boldsymbol{a}_1,\boldsymbol{a}_2)$ found in the previous section into these equations gives</span></p>
+        <p><span class="i18n-en">Substituting the components of $\boldsymbol{a}_1$ and $\boldsymbol{a}_2$ gives these simultaneous equations for the two unknown components.</span></p>
         <div class="eq-block" id="eq7"><span class="i18n-en">$$
 \begin{aligned}
-a_0\left(\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&amp;=2\pi,\\
-a_0\left(-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}\right)&amp;=0
+a_0\left(
+\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
+\right)
+&amp;=
+2\pi,
+\\
+a_0\left(
+-\frac{\sqrt3}{2}b_{1x}+\frac32b_{1y}
+\right)
+&amp;=
+0
 \end{aligned}
 \tag{7}
 $$</span></div>
-        <p><span class="i18n-en">Adding the two equations cancels the $b_{1x}$ terms because they have opposite signs. This gives</span></p>
-        <div class="eq-block i18n-en"><span class="i18n-en">$$3a_0b_{1y}=2\pi$$</span></div>
-        <p class="i18n-en"><span class="i18n-en">so the vertical component $b_{1y}$ is</span></p>
-        <div class="eq-block i18n-en"><span class="i18n-en">$$b_{1y}=\frac{2\pi}{3a_0}$$</span></div>
-        <p class="i18n-en"><span class="i18n-en">Substituting $b_{1y}$ into the second equation gives the horizontal component $b_{1x}$</span></p>
-        <div class="eq-block i18n-en">$$b_{1x}=\frac{2\pi}{\sqrt3a_0}$$</div>
-        <p class="i18n-en"><span class="i18n-en">The first primitive reciprocal-lattice vector is therefore</span></p>
+        <p class="i18n-en"><span class="i18n-en">Adding the two equations cancels the $b_{1x}$ terms because they have opposite signs, giving the vertical component $b_{1y}=\frac{2\pi}{3a_0}$. Substituting this into the second equation gives the horizontal component $b_{1x}=\frac{2\pi}{\sqrt3\,a_0}$ and determines the first primitive reciprocal-lattice vector.</span></p>
         <div class="raman-result-eq eq-block" id="eq8"><span class="i18n-en">$$
 \boldsymbol{b}_1
 =
@@ -771,13 +759,7 @@ $$</span></div>
 \right)
 \tag{8}
 $$</span></div>
-        <p><span class="i18n-en">For the second vector $\boldsymbol{b}_2$, solve the corresponding pair of dot-product conditions</span></p>
-        <div class="eq-block i18n-en">$$
-\boldsymbol{a}_1\cdot\boldsymbol{b}_2=0,
-\qquad
-\boldsymbol{a}_2\cdot\boldsymbol{b}_2=2\pi
-$$</div>
-        <p class="i18n-en"><span class="i18n-en">The $x$ component changes sign, giving</span></p>
+        <p class="i18n-en"><span class="i18n-en">Likewise, solving $\boldsymbol{a}_1\cdot\boldsymbol{b}_2=0$ and $\boldsymbol{a}_2\cdot\boldsymbol{b}_2=2\pi$ for $\boldsymbol{b}_2$ gives a vector whose $x$ component has the opposite sign.</span></p>
         <div class="raman-result-eq eq-block" id="eq9"><span class="i18n-en">$$
 \boldsymbol{b}_2
 =
@@ -795,7 +777,7 @@ $$</span></div>
 m'\boldsymbol{b}_1+n'\boldsymbol{b}_2
 \tag{10}
 $$</span></div>
-        <p><span class="i18n-en">The two primitive vectors both have length $4\pi/(3a_0)$ and meet at $120^\circ$. The points generated by their integer combinations form graphene's triangular reciprocal lattice.</span></p>
+        <p><span class="i18n-en">The two primitive vectors both have length $4\pi/(3a_0)$ and meet at $120^\circ$. The reciprocal-lattice points generated by <button type="button" class="eqref" data-eq="10">Equation (10)</button> therefore form a triangular lattice.</span></p>
         <figure class="learn-panel g01-sheet g01-panel-05" id="g01-panel-05" lang="en">
   <figcaption class="g01-sheet-title"><span class="g01-sheet-number">05</span><span>Lattice translations and plane-wave phase</span></figcaption>
   <p class="g01-sheet-intro" data-p5-intro>Arrows show the phase of the plane wave at lattice points. Vary the wavevector and compare the phase changes under translation.</p>
@@ -1071,10 +1053,15 @@ $$</span></div>
     <div class="demo-stage i18n-en"><div class="derivation">
         <p class="i18n-en"><span class="i18n-en">Adding a reciprocal-lattice vector $\boldsymbol{G}$ to $\boldsymbol{k}$ adds $\boldsymbol{G}\cdot\boldsymbol{R}$ to the phase advance under a lattice translation $\boldsymbol{R}$. This is an integer multiple of $2\pi$, so the phase factor $e^{i\boldsymbol{k}\cdot\boldsymbol{R}}$ stays the same for every Bravais-lattice translation $\boldsymbol{R}$. To group equivalent wavevectors, we take the region where the origin <span class="rp-point">Γ</span> is the closest reciprocal-lattice point. The region includes the boundary, where another reciprocal-lattice point is equally close.</span></p>
 
-        <p class="i18n-en"><span class="i18n-en">The six reciprocal-lattice points nearest to <span class="rp-point">Γ</span> are $\pm\boldsymbol{b}_1$, $\pm\boldsymbol{b}_2$, and $\pm(\boldsymbol{b}_1+\boldsymbol{b}_2)$.</span></p>
+        <p class="i18n-en"><span class="i18n-en">In this reciprocal lattice, the six closest points to <span class="rp-point">Γ</span> are</span></p>
+        <div class="eq-block i18n-en">$$
+\pm\boldsymbol{b}_1,\qquad
+\pm\boldsymbol{b}_2,\qquad
+\pm(\boldsymbol{b}_1+\boldsymbol{b}_2)
+$$</div>
 
 
-        <p class="i18n-en"><span class="i18n-en">Drawing the perpendicular bisectors between <span class="rp-point">Γ</span> and the surrounding reciprocal-lattice points encloses the region containing the wavevectors nearest to <span class="rp-point">Γ</span>. This is the first Brillouin zone. Because graphene's reciprocal lattice is triangular, the first Brillouin zone is a regular hexagon.</span></p>
+        <p class="i18n-en"><span class="i18n-en">The perpendicular bisectors of the segments from <span class="rp-point">Γ</span> to these points form a regular hexagon around the origin. This is the first Brillouin zone of graphene.</span></p>
 
         <p class="i18n-en"><span class="i18n-en">The center of this hexagon is <span class="rp-point">Γ</span>, its edge midpoints are called <span class="rp-point">M</span> points, and its vertices are called <span class="rp-point">K</span> and <span class="rp-point">K′</span> points. All of these points represent wavevectors in reciprocal space.</span></p>
 
@@ -1084,7 +1071,7 @@ $$</span></div>
   <div class="g01-sheet-field">
     <span data-zone-intro="points" hidden>The reciprocal-lattice points around Γ determine edge midpoint M and corner K.</span>
     <span data-zone-intro="real" hidden>Align the coordinate axes and compare the directions of the six nearest points in real and reciprocal space.</span>
-    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="Brillouin-zone construction"><button type="button" data-zone-mode="nearest" aria-pressed="true">Six nearest points</button><button type="button" data-zone-mode="bisectors" aria-pressed="false">Bisectors</button><button type="button" data-zone-mode="zone" aria-pressed="false">First zone</button><button type="button" data-zone-mode="points" aria-pressed="false">K and M</button><button type="button" data-zone-mode="real" aria-pressed="false">Compare real space</button></div></div>
+    <div class="g01-toolbar"><div class="g01-segments" role="group" aria-label="Brillouin-zone construction"><button type="button" data-zone-mode="nearest" aria-pressed="true">Six nearest points</button><button type="button" data-zone-mode="bisectors" aria-pressed="false">Perpendicular bisectors</button><button type="button" data-zone-mode="zone" aria-pressed="false">First zone</button><button type="button" data-zone-mode="points" aria-pressed="false">K and M</button><button type="button" data-zone-mode="real" aria-pressed="false">Compare real space</button></div></div>
     <div class="g01-zone-main" data-zone-construction>
       <svg class="g01-diagram g01-reciprocal-svg" data-g01-zone-diagram viewBox="0 0 400 378" role="img" aria-label="Construction of the first Brillouin zone from Γ and neighboring reciprocal-lattice points"></svg>
       <div class="g01-zone-facts">
@@ -1156,14 +1143,20 @@ $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Let <span class="rp-point">K</span> be the rightmost vertex. It lies at the intersection of the perpendicular bisectors of the segments from the origin to $\boldsymbol{b}_1$ and to $-\boldsymbol{b}_2$. It is therefore equidistant from the three reciprocal-lattice points $\boldsymbol{0}, \boldsymbol{b}_1, -\boldsymbol{b}_2$. These points form an equilateral triangle, so its circumcenter <span class="rp-point">K</span> coincides with its centroid and is given by the average of the three position vectors.</span></p>
 
         <div class="raman-result-eq eq-block" id="eq12"><span class="i18n-en">$$
+\begin{aligned}
 \boldsymbol{K}
-=
-\frac{0+\boldsymbol{b}_1-\boldsymbol{b}_2}{3}
-=
+&amp;=
+\frac{\mathbf0+\boldsymbol{b}_1-\boldsymbol{b}_2}{3}\\
+&amp;=
+\frac13
 \left(
-\frac{4\pi}{3\sqrt3a_0},
-0
+\frac{4\pi}{\sqrt3\,a_0},0
+\right)\\
+&amp;=
+\left(
+\frac{4\pi}{3\sqrt3\,a_0},0
 \right)
+\end{aligned}
 \tag{12}
 $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Let <span class="rp-point">K′</span> be the leftmost vertex. Its coordinates are the negatives of those of the rightmost vertex.</span></p>
@@ -1218,12 +1211,15 @@ $$</span></div>
         <p class="i18n-en"><span class="i18n-en">Can <span class="rp-point">K</span> and <span class="rp-point">K′</span> themselves be related by a reciprocal-lattice translation? Computing their difference gives</span></p>
 
         <div class="raman-result-eq eq-block" id="eq14"><span class="i18n-en">$$
+\begin{aligned}
 \boldsymbol{K}'-\boldsymbol{K}
-=
--2\boldsymbol{K}
-=
--\frac23\boldsymbol{b}_1
-+\frac23\boldsymbol{b}_2
+&amp;=
+-2\boldsymbol{K}\\
+&amp;=
+-\frac23(\boldsymbol{b}_1-\boldsymbol{b}_2)\\
+&amp;=
+-\frac23\boldsymbol{b}_1+\frac23\boldsymbol{b}_2
+\end{aligned}
 \tag{14}
 $$</span></div>
         <p><span class="i18n-en">Since $\boldsymbol{b}_1$ and $\boldsymbol{b}_2$ are linearly independent, the coefficients in this basis are unique. The coefficients $-2/3$ and $2/3$ are not integers, so the difference vector in <button type="button" class="eqref" data-eq="14">Equation (14)</button> is not a reciprocal-lattice vector.</span></p>

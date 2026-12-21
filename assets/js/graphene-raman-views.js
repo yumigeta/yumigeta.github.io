@@ -13,12 +13,28 @@
     return {colors:['--color-accent-suo','--color-teal','--color-sage','--color-terracotta','--color-neutral','--color-text'].map(v),
       ink:v('--color-text'),axis:v('--color-neutral'),grid:v('--color-neutral'),plate:v('--color-plate')};
   }
+  // Use the same runs for drawing and measuring a legend label.
+  function figureRuns(value) {
+    const units = { "nm⁻¹": "nm", "cm⁻¹": "cm" };
+    const parts = String(value).split(/(cm⁻¹|nm⁻¹|Γ|(?<![A-Za-z])K′?(?![A-Za-z])|(?<![A-Za-z0-9])(?:2D|D|G)(?![A-Za-z0-9])|\d+(?:\.\d+)?|[≈≲×–])/u).filter(Boolean);
+    return parts.flatMap(part => {
+      if (units[part]) return [{text: units[part], role: 'unit'}, {text: '−1', role: 'math', sup: true, script: true}];
+      if (/^(Γ|K′?)$/.test(part)) return [{text: part, role: 'point'}];
+      if (/^(2D|D|G)$/.test(part)) return [{text: part, role: 'identifier'}];
+      if (/^\d/.test(part)) return [{text: part, role: 'number'}];
+      if (/^[≈≲×–]$/.test(part)) return [{text: part, role: 'math'}];
+      return [{text: part, role: 'label'}];
+    });
+  }
   function pen(ctx){
     const p=palette();
     return {
       p,
-      text(x,y,s,size=13,align='left',color=p.ink){
-        ctx.fillStyle=color;ctx.font=size+'px "Shippori Mincho", Georgia, serif';ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);
+      text(x,y,s,sizeRole='label',align='left',color=p.ink){
+        const tick=sizeRole==='tick' && /^[−+\-]?\d+(?:\.\d+)?$/.test(s);
+        const runs=tick?[{text:String(s),role:'number'}]:figureRuns(s);
+        ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='alphabetic';
+        LearnPanelCanvas.paint(ctx,runs,x,y,tick?'tick':'label');
       },
       line(x,y,xx,yy,color=p.axis,width=1,dash=false){
         ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke();ctx.setLineDash([]);
@@ -45,16 +61,16 @@
       const yd=o.ydomain||[Math.min(0,...points.map(p=>p[1])),Math.max(...points.map(p=>p[1]))*1.15];
       const X=x=>L+(x-xd[0])/(xd[1]-xd[0])*(w-L-R),Y=y=>T+H-(y-yd[0])/(yd[1]-yd[0])*H;
       this.map={L,R,T,H,w,xd,yd,X,Y,invX:px=>xd[0]+(px-L)/(w-L-R)*(xd[1]-xd[0]),invY:py=>yd[0]+(T+H-py)/H*(yd[1]-yd[0])};
-      g.text(4,18,o.ylabel||'',12);
+      g.text(4,18,o.ylabel||'','label');
       for(const y of nice(...yd)){
         ctx.globalAlpha=.22;g.line(L,Y(y),w-R,Y(y),g.p.grid,.7);ctx.globalAlpha=1;
-        g.text(L-8,Y(y)+4,fmt(y,4),11,'right');
+        g.text(L-8,Y(y)+4,fmt(y,4),'tick','right');
       }
       for(const [x,label] of o.xticks||nice(...xd).map(x=>[x,fmt(x,4)])){
-        g.line(X(x),T+H,X(x),T+H+4);g.text(X(x),T+H+20,label,11,'center');
+        g.line(X(x),T+H,X(x),T+H+4);g.text(X(x),T+H+20,label,'tick','center');
       }
       g.line(L,T,L,T+H);g.line(L,T+H,w-R,T+H);
-      g.text((L+w-R)/2,T+H+42,o.xlabel||'',12,'center');
+      g.text((L+w-R)/2,T+H+42,o.xlabel||'','label','center');
       ctx.save();ctx.beginPath();ctx.rect(L,T,w-L-R,H);ctx.clip();
       (o.vlines||[]).forEach(x=>g.line(X(x),T,X(x),T+H,g.p.axis,o.vlineWidth||1.1));
       curves.forEach((curve,i)=>{
@@ -67,17 +83,17 @@
       });
       (o.guides||[]).forEach(gd=>g.line(X(gd[0]),T,X(gd[0]),T+H,g.p.axis,1,true));
       (o.markers||[]).forEach(m=>g.circle(X(m[0]),Y(m[1]),4,g.p.colors[m[3]||0]));ctx.restore();
-      (o.guides||[]).forEach(gd=>{if(gd[1])g.text(X(gd[0]),T+13,gd[1],12,'center',g.p.axis);});
-      (o.markers||[]).forEach(m=>{if(m[2])g.text(Math.max(25,Math.min(w-25,X(m[0]))),Math.max(T+12,Y(m[1])-10),m[2],12,'center',g.p.colors[m[3]||0]);});
-      (o.labels||[]).forEach(m=>{if(m[2])g.text(Math.max(25,Math.min(w-25,X(m[0]))),Math.max(T+12,Y(m[1])-10),m[2],12,'center',g.p.colors[m[3]||0]);});
+      (o.guides||[]).forEach(gd=>{if(gd[1])g.text(X(gd[0]),T+13,gd[1],'label','center',g.p.axis);});
+      (o.markers||[]).forEach(m=>{if(m[2])g.text(Math.max(25,Math.min(w-25,X(m[0]))),Math.max(T+12,Y(m[1])-10),m[2],'label','center',g.p.colors[m[3]||0]);});
+      (o.labels||[]).forEach(m=>{if(m[2])g.text(Math.max(25,Math.min(w-25,X(m[0]))),Math.max(T+12,Y(m[1])-10),m[2],'label','center',g.p.colors[m[3]||0]);});
       g.line(L,T,w-R,T);g.line(w-R,T,w-R,T+H);
       let x=L,y=T+H+(o.legendOffset===undefined?(o.xlabel?68:44):o.legendOffset);
       curves.forEach((c,i)=>{
-        if(!c.name)return;ctx.font='12px "Shippori Mincho", Georgia, serif';
-        const len=ctx.measureText(c.name).width+36;
+        if(!c.name)return;
+        const len=LearnPanelCanvas.measure(ctx,figureRuns(c.name),'label')+36;
         if(x+len>w-8){x=L;y+=19;}
         g.line(x,y-4,x+15,y-4,g.p.colors[c.colorIndex===undefined?i%6:c.colorIndex],c.legendWidth||1.8,c.dash);
-        g.text(x+20,y,c.name,12);x+=len;
+        g.text(x+20,y,c.name,'label');x+=len;
       });
     }};
   }
@@ -120,20 +136,20 @@
         const qDisplay=fmt(q,3),kDisplay=fmt(k,0);
         sketch(215,t('光の波数と地図の幅','Wavevector of light and the width of the map'),(g,w)=>{
           const L=42,R=w-34,y1=78,y2=170;
-          g.text((L+R)/2,30,'Γ–K ≈ '+kDisplay+' nm⁻¹',12,'center');
-          g.text((L+R)/2,47,t('比：約 '+ratioDisplay+' 倍','Ratio: about '+ratioDisplay+'×'),12,'center');
+          g.text((L+R)/2,30,'Γ–K ≈ '+kDisplay+' nm⁻¹','label','center');
+          g.text((L+R)/2,47,t('比：約 '+ratioDisplay+' 倍','Ratio: about '+ratioDisplay+'×'),'label','center');
           g.line(L,y1,R,y1,g.p.axis,1.2);g.line(L,y1-6,L,y1+6);g.line(R,y1-6,R,y1+6);
-          g.text(L,y1+24,'Γ',13,'center');g.text(R,y1+24,'K',13,'center');
+          g.text(L,y1+24,'Γ','label','center');g.text(R,y1+24,'K','label','center');
           g.line(L,y1,L+Math.max(1.5,(R-L)*q/k),y1,g.p.colors[0],6);
-          g.text(L+6,y1-12,'≲ '+qDisplay+' nm⁻¹',12,'left',g.p.colors[0]);
+          g.text(L+6,y1-12,'≲ '+qDisplay+' nm⁻¹','label','left',g.p.colors[0]);
           const xs=L+(R-L)*kmag/k;
           g.line(L,y1+9,L,y2-38,g.p.axis,.8,true);g.line(xs,y1+9,R,y2-38,g.p.axis,.8,true);
-          g.text((L+R)/2,y2-44,t('Γ 付近を拡大','Near Γ, magnified'),12,'center');
+          g.text((L+R)/2,y2-44,t('Γ 付近を拡大','Near Γ, magnified'),'label','center');
           g.line(L,y2,R,y2,g.p.axis,1.2);g.line(L,y2-6,L,y2+6);g.line(R,y2-6,R,y2+6);
-          g.text(L,y2+24,'Γ',13,'center');g.text(R,y2+24,'Γ 付近',11,'center');
+          g.text(L,y2+24,'Γ','label','center');g.text(R,y2+24,'Γ 付近','label','center');
           const xq=L+(R-L)*q/kmag;
           g.line(L,y2,xq,y2,g.p.colors[0],6);
-          g.text(xq,y2-12,'≲ '+qDisplay+' nm⁻¹',12,'center',g.p.colors[0]);
+          g.text(xq,y2-12,'≲ '+qDisplay+' nm⁻¹','label','center',g.p.colors[0]);
         });
         result='≲ '+qDisplay+' nm⁻¹'+t('、Γ–K ≈ '+kDisplay+' nm⁻¹、比：約 '+ratioDisplay+' 倍','; Γ–K ≈ '+kDisplay+' nm⁻¹; ratio: about '+ratioDisplay+' times');
         values={photon_difference_bound_nm_inv:q,K_nm_inv:k,ratio};break;

@@ -1,0 +1,188 @@
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] {
+  --g05-upright-math: KaTeX_Main, "Times New Roman", serif;
+  --g05-italic-math: KaTeX_Math, "Times New Roman", serif;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] :is(.rp-point, .rp-identifier) {
+  font-family: var(--g05-upright-math);
+  font-style: normal;
+  font-weight: 400;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] :is(.rp-variable, .rp-vector) {
+  font-family: var(--g05-italic-math);
+  font-style: italic;
+  font-weight: 400;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .rp-vector { font-weight: 700; }
+body[data-learn-slug="graphene-phonon-dispersion"] :is(.rp-atom, .rp-unit, .rp-number) {
+  font-family: var(--gothic);
+  font-style: normal;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .rp-identifier .rp-sub {
+  font-family: inherit;
+  font-style: normal;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .rp-atom > sub.rp-sub {
+  font: inherit;
+  font-size: .75em;
+  line-height: 0;
+  vertical-align: sub;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-panel {
+  --g05-a: var(--color-accent-suo);
+  --g05-b: var(--color-jade);
+  --g05-blue: var(--color-indigo);
+  --g05-accent: var(--learn-toggle-accent, var(--panel-selected-background));
+  --g05-quiet: var(--ink-2);
+  --g05-line: var(--rule);
+  --g05-neutral: var(--color-neutral);
+  --g05-paper: var(--color-bg);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1.8rem 0;
+  padding: clamp(12px, 2.8vw, 21px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--color-plate);
+  line-height: 1.5;
+  font-family: var(--gothic);
+  color: var(--ink);
+  font-size: var(--panel-label-size);
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-panel * { box-sizing: border-box; }
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-panel:is(.learn-panel) {
+  padding: clamp(12px, 2.8vw, 21px) !important;
+  border-radius: 14px !important;
+}
+.g05-v2-panel .g05-v2-head {
+  display: flex;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: clamp(8px, 2.2cqi, 14px);
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font: 700 clamp(1.02rem, 3.65cqi, 1.45rem)/1.34 var(--gothic);
+}
+.g05-v2-panel .g05-v2-head :is(strong, .g05-v2-title, .cc-panel-title) { font: inherit; }
+.g05-v2-panel .g05-v2-number {
+  flex: none;
+  min-inline-size: 2ch;
+  padding-inline-end: clamp(8px, 2.2cqi, 14px);
+  border-inline-end: 1px solid color-mix(in srgb, var(--color-neutral) 50%, var(--color-plate));
+  color: var(--g05-accent);
+  font: 700 clamp(.98rem, 3.55cqi, 1.4rem)/1.28 Inter, var(--gothic);
+}
+.g05-v2-panel .g05-v2-intro,
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-panel p.g05-v2-intro {
+  margin: clamp(6px, 1.5cqi, 10px) 0 clamp(10px, 2.2cqi, 15px);
+  color: var(--ink-2);
+  font: 400 clamp(.8rem, 2.5cqi, .94rem)/1.6 var(--gothic);
+}
+.g05-v2-panel .g05-v2-field {
+  min-width: 0;
+  padding: clamp(10px, 2.8cqi, 20px);
+  border: 1px solid var(--panel-field-border);
+  border-radius: 11px;
+  background: var(--color-bg);
+}
+.g05-v2-panel :is(button, input):focus-visible {
+  outline: 2px solid var(--g05-blue);
+  outline-offset: 2px;
+}
+.g05-v2-panel output { font-variant-numeric: tabular-nums; }
+.g05-v2-panel var { font-family: var(--g05-italic-math); }
+@container (max-width:450px) {
+  #g05-panel02.g05-v2-panel .g05p2-anchors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+  #g05-panel02.g05-v2-panel .g05p2-anchors button {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  #g05-panel03.g05-v2-panel button { min-height: 44px; }
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-equation {
+  max-width: 100%;
+  overflow-x: auto;
+}
+#g05-acoustic-dispersion .g05-acoustic-lines {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  column-gap: 1.25em;
+  align-items: baseline;
+  text-align: start;
+}
+#g05-acoustic-dispersion .g05-acoustic-branch { text-align: end; }
+#g05-closing {
+  margin-block: 1.8rem 1.4rem;
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+body[data-learn-slug="graphene-phonon-dispersion"] .g05-v2-header .pintro + .pintro { margin-block-start: .68em; }
+.g05-orbit-host { min-width: 0; }
+.g05-orbit-host > [hidden] { display: none !important; }
+.g05-orbit-view {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1.45;
+}
+#g05-panel02 .g05-orbit-view { min-height: 218px; aspect-ratio: 1.4; }
+#g05-panel03 .g05-orbit-view { aspect-ratio: 1.55; }
+.g05-orbit-view.g05-orbit-compact { aspect-ratio: 1.4; }
+.g05-orbit-view > .g05-orbit-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+.g05-orbit-canvas:active { cursor: grabbing; }
+.g05-orbit-canvas:focus-visible {
+  outline: 2px solid var(--g05-blue);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+.g05-orbit-view > .g05-orbit-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.g05-orbit-overlay .g05-orbit-sublattice-a { --g05-orbit-ink: var(--g05-a); }
+.g05-orbit-overlay .g05-orbit-sublattice-b { --g05-orbit-ink: var(--g05-b); }
+.g05-orbit-overlay .g05-orbit-ring { stroke: var(--g05-orbit-ink); stroke-width: 1.4px; }
+.g05-orbit-overlay .g05-orbit-atom-label,
+.g05-orbit-overlay .g05-orbit-axis-label,
+.g05-orbit-overlay .g05-orbit-translation-label {
+  font-size: 12px;
+  paint-order: stroke fill;
+  stroke: var(--g05-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.g05-orbit-overlay .g05-orbit-atom-label { fill: var(--g05-orbit-ink); }
+.g05-orbit-overlay .g05-orbit-axis-label { fill: var(--g05-quiet); }
+.g05-orbit-overlay-small .g05-orbit-axis-label { font-size: 9px; }
+.g05-orbit-overlay .g05-orbit-axis { stroke: var(--g05-quiet); stroke-width: 1px; }
+.g05-orbit-overlay .g05-orbit-axis-head { fill: var(--g05-quiet); }
+.g05-orbit-view > .g05-orbit-underlay { z-index: 0; }
+.g05-orbit-view > .g05-orbit-canvas { position: relative; z-index: 1; }
+.g05-orbit-view > .g05-orbit-overlay:not(.g05-orbit-underlay) { z-index: 2; }
+.g05-orbit-overlay .g05-orbit-translation { stroke: var(--g05-accent); stroke-width: 1.2px; stroke-dasharray: 3 3; }
+.g05-orbit-overlay .g05-orbit-translation-head,
+.g05-orbit-overlay .g05-orbit-translation-label { fill: var(--g05-accent); }
