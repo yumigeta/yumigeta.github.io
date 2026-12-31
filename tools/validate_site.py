@@ -2,7 +2,7 @@
 import json
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
-from build_site import ROOT, OUTPUT, ORIGIN, Document, Element, localized, strip_language
+from build_site import TOOL_PATHS, ROOT, OUTPUT, ORIGIN, Document, Element, localized, strip_language
 
 def check(condition, message):
     if not condition:
@@ -157,6 +157,14 @@ def validate():
         lastmod = article.get('lastmod') if article else registry.get('index_lastmod')
         for lang in ('en', 'ja'):
             expected[ORIGIN + localized(path, lang)] = lastmod
+    for path in TOOL_PATHS:
+        for lang in ('en', 'ja'):
+            route = localized(path, lang)
+            expected[ORIGIN + route] = None
+            source = (OUTPUT / route.strip('/') / 'index.html').read_text(encoding='utf-8')
+            check('noindex' not in source and 'rel="canonical" href="' + ORIGIN + route + '"' in source,
+                  'Wrong public tool metadata: ' + route)
+            check('/dev/' not in source, 'Development link on ' + route)
     actual = {n.findtext('s:loc', namespaces=ns): n.findtext('s:lastmod', namespaces=ns) for n in entries}
     check(actual == expected and len(entries) == len(expected), 'Sitemap page metadata or dates incorrect')
 
@@ -164,14 +172,13 @@ def validate():
     check({n.findtext('s:loc', namespaces=ns) for n in learn}
           == {ORIGIN + localized(p, lang) for p in paths for lang in ('en', 'ja')}, 'Sitemap routes incorrect')
     check(all(len(n.findall('x:link', ns)) == 3 for n in learn), 'Sitemap language alternates missing')
-    drafts = 0
-    for file in (ROOT / 'learn').rglob('index.html'):
-        path = '/' + file.parent.relative_to(ROOT).as_posix() + '/'
-        if path not in paths and path not in excluded_paths and 'noindex' in file.read_text(encoding='utf-8'):
-            check('noindex' in (OUTPUT / file.relative_to(ROOT)).read_text(encoding='utf-8'), 'Draft lost noindex')
-            check(not (OUTPUT / 'ja' / file.relative_to(ROOT)).exists(), 'Draft localized for publication')
-            drafts += 1
-    print(f'PASS: {len(paths) * 2} localized pages; metadata, links, figures, scripts, sitemap; {drafts} drafts remain noindex.')
+    for prefix in ('learn', 'ja/learn', 'tools', 'ja/tools'):
+        public = paths if prefix.endswith('learn') else TOOL_PATHS
+        lang = 'ja' if prefix.startswith('ja/') else 'en'
+        allowed = {OUTPUT / localized(path, lang).strip('/') / 'index.html' for path in public}
+        check(set((OUTPUT / prefix).rglob('*.html')) == allowed, 'Unexpected page in ' + prefix)
+    check(not any(OUTPUT.rglob('dev')), 'Development directory in production')
+    print(f'PASS: {len(paths) * 2} Learn pages and {len(TOOL_PATHS) * 2} tool pages; metadata, links and sitemap.')
 
 if __name__ == '__main__':
     validate()

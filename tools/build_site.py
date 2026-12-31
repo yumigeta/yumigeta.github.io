@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_site'
 ORIGIN = 'https://yumigeta.com'
+TOOL_PATHS = ('/tools/', '/tools/vapor-pressure/')
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 class Element:
@@ -223,6 +224,13 @@ def sitemap_document(registry, sources):
             for alternate in ('en', 'ja', 'x-default'):
                 ET.SubElement(item, '{http://www.w3.org/1999/xhtml}link', rel='alternate', hreflang=alternate,
                               href=ORIGIN + localized(path, 'ja' if alternate == 'ja' else 'en'))
+    if (ROOT / 'site/public-tools').is_dir():
+        for path in TOOL_PATHS:
+            for lang in ('en', 'ja'):
+                item = add_url(localized(path, lang), None)
+                for alt in ('en', 'ja', 'x-default'):
+                    ET.SubElement(item, '{http://www.w3.org/1999/xhtml}link', rel='alternate', hreflang=alt,
+                                  href=ORIGIN + localized(path, 'ja' if alt == 'ja' else 'en'))
     ET.indent(sitemap)
     return sitemap
 
@@ -280,8 +288,15 @@ def build():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
     (OUTPUT / '.generated-site').write_text('tools/build_site.py\n', encoding='utf-8')
-    for directory in ('assets', 'learn', 'publications', 'styleguide'):
-        shutil.copytree(ROOT / directory, OUTPUT / directory, ignore=copy_ignore)
+    # Generated Learn routes are the only article HTML included in production.
+    def production_ignore(directory, names):
+        ignored = copy_ignore(directory, names)
+        if Path(directory).is_relative_to(ROOT / 'learn'):
+            ignored.update(name for name in names if name.endswith('.html') or name == 'dev')
+        return ignored
+
+    for directory in ('assets', 'learn', 'publications'):
+        shutil.copytree(ROOT / directory, OUTPUT / directory, ignore=production_ignore)
     for file in ROOT.iterdir():
         if file.is_file() and (file.suffix in ('.html', '.ico') or file.name in ('CNAME', 'robots.txt')):
             shutil.copy2(file, OUTPUT / file.name)
@@ -303,6 +318,13 @@ def build():
         file = OUTPUT / path.strip('/') / 'index.html'
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding='utf-8')
+    public_tools = ROOT / 'site/public-tools'
+    for path in TOOL_PATHS:
+        for lang in ('en', 'ja'):
+            route = localized(path, lang).strip('/')
+            (OUTPUT / route).mkdir(parents=True, exist_ok=True)
+            shutil.copy2(public_tools / route / 'index.html', OUTPUT / route / 'index.html')
+    shutil.copytree(public_tools / 'tools/_assets', OUTPUT / 'tools/_assets')
     ET.ElementTree(sitemap).write(OUTPUT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
     if v2_routes:
         embed_article_shell(ROOT, OUTPUT, v2_routes)

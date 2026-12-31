@@ -1,0 +1,185 @@
+<!doctype html><html lang="ja" data-page-lang="ja" data-lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://yumigeta.com/ja/tools/vapor-pressure/">
+<meta property="og:url" content="https://yumigeta.com/ja/tools/vapor-pressure/">
+<meta name="description" content="元素を選び、温度から蒸気圧を、蒸気圧から必要な温度を比較する。">
+<meta property="og:title" content="元素の蒸気圧曲線 | Kentaro Yumigeta">
+<meta name="twitter:title" content="元素の蒸気圧曲線 | Kentaro Yumigeta">
+<link rel="alternate" hreflang="en" href="https://yumigeta.com/tools/vapor-pressure/">
+<link rel="alternate" hreflang="ja" href="https://yumigeta.com/ja/tools/vapor-pressure/">
+<link rel="alternate" hreflang="x-default" href="https://yumigeta.com/tools/vapor-pressure/">
+<title>元素の蒸気圧曲線 | Kentaro Yumigeta</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/tools/_assets/common.css">
+<link rel="stylesheet" href="/tools/_assets/vapor-pressure/style.css">
+<script type="module" src="/tools/_assets/vapor-pressure/app.mjs"></script>
+<script defer src="/assets/js/lang-toggle.js"></script>
+<script defer src="/tools/_assets/nav.js"></script></head>
+<body class="mt-page">
+<header class="site-nav"><div class="nav has-language"><a class="brand" href="/" aria-label="Kentaro Yumigeta"><img class="seal-img" src="/assets/img/hanko-seal.png" alt=""></a>
+<nav class="links" aria-label="グローバルナビゲーション"><a href="/#news">ニュース</a><a href="/#research">研究</a><a href="/#publications">論文</a><a href="/#learn">ノート</a><a href="/ja/tools/" aria-current="page">ツール</a><a href="/#cv">CV</a></nav><div class="nav-actions"><a class="end" href="/#contact">連絡先</a><details class="language-menu"><summary aria-label="Language / 言語"><span class="language-current">日本語</span></summary><div class="language-options"><a class="lang-option" data-language="en" lang="en" href="/tools/vapor-pressure/">English</a><a class="lang-option" data-language="ja" lang="ja" href="/ja/tools/vapor-pressure/" aria-current="true">日本語</a></div></details></div></div></header>
+<main class="mt-main" data-material-tool="vapor-pressure">
+<div class="vp-toolbar" id="vp-graph-start">
+  <h1 class="mt-title"><span class="i18n-ja">元素の蒸気圧曲線</span><span class="i18n-en">Vapor Pressure of the Elements</span></h1>
+  <div class="vp-options">
+    <div class="vp-toggle" role="group" aria-label="Temperature / pressure">
+      <button type="button" class="mt-button" data-vp-mode="temperature" aria-pressed="true"><span class="i18n-ja">温度を指定</span><span class="i18n-en">Set temperature</span></button>
+      <button type="button" class="mt-button" data-vp-mode="pressure" aria-pressed="false"><span class="i18n-ja">蒸気圧を指定</span><span class="i18n-en">Set pressure</span></button>
+    </div>
+    <div class="vp-inputs" id="vp-temperatures">
+      <label class="vp-field"><span class="vp-sr"><span class="i18n-ja">絶対温度</span><span class="i18n-en">Temperature in kelvin</span></span><input id="vp-kelvin" type="number" step="any" value="1300"><span aria-hidden="true">K</span></label>
+      <span aria-hidden="true" class="vp-exchange">⇌</span>
+      <label class="vp-field vp-celsius"><span class="vp-sr"><span class="i18n-ja">セルシウス温度</span><span class="i18n-en">Temperature in Celsius</span></span><input id="vp-celsius" type="number" step="any" value="1026.85"><span aria-hidden="true">°C</span></label>
+    </div>
+    <div class="vp-inputs" id="vp-pressures" hidden>
+      <label class="vp-field vp-pressure"><span class="vp-sr"><span class="i18n-ja">目標の蒸気圧</span><span class="i18n-en">Target vapor pressure</span></span><input id="vp-pascals" type="number" step="any" value="1"><span id="vp-field-unit">Torr</span></label>
+    </div>
+    <div class="vp-units" role="group" aria-labelledby="vp-units-label">
+      <span id="vp-units-label"><span class="i18n-ja">圧力の単位</span><span class="i18n-en">Pressure unit</span></span>
+      <button type="button" class="mt-button" data-vp-unit="Torr" aria-pressed="true">Torr</button>
+      <button type="button" class="mt-button" data-vp-unit="mbar" aria-pressed="false">mbar</button>
+      <button type="button" class="mt-button" data-vp-unit="Pa" aria-pressed="false">Pa</button>
+    </div>
+  </div>
+</div>
+<p id="vp-input-status" class="vp-input-status" role="status" hidden></p>
+
+<div class="vp-legend">
+  <strong><span class="i18n-ja">蒸気圧</span><span class="i18n-en">Vapor pressure</span> <span id="vp-axis-unit"></span></strong>
+  <span class="vp-guide">
+    <span><i class="vp-valid" aria-hidden="true"></i><span class="i18n-ja">適用範囲内</span><span class="i18n-en">In range</span></span>
+    <span><i class="vp-inferred" aria-hidden="true"></i><span class="i18n-ja">推定・外挿</span><span class="i18n-en">Estimated / extrapolated</span></span>
+    <span><i aria-hidden="true"></i><span class="i18n-ja">融点</span><span class="i18n-en">Melting point</span></span>
+    <span><i class="vp-boil" aria-hidden="true"></i><span class="i18n-ja">通常沸点</span><span class="i18n-en">Boiling point</span></span>
+  </span>
+  <div class="vp-view-controls" role="group" aria-labelledby="vp-view-label">
+    <span class="vp-sr" id="vp-view-label"><span class="i18n-ja">グラフの表示範囲</span><span class="i18n-en">Chart view</span></span>
+    <button type="button" id="vp-measure" aria-controls="vp-plot" aria-pressed="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-crosshair-circle" aria-hidden="true">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path d="M12 2v5" />
+        <path d="M12 17v5" />
+        <path d="M2 12h5" />
+        <path d="M17 12h5" />
+      </svg>
+      <span class="vp-tool-label"><span class="i18n-ja">読み取り</span><span class="i18n-en">Read</span></span>
+    </button>
+    <button type="button" id="vp-pan" aria-controls="vp-plot" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-move" aria-hidden="true">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M18 9l3 3l-3 3" />
+        <path d="M15 12h6" />
+        <path d="M6 9l-3 3l3 3" />
+        <path d="M3 12h6" />
+        <path d="M9 18l3 3l3 -3" />
+        <path d="M12 15v6" />
+        <path d="M15 6l-3 -3l-3 3" />
+        <path d="M12 3v6" />
+      </svg>
+      <span class="vp-tool-label"><span class="i18n-ja">移動</span><span class="i18n-en">Pan</span></span>
+    </button>
+    <button type="button" id="vp-zoom-area" aria-controls="vp-plot" aria-pressed="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-zoom-in-area" aria-hidden="true">
+        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+        <path d="M15 13v4" />
+        <path d="M13 15h4" />
+        <path d="M10 15a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
+        <path d="M22 22l-3 -3" />
+        <path d="M6 18h-1a2 2 0 0 1 -2 -2v-1" />
+        <path d="M3 11v-1" />
+        <path d="M3 6v-1a2 2 0 0 1 2 -2h1" />
+        <path d="M10 3h1" />
+        <path d="M15 3h1a2 2 0 0 1 2 2v1" />
+      </svg>
+      <span class="vp-tool-label"><span class="i18n-ja">範囲拡大</span><span class="i18n-en">Zoom to area</span></span>
+    </button>
+    <span class="vp-tool-divider" aria-hidden="true"></span>
+    <button type="button" id="vp-zoom-out" aria-controls="vp-plot">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+      <span class="vp-tool-label"><span class="i18n-ja">縮小</span><span class="i18n-en">Zoom out</span></span>
+    </button>
+    <button type="button" id="vp-zoom-in" aria-controls="vp-plot">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+      <span class="vp-tool-label"><span class="i18n-ja">拡大</span><span class="i18n-en">Zoom in</span></span>
+    </button>
+    <button type="button" id="vp-zoom-reset" aria-controls="vp-plot">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>
+      <span class="vp-tool-label"><span class="i18n-ja">全体表示</span><span class="i18n-en">Full view</span></span>
+    </button>
+  </div>
+</div>
+<div class="vp-chart">
+  <svg id="vp-plot" role="slider" tabindex="0" aria-describedby="vp-plot-description"></svg>
+  <p class="vp-sr" id="vp-plot-description"><span class="i18n-ja">蒸気圧曲線。標準大気圧は1 atm。範囲拡大ではドラッグで囲んだ部分を拡大する。矢印キーで値の指定またはパン、＋と−で拡大縮小、0で全体表示。</span><span class="i18n-en">Vapor-pressure curves. The reference line marks 1 atm. Select area zoom and drag a rectangle. Arrow keys adjust the reading or pan. Use + and − to zoom and 0 to reset.</span></p>
+  <!-- Tabler Icons v3.64.0 · https://tabler.io/icons
+  MIT License
+
+  Copyright (c) 2020-2026 Paweł Kuna
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+  -->
+</div>
+<div class="vp-plot-note">
+  <span id="vp-coverage" hidden></span>
+  <span id="vp-drag-hint"></span>
+  <strong><span class="i18n-ja">絶対温度</span><span class="i18n-en">Absolute temperature</span> (K)</strong>
+  <a href="#vp-elements"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1H5a1 1 0 0 1 -1 -1V5a1 1 0 0 1 1 -1M4 10h16M4 15h16M10 4v16M15 4v16"/></svg><span class="i18n-ja">元素を選ぶ</span><span class="i18n-en">Choose elements</span></a>
+</div>
+<div id="vp-readout" role="region" aria-labelledby="vp-condition">
+  <strong id="vp-condition"></strong><span id="vp-out-count"></span>
+</div>
+<div class="vp-lower">
+  <section class="vp-picker" aria-labelledby="vp-elements">
+    <div class="vp-section-head">
+      <h2 id="vp-elements" tabindex="-1"><span class="i18n-ja">元素を選ぶ</span><span class="i18n-en">Choose elements</span></h2>
+      <span id="vp-count"></span>
+      <button type="button" id="vp-default"><span class="i18n-ja">初期選択に戻す</span><span class="i18n-en">Reset selection</span></button>
+      <button class="mt-button vp-clear" type="button" id="vp-clear"><span class="i18n-ja">すべて解除</span><span class="i18n-en">Clear all</span></button>
+    </div>
+    <div class="vp-table-scroll" role="region" tabindex="0" aria-labelledby="vp-elements">
+      <div class="vp-periodic" id="vp-periodic">
+        <span class="vp-unavailable-key"><i class="vp-available" aria-hidden="true"></i><span class="i18n-ja">選択可</span><span class="i18n-en">Available</span><i aria-hidden="true"></i><span class="i18n-ja">データなし</span><span class="i18n-en">No data</span></span>
+</div>
+    </div>
+  </section>
+  <section class="vp-compare" aria-labelledby="vp-results-title">
+    <div class="vp-section-head">
+      <h2 id="vp-results-title"></h2>
+      <span class="vp-secondary" id="vp-results-secondary"></span>
+    </div>
+    <div class="vp-results-scroll" role="region" tabindex="0" aria-labelledby="vp-results-title">
+      <table id="vp-results">
+        <thead></thead><tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<div class="vp-sources">
+  <p class="vp-source"><a href="?view=method"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19V4h13a1 1 0 0 1 1 1v15H7a2 2 0 0 1 0 -4h12M9 4v12M12 8h4M12 11h2"/></svg><span class="i18n-ja">データの出典と計算方法</span><span class="i18n-en">Data sources and methods</span></a></p>
+  <span id="vp-caveat" hidden><span class="i18n-ja">† 推定・外挿または元データの範囲未確認</span><span class="i18n-en">† Estimate, extrapolation or unconfirmed source range</span></span>
+  <a href="#vp-graph-start"><span class="i18n-ja">上部に戻る</span><span class="i18n-en">Back to top</span></a>
+</div>
+<div id="vp-detail" role="tooltip" hidden></div>
+<p class="mt-back"><a href="/ja/tools/"><svg viewBox="0 0 24 24" class="mt-arrow" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M20 12H4m7-7-7 7 7 7"/></svg>ツール一覧に戻る</a></p></main></body></html>
