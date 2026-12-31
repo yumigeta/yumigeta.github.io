@@ -33,6 +33,8 @@
 
   document.addEventListener('DOMContentLoaded', function(){
     updateLearnLinks();
+    var tools = document.getElementById("tools-index");
+    if (tools && lang === "ja") tools.href = "/ja/tools/";
     var btn = document.querySelector('.lang-btn');
     if(!btn) return;
     if (pageLang) {
