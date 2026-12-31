@@ -1,0 +1,428 @@
+#junction {
+ --line:var(--mt-line); --accent:var(--mt-accent); --cream:#f8f6ee; --muted:#65655e; --hot:#b43825; --cool:#07766f;
+ font-size:13px; line-height:1.45; letter-spacing:0;
+}
+#junction [hidden]{display:none}
+#junction :is(h1,h2,h3,nav,footer,section){margin:0;padding:0;font-family:inherit;letter-spacing:0}
+#junction h1{font-size:24px}
+#junction h2{font-size:18px}
+#junction h3{font-size:15px}
+#junction :is(select,input:not([type=radio]),.mt-button){min-height:0;height:34px;padding:4px 9px;background-color:white}
+#junction button:where(:not(.mt-button,.grip)){background:none;border:0;padding:0;color:var(--accent);font-weight:600}
+#junction #go{background:var(--accent);padding:0 14px;white-space:nowrap}
+#junction :is(.top,.toolbar,.metalControls,.legend,.diagramTitle,.formula,.key,.tune>div,footer){display:flex;align-items:center;gap:16px}
+#junction .top{justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:14px}
+#junction nav{display:flex;flex:none}
+#junction nav button{padding:12px 18px;color:var(--muted);font-size:15px;border-bottom:3px solid transparent}
+#junction nav button[aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:700}
+
+.metalControls>div{padding:0 18px}
+
+.tune{border-right:1px solid var(--line)}
+#junction select,.types,.config .unit{display:flex;margin-top:5px;font-size:14px;font-weight:600}
+#junction select{width:100%;min-width:0}
+.material label{min-width:0}
+#junction .config .types{gap:0;border:1px solid var(--line);border-radius:5px;background:white}
+#junction .config .types button{height:100%;flex:1;border:0;text-decoration:none;border-radius:4px 0 0 4px;color:var(--muted)}
+#junction .config .types button:last-child{border-radius:0 4px 4px 0}
+#junction .config .types button[aria-checked=true]{color:white;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#junction .config .types button:focus-visible{outline:2px solid #226ab1;outline-offset:2px;z-index:1}
+
+.unit{display:inline-flex;align-items:center;background:white;border:1px solid var(--line);border-radius:5px;max-width:100%;padding-right:8px;color:var(--muted);gap:3px}
+#junction .unit input{border:0;width:74px;min-width:0;font-size:15px;appearance:textfield}
+.unit input::-webkit-inner-spin-button{appearance:none}
+#junction input:invalid{outline:1px solid var(--hot)}
+.mini{background:white;margin:0;font-weight:600;border:1px solid #e6e3db;border-radius:4px}
+.cb,.vb{display:flex;align-items:center;justify-content:space-between;height:23px;padding:0 7px;font-size:12px}
+.cb{color:#225f9d;background:#e6f1fa;border-bottom:2px solid}
+.vb{color:var(--hot);background:#faeae4;border-top:2px solid}
+.gap,.drawing,.rail,.scale,.plot{position:relative}
+.gap{height:74px;cursor:default;color:var(--accent);background:linear-gradient(to right,transparent 49.7%,#dcc8b2 50%,transparent 50.5%)}
+.level{position:absolute;top:var(--level);width:100%;border-top:2px dashed;height:0}
+#junction .quantity,#junction .difference,#junction .density{display:inline-block;white-space:nowrap;font-style:normal}
+#junction .quantity,#junction .drawing :is(.quantity-symbol,.quantity-index){font-family:"Times New Roman",serif;font-weight:400}
+#junction .quantity var,#junction .drawing .quantity-symbol{font-style:italic}
+#junction .quantity sub,#junction .density sup{font-size:72%;font-style:normal}
+#junction .drawing .quantity-symbol{font-size:max(13px,1em)}
+#junction .drawing .quantity-index{font-size:max(10px,.72em);font-style:normal}
+@media(max-width:540px){
+ #junction .drawing .quantity-symbol{font-size:16px}
+ #junction .drawing .quantity-index{font-size:12px}
+}
+#junction .quantity sub,#junction .density sup{position:static;line-height:0;vertical-align:-.22em}
+#junction .density sup{vertical-align:.5em}
+#junction .mini .quantity{font-size:14px;line-height:1}
+#junction .mini .level .quantity{position:absolute;top:-1px;left:8px;transform:translateY(-50%);padding:1px 2px;background:white}
+#junction .grip{display:grid;place-content:center;position:absolute;top:var(--level);left:50%;transform:translate(-50%,-50%);cursor:ns-resize;touch-action:none;background:transparent;border:0;width:38px;height:38px;z-index:2;padding:0}
+.grip:after{content:"";background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 9l5-5 5 5M7 15l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-radius:50%;border:2px solid white;color:white;box-sizing:content-box;width:22px;font: bold 16px/22px Arial}
+#bandGrip.grip{left:61%}
+#dim{position:absolute;right:8%;border-left:1px solid}
+#dim:before,#dim:after{content:"";position:absolute;left:-3px;border:3px solid transparent;border-bottom:5px solid}
+#dim:before{top:-4px}
+#dim:after{bottom:-4px;transform:rotate(180deg)}
+
+.entry h3,.toolbar h2{color:var(--ink)}
+.entry h3 span,.total output,.delta output{color:var(--accent)}
+
+
+.total output,.delta output{display:block;font-size:31px;font-weight:700;margin:5px 0}
+.total small{font-size:16px}
+
+#junction .toolbar{margin:18px 0 14px;gap:10px;flex-wrap:wrap}
+#junction .key{margin-right:auto;color:var(--muted);font-size:12px}
+#junction #sort,#junction #search{margin:0;width:auto;font-size:13px}
+#junction #search{width:176px}
+.scroll,.pairWrap{overflow:auto;overscroll-behavior:contain}
+.scroll{max-height:565px}
+#junction table{table-layout:fixed;border-collapse:separate;border-spacing:0;min-width:1020px;width:100%;font-size:13px}
+#junction :is(th,td){height:35px;border:0;border-bottom:1px solid #eeece6;text-align:center;padding:0 6px;white-space:nowrap}
+#junction th{position:sticky;top:0;z-index:3;background:#fafaf7;height:75px}
+#junction th small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+#list :is(th,td):first-child{width:4%}
+#list :is(th,td):nth-child(2){width:14%;text-align:left}
+#list :is(th,td):nth-child(3){width:11%;padding-right:12px;text-align:right}
+#list :is(th,td):nth-child(5){width:14%;text-align:right}
+#list :is(th,td):nth-child(6){width:11%}
+#list td b{display:inline-block;width:34px;font-size:14px}
+#list tr{cursor:pointer}
+#list tr:is(.picked,:hover){background:#f6f1e6}
+#list .picked td:first-child{box-shadow:inset 3px 0 var(--accent)}
+#list .picked{font-weight:700}
+#list td:nth-last-child(-n+2){color:var(--tone)}
+#list td svg{vertical-align:middle}
+#list #axis,#list .plot{padding:0}
+.scale{height:54px}
+#junction #axis{overflow:visible}
+#list .scale span:first-of-type{transform:none;left:0!important}
+#list .scale span:last-of-type{transform:translateX(-100%);left:100%!important}
+#junction .plot{isolation:isolate;background-size:var(--grid) 100%}
+#junction .scroll{scrollbar-width:thin}
+#junction .mt-title{padding-bottom:5px}
+#junction .key{gap:12px}
+#junction #reset{padding:2px 0}
+#junction .results .info{font-weight:600}
+#junction .entry h3{color:var(--ink)}
+#junction .legend #zoom{border-left:1px solid var(--line);padding-left:12px}
+#junction #zoom:hover,#junction #reset:hover{text-decoration:underline}
+#junction .mini .level{width:100%}
+
+#junction .rail{margin-inline:14px}
+#junction .grip:after{line-height:22px;height:22px}
+#junction #bandGrip{left:61%}
+@media(max-width:680px){
+
+
+ #junction .formula{gap:3px;font-size:11px}
+ #junction .formula strong{font-size:13px}
+
+
+ #junction .diagramTitle small{font-size:10px}
+ #junction .pair .diagramTitle b{font-size:11px}
+
+ #junction .pair section:first-child{padding-right:8px}
+ #junction .pair section+section{padding-left:8px}
+ #junction .results .info{font-size:12px}
+ #junction .diagramTitle{gap:7px}
+ #junction .diagramTitle h2{font-size:16px}
+ #junction .legend #zoom{padding:6px 0;border:0}
+
+ #junction .rail{margin-left:8px}
+
+
+}
+.scale div{display:flex;justify-content:space-between;color:var(--hot)}
+.scale b:first-child,#list[data-type=p] .scale b:last-child{color:var(--cool)}
+#list[data-type=p] .scale b:first-child{color:var(--hot)}
+.scale strong{position:absolute;top:0;transform:translateX(-50%);color:var(--accent);background:#fafaf7}
+.scale i{display:block;background:var(--range);height:6px;margin-top:5px;border-radius:5px}
+.scale i:before,#ticks strong:after{content:"";position:absolute;left:var(--base);transform:translateX(-50%);border:5px solid transparent;border-top:6px solid var(--accent);top:18px}
+.scale span,#ticks span{position:absolute;transform:translateX(-50%);font-size:11px;bottom:0;font-weight:500}
+.plot{background:linear-gradient(to right,#edece640 1px,transparent 1px) 0 0/var(--grid) 100%}
+.plot:before{content:"";position:absolute;inset:0;background:var(--range);opacity:.085}
+.plot:after{content:"";position:absolute;left:var(--base);top:0;height:calc(100% + 1px);border-left:1px solid #917256}
+.plot>*{position:absolute;top:50%;transform:translateY(-50%);background:var(--tone);height:1px;z-index:1}
+.plot .dot{border-radius:50%;width:10px;height:10px;border:1px solid white;transform:translate(-50%,-50%)}
+.picked .dot{outline:1px solid var(--tone)}
+.plot .bar{height:7px;border-inline:1px solid var(--tone)}
+#junction footer{width:100%;flex-flow:row wrap;gap:6px 16px;text-align:left;border-top:1px solid var(--line);padding-top:12px;margin-top:10px;justify-content:space-between;font-size:12px;color:var(--muted)}
+#junction a{color:var(--accent);text-decoration:underline}
+
+.metalControls{padding:15px 0;color:var(--muted)}
+.metalControls label{width:16%}
+.tune{flex:1;border-left:1px solid var(--line)}
+.rail{flex:1;margin:0 13px;height:40px;display:grid;align-items:center}
+#ticks span{bottom:-4px}
+#ticks strong{position:absolute;top:-16px;transform:translateX(-50%);color:var(--accent);white-space:nowrap;font-size:12px}
+#ticks strong:after{left:50%}
+#ticks{position:absolute;inset:0;pointer-events:none}
+#junction #slider{width:100%;height:6px;appearance:none;padding:0;border-radius:5px;margin:0}
+#slider::-webkit-slider-thumb{appearance:none;background:var(--tone);width:15px;height:15px;border-radius:50%;border:2px solid white;outline:2px solid var(--tone)}
+.delta output{font-size:19px}
+#junction .legend{border-block:1px solid var(--line);padding:8px 0;color:var(--muted);flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:24px;border-top:2px dashed;vertical-align:middle;margin-right:6px}
+.legend span:nth-child(2):before{color:#955523}
+.legend span:nth-child(3):before{border-top:2px solid #226ab1}
+.legend span:nth-child(4):before{border-top:2px solid #bf442f}
+.legend small{margin-left:auto;font-size:12px}
+.pair,.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+#junction .pair section:first-child{padding-right:15px;box-shadow:inset -1px 0 var(--line)}
+#junction .pair section+section{padding-left:15px}
+.diagramTitle{height:42px}
+.diagramTitle small{font-size:12px;color:var(--muted)}
+.diagramTitle b{margin-left:auto}
+.drawing>svg{display:block;width:100%}
+.info{padding:8px 0}
+.info b{color:#225f9d}
+.formula{background:var(--cream);padding:9px;justify-content:space-around;text-align:center;border-radius:5px;font-weight:600}
+.formula strong{display:block;font-size:16px}
+.formula div:last-child{color:var(--accent)}
+#junction .method :is(h1,h2,p){margin:18px 0}
+#junction .method{font-size:15px}
+#junction .method th{height:40px}
+#junction .method .scroll table{min-width:520px}
+@media(max-width:1070px){
+
+ #junction div.metalControls{display:grid;grid-template-columns:1fr 1fr}
+ #junction .metalControls label{width:100%}
+ #junction .tune{grid-column:1/-1;grid-row:2;border:none}
+ #junction .delta{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+ #junction .top{flex-wrap:wrap}
+ #junction .key{order:5;width:100%}
+}
+@media(max-width:680px){
+ #junction h1{font-size:20px}
+ #junction nav{width:100%}
+ #junction nav button{font-size:13px;padding:10px 0;flex:auto}
+
+ .metalControls>div{padding:0}
+
+
+ #junction .key{flex-wrap:wrap;gap:6px}
+ #junction .toolbar h2{font-size:15px}
+ #junction #sort,#junction #search{width:calc(50% - 5px)}
+ #junction .legend{gap:9px;font-size:12px}
+ .legend small{margin:0}
+
+ #junction .unit input{width:60px;padding:2px}
+ #junction #ticks strong{font-size:10px}
+ #junction div.metalControls{gap:12px}
+ #junction .metalControls select{font-size:12px;padding:3px}
+ #junction .tune>div{margin-top:16px}
+}
+
+@media(min-width:740px) and (max-width:995px){
+ #junction .pair{min-width:100%}
+ #junction .pair section:first-child{padding-right:7px}
+ #junction .pair section+section{padding-left:7px}
+ #junction .diagramTitle,#junction .formula{gap:5px}
+ #junction .diagramTitle h2{font-size:15px}
+ #junction .diagramTitle small,#junction .diagramTitle b,#junction .formula{font-size:11px}
+ #junction .formula strong{font-size:13px}
+ #junction .info{font-size:12px}
+}
+#junction .pair section{display:flex;flex-direction:column}
+#junction .formula{margin-top:auto}
+#junction .drawing{flex:none;width:100%;max-width:540px;margin-inline:auto}
+#junction .plot .bar{box-shadow:0 0 0 1px #ffffff50}
+
+
+#junction .alternative{width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid currentColor;background:white}
+#junction .plot .dot{z-index:2}
+#junction #rows a,#junction #sampleRef{font-size:11px;white-space:nowrap}
+#junction #sampleRef{display:inline-block}
+#junction .wf-scroll{overflow-x:auto}
+#junction .method .wf-table{min-width:825px}
+#junction .wf-table :is(td,th):nth-child(2){width:23%}
+#junction .wf-table :is(td,th):last-child{width:22%}
+#junction .wf-table :is(td,th):first-child{width:8%}
+#junction .wf-table tr:target,#junction .reference:target{background:#f8eed6}
+#junction .reference,#junction .wf-table tr{scroll-margin-top:85px}
+#junction .method .reference{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+#junction .method .wf-table td{font-size:14px}
+#junction .method .wf-table tr:hover{background:var(--cream)}
+#junction .metalControls label:nth-child(2){width:20%}
+@media(max-width:1070px){#junction .metalControls label:nth-child(2){width:100%}}
+
+#junction #list :is(th,td):nth-child(2){width:16%;white-space:normal;overflow-wrap:anywhere}
+#junction #list td b{width:29px}
+#junction #list td:nth-child(2){line-height:1.25}
+#junction .reference .quantity{text-indent:0}
+#junction .reference .symbols{white-space:nowrap}
+#junction .reference i{font-style:italic}
+
+
+#junction .plot i{background:none;border-top:1px dashed var(--tone);opacity:.55}
+#junction .plot .bar{height:3px;border:0;box-shadow:none}
+#junction .plot .alternative{z-index:2}
+#junction .plot .alternative:hover{z-index:4;outline:1px solid currentColor}
+#junction .plot.dense .dot{transform:translate(-50%,-50%) scale(.7)}
+#junction .plot.dense .alternative:not(:hover){transform:translate(-50%,-50%) scale(.86)}
+#junction .plot .dot{z-index:3}
+#junction .method h3{margin:24px 0 10px;scroll-margin-top:100px}
+#junction .method .audit{min-width:710px;width:100%;table-layout:fixed}
+#junction .method .audit :is(td,th):first-child{width:70px}
+#junction .method .audit :is(td,th):nth-child(2){width:74px}
+#junction .method .audit :is(td,th):last-child{white-space:normal;text-align:left;padding:8px;line-height:1.55;overflow-wrap:anywhere}
+#junction .method .audit td{font-size:14px}
+#junction .method .audit tr:hover{background:var(--cream)}
+
+
+#junction .results{align-items:center;gap:30px;margin-top:8px}
+#junction .results .info{text-align:center}
+#junction .method .audit td:last-child a{display:inline-block;margin-inline:3px}
+#junction .method .audit :is(td,th):last-child{width:30%}
+#junction .method .wf-table{min-width:970px}
+#junction .method .wf-table :is(td,th){white-space:normal;line-height:1.4;padding-block:6px}
+#junction .method .wf-table :is(td,th):nth-child(2){width:26%}
+#junction .method .wf-table :is(td,th):last-child{width:26%}
+#junction .method .wf-table :is(td,th):nth-child(5){width:17%}
+#junction .method .wf-table :is(td,th):nth-child(3){width:9%}
+#junction .method .wf-table :is(td,th):first-child{width:7%}
+#junction .method .wf-table :is(td,th):nth-child(4){width:15%}
+@media(max-width:1070px){
+ #junction #list :is(th,td):nth-child(2),#junction .method :is(td,th):first-child{
+   position:sticky;left:0;background:#fff;z-index:2;box-shadow:1px 0 var(--line)
+ }
+ #junction #list tr.picked td:nth-child(2),#junction .method tr:target td:first-child{background:#f8eed6}
+ #junction #list th:nth-child(2),#junction .method th:first-child{background:#fafaf7;z-index:5}
+ #junction #list :is(th,td):nth-child(2){width:118px}
+ #junction #list td:nth-child(2) span{display:block;font-size:11px;color:var(--muted)}
+
+ #junction .method .scroll th:first-child{width:94px}
+}
+@media(max-width:739px){
+ #junction .pair,#junction .results{grid-template-columns:minmax(0,1fr);gap:8px}
+ #junction .pair section:first-child{padding-right:0;box-shadow:none;border-bottom:1px solid var(--line);padding-bottom:10px}
+ #junction .pair section+section{padding-left:0}
+ #junction .pair .diagramTitle{gap:6px;flex-wrap:wrap;height:auto;min-height:40px;padding:6px 0}
+ #junction .diagramTitle small{font-size:11px}
+ #junction .pair .diagramTitle h2{font-size:15px}
+ #junction .formula{gap:4px;padding:8px 4px}
+ #junction .formula strong{white-space:nowrap}
+ #junction #list .toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ #junction .toolbar .key{grid-column:1/-1}
+ #junction #go{grid-column:2;grid-row:1;justify-self:end}
+ #junction #list th:nth-child(2) span{display:none}
+ #junction #list td:nth-child(2) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #junction #list td:nth-child(2) b{display:block;width:auto}
+ #junction #list :is(td,th):nth-child(2){text-align:center}
+
+ #junction #list .scroll table{min-width:915px}
+ #junction #list :is(td,th):nth-child(3){width:108px}
+ #junction #list th:nth-child(3){white-space:normal;line-height:1.35}
+ #junction #list th:last-child{white-space:normal;line-height:1.35}
+ #junction .drawing text[font-size="11"]{font-size:13px}
+ #junction .drawing text[font-size="12"]{font-size:14px}
+ #junction .drawing text[font-size="13"]{font-size:15px}
+ #junction .drawing text[font-size="14"]{font-size:16px}
+ #junction .drawing text[font-size="15"]{font-size:17px}
+ #junction #sort,#junction #search{width:100%;min-width:0}
+ #junction #sort,#junction #search{font-size:12px;padding-inline:5px}
+ #junction #go{padding-inline:8px;font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ #junction #list :is(th,td):nth-child(2){width:66px;font-size:12px}
+ #junction .method .audit{min-width:605px}
+ #junction .method .audit :is(th,td){font-size:13px}
+ #junction .method .audit :is(th,td):first-child{width:60px}
+}
+
+@media(max-width:680px){
+
+
+
+
+
+ #junction .diagramTitle{justify-content:flex-start}
+ #junction .method p{overflow-wrap:anywhere}
+ #junction .method .audit :is(td,th){white-space:normal}
+}
+
+#junction #pointTip{
+ position:fixed;z-index:100;pointer-events:none;max-width:calc(100vw - 16px);
+ padding:5px 9px;border:1px solid var(--line);border-radius:4px;
+ background:white;color:var(--ink);box-shadow:0 2px 7px #30231518;
+ font-size:13px;line-height:1.5;white-space:pre-line;font-variant-numeric:tabular-nums
+}
+
+#junction #list .scroll{max-height:none;overscroll-behavior-y:auto}
+#junction #list th{top:var(--nav-height,61px)}
+#junction #list .scroll:not(.wide-table){overflow:visible}
+#junction #list .wide-table th{top:0}
+#junction #list .wide-table thead{position:relative;z-index:6;transform:translateY(var(--head-shift,0px))}
+#junction #list tbody tr{scroll-margin-top:calc(var(--nav-height,61px) + 76px)}
+#junction .settings{container-type:inline-size}
+#junction .config{
+ --gutter:clamp(10px,1.4cqw,16px);
+ display:grid;align-items:center;column-gap:var(--gutter);row-gap:10px;
+ grid-template-columns:minmax(246px,1.18fr) minmax(208px,1fr) 154px minmax(152px,.78fr) minmax(160px,.87fr);
+ padding:10px var(--gutter);background:var(--cream);border-radius:5px;color:var(--muted);
+ font-size:13px;line-height:18px
+}
+.config :is(.material,.props){display:grid;gap:10px}
+.config :is(.material,.props)>*{display:grid;align-items:center;grid-template-columns:92px minmax(0,1fr);gap:8px;white-space:nowrap}
+@container (min-width:1011px){.config:lang(ja) .material>*{grid-template-columns:62px minmax(0,1fr)}}
+.config .props>*{grid-template-columns:100px minmax(0,1fr)}
+#junction .config :is(.unit,.types,select,.types button){
+ height:34px;min-height:0;margin:0;width:100%;min-width:0;box-sizing:border-box
+}
+
+#junction .config select{padding:0 6px}
+#junction .config .unit input{padding:0 6px;flex:1;height:100%;width:0}
+#junction .config .unit:focus-within{outline:2px solid #226ab1;outline-offset:1px}
+#junction .config .unit input:focus{outline:none}
+#junction .config .mini{height:98px;display:grid;grid-template-rows:19px minmax(0,1fr) 19px}
+.config .mini :is(.cb,.vb){height:auto;font-size:12px;line-height:16px;padding:0 6px}
+.config .mini .gap{height:auto}
+#junction .config #miniGrip{width:44px;height:44px;left:73%}
+#junction .config .gap{background:linear-gradient(to right,transparent calc(73% - .5px),#dcc8b2 calc(73% - .5px) calc(73% + .5px),transparent calc(73% + .5px))}
+#junction .config .mini:lang(en) :is(.cb,.vb){font-size:11px}
+#junction .config .mini:lang(en) :is(.cb,.vb) .quantity{margin-right:-3px}
+#junction .config .entry{display:grid;grid-template-rows:22px 18px 34px;gap:2px}
+.config .entry>div{display:flex;align-items:center;gap:6px}
+#junction .entry h3{font-size:14px;line-height:18px}
+#junction .config #reset{display:grid;place-items:center;min-width:32px;height:32px;margin-left:auto;border-radius:4px}
+#junction .config #reset:hover{background:#ede7dc}
+.config .entry label{align-self:center;font-size:12px;white-space:nowrap}
+#junction .config .entry .unit{flex:1}
+.config .entry #direction:empty{display:none}
+.config .total{display:grid;align-content:center;gap:6px;padding-left:var(--gutter);border-left:1px solid var(--line);height:78px}
+#junction .total strong{font-size:13px}
+#junction .total output{font-size:25px;line-height:1.1;margin:0;white-space:nowrap}
+@container (width < 1011px){
+ #junction .config{grid-template-columns:minmax(146px,1.25fr) minmax(105px,.94fr) 148px minmax(144px,1.1fr) minmax(142px,1.12fr);font-size:12px}
+ .config :is(.material,.props){gap:6px}
+ .config :is(.material,.props)>*{grid-template-columns:minmax(0,1fr);gap:3px}
+ #junction .config .mini{height:116px;grid-template-rows:21px minmax(0,1fr) 21px}
+ #junction .config .entry{align-self:stretch;grid-template-rows:32px auto 34px}
+ #junction .config .entry label{align-self:center}
+ #junction .total output{font-size:22px}
+ #junction .total strong{font-size:12px}
+}
+@container (width < 761px){
+ #junction .config{grid-template-columns:minmax(144px,1.24fr) minmax(104px,1fr) 146px minmax(140px,1.1fr);row-gap:8px}
+ .config .total{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;height:auto;border-left:0;border-top:1px solid var(--line);padding:8px 0 0}
+ #junction .total output{font-size:20px}
+}
+@container (width < 600px){
+ #junction .config{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+ .config :is(.material,.props){grid-column:1/-1;grid-template-columns:subgrid;column-gap:inherit}
+ #junction .config .mini{height:98px;grid-template-rows:19px minmax(0,1fr) 19px}
+ #junction .config .entry{grid-template-rows:32px auto 34px}
+ #junction .config .entry label{align-self:center}
+ #junction .config .entry h3{font-size:13px}
+ #junction .config select{font-size:13px}
+}
+@container (max-width:340px){
+ #junction .config{column-gap:8px;padding:8px}
+ #junction .config .entry label,.config .mini :is(.cb,.vb){font-size:11px}
+ #junction .config .mini:lang(en) :is(.cb,.vb){font-size:10px;padding-inline:3px}
+ #junction .config select{font-size:12px;padding-inline:2px}
+ #junction .config .entry h3 span{display:none}
+}
+
+
+#junction .method .tool-return{display:inline-flex;align-items:center;gap:.5em;color:var(--mt-accent);font-weight:700}
+#junction :is(#go,#afterInfo) .mt-arrow{width:1.2em;height:1.2em;vertical-align:middle;color:inherit}
+
+#junction #note{font-weight:400;color:#73736c;max-width:100%}
+#junction #refs{display:inline-flex;align-items:center;gap:5px;flex:none;color:var(--mt-accent);text-decoration:none}
+#junction #refs:hover{text-decoration:underline}

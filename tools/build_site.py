@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_site'
 ORIGIN = 'https://yumigeta.com'
-TOOL_PATHS = ('/tools/', '/tools/vapor-pressure/')
+TOOL_PATHS = ('/tools/', '/tools/vapor-pressure/', '/tools/metal-semiconductor-contact/')
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
 
 class Element:
